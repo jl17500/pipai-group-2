@@ -40,7 +40,13 @@ def index():
 def sample():
     try:
         with psycopg.connect(database_url()) as conn, conn.cursor(row_factory=dict_row) as cur:
-            cur.execute("select person, item_label, rating_label from scent_ratings order by id limit 3")
+            # scent_ratings on Railway is a view with no id column, so sort by the shown columns.
+            cur.execute("""
+                SELECT person, item_label, rating_label
+                FROM scent_ratings
+                ORDER BY person, item_label, rating_label
+                LIMIT 3
+            """)
             return jsonify(cur.fetchall())
     except (Exception, SystemExit) as exc:  # database_url() exits when DATABASE_URL is missing
         return jsonify({"error": f"could not read scent_ratings: {exc}"}), 500
