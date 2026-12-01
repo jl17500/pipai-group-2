@@ -4,7 +4,7 @@
 
 GET /             the one page (the built React app in frontend/dist)
 GET /api/sample   three rows of scent_ratings, for the page's sample table
-GET /api/recommend?roses=1..6&...   quiz answers -> persona + top 3 products (model/)
+GET /api/recommend?roses=1..6&...   quiz answers -> persona + ranked products (optional limit=5)
 """
 import os
 
@@ -56,18 +56,21 @@ def sample():
 
 @app.get("/api/recommend")
 def recommendation():
-    unknown = sorted(set(request.args) - set(QUIZ_KEYS))
+    unknown = sorted(set(request.args).difference(QUIZ_KEYS, {"limit"}))
     missing = sorted(set(QUIZ_KEYS) - set(request.args))
     if unknown or missing:
         return jsonify({"error": "answer each of the 9 questions with 1-6",
                         "unknown": unknown, "missing": missing}), 400
+    limit = request.args.get("limit", "3")
+    if limit not in {"3", "5"}:
+        return jsonify({"error": "limit must be 3 or 5"}), 400
     answers = {}
     for key, question in QUIZ_KEYS.items():
         value = request.args[key].strip()
         if value not in {"1", "2", "3", "4", "5", "6"}:
             return jsonify({"error": f"{key} must be a whole number from 1 to 6"}), 400
         answers[question] = int(value)
-    result = recommend(answers)
+    result = recommend(answers, top_n=int(limit))
     return jsonify({"data": "synthetic", "persona": result["persona"], "products": result["products"]})
 
 

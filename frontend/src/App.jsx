@@ -20,6 +20,7 @@ export default function App() {
   const [sample, setSample] = useState(null);
   const [answers, setAnswers] = useState(EMPTY_ANSWERS);
   const [result, setResult] = useState(null);
+  const [isRecommending, setIsRecommending] = useState(false);
 
   useEffect(() => {
     fetch("/api/sample")
@@ -28,12 +29,23 @@ export default function App() {
       .catch((error) => setSample({ error: String(error) }));
   }, []);
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     const query = new URLSearchParams(answers);
-    fetch("/api/recommend?" + query)
-      .then((response) => response.json())
-      .then(setResult);
+    query.set("limit", "5");
+    setIsRecommending(true);
+    setResult(null);
+    const fallbackError = "Could not load recommendations. Please try again.";
+
+    try {
+      const response = await fetch("/api/recommend?" + query);
+      const payload = await response.json();
+      setResult(response.ok ? payload : { error: payload.error ?? fallbackError });
+    } catch {
+      setResult({ error: fallbackError });
+    } finally {
+      setIsRecommending(false);
+    }
   }
 
   return (
@@ -93,16 +105,17 @@ export default function App() {
             </select>
           </label>
         ))}
-        <button type="submit">Recommend</button>
+        <button type="submit" disabled={isRecommending}>
+          {isRecommending ? "Finding matches…" : "Recommend"}
+        </button>
       </form>
-      <div>
+      <div aria-live="polite">
         {result?.error
           ? result.error
           : result && (
-            <>
-              <p>
-                Persona {result.persona}. Your top 3 ({result.data} model, fictional products):
-              </p>
+            <section aria-labelledby="top-five-heading">
+              <h2 id="top-five-heading">Top 5 For You</h2>
+              <p>Persona {result.persona}. These recommendations use {result.data} data and fictional products.</p>
               <ol>
                 {result.products.map((product) => (
                   <li key={product.product_id}>
@@ -110,7 +123,7 @@ export default function App() {
                   </li>
                 ))}
               </ol>
-            </>
+            </section>
           )}
       </div>
     </>
