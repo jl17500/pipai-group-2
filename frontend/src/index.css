@@ -1,6 +1,6 @@
 body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; color: #1c1917; background: #faf7f2; }
-h1 { font-size: 1.4rem; }
-h2 { font-size: 1rem; margin-top: 1.5rem; }
+h1 { font-size: 1.4rem; color: #dc2626; }
+h2 { font-size: 1rem; margin-top: 1.5rem; color: #16a34a; }
 table { border-collapse: collapse; background: #fff; }
 th, td { border-bottom: 1px solid #e7e5e4; padding: .4rem .6rem; text-align: left; }
 th { font-size: .75rem; color: #78716c; }
