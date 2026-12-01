@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smell Optimizer</title>
+  <style>
+    body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; color: #1c1917; background: #faf7f2; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1rem; margin-top: 1.5rem; }
+    table { border-collapse: collapse; background: #fff; }
+    th, td { border-bottom: 1px solid #e7e5e4; padding: .4rem .6rem; text-align: left; }
+    th { font-size: .75rem; color: #78716c; }
+    label { display: block; margin: .3rem 0; }
+    select, button { font: inherit; margin-left: .4rem; }
+  </style>
+</head>
+<body>
+  <h1>Smell Optimizer</h1>
+
+  <h2>Sample from the database (scent_ratings)</h2>
+  <table id="sample"><tr><td>Loading…</td></tr></table>
+
+  <h2>Find your scent persona</h2>
+  <p>How much do you like each smell? 1 = strongly dislike, 6 = strongly like.</p>
+  <form id="quiz">
+    <label>Fresh roses <select name="roses" required></select></label>
+    <label>Christmas tree (Evergreen) <select name="evergreen" required></select></label>
+    <label>Air outside after summer rain <select name="rain" required></select></label>
+    <label>Freshly baked cinnamon rolls <select name="cinnamon_rolls" required></select></label>
+    <label>Vanilla candle <select name="vanilla" required></select></label>
+    <label>Freshly sliced ginger <select name="ginger" required></select></label>
+    <label>Fresh peaches <select name="peaches" required></select></label>
+    <label>Clean laundry <select name="laundry" required></select></label>
+    <label>Orange peel <select name="orange_peel" required></select></label>
+    <button type="submit">Recommend</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    for (const select of document.querySelectorAll("#quiz select")) {
+      select.innerHTML = '<option value="">-</option>' + [1, 2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join("");
+    }
+
+    document.getElementById("quiz").addEventListener("submit", event => {
+      event.preventDefault();
+      const query = new URLSearchParams(new FormData(event.target));
+      fetch("/api/recommend?" + query)
+        .then(r => r.json())
+        .then(data => {
+          const result = document.getElementById("result");
+          result.textContent = "";
+          if (data.error) { result.textContent = data.error; return; }
+          const heading = document.createElement("p");
+          heading.textContent = `Persona ${data.persona}. Your top 3 (${data.data} model, fictional products):`;
+          const list = document.createElement("ol");
+          for (const p of data.products) {
+            const li = document.createElement("li");
+            li.textContent = `${p.name} (${p.category}), predicted rating ${p.predicted_rating} / 5`;
+            list.append(li);
+          }
+          result.append(heading, list);
+        });
+    });
+
+    fetch("/api/sample")
+      .then(r => r.json())
+      .then(rows => {
+        const table = document.getElementById("sample");
+        if (!Array.isArray(rows)) { table.innerHTML = "<tr><td></td></tr>"; table.rows[0].cells[0].textContent = rows.error; return; }
+        table.innerHTML = "<tr><th>Person</th><th>Item</th><th>Rating</th></tr>";
+        for (const row of rows) {
+          const tr = table.insertRow();
+          for (const key of ["person", "item_label", "rating_label"]) tr.insertCell().textContent = row[key];
+        }
+      });
+  </script>
+</body>
+</html>
