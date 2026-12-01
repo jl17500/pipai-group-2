@@ -1,0 +1,118 @@
+import { useEffect, useState } from "react";
+
+const QUESTIONS = [
+  ["roses", "Fresh roses"],
+  ["evergreen", "Christmas tree (Evergreen)"],
+  ["rain", "Air outside after summer rain"],
+  ["cinnamon_rolls", "Freshly baked cinnamon rolls"],
+  ["vanilla", "Vanilla candle"],
+  ["ginger", "Freshly sliced ginger"],
+  ["peaches", "Fresh peaches"],
+  ["laundry", "Clean laundry"],
+  ["orange_peel", "Orange peel"],
+];
+
+const RATINGS = [1, 2, 3, 4, 5, 6];
+
+const EMPTY_ANSWERS = Object.fromEntries(QUESTIONS.map(([key]) => [key, ""]));
+
+export default function App() {
+  const [sample, setSample] = useState(null);
+  const [answers, setAnswers] = useState(EMPTY_ANSWERS);
+  const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    fetch("/api/sample")
+      .then((response) => response.json())
+      .then(setSample)
+      .catch((error) => setSample({ error: String(error) }));
+  }, []);
+
+  function onSubmit(event) {
+    event.preventDefault();
+    const query = new URLSearchParams(answers);
+    fetch("/api/recommend?" + query)
+      .then((response) => response.json())
+      .then(setResult);
+  }
+
+  return (
+    <>
+      <h1>Smell Optimizer</h1>
+
+      <h2>Sample from the database (scent_ratings)</h2>
+      <table>
+        {sample === null ? (
+          <tbody>
+            <tr><td>Loading…</td></tr>
+          </tbody>
+        ) : !Array.isArray(sample) ? (
+          <tbody>
+            <tr><td>{sample.error}</td></tr>
+          </tbody>
+        ) : (
+          <>
+            <thead>
+              <tr>
+                <th>Person</th>
+                <th>Item</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sample.map((row, index) => (
+                <tr key={index}>
+                  <td>{row.person}</td>
+                  <td>{row.item_label}</td>
+                  <td>{row.rating_label}</td>
+                </tr>
+              ))}
+            </tbody>
+          </>
+        )}
+      </table>
+
+      <h2>Find your scent persona</h2>
+      <p>How much do you like each smell? 1 = strongly dislike, 6 = strongly like.</p>
+      <form onSubmit={onSubmit}>
+        {QUESTIONS.map(([key, label]) => (
+          <label key={key}>
+            {label}
+            <select
+              name={key}
+              required
+              value={answers[key]}
+              onChange={(event) =>
+                setAnswers((current) => ({ ...current, [key]: event.target.value }))
+              }
+            >
+              <option value="">-</option>
+              {RATINGS.map((rating) => (
+                <option key={rating} value={rating}>{rating}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <button type="submit">Recommend</button>
+      </form>
+      <div>
+        {result?.error
+          ? result.error
+          : result && (
+            <>
+              <p>
+                Persona {result.persona}. Your top 3 ({result.data} model, fictional products):
+              </p>
+              <ol>
+                {result.products.map((product) => (
+                  <li key={product.product_id}>
+                    {product.name} ({product.category}), predicted rating {product.predicted_rating} / 5
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+      </div>
+    </>
+  );
+}

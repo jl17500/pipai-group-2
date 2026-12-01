@@ -2,7 +2,7 @@
 
     python app.py        # http://localhost:8000 (or $PORT)
 
-GET /             the one page (static/index.html)
+GET /             the one page (the built React app in frontend/dist)
 GET /api/sample   three rows of scent_ratings, for the page's sample table
 GET /api/recommend?roses=1..6&...   quiz answers -> persona + top 3 products (model/)
 """
@@ -14,6 +14,8 @@ from psycopg.rows import dict_row
 
 from load_schema import database_url
 from model.recommender import recommend
+
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend", "dist")
 
 # Short query keys for the model's 9 quiz questions (model/INTEGRATION.md, section 5).
 QUIZ_KEYS = {
@@ -28,7 +30,7 @@ QUIZ_KEYS = {
     "orange_peel": "Orange peel",
 }
 
-app = Flask(__name__, static_folder="static")
+app = Flask(__name__, static_folder=DIST, static_url_path="")
 
 
 @app.get("/")
