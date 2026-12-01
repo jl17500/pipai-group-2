@@ -4,14 +4,29 @@
 
 GET /             the one page (static/index.html)
 GET /api/sample   three rows of scent_ratings, for the page's sample table
+GET /api/recommend?roses=1..6&...   quiz answers -> persona + top 3 products (model/)
 """
 import os
 
 import psycopg
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory
 from psycopg.rows import dict_row
 
 from load_schema import database_url
+from model.recommender import recommend
+
+# Short query keys for the model's 9 quiz questions (model/INTEGRATION.md, section 5).
+QUIZ_KEYS = {
+    "roses": "Fresh roses",
+    "evergreen": "Christmas tree (Evergreen)",
+    "rain": "Air outside after summer rain",
+    "cinnamon_rolls": "Freshly baked cinnamon rolls",
+    "vanilla": "Vanilla candle",
+    "ginger": "Freshly sliced ginger",
+    "peaches": "Fresh peaches",
+    "laundry": "Clean laundry",
+    "orange_peel": "Orange peel",
+}
 
 app = Flask(__name__, static_folder="static")
 
@@ -29,6 +44,23 @@ def sample():
             return jsonify(cur.fetchall())
     except (Exception, SystemExit) as exc:  # database_url() exits when DATABASE_URL is missing
         return jsonify({"error": f"could not read scent_ratings: {exc}"}), 500
+
+
+@app.get("/api/recommend")
+def recommendation():
+    unknown = sorted(set(request.args) - set(QUIZ_KEYS))
+    missing = sorted(set(QUIZ_KEYS) - set(request.args))
+    if unknown or missing:
+        return jsonify({"error": "answer each of the 9 questions with 1-6",
+                        "unknown": unknown, "missing": missing}), 400
+    answers = {}
+    for key, question in QUIZ_KEYS.items():
+        value = request.args[key].strip()
+        if value not in {"1", "2", "3", "4", "5", "6"}:
+            return jsonify({"error": f"{key} must be a whole number from 1 to 6"}), 400
+        answers[question] = int(value)
+    result = recommend(answers)
+    return jsonify({"data": "synthetic", "persona": result["persona"], "products": result["products"]})
 
 
 if __name__ == "__main__":
