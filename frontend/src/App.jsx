@@ -20,6 +20,7 @@ export default function App() {
   const [sample, setSample] = useState(null);
   const [answers, setAnswers] = useState(EMPTY_ANSWERS);
   const [result, setResult] = useState(null);
+  const [rejected, setRejected] = useState(() => new Set());
 
   useEffect(() => {
     fetch("/api/sample")
@@ -30,10 +31,15 @@ export default function App() {
 
   function onSubmit(event) {
     event.preventDefault();
+    setRejected(new Set());
     const query = new URLSearchParams(answers);
     fetch("/api/recommend?" + query)
       .then((response) => response.json())
       .then(setResult);
+  }
+
+  function rejectProduct(productId) {
+    setRejected((current) => new Set(current).add(productId));
   }
 
   return (
@@ -107,6 +113,13 @@ export default function App() {
                 {result.products.map((product) => (
                   <li key={product.product_id}>
                     {product.name} ({product.category}), predicted rating {product.predicted_rating} / 5
+                    {rejected.has(product.product_id) ? (
+                      <span> Not for you</span>
+                    ) : (
+                      <button type="button" onClick={() => rejectProduct(product.product_id)}>
+                        Not for me
+                      </button>
+                    )}
                   </li>
                 ))}
               </ol>
