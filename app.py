@@ -4,7 +4,7 @@
 
 GET /             the one page (the built React app in frontend/dist)
 GET /api/sample   three rows of scent_ratings, for the page's sample table
-GET /api/recommend?gender=...&smell_lemon=1..4&...   survey answers -> top family + ranked products
+GET /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked products
                   (optional limit=5, category=perfume|candle); see model/INTEGRATION.md
 """
 import os
