@@ -3,25 +3,28 @@
     python app.py        # http://localhost:8000 (or $PORT)
 
 GET /             the one page (the built React app in frontend/dist)
-GET /api/sample   three rows of scent_ratings, for the page's sample table
-GET /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked products
-                  (optional limit=5, category=perfume|candle); see model/INTEGRATION.md
+GET  /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked
+                  products (optional limit=5, category=perfume|candle, exclude=ASIN,ASIN,
+                  wildcard=1); see model/INTEGRATION.md
+POST /api/ratings  save a person's survey answers and star ratings (ratings_schema.sql)
 """
 import os
 
 import psycopg
 from flask import Flask, jsonify, request, send_from_directory
-from psycopg.rows import dict_row
 
 from load_schema import database_url
-from model.recommender import recommend
-from model.survey_model import ABOUT_YOU, GRIDS
+from model.recommender import PRODUCTS, recommend
+from model.survey_model import ABOUT_YOU, GRIDS, VERSION as MODEL_VERSION, check_answers
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend", "dist")
 
 # The survey's query keys (model/INTEGRATION.md, section 3): 4 about-you answers, 12 ranks 1-4.
 RANK_KEYS = [f"{grid}_{option}" for grid, options in GRIDS.items() for option in options]
 SURVEY_KEYS = list(ABOUT_YOU) + RANK_KEYS
+PRODUCT_CATEGORY = {p[0]: p[2] for p in PRODUCTS}
+RATINGS_SCHEMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratings_schema.sql")
+_tables_ready = False
 
 app = Flask(__name__, static_folder=DIST, static_url_path="")
 
@@ -31,25 +34,9 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
-@app.get("/api/sample")
-def sample():
-    try:
-        with psycopg.connect(database_url()) as conn, conn.cursor(row_factory=dict_row) as cur:
-            # scent_ratings on Railway is a view with no id column, so sort by the shown columns.
-            cur.execute("""
-                SELECT person, item_label, rating_label
-                FROM scent_ratings
-                ORDER BY person, item_label, rating_label
-                LIMIT 3
-            """)
-            return jsonify(cur.fetchall())
-    except (Exception, SystemExit) as exc:  # database_url() exits when DATABASE_URL is missing
-        return jsonify({"error": f"could not read scent_ratings: {exc}"}), 500
-
-
 @app.get("/api/recommend")
 def recommendation():
-    unknown = sorted(set(request.args).difference(SURVEY_KEYS, {"limit", "category"}))
+    unknown = sorted(set(request.args).difference(SURVEY_KEYS, {"limit", "category", "exclude", "wildcard"}))
     missing = sorted(set(SURVEY_KEYS) - set(request.args))
     if unknown or missing:
         return jsonify({"error": "answer every survey question", "unknown": unknown, "missing": missing}), 400
@@ -59,6 +46,10 @@ def recommendation():
     category = request.args.get("category") or None
     if category not in {None, "perfume", "candle"}:
         return jsonify({"error": "category must be perfume or candle"}), 400
+    exclude = [pid for pid in request.args.get("exclude", "").split(",") if pid][:500]
+    wildcard = request.args.get("wildcard", "0")
+    if wildcard not in {"0", "1"}:
+        return jsonify({"error": "wildcard must be 0 or 1"}), 400
     answers = {key: request.args[key].strip() for key in ABOUT_YOU}
     for key in RANK_KEYS:
         value = request.args[key].strip()
@@ -66,10 +57,72 @@ def recommendation():
             return jsonify({"error": f"{key} must be a rank from 1 to 4"}), 400
         answers[key] = int(value)
     try:
-        result = recommend(answers, top_n=int(limit), category=category)
+        result = recommend(answers, top_n=int(limit), category=category, exclude=exclude,
+                           wildcard=wildcard == "1")
     except ValueError as exc:  # an about-you answer not on the form, or a grid with a repeated rank
         return jsonify({"error": str(exc)}), 400
     return jsonify({"data": "synthetic", "top_family": result["top_family"], "products": result["products"]})
+
+
+def ensure_tables(conn):
+    global _tables_ready
+    if not _tables_ready:
+        with open(RATINGS_SCHEMA) as f:
+            conn.execute(f.read())
+        _tables_ready = True
+
+
+@app.post("/api/ratings")
+def save_ratings():
+    """Body: {"visitor_id": str, "response_id": int or null, "answers": {16 survey answers},
+    "ratings": [{"product_id", "stars" 1-5, "smelled" bool, "shown_rank" int, "wildcard" bool,
+    "predicted_rating" number}]}. Without response_id the answers are saved as a new response.
+    Returns {"response_id": int, "saved": n}."""
+    body = request.get_json(silent=True) or {}
+    visitor_id = str(body.get("visitor_id") or "").strip()[:64]
+    answers, ratings, response_id = body.get("answers") or {}, body.get("ratings") or [], body.get("response_id")
+    if not visitor_id:
+        return jsonify({"error": "visitor_id is required"}), 400
+    try:
+        answers = {k: (int(answers[k]) if k in RANK_KEYS else answers[k]) for k in SURVEY_KEYS}
+        check_answers(answers)
+    except (KeyError, TypeError, ValueError) as exc:
+        return jsonify({"error": f"answers: {exc}"}), 400
+    if not isinstance(ratings, list) or not 1 <= len(ratings) <= 10:
+        return jsonify({"error": "ratings must be a list of 1 to 10 items"}), 400
+    rows = []
+    for r in ratings:
+        pid = str(r.get("product_id", ""))
+        stars = r.get("stars")
+        if pid not in PRODUCT_CATEGORY:
+            return jsonify({"error": f"unknown product_id {pid}"}), 400
+        if not isinstance(stars, int) or not 1 <= stars <= 5:
+            return jsonify({"error": "stars must be a whole number from 1 to 5"}), 400
+        pred = r.get("predicted_rating")
+        rows.append((pid, PRODUCT_CATEGORY[pid], stars, bool(r.get("smelled")), int(r.get("shown_rank") or 0),
+                     bool(r.get("wildcard")), float(pred) if isinstance(pred, (int, float)) else None))
+    try:
+        with psycopg.connect(database_url()) as conn:
+            ensure_tables(conn)
+            if response_id is None:
+                cols = ["visitor_id"] + SURVEY_KEYS
+                response_id = conn.execute(
+                    f"insert into survey_responses ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))}) returning id",
+                    [visitor_id] + [answers[k] for k in SURVEY_KEYS]).fetchone()[0]
+            else:
+                owner = conn.execute("select visitor_id from survey_responses where id = %s", (response_id,)).fetchone()
+                if not owner or owner[0] != visitor_id:
+                    return jsonify({"error": "unknown response_id"}), 400
+            with conn.cursor() as cur:
+                cur.executemany(
+                    """insert into product_ratings (response_id, product_id, category, stars, smelled, shown_rank,
+                       wildcard, predicted_rating, model_version) values (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                       on conflict (response_id, product_id) do update set stars = excluded.stars,
+                       smelled = excluded.smelled""",
+                    [(response_id, *row, MODEL_VERSION) for row in rows])
+        return jsonify({"response_id": response_id, "saved": len(rows)})
+    except (Exception, SystemExit) as exc:  # database_url() exits when DATABASE_URL is missing
+        return jsonify({"error": f"could not save ratings: {exc}"}), 500
 
 
 if __name__ == "__main__":
