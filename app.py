@@ -4,7 +4,7 @@
 
 GET /             the one page (the built React app in frontend/dist)
 GET  /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked
-                  products (optional limit=5, category=perfume|candle, exclude=ASIN,ASIN,
+                  products (optional limit=1|3|5, category=perfume|candle, exclude=ASIN,ASIN,
                   wildcard=1); see model/INTEGRATION.md
 POST /api/ratings  save a person's survey answers and star ratings (ratings_schema.sql)
 """
@@ -41,8 +41,8 @@ def recommendation():
     if unknown or missing:
         return jsonify({"error": "answer every survey question", "unknown": unknown, "missing": missing}), 400
     limit = request.args.get("limit", "3")
-    if limit not in {"3", "5"}:
-        return jsonify({"error": "limit must be 3 or 5"}), 400
+    if limit not in {"1", "3", "5"}:
+        return jsonify({"error": "limit must be 1, 3 or 5"}), 400
     category = request.args.get("category") or None
     if category not in {None, "perfume", "candle"}:
         return jsonify({"error": "category must be perfume or candle"}), 400

@@ -55,6 +55,8 @@ button:disabled { opacity: .45; cursor: default; }
 .stars { display: flex; }
 .star { border: none; background: none; padding: 0 .15rem; font-size: 1.5rem; line-height: 1; color: #d6d3e0; }
 .star.on { color: #f5a524; }
-.smelled { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: .35rem; }
+.ask { font-size: .9rem; color: var(--muted); }
+.yes-no { display: flex; gap: .5rem; }
+.yes-no button { padding: .35rem .9rem; font-size: .9rem; border-radius: 999px; }
 
 .error { color: #b42318; text-align: center; margin-top: 1rem; }

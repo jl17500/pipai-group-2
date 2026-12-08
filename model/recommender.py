@@ -6,7 +6,8 @@ beyond survey_model.
 Rule: predict the person's stars for every product (survey_model.predict_rating) and rank each
 category by how far the prediction sits above that category's average prediction (Amazon
 shoppers give candles fewer stars). With both categories, the list alternates perfume and
-candle, starting with whichever category's best product sits further above its average. Ties
+candle, starting with whichever category's best product sits further above its average; the
+chosen products are then shown highest predicted stars first. Ties
 (products with the same scent-family mix) are broken by the product's real Amazon average stars.
 A person who answered Female is not shown men's perfumes; Male is not shown women's perfumes.
 
@@ -3313,9 +3314,11 @@ def top_family(answers):
 def recommend(answers, top_n=3, category=None, exclude=(), wildcard=False):
     """answers: dict of survey answers (see survey_model.check_answers). category: None for both,
     or "perfume" / "candle". exclude: product_ids not to show (e.g. already rated).
-    wildcard: make the last slot a product from another family (needs top_n >= 2).
+    wildcard: make the last slot a product from another family (top_n=1 with wildcard=True
+    returns just one such product, e.g. to replace a "something different" card).
     Returns {"top_family": str, "products": [{"product_id", "name", "category", "notes",
-    "family", "wildcard", "predicted_rating"}]}, best first; predicted_rating is 1-5 stars."""
+    "family", "wildcard", "predicted_rating"}]}, highest predicted rating first (the wildcard
+    last); predicted_rating is 1-5 stars."""
     person = person_features(answers)
     fam = top_family(answers)
     skip = SKIP_GENDER.get(answers["gender"])
@@ -3333,7 +3336,7 @@ def recommend(answers, top_n=3, category=None, exclude=(), wildcard=False):
         preds = [s[3] for s in scored if s[2] == c]
         mean[c] = sum(preds) / len(preds)
     scored.sort(key=lambda s: (round(s[3] - mean[s[2]], 6), s[4]), reverse=True)
-    n_main = top_n - 1 if wildcard and top_n >= 2 else top_n
+    n_main = top_n - 1 if wildcard else top_n
     lists = [[s for s in scored if s[2] == c] for c in ("perfume", "candle")]
     lists = [lst for lst in lists if lst]
     lists.sort(key=lambda lst: lst[0][3] - mean[lst[0][2]], reverse=True)
@@ -3342,6 +3345,7 @@ def recommend(answers, top_n=3, category=None, exclude=(), wildcard=False):
         for lst in lists:
             if lst and len(picked) < n_main:
                 picked.append(lst.pop(0))
+    picked.sort(key=lambda s: (s[3], s[4]), reverse=True)
     wild = []
     if n_main < top_n:
         taken = {s[0] for s in picked}

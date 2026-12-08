@@ -112,7 +112,8 @@ function Stars({ value, onChange }) {
   );
 }
 
-function ProductCard({ product, rank, rating, setRating }) {
+// Ask first whether they've smelled it: Yes -> rate how much they liked it; No -> swap the card.
+function ProductCard({ product, rank, rating, setRating, onSwap, swapping }) {
   return (
     <li className="card">
       {product.wildcard && <span className="tag">Something different</span>}
@@ -130,11 +131,20 @@ function ProductCard({ product, rank, rating, setRating }) {
         </span>
       </div>
       <div className="card-rate">
-        <Stars value={rating.stars} onChange={(stars) => setRating({ stars })} />
-        <label className="smelled">
-          <input type="checkbox" checked={!!rating.smelled} onChange={(e) => setRating({ smelled: e.target.checked })} />
-          I've smelled this
-        </label>
+        {rating.smelled ? (
+          <>
+            <span className="ask">How much did you like it?</span>
+            <Stars value={rating.stars} onChange={(stars) => setRating({ stars })} />
+          </>
+        ) : (
+          <>
+            <span className="ask">Have you smelled this?</span>
+            <div className="yes-no">
+              <button type="button" onClick={() => setRating({ smelled: true })}>Yes</button>
+              <button type="button" disabled={swapping} onClick={onSwap}>{swapping ? "Finding another…" : "No, show another"}</button>
+            </div>
+          </>
+        )}
       </div>
     </li>
   );
@@ -149,6 +159,7 @@ export default function App() {
   const [ratings, setRatings] = useState({});
   const [responseId, setResponseId] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [swapping, setSwapping] = useState(null); // product id being swapped
   const [error, setError] = useState("");
 
   const stepDone = step === 1
@@ -182,12 +193,42 @@ export default function App() {
     }
   }
 
+  // "No, I haven't smelled it": replace that card with the next best product of the same kind
+  // (same category, or another "something different" one) that hasn't been shown yet.
+  async function swapProduct(product) {
+    setSwapping(product.product_id);
+    setError("");
+    const query = new URLSearchParams(answers);
+    query.set("limit", "1");
+    query.set("exclude", shown.join(","));
+    if (product.wildcard) query.set("wildcard", "1");
+    else query.set("category", product.category);
+    try {
+      const response = await fetch("/api/recommend?" + query);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error);
+      const next = payload.products[0];
+      setShown((current) => (next ? [...current, next.product_id] : current));
+      setResult((current) => {
+        const others = current.products.filter((p) => p.product_id !== product.product_id);
+        const products = next ? [...others, next] : others;
+        // keep the order: highest predicted rating first, "something different" last
+        products.sort((a, b) => (a.wildcard - b.wildcard) || (b.predicted_rating - a.predicted_rating));
+        return { ...current, products };
+      });
+    } catch (e) {
+      setError(e.message || "Could not load another product. Please try again.");
+    } finally {
+      setSwapping(null);
+    }
+  }
+
   async function submitRatings() {
     const rated = result.products
       .map((product, i) => ({ product, i, rating: ratings[product.product_id] }))
-      .filter(({ rating }) => rating?.stars)
+      .filter(({ rating }) => rating?.smelled && rating?.stars)
       .map(({ product, i, rating }) => ({
-        product_id: product.product_id, stars: rating.stars, smelled: !!rating.smelled, shown_rank: i + 1,
+        product_id: product.product_id, stars: rating.stars, smelled: true, shown_rank: i + 1,
         wildcard: product.wildcard, predicted_rating: product.predicted_rating,
       }));
     setBusy(true);
@@ -220,7 +261,7 @@ export default function App() {
     setScreen("welcome");
   }
 
-  const ratedCount = result ? result.products.filter((p) => ratings[p.product_id]?.stars).length : 0;
+  const ratedCount = result ? result.products.filter((p) => ratings[p.product_id]?.smelled && ratings[p.product_id]?.stars).length : 0;
 
   return (
     <main>
@@ -259,20 +300,27 @@ export default function App() {
           <div className="panel center">
             <p className="eyebrow">Your scent family</p>
             <h2 className="family">You're a {result.top_family} person</h2>
-            <p>Here are 5 picks for you. Rate any you know. It helps the model get better.</p>
+            <p>Here are 5 picks for you, best match first. If you've smelled one, tell us how much you liked it. It helps the model get better.</p>
           </div>
           <ol className="cards">
             {result.products.map((product, i) => (
               <ProductCard key={product.product_id} product={product} rank={i + 1}
                 rating={ratings[product.product_id] || {}}
-                setRating={(change) => setRatings((current) => ({ ...current, [product.product_id]: { ...current[product.product_id], ...change } }))} />
+                setRating={(change) => setRatings((current) => ({ ...current, [product.product_id]: { ...current[product.product_id], ...change } }))}
+                onSwap={() => swapProduct(product)} swapping={swapping === product.product_id} />
             ))}
           </ol>
           <div className="nav">
             <button className="secondary" onClick={startOver}>Start over</button>
-            <button className="primary" disabled={ratedCount === 0 || busy} onClick={submitRatings}>
-              {busy ? "Saving…" : `Submit ${ratedCount || ""} rating${ratedCount === 1 ? "" : "s"}`}
-            </button>
+            {ratedCount > 0 ? (
+              <button className="primary" disabled={busy} onClick={submitRatings}>
+                {busy ? "Saving…" : `Submit ${ratedCount} rating${ratedCount === 1 ? "" : "s"}`}
+              </button>
+            ) : (
+              <button className="primary" disabled={busy} onClick={() => loadRecommendations(shown)}>
+                {busy ? "Finding more…" : "Show me 5 more"}
+              </button>
+            )}
           </div>
         </section>
       )}
