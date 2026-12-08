@@ -1,78 +1,95 @@
-# Integrating the Smell Optimizer v1 model into the app
+# Integrating the Smell Optimizer v2 model into the app
 
 For an agent working inside the app repo (`pipai-group-2`) that has not seen the model repo
-(`smell-model`). Fitting and evaluation stay in `smell-model` (`model_v1.py`,
-`export_model.py`); the app gets only the fitted model and the decision rule.
+(`pgue25/scent-models`). Fitting and evaluation stay in `scent-models` (`data/build_synthetic.py`,
+`regression/synthetic/run.py`, `export/export_model.py`); the app gets only the fitted model and
+the decision rule. v2 **replaces** v1: the 9-smell 1-6 quiz is retired.
 
 ## 1. What these two files do
 
-`persona_model.py` is the fitted model: it turns a person's 1-6 answers to 9 everyday-smell
-questions into a taste profile over 10 scent nodes and returns the nearest of 3 saved k-means
-centroids (their persona). `recommender.py` is the decision rule from the 11/24 slides: show the
-3 survey products with the highest predicted rating for that persona, where a predicted rating
-is the product's community average plus the persona's saved deviation from it. Both files are
-plain numbers and arithmetic with no package imports; `export_model.py` wrote them from the
-same fit as `model_v1.py` and checked them (120/120 respondents and the slides' new user match).
+`survey_model.py` is the fitted model: a ridge regression that takes a person's answers to the
+"Find Your Scent" form (gender, age range, employment, how often they wear scent, and three grids
+that each rank one fresh, floral, woody and sweet option 1-4) plus a product's scent-family mix,
+and predicts the stars (1-5) that person would give the product. `recommender.py` is the decision
+rule: it scores every product in its list of 3,274 real Amazon perfumes and candles, ranks each
+category by how far a product sits above that category's typical prediction, alternates perfumes
+and candles, skips men's perfumes for women and women's perfumes for men, and returns the top N.
+Both files are plain numbers and arithmetic with no package imports; `export_model.py` wrote them
+and checked that `survey_model.py` reproduces the fitted model on all 20,000 training rows.
 
-The model was fitted on SYNTHETIC survey data and the 16 products it ranks are fictional
-("Fresh Aquatic No. 1"). Say so wherever its output is shown.
+The model was fitted on SYNTHETIC survey takers (fake people; see `scent-models/data/README.md`).
+The products are real Amazon listings. Say "synthetic" wherever the output is shown.
 
 ## 2. Files to copy
 
-| from `smell-model/export/` | to the app |
+| from `scent-models/export/` | to the app |
 |---|---|
-| `persona_model.py` | `model/persona_model.py` |
+| `survey_model.py` | `model/survey_model.py` |
 | `recommender.py` | `model/recommender.py` |
 | `INTEGRATION.md` | `model/INTEGRATION.md` |
 
-Add an empty `model/__init__.py` so `from model.recommender import recommend` works from
-`app.py`. `recommender.py` imports `persona_model` relatively, so it works inside the `model/`
-package and when run from its own folder. Do not edit the two model files to fit the app; the
-app adapts to them. To change the model, re-run `python export_model.py` in `smell-model` and
-copy the files again.
+Delete v1's `model/persona_model.py`. Keep `model/__init__.py` (empty) so
+`from model.recommender import recommend` works from `app.py`. `recommender.py` imports
+`survey_model` relatively, so it works inside the `model/` package and when run from its own
+folder. Do not edit the two model files to fit the app; the app adapts to them. To change the
+model, re-run `python export/export_model.py` in `scent-models` and copy the files again.
 
 ## 3. The two functions
 
-**`persona_model.predict_persona(answers)`** (the fitted model)
-- Input: a dict, question text exactly as in `persona_model.QUESTIONS` -> answer 1-6
-  (1 strongly dislike, 6 strongly like). All 9 questions are required; a missing one raises
-  `ValueError`.
-- Output: persona number 0, 1 or 2.
+The answers dict is the same for both. Keys and allowed values:
+
+| key | values |
+|---|---|
+| `gender` | `Female`, `Male`, `Prefer not to say` |
+| `age_range` | `Under 18`, `18-20`, `21-24`, `25-35`, `Over 35` |
+| `employment` | `Student`, `Professional`, `Other` |
+| `wear_frequency` | `Everyday`, `Special occasions`, `Never` |
+| `smell_lemon`, `smell_rose`, `smell_cedarwood`, `smell_vanilla` | ranks 1-4, each once (1 = favourite) |
+| `aroma_air_after_rain`, `aroma_spring_garden`, `aroma_cabin_wood_fire`, `aroma_bakery` | ranks 1-4, each once |
+| `perfume_bergamot_lemon`, `perfume_rose_peony`, `perfume_cedar_sandalwood`, `perfume_vanilla_tonka` | ranks 1-4, each once |
+
+Ranks are Python `int`s. A missing answer, an unknown value, or a grid that does not use 1, 2, 3
+and 4 once each raises `ValueError` (`survey_model.check_answers`).
+
+**`survey_model.predict_rating(person_features(answers), category, shares)`** (the fitted model)
+- Input: `person_features(answers)`; `category` `"perfume"` or `"candle"`; `shares`, the product's
+  share of accords in each family, e.g. `{"fresh": 0.8, "floral": 0.2, "woody": 0, "sweet": 0}`.
+- Output: predicted stars (a float, not clipped). The app normally does not call this directly.
 
 ```python
->>> predict_persona({"Fresh roses": 2, "Christmas tree (Evergreen)": 5,
-...     "Air outside after summer rain": 6, "Freshly baked cinnamon rolls": 3,
-...     "Vanilla candle": 2, "Freshly sliced ginger": 4, "Fresh peaches": 3,
-...     "Clean laundry": 6, "Orange peel": 5})
-0
+>>> p = person_features(example)   # example: below
+>>> round(predict_rating(p, "perfume", {"fresh": 1, "floral": 0, "woody": 0, "sweet": 0}), 2)
+4.79
 ```
 
-**`recommender.recommend(answers, top_n=3)`** (the decision rule)
-- Input: the same answers dict; how many products to show (at most 16).
-- Output: `{"persona": int, "products": [{"product_id", "name", "category", "predicted_rating"}]}`,
-  best first; `predicted_rating` is on the survey's 1-5 product scale.
+**`recommender.recommend(answers, top_n=3, category=None)`** (the decision rule)
+- Input: the answers dict; how many products; `category` `None` (both, alternating),
+  `"perfume"` or `"candle"`.
+- Output: `{"top_family": str, "products": [{"product_id", "name", "category", "predicted_rating"}]}`,
+  best first. `top_family` is the family the person ranked highest on average (fresh, floral,
+  woody or sweet). `product_id` is the Amazon ASIN. `predicted_rating` is 1-5 stars, 2 decimals.
 
 ```python
->>> recommend(same_answers)
-{"persona": 0, "products": [
-  {"product_id": "P04", "name": "Fresh Aquatic No. 1", "category": "cologne", "predicted_rating": 3.84},
-  {"product_id": "P19", "name": "Green Fougere No. 1", "category": "cologne", "predicted_rating": 3.5},
-  {"product_id": "P29", "name": "Clean Linen No. 1", "category": "candle", "predicted_rating": 3.36}]}
+>>> example = {"gender": "Female", "age_range": "18-20", "employment": "Student",
+...     "wear_frequency": "Everyday",
+...     "smell_lemon": 1, "smell_rose": 3, "smell_cedarwood": 4, "smell_vanilla": 2,
+...     "aroma_air_after_rain": 1, "aroma_spring_garden": 2, "aroma_cabin_wood_fire": 4, "aroma_bakery": 3,
+...     "perfume_bergamot_lemon": 1, "perfume_rose_peony": 3, "perfume_cedar_sandalwood": 4,
+...     "perfume_vanilla_tonka": 2}
+>>> recommend(example, top_n=3)
+{"top_family": "fresh", "products": [
+  {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.79},
+  {"product_id": "B0079NVH7G", "name": "3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for Unisex - 12 oz Candle", "category": "candle", "predicted_rating": 4.46},
+  {"product_id": "B082BF1LLC", "name": "Caswell Massey Lavender", "category": "perfume", "predicted_rating": 4.79}]}
 ```
-
-The 3 personas (training people 33 / 32 / 19; persona numbers are arbitrary):
-
-| persona | reads as | top 3 products |
-|---|---|---|
-| 0 | avoids sweet and spicy | Fresh Aquatic No. 1; Green Fougere No. 1; Clean Linen No. 1 |
-| 1 | likes most smells, most of all spicy and citrus | Fresh Aquatic No. 1; Rain & Moss No. 1; Citrus Grove No. 1 |
-| 2 | sweet and spicy lover | Sweet Vanilla No. 1; Spiced Chai No. 1; Bakery No. 1 |
 
 ## 4. Where the data comes from
 
-The model was built from a Google Forms CSV export (`data/synthetic/form_responses.csv`): one
-row per respondent, one column per everyday-smell question (1-6), plus a product-rating grid
-that was used only to fit and evaluate the model.
+The model was built from CSV files in `scent-models/data/`: `synthetic_amazon_max_survey.csv`
+(one row per fake person, the columns in the table in section 3) and
+`synthetic_amazon_max_ratings.csv` (their 1-5 star ratings, the answer key used only for fitting).
+The product list inside `recommender.py` comes from real Amazon reviews (`amazon_clean.csv`,
+`amazon_candles.csv`).
 
 The app's database (`schema.sql`, loaded by `load_schema.py`) has one table, `scent_ratings`:
 one row per (person, category, item_number) with a 1-4 rating (Hate..Love) of an unnamed item
@@ -80,69 +97,66 @@ one row per (person, category, item_number) with a 1-4 rating (Hate..Love) of an
 
 | model input | table.column | note |
 |---|---|---|
-| 9 everyday-smell answers, 1-6 | none | no table stores quiz answers; the user enters them on the page and they arrive with the request |
-| person id | `scent_ratings.person` | not used: the model scores a new person from answers alone |
-| product ratings | `scent_ratings.rating` | not usable: 1-4 scale, not 1-5; items are anonymous and are not the model's 16 products; ratings were only the answer key, never an input |
+| survey answers (4 about-you, 12 ranks) | none | no table stores survey answers; the user enters them on the page and they arrive with the request |
+| person | `scent_ratings.person` | not used: the model scores a new person from answers alone |
+| product ratings | `scent_ratings.rating` | not usable: 1-4 scale, not 1-5; items are anonymous ("Perfume 1"), not Amazon products; categories include deodorant, body wash, lotion and shampoo, which the model does not cover |
+| products | none | the product list is inside `recommender.py` |
 
-So `/api/recommend` reads nothing from the database and writes nothing to it.
+So `/api/recommend` reads nothing from the database and writes nothing to it. `/api/sample` is
+unchanged.
 
 ## 5. Backend
 
-Add `GET /api/recommend` to the Flask app. Query parameters are short keys for the 9
-questions, each a whole number 1-6, all required:
-
-| key | question |
-|---|---|
-| `roses` | Fresh roses |
-| `evergreen` | Christmas tree (Evergreen) |
-| `rain` | Air outside after summer rain |
-| `cinnamon_rolls` | Freshly baked cinnamon rolls |
-| `vanilla` | Vanilla candle |
-| `ginger` | Freshly sliced ginger |
-| `peaches` | Fresh peaches |
-| `laundry` | Clean laundry |
-| `orange_peel` | Orange peel |
-
-It maps the keys to question text, calls `recommend`, and returns JSON. A missing key, an
-unknown key or a value outside 1-6 returns 400 with an `error` message.
+Replace v1's `GET /api/recommend`. Query parameters are the 16 answer keys of section 3, all
+required, with the values shown there (URL-encoded, e.g. `Prefer+not+to+say`), plus optional
+`limit` (`3` or `5`, default `3`, as in `docs/prd-top-five-for-you.md`) and optional `category`
+(`perfume` or `candle`; leave out for both). The route converts the 12 ranks to `int`, calls
+`recommend`, and returns JSON. A missing or unknown key, a value not in the table, a grid that
+does not use 1-4 once each, or a bad `limit` / `category` returns 400 with an `error` message
+(catch `ValueError` from `recommend` for the answer checks).
 
 ## 6. Frontend
 
-The one page (`static/index.html`) gets a form with the 9 questions as 1-6 choices and a button.
-JavaScript sends the form as the query string to `/api/recommend` and shows the persona and the
-3 products. Nothing else changes on the page. Response shape:
+The quiz form changes to the new survey: four about-you choices and three grids (smells, aromas,
+perfumes), each a row of 4 options with a rank 1-4 picker where each rank can be used once.
+JavaScript sends the answers as the query string to `/api/recommend` with `limit=5` and shows
+the top family and the products. The rest of the page (sample table, Top 5 For You list,
+Not for me button) stays. Response shape:
 
 ```json
 {
   "data": "synthetic",
-  "persona": 0,
+  "top_family": "fresh",
   "products": [
-    {"product_id": "P04", "name": "Fresh Aquatic No. 1", "category": "cologne", "predicted_rating": 3.84}
+    {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.79}
   ]
 }
 ```
 
-`data` stays `"synthetic"` until the model is refitted on real responses and products.
+`data` stays `"synthetic"` until the model is refitted on real survey responses.
+`top_family` replaces v1's `persona` (a number 0-2), so the page shows "Your top scent family:
+fresh" instead of "Persona 0". The products are real, so drop v1's "fictional products" wording.
 
 ## 7. Packaging
 
-The app deploys on Railway from its `Dockerfile` (App deploy walkthrough, Stage 2), which copies
-the whole repo (`COPY . .`) and starts gunicorn on `0.0.0.0` and Railway's `PORT`. So a committed
-`model/` folder is deployed with the app. Check that `model/` is not in `.gitignore` or
-`.dockerignore` (it is not), that `model/__init__.py` exists, and that `requirements.txt` gains
-nothing for the model: the two files need no packages (no scikit-learn, pandas or numpy).
-`DATABASE_URL` is still needed in Railway's Variables for `/api/sample`, not for the model.
+The app deploys on Railway from its `Dockerfile`, which copies the whole repo (`COPY . .`) and
+starts gunicorn on `0.0.0.0` and Railway's `PORT`. A committed `model/` folder is deployed with
+the app. Check that `model/` is not in `.gitignore` or `.dockerignore` (it is not), that
+`model/__init__.py` exists, and that `requirements.txt` gains nothing: the two files need no
+packages. `recommender.py` is about 320 KB because the product list is written into it; that is
+expected. `DATABASE_URL` is still needed in Railway's Variables for `/api/sample`, not for the model.
 
 ## 8. Test
 
 Run the app (`python app.py`, port 8000 unless `PORT` is set). `/api/recommend` needs no
-database. In a second terminal, with the slides' new user:
+database. In a second terminal, with the example user:
 
 ```
-curl "http://localhost:8000/api/recommend?roses=2&evergreen=5&rain=6&cinnamon_rolls=3&vanilla=2&ginger=4&peaches=3&laundry=6&orange_peel=5"
+curl "http://localhost:8000/api/recommend?gender=Female&age_range=18-20&employment=Student&wear_frequency=Everyday&smell_lemon=1&smell_rose=3&smell_cedarwood=4&smell_vanilla=2&aroma_air_after_rain=1&aroma_spring_garden=2&aroma_cabin_wood_fire=4&aroma_bakery=3&perfume_bergamot_lemon=1&perfume_rose_peony=3&perfume_cedar_sandalwood=4&perfume_vanilla_tonka=2"
 ```
 
-Expect persona 0 and Fresh Aquatic No. 1 (3.84), Green Fougere No. 1 (3.5), Clean Linen No. 1
-(3.36), the same as section 6 of `model_v1.py`'s output. A sweet tooth
-(`vanilla=6&cinnamon_rolls=6` and 1 for everything else) gets persona 2 with Sweet Vanilla No. 1
-first. Leaving out a question returns 400.
+Expect `top_family` `fresh` and, first, Bath Body Works Pink Grapefruit (perfume, 4.79), then the
+Voluspa Goji Tarocco Orange candle (4.46), then Caswell Massey Lavender (perfume, 4.79): the same as
+`scent-models/export/output.txt`. A man who ranks the sweet option first and the fresh option last
+in every grid gets `top_family` `sweet` and Tom Ford Lost Cherry first. Giving two options in one
+grid the same rank, or leaving out a question, returns 400.

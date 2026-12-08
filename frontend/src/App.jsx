@@ -1,20 +1,30 @@
 import { useEffect, useState } from "react";
 
-const QUESTIONS = [
-  ["roses", "Fresh roses"],
-  ["evergreen", "Christmas tree (Evergreen)"],
-  ["rain", "Air outside after summer rain"],
-  ["cinnamon_rolls", "Freshly baked cinnamon rolls"],
-  ["vanilla", "Vanilla candle"],
-  ["ginger", "Freshly sliced ginger"],
-  ["peaches", "Fresh peaches"],
-  ["laundry", "Clean laundry"],
-  ["orange_peel", "Orange peel"],
+// The Find Your Scent survey (model/INTEGRATION.md, section 3).
+const ABOUT_YOU = [
+  ["gender", "Gender", ["Male", "Female", "Prefer not to say"]],
+  ["age_range", "Age range", ["Under 18", "18-20", "21-24", "25-35", "Over 35"]],
+  ["employment", "Current employment status", ["Student", "Professional", "Other"]],
+  ["wear_frequency", "How often do you wear perfume or cologne?", ["Everyday", "Special occasions", "Never"]],
 ];
 
-const RATINGS = [1, 2, 3, 4, 5, 6];
+const GRIDS = [
+  ["smell", "Rank these smells from favorite (1) to least favorite (4)", [
+    ["lemon", "Lemon"], ["rose", "Rose"], ["cedarwood", "Cedarwood"], ["vanilla", "Vanilla"]]],
+  ["aroma", "Rank these aromas from favorite (1) to least favorite (4)", [
+    ["air_after_rain", "Air after rain"], ["spring_garden", "Spring garden"],
+    ["cabin_wood_fire", "Cabin with wood fire"], ["bakery", "Bakery"]]],
+  ["perfume", "Rank these perfumes/colognes from favorite (1) to least favorite (4)", [
+    ["bergamot_lemon", "Bergamot, lemon"], ["rose_peony", "Rose, peony, soft florals"],
+    ["cedar_sandalwood", "Cedar, sandalwood"], ["vanilla_tonka", "Vanilla, tonka bean"]]],
+];
 
-const EMPTY_ANSWERS = Object.fromEntries(QUESTIONS.map(([key]) => [key, ""]));
+const RANKS = [1, 2, 3, 4];
+
+const EMPTY_ANSWERS = Object.fromEntries([
+  ...ABOUT_YOU.map(([key]) => [key, ""]),
+  ...GRIDS.flatMap(([grid, , options]) => options.map(([option]) => [`${grid}_${option}`, ""])),
+]);
 
 export default function App() {
   const [sample, setSample] = useState(null);
@@ -48,6 +58,10 @@ export default function App() {
     } finally {
       setIsRecommending(false);
     }
+  }
+
+  function setAnswer(key, value) {
+    setAnswers((current) => ({ ...current, [key]: value }));
   }
 
   function rejectProduct(productId) {
@@ -90,27 +104,43 @@ export default function App() {
         )}
       </table>
 
-      <h2>Find your scent persona</h2>
-      <p>How much do you like each smell? 1 = strongly dislike, 6 = strongly like.</p>
+      <h2>Find your scent</h2>
       <form onSubmit={onSubmit}>
-        {QUESTIONS.map(([key, label]) => (
+        {ABOUT_YOU.map(([key, label, choices]) => (
           <label key={key}>
             {label}
-            <select
-              name={key}
-              required
-              value={answers[key]}
-              onChange={(event) =>
-                setAnswers((current) => ({ ...current, [key]: event.target.value }))
-              }
-            >
+            <select name={key} required value={answers[key]} onChange={(event) => setAnswer(key, event.target.value)}>
               <option value="">-</option>
-              {RATINGS.map((rating) => (
-                <option key={rating} value={rating}>{rating}</option>
+              {choices.map((choice) => (
+                <option key={choice} value={choice}>{choice}</option>
               ))}
             </select>
           </label>
         ))}
+        {GRIDS.map(([grid, title, options]) => {
+          const used = options.map(([option]) => answers[`${grid}_${option}`]);
+          return (
+            <fieldset key={grid}>
+              <legend>{title}</legend>
+              {options.map(([option, label]) => {
+                const key = `${grid}_${option}`;
+                return (
+                  <label key={key}>
+                    {label}
+                    <select name={key} required value={answers[key]} onChange={(event) => setAnswer(key, event.target.value)}>
+                      <option value="">-</option>
+                      {RANKS.map((rank) => (
+                        <option key={rank} value={rank} disabled={used.includes(String(rank)) && answers[key] !== String(rank)}>
+                          {rank}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                );
+              })}
+            </fieldset>
+          );
+        })}
         <button type="submit" disabled={isRecommending}>
           {isRecommending ? "Finding matches…" : "Recommend"}
         </button>
@@ -121,7 +151,7 @@ export default function App() {
           : result && (
             <section aria-labelledby="top-five-heading">
               <h2 id="top-five-heading">Top 5 For You</h2>
-              <p>Persona {result.persona}. These recommendations use {result.data} data and fictional products.</p>
+              <p>Your top scent family: {result.top_family}. The model was trained on {result.data} survey data; the products are real Amazon listings.</p>
               <ol>
                 {result.products.map((product) => (
                   <li key={product.product_id}>

@@ -4,7 +4,8 @@
 
 GET /             the one page (the built React app in frontend/dist)
 GET /api/sample   three rows of scent_ratings, for the page's sample table
-GET /api/recommend?roses=1..6&...   quiz answers -> persona + ranked products (optional limit=5)
+GET /api/recommend?gender=...&smell_lemon=1..4&...   survey answers -> top family + ranked products
+                  (optional limit=5, category=perfume|candle); see model/INTEGRATION.md
 """
 import os
 
@@ -14,21 +15,13 @@ from psycopg.rows import dict_row
 
 from load_schema import database_url
 from model.recommender import recommend
+from model.survey_model import ABOUT_YOU, GRIDS
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend", "dist")
 
-# Short query keys for the model's 9 quiz questions (model/INTEGRATION.md, section 5).
-QUIZ_KEYS = {
-    "roses": "Fresh roses",
-    "evergreen": "Christmas tree (Evergreen)",
-    "rain": "Air outside after summer rain",
-    "cinnamon_rolls": "Freshly baked cinnamon rolls",
-    "vanilla": "Vanilla candle",
-    "ginger": "Freshly sliced ginger",
-    "peaches": "Fresh peaches",
-    "laundry": "Clean laundry",
-    "orange_peel": "Orange peel",
-}
+# The survey's query keys (model/INTEGRATION.md, section 3): 4 about-you answers, 12 ranks 1-4.
+RANK_KEYS = [f"{grid}_{option}" for grid, options in GRIDS.items() for option in options]
+SURVEY_KEYS = list(ABOUT_YOU) + RANK_KEYS
 
 app = Flask(__name__, static_folder=DIST, static_url_path="")
 
@@ -56,22 +49,27 @@ def sample():
 
 @app.get("/api/recommend")
 def recommendation():
-    unknown = sorted(set(request.args).difference(QUIZ_KEYS, {"limit"}))
-    missing = sorted(set(QUIZ_KEYS) - set(request.args))
+    unknown = sorted(set(request.args).difference(SURVEY_KEYS, {"limit", "category"}))
+    missing = sorted(set(SURVEY_KEYS) - set(request.args))
     if unknown or missing:
-        return jsonify({"error": "answer each of the 9 questions with 1-6",
-                        "unknown": unknown, "missing": missing}), 400
+        return jsonify({"error": "answer every survey question", "unknown": unknown, "missing": missing}), 400
     limit = request.args.get("limit", "3")
     if limit not in {"3", "5"}:
         return jsonify({"error": "limit must be 3 or 5"}), 400
-    answers = {}
-    for key, question in QUIZ_KEYS.items():
+    category = request.args.get("category") or None
+    if category not in {None, "perfume", "candle"}:
+        return jsonify({"error": "category must be perfume or candle"}), 400
+    answers = {key: request.args[key].strip() for key in ABOUT_YOU}
+    for key in RANK_KEYS:
         value = request.args[key].strip()
-        if value not in {"1", "2", "3", "4", "5", "6"}:
-            return jsonify({"error": f"{key} must be a whole number from 1 to 6"}), 400
-        answers[question] = int(value)
-    result = recommend(answers, top_n=int(limit))
-    return jsonify({"data": "synthetic", "persona": result["persona"], "products": result["products"]})
+        if value not in {"1", "2", "3", "4"}:
+            return jsonify({"error": f"{key} must be a rank from 1 to 4"}), 400
+        answers[key] = int(value)
+    try:
+        result = recommend(answers, top_n=int(limit), category=category)
+    except ValueError as exc:  # an about-you answer not on the form, or a grid with a repeated rank
+        return jsonify({"error": str(exc)}), 400
+    return jsonify({"data": "synthetic", "top_family": result["top_family"], "products": result["products"]})
 
 
 if __name__ == "__main__":
