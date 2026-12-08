@@ -66,9 +66,11 @@ and 4 once each raises `ValueError` (`survey_model.check_answers`).
 - Input: the answers dict; how many products; `category` `None` (both, alternating),
   `"perfume"` or `"candle"`; `exclude`, product ids not to show again (e.g. ones already shown);
   `wildcard=True` fills the last slot with the best product from a family other than the
-  person's top family ("something different").
+  person's top family ("something different"); with `top_n=1` it returns just one such product
+  (used to replace a "something different" card).
 - Output: `{"top_family": str, "products": [{"product_id", "name", "category", "notes", "family",
-  "wildcard", "predicted_rating"}]}`, best first. `top_family` is the family the person ranked
+  "wildcard", "predicted_rating"}]}`, highest predicted rating first, the wildcard last
+  (the picks still alternate perfume and candle when choosing them). `top_family` is the family the person ranked
   highest on average (fresh, floral, woody or sweet). `product_id` is the Amazon ASIN. `notes` is up
   to 4 of the product's accords/tags; `family` its main family; `wildcard` is true only for the
   "something different" slot. `predicted_rating` is 1-5 stars, 2 decimals.
@@ -124,7 +126,7 @@ newest held-out people. Copy the files into `model/` to put it live.
 
 Replace v1's `GET /api/recommend`. Query parameters are the 16 answer keys of section 3, all
 required, with the values shown there (URL-encoded, e.g. `Prefer+not+to+say`), plus optional
-`limit` (`3` or `5`, default `3`, as in `docs/prd-top-five-for-you.md`), optional `category`
+`limit` (`1`, `3` or `5`, default `3`; `1` is for swapping one card, as in `docs/prd-top-five-for-you.md`), optional `category`
 (`perfume` or `candle`; leave out for both), optional `exclude` (comma-separated product ids,
 for "show me 5 more") and optional `wildcard` (`1` puts a "something different" product last). The route converts the 12 ranks to `int`, calls
 `recommend`, and returns JSON. A missing or unknown key, a value not in the table, a grid that
@@ -135,8 +137,10 @@ does not use 1-4 once each, or a bad `limit` / `category` returns 400 with an `e
 
 The page is a step-by-step flow: a welcome screen, then the survey one step at a time (about
 you, then each grid; tap the options from favourite to least favourite), then results that
-replace the survey: the top family and 5 product cards (`limit=5&wildcard=1`), each with 1-5
-stars and an "I've smelled this" box. Submitting sends the ratings to `POST /api/ratings`; after
+replace the survey: the top family and 5 product cards (`limit=5&wildcard=1`). Each card asks
+"Have you smelled this?": Yes shows 1-5 stars ("How much did you like it?"); No swaps the card for
+the next best unseen product of the same category, or another "something different" one
+(`limit=1&category=...` or `limit=1&wildcard=1`, with `exclude` = everything shown). Submitting sends the ratings to `POST /api/ratings`; after
 that the person can ask for 5 more (`exclude` = everything shown) or start over. Response shape:
 
 ```json
