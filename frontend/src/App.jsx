@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // The Find Your Scent survey (model/INTEGRATION.md, section 3).
 const ABOUT_YOU = [
@@ -9,166 +9,288 @@ const ABOUT_YOU = [
 ];
 
 const GRIDS = [
-  ["scent", "Rank these scents from favorite (1) to least favorite (4)", [
+  ["scent", "Which scents do you like most?", [
     ["clean_linen", "Clean linen"], ["fresh_flowers", "Fresh flowers"], ["leather", "Leather"], ["coconut", "Coconut"]]],
-  ["aroma", "Rank these aromas from favorite (1) to least favorite (4)", [
+  ["aroma", "Which aromas do you like most?", [
     ["air_after_rain", "Air after rain"], ["spring_garden", "Spring garden"],
     ["cabin_wood_fire", "Cabin with wood fire"], ["bakery", "Bakery"]]],
-  ["perfume", "Rank these perfumes/colognes from favorite (1) to least favorite (4)", [
+  ["perfume", "Which perfumes or colognes do you like most?", [
     ["bergamot_lemon", "Bergamot, lemon"], ["rose_peony", "Rose, peony, soft florals"],
     ["cedar_sandalwood", "Cedar, sandalwood"], ["vanilla_tonka", "Vanilla, tonka bean"]]],
 ];
 
-const RANKS = [1, 2, 3, 4];
+const STEPS = 1 + GRIDS.length; // about you, then one step per grid
 
-const EMPTY_ANSWERS = Object.fromEntries([
-  ...ABOUT_YOU.map(([key]) => [key, ""]),
-  ...GRIDS.flatMap(([grid, , options]) => options.map(([option]) => [`${grid}_${option}`, ""])),
-]);
+function emptyAnswers() {
+  return Object.fromEntries(ABOUT_YOU.map(([key]) => [key, ""]));
+}
+
+function visitorId() {
+  let id = localStorage.getItem("visitor_id");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("visitor_id", id);
+  }
+  return id;
+}
+
+function Progress({ step }) {
+  return (
+    <div className="progress" aria-label={`Step ${step} of ${STEPS}`}>
+      <div className="progress-bar" style={{ width: `${(step / STEPS) * 100}%` }} />
+      <span>Step {step} of {STEPS}</span>
+    </div>
+  );
+}
+
+function AboutYou({ answers, setAnswer }) {
+  return (
+    <>
+      <h2>A bit about you</h2>
+      {ABOUT_YOU.map(([key, label, choices]) => (
+        <div className="question" key={key}>
+          <p>{label}</p>
+          <div className="choices">
+            {choices.map((choice) => (
+              <button type="button" key={choice} className={answers[key] === choice ? "chip selected" : "chip"}
+                onClick={() => setAnswer(key, choice)}>
+                {choice}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+// Tap options in order of preference; tap a ranked option again to remove it.
+function RankGrid({ grid, title, options, answers, setAnswers }) {
+  const order = options.map(([option]) => option)
+    .filter((option) => answers[`${grid}_${option}`])
+    .sort((a, b) => answers[`${grid}_${a}`] - answers[`${grid}_${b}`]);
+
+  function tap(option) {
+    const next = order.includes(option) ? order.filter((o) => o !== option) : [...order, option];
+    setAnswers((current) => {
+      const updated = { ...current };
+      options.forEach(([o]) => delete updated[`${grid}_${o}`]);
+      next.forEach((o, i) => { updated[`${grid}_${o}`] = i + 1; });
+      return updated;
+    });
+  }
+
+  return (
+    <>
+      <h2>{title}</h2>
+      <p className="hint">Tap them from favorite to least favorite.</p>
+      <div className="rank-list">
+        {options.map(([option, label]) => {
+          const rank = answers[`${grid}_${option}`];
+          return (
+            <button type="button" key={option} className={rank ? "rank-option ranked" : "rank-option"} onClick={() => tap(option)}>
+              <span className="rank-badge">{rank || ""}</span>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function Stars({ value, onChange }) {
+  return (
+    <div className="stars" role="radiogroup" aria-label="Your rating">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <button type="button" key={n} role="radio" aria-checked={value === n} aria-label={`${n} star${n > 1 ? "s" : ""}`}
+          className={n <= (value || 0) ? "star on" : "star"} onClick={() => onChange(value === n ? undefined : n)}>
+          ★
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ product, rank, rating, setRating }) {
+  return (
+    <li className="card">
+      {product.wildcard && <span className="tag">Something different</span>}
+      <div className="card-head">
+        <span className="rank">{rank}</span>
+        <div>
+          <h3>{product.name}</h3>
+          <p className="meta">
+            {product.category === "candle" ? "Candle" : "Perfume"} · {product.family}
+            {product.notes.length > 0 && <> · {product.notes.join(", ")}</>}
+          </p>
+        </div>
+        <span className="predicted" title="How much the model thinks you'll like it">
+          {product.predicted_rating.toFixed(1)}★
+        </span>
+      </div>
+      <div className="card-rate">
+        <Stars value={rating.stars} onChange={(stars) => setRating({ stars })} />
+        <label className="smelled">
+          <input type="checkbox" checked={!!rating.smelled} onChange={(e) => setRating({ smelled: e.target.checked })} />
+          I've smelled this
+        </label>
+      </div>
+    </li>
+  );
+}
 
 export default function App() {
-  const [sample, setSample] = useState(null);
-  const [answers, setAnswers] = useState(EMPTY_ANSWERS);
+  const [screen, setScreen] = useState("welcome"); // welcome | survey | results | thanks
+  const [step, setStep] = useState(1);
+  const [answers, setAnswers] = useState(emptyAnswers);
   const [result, setResult] = useState(null);
-  const [rejected, setRejected] = useState(() => new Set());
-  const [isRecommending, setIsRecommending] = useState(false);
+  const [shown, setShown] = useState([]); // every product id shown so far, so "5 more" are new
+  const [ratings, setRatings] = useState({});
+  const [responseId, setResponseId] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("/api/sample")
-      .then((response) => response.json())
-      .then(setSample)
-      .catch((error) => setSample({ error: String(error) }));
-  }, []);
-
-  async function onSubmit(event) {
-    event.preventDefault();
-    setRejected(new Set());
-    const query = new URLSearchParams(answers);
-    query.set("limit", "5");
-    setIsRecommending(true);
-    setResult(null);
-    const fallbackError = "Could not load recommendations. Please try again.";
-
-    try {
-      const response = await fetch("/api/recommend?" + query);
-      const payload = await response.json();
-      setResult(response.ok ? payload : { error: payload.error ?? fallbackError });
-    } catch {
-      setResult({ error: fallbackError });
-    } finally {
-      setIsRecommending(false);
-    }
-  }
+  const stepDone = step === 1
+    ? ABOUT_YOU.every(([key]) => answers[key])
+    : GRIDS[step - 2][2].every(([option]) => answers[`${GRIDS[step - 2][0]}_${option}`]);
 
   function setAnswer(key, value) {
     setAnswers((current) => ({ ...current, [key]: value }));
   }
 
-  function rejectProduct(productId) {
-    setRejected((current) => new Set(current).add(productId));
+  async function loadRecommendations(exclude) {
+    setBusy(true);
+    setError("");
+    const query = new URLSearchParams(answers);
+    query.set("limit", "5");
+    query.set("wildcard", "1");
+    if (exclude.length) query.set("exclude", exclude.join(","));
+    try {
+      const response = await fetch("/api/recommend?" + query);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error);
+      setResult(payload);
+      setShown([...exclude, ...payload.products.map((p) => p.product_id)]);
+      setRatings({});
+      setScreen("results");
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setError(e.message || "Could not load recommendations. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
+  async function submitRatings() {
+    const rated = result.products
+      .map((product, i) => ({ product, i, rating: ratings[product.product_id] }))
+      .filter(({ rating }) => rating?.stars)
+      .map(({ product, i, rating }) => ({
+        product_id: product.product_id, stars: rating.stars, smelled: !!rating.smelled, shown_rank: i + 1,
+        wildcard: product.wildcard, predicted_rating: product.predicted_rating,
+      }));
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/ratings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitor_id: visitorId(), response_id: responseId, answers, ratings: rated }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error);
+      setResponseId(payload.response_id);
+      setScreen("thanks");
+    } catch (e) {
+      setError(e.message || "Could not save your ratings. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function startOver() {
+    setAnswers(emptyAnswers());
+    setStep(1);
+    setResult(null);
+    setShown([]);
+    setRatings({});
+    setResponseId(null);
+    setError("");
+    setScreen("welcome");
+  }
+
+  const ratedCount = result ? result.products.filter((p) => ratings[p.product_id]?.stars).length : 0;
+
   return (
-    <>
-      <h1>Smell Optimizer</h1>
+    <main>
+      <header>
+        <h1>Smell Optimizer</h1>
+      </header>
 
-      <h2>Sample from the database (scent_ratings)</h2>
-      <table>
-        {sample === null ? (
-          <tbody>
-            <tr><td>Loading…</td></tr>
-          </tbody>
-        ) : !Array.isArray(sample) ? (
-          <tbody>
-            <tr><td>{sample.error}</td></tr>
-          </tbody>
-        ) : (
-          <>
-            <thead>
-              <tr>
-                <th>Person</th>
-                <th>Item</th>
-                <th>Rating</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sample.map((row, index) => (
-                <tr key={index}>
-                  <td>{row.person}</td>
-                  <td>{row.item_label}</td>
-                  <td>{row.rating_label}</td>
-                </tr>
-              ))}
-            </tbody>
-          </>
-        )}
-      </table>
+      {screen === "welcome" && (
+        <section className="panel center">
+          <h2>Find your scent</h2>
+          <p>Answer four quick questions and we'll pick perfumes and candles you're likely to love.</p>
+          <button className="primary" onClick={() => setScreen("survey")}>Start</button>
+        </section>
+      )}
 
-      <h2>Find your scent</h2>
-      <form onSubmit={onSubmit}>
-        {ABOUT_YOU.map(([key, label, choices]) => (
-          <label key={key}>
-            {label}
-            <select name={key} required value={answers[key]} onChange={(event) => setAnswer(key, event.target.value)}>
-              <option value="">-</option>
-              {choices.map((choice) => (
-                <option key={choice} value={choice}>{choice}</option>
-              ))}
-            </select>
-          </label>
-        ))}
-        {GRIDS.map(([grid, title, options]) => {
-          const used = options.map(([option]) => answers[`${grid}_${option}`]);
-          return (
-            <fieldset key={grid}>
-              <legend>{title}</legend>
-              {options.map(([option, label]) => {
-                const key = `${grid}_${option}`;
-                return (
-                  <label key={key}>
-                    {label}
-                    <select name={key} required value={answers[key]} onChange={(event) => setAnswer(key, event.target.value)}>
-                      <option value="">-</option>
-                      {RANKS.map((rank) => (
-                        <option key={rank} value={rank} disabled={used.includes(String(rank)) && answers[key] !== String(rank)}>
-                          {rank}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                );
-              })}
-            </fieldset>
-          );
-        })}
-        <button type="submit" disabled={isRecommending}>
-          {isRecommending ? "Finding matches…" : "Recommend"}
-        </button>
-      </form>
-      <div aria-live="polite">
-        {result?.error
-          ? result.error
-          : result && (
-            <section aria-labelledby="top-five-heading">
-              <h2 id="top-five-heading">Top 5 For You</h2>
-              <p>Your top scent family: {result.top_family}. The model was trained on {result.data} survey data; the products are real Amazon listings.</p>
-              <ol>
-                {result.products.map((product) => (
-                  <li key={product.product_id}>
-                    {product.name} ({product.category}), predicted rating {product.predicted_rating} / 5
-                    {rejected.has(product.product_id) ? (
-                      <span> Not for you</span>
-                    ) : (
-                      <button type="button" onClick={() => rejectProduct(product.product_id)}>
-                        Not for me
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-      </div>
-    </>
+      {screen === "survey" && (
+        <section className="panel">
+          <Progress step={step} />
+          {step === 1
+            ? <AboutYou answers={answers} setAnswer={setAnswer} />
+            : <RankGrid grid={GRIDS[step - 2][0]} title={GRIDS[step - 2][1]} options={GRIDS[step - 2][2]}
+                answers={answers} setAnswers={setAnswers} />}
+          <div className="nav">
+            <button className="secondary" onClick={() => (step === 1 ? setScreen("welcome") : setStep(step - 1))}>Back</button>
+            {step < STEPS
+              ? <button className="primary" disabled={!stepDone} onClick={() => setStep(step + 1)}>Next</button>
+              : <button className="primary" disabled={!stepDone || busy} onClick={() => loadRecommendations([])}>
+                  {busy ? "Finding matches…" : "See my matches"}
+                </button>}
+          </div>
+        </section>
+      )}
+
+      {screen === "results" && result && (
+        <section>
+          <div className="panel center">
+            <p className="eyebrow">Your scent family</p>
+            <h2 className="family">You're a {result.top_family} person</h2>
+            <p>Here are 5 picks for you. Rate any you know. It helps the model get better.</p>
+          </div>
+          <ol className="cards">
+            {result.products.map((product, i) => (
+              <ProductCard key={product.product_id} product={product} rank={i + 1}
+                rating={ratings[product.product_id] || {}}
+                setRating={(change) => setRatings((current) => ({ ...current, [product.product_id]: { ...current[product.product_id], ...change } }))} />
+            ))}
+          </ol>
+          <div className="nav">
+            <button className="secondary" onClick={startOver}>Start over</button>
+            <button className="primary" disabled={ratedCount === 0 || busy} onClick={submitRatings}>
+              {busy ? "Saving…" : `Submit ${ratedCount || ""} rating${ratedCount === 1 ? "" : "s"}`}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {screen === "thanks" && (
+        <section className="panel center">
+          <h2>Thanks!</h2>
+          <p>Your ratings are saved. They'll be used the next time the model is retrained.</p>
+          <div className="nav center">
+            <button className="secondary" onClick={startOver}>Start over</button>
+            <button className="primary" disabled={busy} onClick={() => loadRecommendations(shown)}>
+              {busy ? "Finding more…" : "Show me 5 more"}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {error && <p className="error" role="alert">{error}</p>}
+    </main>
   );
 }

@@ -62,12 +62,19 @@ and 4 once each raises `ValueError` (`survey_model.check_answers`).
 4.84
 ```
 
-**`recommender.recommend(answers, top_n=3, category=None)`** (the decision rule)
+**`recommender.recommend(answers, top_n=3, category=None, exclude=(), wildcard=False)`** (the decision rule)
 - Input: the answers dict; how many products; `category` `None` (both, alternating),
-  `"perfume"` or `"candle"`.
-- Output: `{"top_family": str, "products": [{"product_id", "name", "category", "predicted_rating"}]}`,
-  best first. `top_family` is the family the person ranked highest on average (fresh, floral,
-  woody or sweet). `product_id` is the Amazon ASIN. `predicted_rating` is 1-5 stars, 2 decimals.
+  `"perfume"` or `"candle"`; `exclude`, product ids not to show again (e.g. ones already shown);
+  `wildcard=True` fills the last slot with the best product from a family other than the
+  person's top family ("something different").
+- Output: `{"top_family": str, "products": [{"product_id", "name", "category", "notes", "family",
+  "wildcard", "predicted_rating"}]}`, best first. `top_family` is the family the person ranked
+  highest on average (fresh, floral, woody or sweet). `product_id` is the Amazon ASIN. `notes` is up
+  to 4 of the product's accords/tags; `family` its main family; `wildcard` is true only for the
+  "something different" slot. `predicted_rating` is 1-5 stars, 2 decimals.
+
+`survey_model.VERSION` names the model (`"v2"`; `export/retrain.py` writes `"v2-retrained-<date>"`).
+The app stores it with every saved rating, so retraining knows which model each person saw.
 
 ```python
 >>> example = {"gender": "Female", "age_range": "18-20", "employment": "Student",
@@ -78,9 +85,9 @@ and 4 once each raises `ValueError` (`survey_model.check_answers`).
 ...     "perfume_vanilla_tonka": 2}
 >>> recommend(example, top_n=3)
 {"top_family": "fresh", "products": [
-  {"product_id": "B0079NVH7G", "name": "3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for Unisex - 12 oz Candle", "category": "candle", "predicted_rating": 4.51},
-  {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.84},
-  {"product_id": "B014RR1DKM", "name": "Hosley's Set of 50, Highly Scented Citronella, Sage, Lemongrass & Rosemary Mint", "category": "candle", "predicted_rating": 4.51}]}
+  {"product_id": "B0079NVH7G", "name": "3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for Unisex - 12 oz Candle", "category": "candle", "notes": [...], "family": "fresh", "wildcard": false, "predicted_rating": 4.51},
+  {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", ..., "predicted_rating": 4.84},
+  {"product_id": "B014RR1DKM", "name": "Hosley's Set of 50, Highly Scented Citronella, Sage, Lemongrass & Rosemary Mint", "category": "candle", ..., "predicted_rating": 4.51}]}
 ```
 
 ## 4. Where the data comes from
@@ -102,33 +109,43 @@ one row per (person, category, item_number) with a 1-4 rating (Hate..Love) of an
 | product ratings | `scent_ratings.rating` | not usable: 1-4 scale, not 1-5; items are anonymous ("Perfume 1"), not Amazon products; categories include deodorant, body wash, lotion and shampoo, which the model does not cover |
 | products | none | the product list is inside `recommender.py` |
 
-So `/api/recommend` reads nothing from the database and writes nothing to it. `/api/sample` is
-unchanged.
+So `/api/recommend` reads nothing from the database and writes nothing to it.
+
+**Ratings for retraining.** The app saves what people tell it in two tables of its own
+(`ratings_schema.sql`, created by the app on first save): `survey_responses` (one row per survey
+taken: an anonymous visitor id, the 16 answers, when) and `product_ratings` (one row per product
+rated: response id, product id, 1-5 stars, "I've smelled this", position shown, wildcard, the
+predicted rating, `survey_model.VERSION`). `data/build_app_ratings.py` pulls them into
+`data/app_*.csv` (git-ignored) and `export/retrain.py` refits on them by hand and writes new
+model files only if the new model beats both the current model and the best-rated product on the
+newest held-out people. Copy the files into `model/` to put it live.
 
 ## 5. Backend
 
 Replace v1's `GET /api/recommend`. Query parameters are the 16 answer keys of section 3, all
 required, with the values shown there (URL-encoded, e.g. `Prefer+not+to+say`), plus optional
-`limit` (`3` or `5`, default `3`, as in `docs/prd-top-five-for-you.md`) and optional `category`
-(`perfume` or `candle`; leave out for both). The route converts the 12 ranks to `int`, calls
+`limit` (`3` or `5`, default `3`, as in `docs/prd-top-five-for-you.md`), optional `category`
+(`perfume` or `candle`; leave out for both), optional `exclude` (comma-separated product ids,
+for "show me 5 more") and optional `wildcard` (`1` puts a "something different" product last). The route converts the 12 ranks to `int`, calls
 `recommend`, and returns JSON. A missing or unknown key, a value not in the table, a grid that
 does not use 1-4 once each, or a bad `limit` / `category` returns 400 with an `error` message
 (catch `ValueError` from `recommend` for the answer checks).
 
 ## 6. Frontend
 
-The quiz form changes to the new survey: four about-you choices and three grids (scents, aromas,
-perfumes), each a row of 4 options with a rank 1-4 picker where each rank can be used once.
-JavaScript sends the answers as the query string to `/api/recommend` with `limit=5` and shows
-the top family and the products. The rest of the page (sample table, Top 5 For You list,
-Not for me button) stays. Response shape:
+The page is a step-by-step flow: a welcome screen, then the survey one step at a time (about
+you, then each grid; tap the options from favourite to least favourite), then results that
+replace the survey: the top family and 5 product cards (`limit=5&wildcard=1`), each with 1-5
+stars and an "I've smelled this" box. Submitting sends the ratings to `POST /api/ratings`; after
+that the person can ask for 5 more (`exclude` = everything shown) or start over. Response shape:
 
 ```json
 {
   "data": "synthetic",
   "top_family": "fresh",
   "products": [
-    {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.84}
+    {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume",
+     "notes": ["citrus"], "family": "fresh", "wildcard": false, "predicted_rating": 4.84}
   ]
 }
 ```
@@ -144,7 +161,7 @@ starts gunicorn on `0.0.0.0` and Railway's `PORT`. A committed `model/` folder i
 the app. Check that `model/` is not in `.gitignore` or `.dockerignore` (it is not), that
 `model/__init__.py` exists, and that `requirements.txt` gains nothing: the two files need no
 packages. `recommender.py` is about 320 KB because the product list is written into it; that is
-expected. `DATABASE_URL` is still needed in Railway's Variables for `/api/sample`, not for the model.
+expected. `DATABASE_URL` is needed in Railway's Variables for saving ratings, not for recommendations.
 
 ## 8. Test
 

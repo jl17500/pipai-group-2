@@ -6,18 +6,19 @@ Someone who has taken the scent quiz wants a short, ranked list of products to e
 
 ## Screen and acceptance criteria
 
-- After every survey question is answered (4 about-you questions and the 3 ranking grids) and the user selects **Recommend**, a **Top 5 For You** section appears below the quiz.
-- The section shows exactly five distinct products in model rank order, alternating perfumes and candles (see `model/recommender.py`). Each result shows its name, category, and predicted rating out of five.
-- The section shows the person's top scent family and says the model was trained on synthetic survey data; the products are real Amazon listings.
-- Submitting new answers replaces the previous list. If loading recommendations fails, the page shows an error and lets the user try again.
+- The survey runs one step at a time (about you, then each of the 3 ranking grids) with a progress bar and Back / Next. **Next** is enabled only when the step is fully answered.
+- After the last step the survey is replaced by the results: the person's top scent family and exactly five distinct product cards in model rank order, alternating perfumes and candles (see `model/recommender.py`). The fifth is a "Something different" product from another scent family. Each card shows name, category, family, notes and predicted rating out of five.
+- Each card can be rated 1-5 stars and marked "I've smelled this"; both are optional. **Submit ratings** saves the rated cards (`POST /api/ratings`) and shows a thank-you screen with **Show me 5 more** (five products not shown yet) and **Start over**.
+- If loading recommendations or saving fails, the page shows an error and lets the user try again.
 
 ## Data and dependencies
 
-This version uses the current survey answers, the fitted v2 survey model (trained on synthetic survey takers), and its list of real Amazon perfumes and candles. The ranking uses the predicted ratings already produced by that model. Incorporating separately saved product ratings depends on the team's Rating Feature and a model interface that accepts those ratings.
+This version uses the current survey answers, the fitted v2 survey model (trained on synthetic survey takers), and its list of real Amazon perfumes and candles. The ranking uses the predicted ratings already produced by that model. Saved ratings are not used live: the model repo's `export/retrain.py` refits on them by hand and replaces the model only if it does better on the newest held-out people.
 
 ## API contract
 
 - **Method and path** `GET /api/recommend`
-- **Request** The 16 survey parameters in `model/INTEGRATION.md`, section 3 (4 about-you answers; 12 ranks from `1` to `4`, each rank once per grid). The page also sends `limit=5`. Optional `category=perfume` or `candle`.
-- **Success** HTTP `200` with `data`, `top_family`, and `products`. Each product includes `product_id`, `name`, `category`, and `predicted_rating`. Omitting `limit` returns the existing three results. An explicit `limit=3` returns the same three results.
-- **Validation** HTTP `400` with an `error` message for invalid survey parameters, a `limit` other than `3` or `5`, or an unknown `category`.
+- **Request** The 16 survey parameters in `model/INTEGRATION.md`, section 3 (4 about-you answers; 12 ranks from `1` to `4`, each rank once per grid). The page also sends `limit=5` and `wildcard=1`, and for "Show me 5 more" `exclude=<comma-separated product ids already shown>`. Optional `category=perfume` or `candle`.
+- **Success** HTTP `200` with `data`, `top_family`, and `products`. Each product includes `product_id`, `name`, `category`, `notes`, `family`, `wildcard`, and `predicted_rating`. Omitting `limit` returns the existing three results. An explicit `limit=3` returns the same three results.
+- **Validation** HTTP `400` with an `error` message for invalid survey parameters, a `limit` other than `3` or `5`, an unknown `category`, or a `wildcard` other than `0` or `1`.
+- **Saving ratings** `POST /api/ratings` with JSON `{visitor_id, response_id (null the first time), answers (the 16 survey answers), ratings: [{product_id, stars 1-5, smelled, shown_rank, wildcard, predicted_rating}]}`. Returns `{response_id, saved}`; the page sends `response_id` back with later ratings from the same survey. HTTP `400` for a missing visitor id, invalid answers, an unknown product or stars outside 1-5; `500` if the database cannot be reached.
