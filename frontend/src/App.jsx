@@ -9,8 +9,8 @@ const ABOUT_YOU = [
 ];
 
 const GRIDS = [
-  ["smell", "Rank these smells from favorite (1) to least favorite (4)", [
-    ["lemon", "Lemon"], ["rose", "Rose"], ["cedarwood", "Cedarwood"], ["vanilla", "Vanilla"]]],
+  ["scent", "Rank these scents from favorite (1) to least favorite (4)", [
+    ["clean_linen", "Clean linen"], ["fresh_flowers", "Fresh flowers"], ["leather", "Leather"], ["coconut", "Coconut"]]],
   ["aroma", "Rank these aromas from favorite (1) to least favorite (4)", [
     ["air_after_rain", "Air after rain"], ["spring_garden", "Spring garden"],
     ["cabin_wood_fire", "Cabin with wood fire"], ["bakery", "Bakery"]]],

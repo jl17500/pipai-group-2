@@ -3300,7 +3300,7 @@ SKIP_GENDER = {"Female": "for men", "Male": "for women"}
 
 
 def top_family(answers):
-    """The family the person ranked highest on average over the 3 grids."""
+    """The family the person ranked highest on average over the grids."""
     p = person_features(answers)
     return max(FAMILIES, key=lambda f: p[f"pref_{f}"])
 

@@ -8,7 +8,7 @@ Ridge regression (penalty 464) fitted on SYNTHETIC survey takers (version 'amazo
 FAMILIES = ['fresh', 'floral', 'woody', 'sweet']
 
 # The Find Your Scent form. Each grid ranks one option per family (same order as FAMILIES), 1 = favourite.
-GRIDS = {'smell': ['lemon', 'rose', 'cedarwood', 'vanilla'],
+GRIDS = {'scent': ['clean_linen', 'fresh_flowers', 'leather', 'coconut'],
  'aroma': ['air_after_rain', 'spring_garden', 'cabin_wood_fire', 'bakery'],
  'perfume': ['bergamot_lemon', 'rose_peony', 'cedar_sandalwood', 'vanilla_tonka']}
 
@@ -45,10 +45,10 @@ COEF = {
     'male_x_floral': -0.05019343229609494,
     'male_x_woody': -0.007242879114604554,
     'male_x_sweet': -0.058116642225452375,
-    'q_smell_lemon': 0.005724721087432751,
-    'q_smell_rose': 0.019579351673032066,
-    'q_smell_cedarwood': -0.00038031717362092067,
-    'q_smell_vanilla': -0.024923755586750286,
+    'q_scent_clean_linen': 0.005724721087432751,
+    'q_scent_fresh_flowers': 0.019579351673032066,
+    'q_scent_leather': -0.00038031717362092067,
+    'q_scent_coconut': -0.024923755586750286,
     'q_aroma_air_after_rain': -0.019185304275174717,
     'q_aroma_spring_garden': 0.013149036488236012,
     'q_aroma_cabin_wood_fire': 0.012283970391913252,
@@ -82,7 +82,7 @@ def check_answers(answers):
 
 def person_features(answers):
     """The person part of the inputs: rank points (3 for ranked 1st ... 0 for 4th), family
-    preferences (average points over the 3 grids minus 1.5) and about-you indicators."""
+    preferences (average points over the grids minus 1.5) and about-you indicators."""
     check_answers(answers)
     x = {}
     for grid, options in GRIDS.items():

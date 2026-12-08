@@ -44,7 +44,7 @@ The answers dict is the same for both. Keys and allowed values:
 | `age_range` | `Under 18`, `18-20`, `21-24`, `25-35`, `Over 35` |
 | `employment` | `Student`, `Professional`, `Other` |
 | `wear_frequency` | `Everyday`, `Special occasions`, `Never` |
-| `smell_lemon`, `smell_rose`, `smell_cedarwood`, `smell_vanilla` | ranks 1-4, each once (1 = favourite) |
+| `scent_clean_linen`, `scent_fresh_flowers`, `scent_leather`, `scent_coconut` | ranks 1-4, each once (1 = favourite) |
 | `aroma_air_after_rain`, `aroma_spring_garden`, `aroma_cabin_wood_fire`, `aroma_bakery` | ranks 1-4, each once |
 | `perfume_bergamot_lemon`, `perfume_rose_peony`, `perfume_cedar_sandalwood`, `perfume_vanilla_tonka` | ranks 1-4, each once |
 
@@ -59,7 +59,7 @@ and 4 once each raises `ValueError` (`survey_model.check_answers`).
 ```python
 >>> p = person_features(example)   # example: below
 >>> round(predict_rating(p, "perfume", {"fresh": 1, "floral": 0, "woody": 0, "sweet": 0}), 2)
-4.79
+4.84
 ```
 
 **`recommender.recommend(answers, top_n=3, category=None)`** (the decision rule)
@@ -72,15 +72,15 @@ and 4 once each raises `ValueError` (`survey_model.check_answers`).
 ```python
 >>> example = {"gender": "Female", "age_range": "18-20", "employment": "Student",
 ...     "wear_frequency": "Everyday",
-...     "smell_lemon": 1, "smell_rose": 3, "smell_cedarwood": 4, "smell_vanilla": 2,
+...     "scent_clean_linen": 1, "scent_fresh_flowers": 2, "scent_leather": 4, "scent_coconut": 3,
 ...     "aroma_air_after_rain": 1, "aroma_spring_garden": 2, "aroma_cabin_wood_fire": 4, "aroma_bakery": 3,
 ...     "perfume_bergamot_lemon": 1, "perfume_rose_peony": 3, "perfume_cedar_sandalwood": 4,
 ...     "perfume_vanilla_tonka": 2}
 >>> recommend(example, top_n=3)
 {"top_family": "fresh", "products": [
-  {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.79},
-  {"product_id": "B0079NVH7G", "name": "3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for Unisex - 12 oz Candle", "category": "candle", "predicted_rating": 4.46},
-  {"product_id": "B082BF1LLC", "name": "Caswell Massey Lavender", "category": "perfume", "predicted_rating": 4.79}]}
+  {"product_id": "B0079NVH7G", "name": "3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for Unisex - 12 oz Candle", "category": "candle", "predicted_rating": 4.51},
+  {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.84},
+  {"product_id": "B014RR1DKM", "name": "Hosley's Set of 50, Highly Scented Citronella, Sage, Lemongrass & Rosemary Mint", "category": "candle", "predicted_rating": 4.51}]}
 ```
 
 ## 4. Where the data comes from
@@ -117,7 +117,7 @@ does not use 1-4 once each, or a bad `limit` / `category` returns 400 with an `e
 
 ## 6. Frontend
 
-The quiz form changes to the new survey: four about-you choices and three grids (smells, aromas,
+The quiz form changes to the new survey: four about-you choices and three grids (scents, aromas,
 perfumes), each a row of 4 options with a rank 1-4 picker where each rank can be used once.
 JavaScript sends the answers as the query string to `/api/recommend` with `limit=5` and shows
 the top family and the products. The rest of the page (sample table, Top 5 For You list,
@@ -128,7 +128,7 @@ Not for me button) stays. Response shape:
   "data": "synthetic",
   "top_family": "fresh",
   "products": [
-    {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.79}
+    {"product_id": "B001D0KVIW", "name": "Bath Body Works Pink Grapefruit", "category": "perfume", "predicted_rating": 4.84}
   ]
 }
 ```
@@ -152,11 +152,11 @@ Run the app (`python app.py`, port 8000 unless `PORT` is set). `/api/recommend` 
 database. In a second terminal, with the example user:
 
 ```
-curl "http://localhost:8000/api/recommend?gender=Female&age_range=18-20&employment=Student&wear_frequency=Everyday&smell_lemon=1&smell_rose=3&smell_cedarwood=4&smell_vanilla=2&aroma_air_after_rain=1&aroma_spring_garden=2&aroma_cabin_wood_fire=4&aroma_bakery=3&perfume_bergamot_lemon=1&perfume_rose_peony=3&perfume_cedar_sandalwood=4&perfume_vanilla_tonka=2"
+curl "http://localhost:8000/api/recommend?gender=Female&age_range=18-20&employment=Student&wear_frequency=Everyday&scent_clean_linen=1&scent_fresh_flowers=2&scent_leather=4&scent_coconut=3&aroma_air_after_rain=1&aroma_spring_garden=2&aroma_cabin_wood_fire=4&aroma_bakery=3&perfume_bergamot_lemon=1&perfume_rose_peony=3&perfume_cedar_sandalwood=4&perfume_vanilla_tonka=2"
 ```
 
-Expect `top_family` `fresh` and, first, Bath Body Works Pink Grapefruit (perfume, 4.79), then the
-Voluspa Goji Tarocco Orange candle (4.46), then Caswell Massey Lavender (perfume, 4.79): the same as
+Expect `top_family` `fresh` and, first, the Voluspa Goji Tarocco Orange candle (4.51), then Bath
+Body Works Pink Grapefruit (perfume, 4.84), then the Hosley citronella candle (4.51): the same as
 `scent-models/export/output.txt`. A man who ranks the sweet option first and the fresh option last
 in every grid gets `top_family` `sweet` and Tom Ford Lost Cherry first. Giving two options in one
 grid the same rank, or leaving out a question, returns 400.
