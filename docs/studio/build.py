@@ -1,0 +1,105 @@
+"""Generate independent review files under frontend/dist/studio after npm run build."""
+import csv
+from collections import Counter
+from html import escape
+import json
+from pathlib import Path
+import re
+import sys
+from zipfile import ZipFile, ZIP_DEFLATED
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from library_api import CATALOG
+
+OUT = ROOT / "frontend/dist/studio"
+OUT.mkdir(exist_ok=True)
+IMAGES = Counter(r.get("photo") or r.get("image") for r in CATALOG)
+fields = "product_id,brand_or_store,product_name,category,scent_family,notes,source_url,image_url,review_flags,review_status,replacement_url,review_note".split(",")
+rows = []
+for r in CATALOG:
+    uid = r["id"]
+    photo = r.get("image") or r["photo"]
+    link = r.get("image") or "https://m.media-amazon.com/images/I/" + photo
+    brand = r.get("brand") or r.get("store") or ""
+    flags = []
+    if uid == "B005OTXMWU":
+        flags.append("wrong image")
+    if IMAGES[photo] > 1:
+        flags.append("shared URL")
+    if not brand:
+        flags.append("missing store")
+    rows.append([uid, brand, r["name"], r["category"], r["family"], "; ".join(r["notes"]),
+                 r.get("url") or "https://www.amazon.com/dp/" + uid, link, "; ".join(flags),
+                 "Wrong photo" if uid == "B005OTXMWU" else "Pending", "",
+                 "Tote bag shown instead of candle" if uid == "B005OTXMWU" else ""])
+rows.sort(key=lambda r: (r[0] != "B005OTXMWU", "shared URL" not in r[8], not r[8], r[3], r[1], r[2]))
+assert len(rows) == len({r[0] for r in rows})
+assert all(row[7].startswith("https://") for row in rows)
+
+
+def write_csv(name, data):
+    with (OUT / name).open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f, quoting=csv.QUOTE_ALL)
+        for row in data:
+            writer.writerow(["'" + v if re.match(r"^\s*[-@+=]",v) else v for v in map(str,row)])
+
+
+def page(name, body, title):
+    (OUT / name).write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        + "<title>Scentbook · " + title + "</title><style>" + (HERE/"studio.css").read_text() + "</style><body><main>"
+        + '<header><div class="logo">' + (ROOT/"frontend/public/scentbook.svg").read_text() + 'Scentbook</div><small>' + title + "</small></header>"
+        + body + "</main></body></html>", encoding="utf8")
+
+
+write_csv("photos.csv", [fields] + rows)
+page("photos.html", (HERE/"photos.html").read_text().replace("/*DATA*/", json.dumps(rows).replace("<", r"\u003c")).replace("/*FIELDS*/",json.dumps(fields)), "Photo review")
+families = ("fresh", "floral", "woody", "sweet")
+counts = Counter((p["category"],p["family"]) for p in CATALOG)
+targets = []
+for cat in sorted({p["category"] for p in CATALOG}):
+    n = [counts[cat, family] for family in families]
+    targets.append([cat, sum(n), *n, *(max(0, 5-v) for v in n), sum(max(0, 5-v) for v in n)])
+assert sum(row[1] for row in targets) == len(CATALOG)
+write_csv("coverage.csv", [["category","total", *families, *("need_"+f for f in families), "need_total"]] + targets)
+# Each slot is one distinct formula. Sizes, bundles and store offers do not fill extra slots.
+slots = []
+columns = ["slot", "category", "target_family", "brand", "product_name", "formula_or_version",
+           "product_url", "notes", "notes_source_url", "image_url", "image_rights", "size", "barcode",
+           "store", "offer_url", "price_usd", "observed_date", "review_status"]
+for category in ("shampoo", "wash", "lotion", "oil"):
+    for family in families:
+        for i in range(max(0, 5 - counts[category, family])):
+            slots.append([f"{category}-{family}-{i+1}", category, family] + [""] * (len(columns)-4) + ["Pending"])
+write_csv("collection.csv", [columns] + slots)
+offer_fields = ["store", "size", "url", "price", "listPrice", "date"]
+write_csv("store-offers.csv", [["product_id", *offer_fields]] + [
+    [p["id"], *(offer.get(field, "") for field in offer_fields)]
+    for p in CATALOG for offer in p.get("offers", [])
+])
+ideas = []
+picks = ["02","52","31","91","92"]
+cards = ""
+for line in (HERE/"ideas.md").read_text().splitlines():
+    if line.startswith("## "):
+        group = line.split(" / ")[-1]
+    if re.match(r"^\d+\.", line):
+        num, desc = line.split(". ",1)
+        title, detail = desc.split(" — ",1)
+        rank = str(list(picks).index(num)+1) if num in picks else ""
+        ideas.append([num,group,title,detail,rank])
+        cards += f'<article data-group="{escape(group)}" data-top="{rank}" id="idea{num}"><small>{num} · {escape(group)}</small><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
+assert [int(i[0]) for i in ideas] == list(range(1,101))
+write_csv("ideas.csv", [["number","theme","idea","experiment","shortlist_rank"]] + ideas)
+options = ''.join(f'<option>{escape(g)}</option>' for g in dict.fromkeys(i[1] for i in ideas))
+page("ideas.html", (HERE/"ideas.html").read_text().replace("<!--CARDS-->",cards).replace("<!--GROUPS-->",options), "Product notebook")
+for screen in ("detail", "lists", "rating", "prices", "friends", "recommendations"):
+    filename = screen + ".jpg"
+    (OUT / filename).write_bytes((ROOT / "docs" / "screens" / filename).read_bytes())
+page("index.html", (HERE/"index.html").read_text(), "Project files")
+with ZipFile(OUT/"photo-review.zip","w",ZIP_DEFLATED) as z:
+    for f in ["photos.html","photos.csv"]:
+        z.write(OUT/f,f)
+print(len(rows),"rows,",sum(bool(r[8]) for r in rows),"flagged,",len(ideas),"ideas")

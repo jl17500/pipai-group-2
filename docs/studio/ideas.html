@@ -1,0 +1,30 @@
+<section class="hero"><h1>100 ways to build <em>Scentbook.</em></h1>
+<p>Imagine choosing a body lotion from your phone. Does it smell like the shampoo you love? Is it sweeter? Can you buy a small one first? The best product page answers those questions, then learns what surprised you after delivery.</p>
+<a class="button" href="#all">Browse the 100 ideas ↓</a></section>
+<h2>Five priorities</h2>
+<p>These experiments are designed for online shoppers. The first and fourth already have working versions in the preview. No store visit, event host or language model is needed.</p>
+<div class="cards">
+<article><small>1 · Imagine the scent</small><h3>A scent you already know</h3><p>Start with a shampoo or lotion they rated highly. Show the notes in common, differences and, when there’s evidence, which one smells sweeter or stronger.</p><p><b>Test</b> whether this reduces surprises after delivery compared with showing notes alone.</p></article>
+<article><small>2 · Refine the recommendation</small><h3>Keep this, lose that</h3><p>Keep vanilla, remove coconut, switch from perfume to a softer body lotion. Explain which constraint each alternative satisfies.</p><p><b>Test</b> how often shoppers find a better fit after one change.</p></article>
+<article><small>3 · Find the right offer</small><h3>Compare delivered prices</h3><p>Match exact variants across retailers. Display shipping and time checked. Keep smaller sizes or refills separate from the full-size comparison.</p><p><b>Test</b> how often a lower price survives checkout. Disclose commissions beside the links and keep them out of ranking.</p></article>
+<article><small>4 · Follow up</small><h3>Did we get it right?</h3><p>Compare the original recommendation with the shopper’s rating after they try the scent. Include samples and gifts.</p><p><b>Test</b> response and satisfaction by category, including the share of recommendations that go unrated.</p></article>
+<article><small>5 · Learn from surprises</small><h3>The missing detail</h3><p>Ask one question when a prediction misses. Too strong, too sweet, faded quickly or simply different? Show what would change next time.</p><p><b>Test</b> whether the same complaint appears less often on the next purchase.</p></article>
+</div>
+<h2>How to measure success</h2>
+<p>Track whether people liked the products they actually tried. Count retailer visits, reported orders, delivered items and responses separately. Publish the response rate alongside the share of satisfied shoppers. A missing rating carries no preference signal.</p>
+<p><a href="index.html">See the collection plan</a> · <a href="ideas.csv" download>Download ideas</a></p>
+<h2 id="all">The full notebook</h2>
+<div class="controls"><input id="query" type="search" aria-label="Search ideas" placeholder="Search a feature or use case"><select id="theme" aria-label="Theme"><option value="">All themes</option><option>Top five</option><!--GROUPS--></select><output id="count">100 ideas</output></div>
+<div class="cards"><!--CARDS--></div>
+<script>
+const input=document.querySelector("#query"),theme=document.querySelector("#theme");
+function update(){
+ let count=0;
+ for(const item of document.querySelectorAll("[data-group]")){
+ const matches=(!theme.value||(theme.value==="Top five"?item.dataset.top:item.dataset.group===theme.value))&&item.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+ item.hidden=!matches;if(matches)count++;
+ }
+ document.querySelector("#count").textContent=count+(count===1?" idea":" ideas");
+}
+input.oninput=theme.onchange=update;
+</script>

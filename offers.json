@@ -1,0 +1,2542 @@
+{
+  "care-4439539646534": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "10 fl oz",
+      "url": "https://theouai.com/products/detox-shampoo?variant=39726738407494",
+      "price": 34.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          34.0
+        ]
+      ]
+    },
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "3 fl oz",
+      "url": "https://theouai.com/products/detox-shampoo?variant=40213559214150",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "10 fl oz",
+      "url": "https://www.sephora.com/product/ouai-haircare-detox-shampoo-P457223?skuId=2319820",
+      "price": 34.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          34.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "32 fl oz",
+      "url": "https://www.sephora.com/product/ouai-haircare-detox-shampoo-P457223?skuId=2403137",
+      "price": 68.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          68.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "3 fl oz",
+      "url": "https://www.sephora.com/product/ouai-haircare-detox-shampoo-P457223?skuId=2538361",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "16 fl oz",
+      "url": "https://www.sephora.com/product/ouai-haircare-detox-shampoo-P457223?skuId=2831345",
+      "price": 46.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          46.0
+        ]
+      ]
+    },
+    {
+      "store": "Ulta Beauty",
+      "icon": "ulta.png",
+      "size": "10 fl oz",
+      "url": "https://www.ulta.com/p/clarifying-detox-shampoo-pimprod2015770?sku=2565432",
+      "price": 34.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          34.0
+        ]
+      ]
+    }
+  ],
+  "care-7677398155361": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "8 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176229985",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "16 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176164449",
+      "price": 45.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          45.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "gallon",
+      "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176262753",
+      "price": 224.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          224.0
+        ]
+      ]
+    }
+  ],
+  "care-8947981680814": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/shampoo-daily-clean?variant=47268971544750",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-8948014743726": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/shampoo-moisturizing?variant=47269039243438",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-8948051837102": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/shampoo-scalp-detox?variant=47269133484206",
+      "price": 13.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          13.0
+        ]
+      ]
+    }
+  ],
+  "care-8948142440622": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/shampoo-volumizing?variant=47269418729646",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-4400320905318": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "295 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-shampoo?variant=31578936082534",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-shampoo?variant=31578936115302",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    }
+  ],
+  "care-10243017113930": [
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "250 ml",
+      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944481610",
+      "price": 27.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          27.0
+        ]
+      ]
+    },
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "75 ml",
+      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944514378",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ]
+    }
+  ],
+  "care-4406035939398": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/fine-hair-shampoo?variant=42200946573382",
+      "price": 32.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          32.0
+        ]
+      ]
+    }
+  ],
+  "care-538465337388": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=7006559436844",
+      "price": 48.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          48.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "150 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=41847958405222",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          36.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "75 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=7439362457644",
+      "price": 24.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          24.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "25 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=9497228050476",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240ml Refill",
+      "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=40129485832294",
+      "price": 44.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          44.0
+        ]
+      ]
+    }
+  ],
+  "care-7971249717498": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "450 ML",
+      "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636295418",
+      "price": 49.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          49.0
+        ]
+      ]
+    },
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "100 ML",
+      "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636328186",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.0
+        ]
+      ]
+    }
+  ],
+  "care-7671431364705": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "8.5 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/rum-body-lotion?variant=46504737177697",
+      "price": 44.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          44.0
+        ]
+      ]
+    }
+  ],
+  "care-7306028351671": [
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "5 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-body-lotion?variant=41772083380407",
+      "price": 48.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          48.0
+        ]
+      ]
+    },
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "1 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-body-lotion?variant=41772098846903",
+      "price": 18.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          18.0
+        ]
+      ]
+    }
+  ],
+  "care-6694127632486": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=39553939013734",
+      "price": 48.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          48.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "150 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=42964899332198",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          36.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "75 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=39553939046502",
+      "price": 24.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          24.0
+        ]
+      ]
+    }
+  ],
+  "care-6543712551014": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-cream?variant=39262789468262",
+      "price": 48.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          48.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "75 ml",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-cream?variant=39262789435494",
+      "price": 24.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          24.0
+        ]
+      ]
+    }
+  ],
+  "care-7634052218982": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "400 ml",
+      "url": "https://soldejaneiro.com/products/body-badalada-lotion?variant=42766641594470",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "100 ml",
+      "url": "https://soldejaneiro.com/products/body-badalada-lotion?variant=45580140675174",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ]
+    }
+  ],
+  "care-8895355945210": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "200 ML",
+      "url": "https://www.saltandstone.com/products/body-cream?variant=47637116485882",
+      "price": 42.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          42.0
+        ]
+      ]
+    }
+  ],
+  "care-8828519350501": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "8.5 OZ",
+      "url": "https://dedcool.com/products/body-lotion-01-taunt?variant=45791647564005",
+      "price": 32.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          32.0
+        ]
+      ]
+    }
+  ],
+  "care-8947845333166": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/body-lotion?variant=47268090151086",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          14.0
+        ]
+      ]
+    }
+  ],
+  "care-10186803052874": [
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "50 ml",
+      "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936161098",
+      "price": 40.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          40.0
+        ]
+      ]
+    },
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "20 ml",
+      "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936128330",
+      "price": 24.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          24.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/gisou-honey-infused-hair-oil-P462352?skuId=2389203",
+      "price": 46.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          46.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "20 ml",
+      "url": "https://www.sephora.com/product/gisou-honey-infused-hair-oil-P462352?skuId=2380285",
+      "price": 25.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          25.0
+        ]
+      ]
+    }
+  ],
+  "care-9843285508": [
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Dab-On",
+      "url": "https://nematperfumes.com/products/amber?variant=34448465412",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    },
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Roll-On",
+      "url": "https://nematperfumes.com/products/amber?variant=39550900612",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    }
+  ],
+  "care-9072936747258": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "112 ML",
+      "url": "https://www.saltandstone.com/products/body-oil?variant=48289981563130",
+      "price": 42.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          42.0
+        ]
+      ]
+    }
+  ],
+  "care-8092623623": [
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "9.6 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40990883414199",
+      "price": 84.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          84.0
+        ]
+      ],
+      "listPrice": 100.0
+    },
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "5 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40563151175863",
+      "price": 52.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          52.0
+        ]
+      ]
+    },
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "1 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40563151241399",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ],
+      "listPrice": 20.0
+    }
+  ],
+  "care-4070460164": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "1.5 fl oz",
+      "url": "https://theouai.com/products/hair-oil?variant=31736266784838",
+      "price": 32.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          32.0
+        ]
+      ]
+    },
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": ".45 fl oz",
+      "url": "https://theouai.com/products/hair-oil?variant=31736266817606",
+      "price": 18.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          18.0
+        ]
+      ]
+    }
+  ],
+  "care-7677397991521": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "0.2 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/dark-rum-fragrance-oil?variant=46533175935073",
+      "price": 40.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          40.0
+        ]
+      ]
+    }
+  ],
+  "care-7671431430241": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "0.2 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/strawberry-fragrance-oil?variant=46504737276001",
+      "price": 40.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          40.0
+        ]
+      ]
+    }
+  ],
+  "care-7488445546598": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "100 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-body-oil?variant=42606019051622",
+      "price": 52.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          52.0
+        ]
+      ]
+    }
+  ],
+  "care-9843283844": [
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Dab-On",
+      "url": "https://nematperfumes.com/products/jasmine?variant=34448463044",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    },
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Roll-On",
+      "url": "https://nematperfumes.com/products/jasmine?variant=39643925508",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    }
+  ],
+  "care-9843283588": [
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Dab-On",
+      "url": "https://nematperfumes.com/products/lavender-1?variant=34448460804",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    },
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Roll-On",
+      "url": "https://nematperfumes.com/products/lavender-1?variant=39643946884",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    }
+  ],
+  "care-9843280260": [
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Dab-On",
+      "url": "https://nematperfumes.com/products/sandal-wood?variant=34448438276",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    },
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Roll-On",
+      "url": "https://nematperfumes.com/products/sandal-wood?variant=39644213764",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    }
+  ],
+  "care-9843279556": [
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Dab-On",
+      "url": "https://nematperfumes.com/products/vanilla-musk?variant=34448433092",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    },
+    {
+      "store": "Nemat",
+      "icon": "nematperfumes.png",
+      "size": "Roll-On",
+      "url": "https://nematperfumes.com/products/vanilla-musk?variant=39644238148",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.99
+        ]
+      ]
+    }
+  ],
+  "care-6630346915889": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "450 ML",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=39446676111409",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          36.0
+        ]
+      ]
+    }
+  ],
+  "care-7091182731334": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/body-cleanser-st-barts-1?variant=40505840468038",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    }
+  ],
+  "care-6709437694022": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/melrose-place-body-cleanser?variant=39557659230278",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    }
+  ],
+  "care-7671432839265": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "8.5 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504738979937",
+      "price": 30.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          30.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "16 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504739045473",
+      "price": 45.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          45.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "gallon",
+      "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504739012705",
+      "price": 226.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          226.0
+        ]
+      ]
+    }
+  ],
+  "care-7671431528545": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "8.5 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737407073",
+      "price": 30.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          30.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "16 fl.oz.",
+      "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737439841",
+      "price": 45.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          45.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "gallon",
+      "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737374305",
+      "price": 226.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          226.0
+        ]
+      ]
+    }
+  ],
+  "care-7759970500791": [
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "8 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43019312234679",
+      "price": 32.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          32.0
+        ]
+      ]
+    },
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "8 fl oz Duo",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43477971501239",
+      "price": 58.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          58.0
+        ]
+      ],
+      "listPrice": 64.0
+    },
+    {
+      "store": "OSEA",
+      "icon": "oseamalibu.png",
+      "size": "1.5 fl oz",
+      "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43122190188727",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    }
+  ],
+  "care-6866560057446": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "385 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=40163142434918",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=40163142467686",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "1 Liter",
+      "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=44820279853158",
+      "price": 58.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          58.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "1 Liter Refill",
+      "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=44820279885926",
+      "price": 50.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          50.0
+        ]
+      ]
+    }
+  ],
+  "care-6763438964838": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "385 ml",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=39745859813478",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=39745859846246",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "1 Liter",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=44820261109862",
+      "price": 58.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          58.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "1 Liter Refill",
+      "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=44820261142630",
+      "price": 50.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          50.0
+        ]
+      ]
+    }
+  ],
+  "care-8828537700581": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "8.5 OZ",
+      "url": "https://dedcool.com/products/body-wash-xtra-milk?variant=45791765790949",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    }
+  ],
+  "care-8947834486958": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "18oz",
+      "url": "https://www.nativecos.com/products/body-wash?variant=47268046110894",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-6562357117030": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39299178037350",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39299178070118",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "Refill (240ml)",
+      "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39540165935206",
+      "price": 34.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          34.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "240 ml",
+      "url": "https://www.sephora.com/product/brazilian-crush-body-fragrance-mist-P417312?skuId=1930759",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "90 ml",
+      "url": "https://www.sephora.com/product/brazilian-crush-body-fragrance-mist-P417312?skuId=1985118",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    }
+  ],
+  "care-7934503125062": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/hair-and-body-fragrance-mist-melrose-place?variant=43739753119814",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    }
+  ],
+  "care-7722263543878": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "8 FL OZ",
+      "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636907078",
+      "price": 38.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          38.0
+        ]
+      ]
+    },
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "3.3 FL OZ",
+      "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636939846",
+      "price": 28.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          28.0
+        ]
+      ]
+    }
+  ],
+  "care-6715103903846": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-68-perfume-mist?variant=39605854928998",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-68-perfume-mist?variant=39605854961766",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "240 ml",
+      "url": "https://www.sephora.com/product/sol-de-janeiro-beija-flor-body-hair-mist-P483156?skuId=2577443",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "90 ml",
+      "url": "https://www.sephora.com/product/sol-de-janeiro-beija-flor-body-hair-mist-P483156?skuId=2569747",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    }
+  ],
+  "care-6568925692006": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-40-hair-body-fragrance-mist?variant=39417934315622",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-40-hair-body-fragrance-mist?variant=39417934282854",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    }
+  ],
+  "care-6942033313894": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "240 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457357295718",
+      "price": 39.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          39.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457357328486",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "Refill (240ml)",
+      "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457570418790",
+      "price": 34.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          34.0
+        ]
+      ]
+    }
+  ],
+  "care-8139772100858": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "100 ML",
+      "url": "https://www.saltandstone.com/products/body-mist?variant=47074988196090",
+      "price": 45.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          45.0
+        ]
+      ]
+    }
+  ],
+  "care-8947984400558": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/conditioner-full-thick?variant=48017169383598",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-8947980927150": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/conditioner-daily-clean?variant=47268968923310",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-8948005437614": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "16.5oz",
+      "url": "https://www.nativecos.com/products/conditioner-moisturizing?variant=47269027578030",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          11.0
+        ]
+      ]
+    }
+  ],
+  "care-8403624525894": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/leave-in-conditioner-melrose-place?variant=45064991408198",
+      "price": 32.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          32.0
+        ]
+      ]
+    }
+  ],
+  "care-10243030024522": [
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "200 ml",
+      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952608074",
+      "price": 27.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          27.0
+        ]
+      ]
+    },
+    {
+      "store": "Gisou",
+      "icon": "gisou.png",
+      "size": "50 ml",
+      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952640842",
+      "price": 16.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          16.0
+        ]
+      ]
+    }
+  ],
+  "care-4400331817062": [
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "295 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-conditioner?variant=31578861994086",
+      "price": 26.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          26.0
+        ]
+      ]
+    },
+    {
+      "store": "Sol de Janeiro",
+      "icon": "soldejaneiro.png",
+      "size": "90 ml",
+      "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-conditioner?variant=31578862026854",
+      "price": 12.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          12.0
+        ]
+      ]
+    }
+  ],
+  "care-7841586282566": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/deodorant-cape-town?variant=42932533657670",
+      "price": 22.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          22.0
+        ]
+      ]
+    }
+  ],
+  "care-7841586905158": [
+    {
+      "store": "OUAI",
+      "icon": "theouai.png",
+      "size": "Standard",
+      "url": "https://theouai.com/products/deodorant-melrose-place?variant=42932534509638",
+      "price": 22.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          22.0
+        ]
+      ]
+    }
+  ],
+  "care-7671434018913": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "1 oz.",
+      "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740257889",
+      "price": 15.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          15.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "2.6 oz.",
+      "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740290657",
+      "price": 25.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          25.0
+        ]
+      ]
+    }
+  ],
+  "care-7671433363553": [
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "1 oz.",
+      "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739536993",
+      "price": 15.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          15.0
+        ]
+      ]
+    },
+    {
+      "store": "Malin+Goetz",
+      "icon": "malinandgoetz.png",
+      "size": "2.6 oz.",
+      "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739569761",
+      "price": 25.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          25.0
+        ]
+      ]
+    }
+  ],
+  "care-7607065608442": [
+    {
+      "store": "Salt & Stone",
+      "icon": "saltandstone.png",
+      "size": "75 G",
+      "url": "https://www.saltandstone.com/products/natural-deodorant-gel?variant=42738051023098",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          20.0
+        ]
+      ]
+    }
+  ],
+  "care-8947119161518": [
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "2.65oz",
+      "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695301806",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          14.0
+        ]
+      ]
+    },
+    {
+      "store": "Native",
+      "icon": "nativecos.png",
+      "size": "3.1oz",
+      "url": "https://www.nativecos.com/products/deodorant-stick?variant=47282173968558",
+      "price": 15.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          15.0
+        ]
+      ]
+    }
+  ],
+  "care-9252660740325": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "32 oz",
+      "url": "https://dedcool.com/products/dedtergent-mochi-milk?variant=47581644128485",
+      "price": 35.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          35.0
+        ]
+      ]
+    }
+  ],
+  "care-8733286007013": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "32 oz",
+      "url": "https://dedcool.com/products/dedtergent-xtra-milk?variant=45548250956005",
+      "price": 35.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          35.0
+        ]
+      ]
+    }
+  ],
+  "care-4969962537004": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "32 OZ",
+      "url": "https://dedcool.com/products/dedtergent-05-spring-1?variant=33493066809388",
+      "price": 35.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          35.0
+        ]
+      ]
+    }
+  ],
+  "care-4652429606956": [
+    {
+      "store": "DedCool",
+      "icon": "dedcool.png",
+      "size": "32 oz",
+      "url": "https://dedcool.com/products/dedtergent-taunt?variant=32640946438188",
+      "price": 35.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          35.0
+        ]
+      ]
+    }
+  ],
+  "B0C4CG4NCZ": [
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "100 ml",
+      "url": "https://www.byredo.com/us_en/p/bal-d-afrique-eau-de-parfum?sku=0065204863",
+      "price": 330.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          330.0
+        ]
+      ]
+    },
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "50 ml",
+      "url": "https://www.byredo.com/us_en/p/bal-d-afrique-eau-de-parfum",
+      "price": 235.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          235.0
+        ]
+      ]
+    },
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "250 ml",
+      "url": "https://www.byredo.com/us_en/p/bal-d-afrique-eau-de-parfum?sku=0065212491",
+      "price": 500.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          500.0
+        ]
+      ]
+    },
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/bal-dafrique?variant=49009798906163",
+      "price": 229.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          229.99
+        ]
+      ]
+    }
+  ],
+  "B00APOPOKC": [
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "100 ml",
+      "url": "https://www.byredo.com/us_en/p/gypsy-water-eau-de-parfum?sku=0065204851",
+      "price": 330.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          330.0
+        ]
+      ]
+    },
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "50 ml",
+      "url": "https://www.byredo.com/us_en/p/gypsy-water-eau-de-parfum",
+      "price": 235.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          235.0
+        ]
+      ]
+    },
+    {
+      "store": "Byredo",
+      "icon": "byredo.png",
+      "size": "250 ml",
+      "url": "https://www.byredo.com/us_en/p/gypsy-water-eau-de-parfum?sku=0065212495",
+      "price": 500.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          500.0
+        ]
+      ]
+    },
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/gypsy-water?variant=50154973102387",
+      "price": 219.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          219.99
+        ]
+      ]
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/gypsy-water-byredo-edp-unisex?variant=40323057811519",
+      "price": 199.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          199.98
+        ]
+      ]
+    }
+  ],
+  "B00XYM5Q2I": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/oud-wood-P393167?skuId=1565902",
+      "price": 300.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          300.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/oud-wood-P393167?skuId=1565910",
+      "price": 460.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          460.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/oud-wood-P393167?skuId=1855618",
+      "price": 202.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          202.0
+        ]
+      ]
+    },
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/oud-wood?variant=48046188593459",
+      "price": 249.99,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          249.99
+        ]
+      ],
+      "listPrice": 295.0
+    }
+  ],
+  "B01AXR1MLK": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "90 ml",
+      "url": "https://www.sephora.com/product/black-opium-P394534?skuId=1688852",
+      "price": 174.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          174.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/black-opium-P394534?skuId=1698182",
+      "price": 140.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          140.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/black-opium-P394534?skuId=1698174",
+      "price": 99.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          99.0
+        ]
+      ]
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "90 ml",
+      "url": "https://www.aurafragrance.com/products/black-opium-for-women-by-yves-saint-laurent-edp-3-0-oz?variant=31782201025",
+      "price": 102.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          102.98
+        ]
+      ],
+      "listPrice": 115.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "50 ml",
+      "url": "https://www.aurafragrance.com/products/black-opium-for-women-by-yves-saint-laurent-edp-3-0-oz?variant=39562822746175",
+      "price": 84.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          84.98
+        ]
+      ]
+    }
+  ],
+  "B08RP96KFQ": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/flowerbomb-P255506?skuId=1377159",
+      "price": 182.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          182.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/flowerbomb-P255506?skuId=1233139",
+      "price": 105.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          105.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/flowerbomb-P255506?skuId=1233147",
+      "price": 145.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          145.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "148 ml",
+      "url": "https://www.sephora.com/product/flowerbomb-P255506?skuId=1656099",
+      "price": 245.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          245.0
+        ]
+      ]
+    }
+  ],
+  "B000VWP3GS": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/daisy-P191858?skuId=1029958",
+      "price": 146.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          146.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "201 ml",
+      "url": "https://www.sephora.com/product/daisy-P191858?skuId=2544278",
+      "price": 198.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          198.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/daisy-P191858?skuId=1029941",
+      "price": 112.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          112.0
+        ]
+      ]
+    }
+  ],
+  "B07FJCK63T": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "90 ml",
+      "url": "https://www.sephora.com/product/bright-crystal-P163103?skuId=1063619",
+      "price": 138.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          138.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/bright-crystal-P163103?skuId=943571",
+      "price": 115.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          115.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "198 ml",
+      "url": "https://www.sephora.com/product/bright-crystal-P163103?skuId=1766856",
+      "price": 189.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          189.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/bright-crystal-P163103?skuId=943555",
+      "price": 89.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          89.0
+        ]
+      ]
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "90 ml",
+      "url": "https://www.aurafragrance.com/products/versace-bright-crystal-for-women-by-versace-edt-3-0-oz?variant=31851278081",
+      "price": 59.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          59.98
+        ]
+      ],
+      "listPrice": 94.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "50 ml",
+      "url": "https://www.aurafragrance.com/products/versace-bright-crystal-for-women-by-versace-edt-3-0-oz?variant=31727878242367",
+      "price": 46.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          46.98
+        ]
+      ]
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "200 ml",
+      "url": "https://www.aurafragrance.com/products/versace-bright-crystal-for-women-by-versace-edt-3-0-oz?variant=31851278209",
+      "price": 84.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          84.98
+        ]
+      ],
+      "listPrice": 94.0
+    }
+  ],
+  "B0B8V1FD2D": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/coco-mademoiselle-P12495?skuId=513168",
+      "price": 154.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          154.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/coco-mademoiselle-P12495?skuId=513176",
+      "price": 185.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          185.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "35 ml",
+      "url": "https://www.sephora.com/product/coco-mademoiselle-P12495?skuId=1213826",
+      "price": 115.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          115.0
+        ]
+      ]
+    }
+  ],
+  "B083GNLFD9": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "60 ml",
+      "url": "https://www.sephora.com/product/sauvage-eau-de-parfum-P428500?skuId=2038123",
+      "price": 135.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          135.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/sauvage-eau-de-parfum-P428500?skuId=2038131",
+      "price": 173.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          173.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "200 ml",
+      "url": "https://www.sephora.com/product/sauvage-eau-de-parfum-P428500?skuId=2170256",
+      "price": 232.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          232.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/sauvage-eau-de-parfum-P428500?skuId=2621688",
+      "price": 95.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          95.0
+        ]
+      ]
+    }
+  ],
+  "B086H7JC8V": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/lost-cherry-P436489?skuId=2101293",
+      "price": 405.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          405.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/lost-cherry-P436489?skuId=2251148",
+      "price": 630.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          630.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/lost-cherry-P436489?skuId=2369213",
+      "price": 265.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          265.0
+        ]
+      ]
+    },
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "50 ml",
+      "url": "https://fragrance-nevaeh.com/products/lost-cherry?variant=49001896476979",
+      "price": 250.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          250.0
+        ]
+      ],
+      "listPrice": 395.0
+    }
+  ],
+  "B00NX64AF4": [
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "100 ml",
+      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2678001",
+      "price": 175.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          175.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "30 ml",
+      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2678019",
+      "price": 95.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          95.0
+        ]
+      ]
+    },
+    {
+      "store": "Sephora",
+      "icon": "sephora.ico",
+      "size": "50 ml",
+      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2771889",
+      "price": 125.0,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          125.0
+        ]
+      ]
+    }
+  ],
+  "B0BSKQJ9WC": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "200 ml",
+      "url": "https://www.aurafragrance.com/products/maisonfranciskurkdijanbaccaratrouge540unisexedp?variant=32718633467967",
+      "price": 499.98,
+      "date": "2026-12-13",
+      "history": [
+        [
+          "2026-12-12",
+          499.98
+        ]
+      ]
+    }
+  ]
+}

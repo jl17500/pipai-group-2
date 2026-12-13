@@ -1,0 +1,73 @@
+<section class="hero"><h1>Check the <em>exact bottle.</em></h1>
+<p>Confirm the brand, scent, format, concentration and packaging against the product page. Flag mismatched variants, duplicate images and broken links. A working link alone does not verify a product. For a correction, use a permitted direct HTTPS image URL and note the source. Keep the original ID and URL.</p>
+<p>Changes stay in this browser. Export a copy before switching devices or sharing. Send the CSV to the catalog owner to review and merge by product_id. This sheet never publishes edits.</p>
+<button id="download">Export review CSV</button> <span id="progress"></span></section>
+<div class="controls"><input type="search" id="query" placeholder="Search by brand, name or ID" aria-label="Search">
+<select id="category" aria-label="Category"><option value="">All categories</option></select><select id="status" aria-label="Status"><option value="">All statuses</option><option>Flagged</option></select>
+<output id="count"></output></div>
+<div class="cards" id="rows"></div>
+<footer><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></footer>
+<template id="review"><article>
+<small></small><h3></h3><a class="photo" target="_blank" rel="noreferrer"><img referrerpolicy="no-referrer" loading="lazy" alt="Candidate image"></a>
+<p class="flag"></p><a class="source" target="_blank" rel="noreferrer">Product page ↗</a>
+<label>Review status<select></select></label>
+<label>Proposed replacement<input type="url" placeholder="https://…"></label>
+<label>Correction note<textarea rows="2" placeholder="What changed? Include a source."></textarea></label>
+</article></template>
+<script>
+const data=/*DATA*/, fields=/*FIELDS*/;
+const $=id=>document.getElementById(id);
+const stages=["Pending","Verified","Wrong photo","Wrong variant","Broken link","Unsure","Replacement proposed"];
+const key="scentbook-photo-review-v1";
+let edits={},local=true;
+try {edits=JSON.parse(localStorage.getItem(key)||"{}")} catch {local=false}
+for(const row of data)if(Array.isArray(edits[row[0]]))row.splice(9,3,...edits[row[0]]);
+for(const c of [...new Set(data.map(r=>r[3]))].sort())$("category").add(new Option(c,c));
+for(const s of stages)$("status").add(new Option(s,s));
+let index=0,filtered=[],size=12;
+function progress(){
+ $("progress").textContent=" "+data.filter(r=>r[9]!=="Pending").length+" / "+data.length+" triaged"+(local?"":" · Local saving unavailable. Export before closing.");
+}
+function draw(){
+ $("rows").replaceChildren();
+ for(const row of filtered.slice(index,index+size)){
+  const node=$("review").content.firstElementChild.cloneNode(true);
+  const get=tag=>node.querySelector(tag);
+  get("small").textContent=[row[0],row[3],row[1]].filter(Boolean).join(" · ");
+  get("h3").textContent=row[2];
+  get(".photo").href=row[7];get(".source").href=row[6];get("img").src=row[7];
+  get(".flag").textContent=row[8];
+  get("img").onerror=()=>get(".flag").textContent="Image failed to load. Check the source page.";
+  for(const s of stages)get("select").add(new Option(s,s));
+  ["select","input","textarea"].forEach((tag,i)=>{
+   const el=get(tag);el.value=row[i+9];
+   el.oninput=()=>{
+    row[9+i]=el.value;
+    edits[row[0]]=row.slice(9);
+    try{localStorage.setItem(key,JSON.stringify(edits))}catch{local=false}
+    progress();
+   }
+  });
+  $("rows").append(node);
+ }
+ $("prev").disabled=index===0;$("next").disabled=index+size>=filtered.length;
+ $("count").textContent=filtered.length+" products";
+ $("page").textContent=filtered.length?(1+index)+"–"+Math.min(index+size,filtered.length)+" of "+filtered.length:"No results";
+ progress();
+}
+function filter(){
+ const status=$("status").value,cat=$("category").value,q=$("query").value.toLowerCase().trim();
+ filtered=data.filter(r=>(!status||(status==="Flagged"?r[8]:r[9]===status))&&(!cat||r[3]===cat)&&r.slice(0,6).join(" ").toLowerCase().includes(q));
+ index=0;draw();
+}
+for(const id of ["query","category","status"])$(id).oninput=filter;
+for(const [id,step] of [["prev",-1],["next",1]])$(id).onclick=()=>{index+=step*size;draw();$("query").parentElement.scrollIntoView()};
+$("download").onclick=()=>{
+ if(data.some(r=>r[10]&&!/^https:\/\/[^\s]+$/i.test(r[10])||r[9]==="Replacement proposed"&&!r[10])){alert("Use a full HTTPS link for proposed replacements.");return}
+ const quote=v=>'"'+(/^\s*[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+ const csv=[fields,...data].map(r=>r.map(quote).join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+ a.download="scentbook-review.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+filter();
+</script>

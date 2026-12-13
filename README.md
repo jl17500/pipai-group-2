@@ -1,33 +1,74 @@
-# pipai-group-2
+# Scentbook
 
-Smell Optimizer app for PiPAI Fall 2026, Group 2: a Flask backend on Railway Postgres and a
-React page. The model is built in a separate repo,
-[pgue25/scent-models](https://github.com/pgue25/scent-models) (v2; v1 came from jl17500/smell-model).
+A mobile-first library for scented products from PiPAI Fall 2026, Group 2. Search by brand, product, or note. Bookmark scents, log half-star ratings, browse alternatives, or take the four-step quiz. Guest libraries can be upgraded to accounts. Sharing is off by default.
 
-## Run locally
+<img src="docs/screens/discover.jpg" alt="Discover on mobile" width="23%"> <img src="docs/screens/quiz.jpg" alt="Rank familiar smells" width="23%"> <img src="docs/screens/detail.jpg" alt="Rate a product" width="23%"> <img src="docs/screens/lists.jpg" alt="Personal lists" width="23%">
 
-Terminal 1, the backend:
+## Local development
 
-```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-echo 'DATABASE_URL=<public Railway Postgres URL>' > .env   # never commit .env
-.venv/bin/python load_schema.py   # creates and fills scent_ratings (safe to re-run)
-.venv/bin/python app.py           # http://localhost:8000
-```
-
-Terminal 2, the frontend:
+Use Node 22.12+ and Python 3.12. Set DATABASE_URL to a development PostgreSQL database, using the environment or a git-ignored .env file. Use a separate database for tests.
 
 ```bash
-cd frontend && npm install && npm run dev
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+export DATABASE_URL=postgresql://localhost/scentbook
+.venv/bin/python app.py
 ```
 
-Open http://localhost:5173. The Vite dev server proxies `/api` to the Flask app on port 8000.
+In a second terminal, run `cd frontend && npm ci && npm run dev`. Open http://localhost:5173. Vite proxies /api to Flask on port 5050. For a single server, run `npm run build` from frontend and open the Flask URL instead.
 
-| file | what it does |
-|---|---|
-| `app.py` | Flask backend: serves the built page, `GET /api/recommend` and `POST /api/ratings` |
-| `model/` | the fitted v2 model (`survey_model.py`) and its decision rule (`recommender.py`), copied from scent-models (see `model/INTEGRATION.md`); do not edit |
-| `frontend/` | the React + Vite page: welcome, the Find Your Scent survey one step at a time, then the person's top scent family and 5 products, best match first; for each, "Have you smelled this?" Yes → rate 1-5 stars, No → swap it for another (with "Show me 5 more") |
-| `ratings_schema.sql` | `survey_responses` and `product_ratings`, where the app saves survey answers and star ratings; `app.py` creates them on the first save. The model repo's `export/retrain.py` retrains on them by hand |
-| `schema.sql`, `load_schema.py`, `scent_ratings.csv` | the original `scent_ratings` table and its data (no longer shown on the page) |
-| `Dockerfile` | two-stage Railway build: Node builds `frontend/`, then the Python image copies `frontend/dist` and gunicorn serves it on `0.0.0.0:$PORT`; set `DATABASE_URL` to `${{Postgres.DATABASE_URL}}` in the app service's Variables |
+```bash
+TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unittest test_library
+```
+
+The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATABASE_URL configured. The first database request applies ratings_schema.sql, including a migration from whole stars to half-star increments. Back up existing data before deploying. The historical scent_ratings table and load_schema.py are unrelated to this library.
+
+## Test profiles in a private preview
+
+After building the frontend and setting a development DATABASE_URL, run `.venv/bin/gunicorn --bind 0.0.0.0:3000 preview:app`. Open `/?profiles=1` or choose **Try a test profile** in Account. Maya prefers fresh scents, Iris floral, Theo woody and Luna sweet. Select a profile to open its lists. Use the account button to switch or exit. The app keeps your original session.
+
+The four profiles share synthetic activity. Anyone with preview access can edit them. Changes persist across restarts. They use the separate PostgreSQL schema `scentbook_demo` and stay out of the normal shelf export. Use only fictional data in the preview profiles. The production entry point `app:app` disables profile switching.
+
+## Interface and data
+
+- The React app lives in frontend/src. The Scentbook mark is a custom SVG in frontend/public. The hero, 16 featured product illustrations and ingredient images are generated artwork. Other products use remote images with ingredient fallbacks.
+- The original model contains 3,274 perfume and candle listings. listings.json matches ASINs to store names, image filenames, published star ratings and rating counts from [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) product metadata. The product page and review sort use the published average_rating and rating_number for each parent ASIN. The ranking model’s internal statistic stays separate. The catalog reflects that snapshot. Availability, images and packaging may change.
+- care.json adds 67 products from brand catalogs, including hair care, lotions, oils and laundry. Each record includes a source link. Scent tags and family assignments are editorial approximations. Check product identities, image usage rights and brand claims before a public launch.
+- library_api.py serves the catalog and manages server-side libraries. Guest cookies and signed-in sessions expire after 30 days. Registration preserves the guest library. Signing into an existing account switches libraries without merging. Accounts use hashed passwords and random HTTP-only session cookies. Public sharing exposes only the username and latest 50 product ratings with dates to signed-in followers. Before a public launch, plan account recovery, authentication rate limiting, data retention and deletion.
+- For design testing, use disposable credentials. Never commit user data or database URLs.
+
+## Recommendation scope
+
+The current v2 model stays in model/ and runs through the original decision rule. It was fitted on simulated survey responses. A quiz prediction of 4.5 out of 5 displays as a 90% match. This scale has no probability interpretation. The For you page also offers separate picks based on shared notes, scent family and the last 40 ratings. Those update immediately. No fitted coefficients change.
+
+The original [smell-model](https://github.com/jl17500/smell-model) uses a different survey. The [scent-models rating loop](https://github.com/pgue25/scent-models/tree/rating-loop) uses survey_responses and product_ratings. Only products shown by the quiz are written to that feedback table through the new interface. Rating edits update the original response and product pair. Suggestions retain rank, model version, wildcard, score and swap status. Treat swaps as missing feedback. Self-selected ratings and bookmarks live in shelf.
+
+For a future model comparison, link repeated quiz responses by pseudonymous visitor before splitting train and test, keep self-selected examples separate, and compare against a popularity baseline on held-out people. Verify half-star support and collect category-specific labels before extending the model beyond perfume and candles.
+
+## Review kit
+
+After building the frontend, run `.venv/bin/python docs/studio/build.py` to generate a searchable product notebook, the photo checker and review CSV in frontend/dist/studio. For a project download, run `git archive --format=zip --prefix=scentbook/ -o frontend/dist/studio/scentbook-source.zip HEAD`. These files are for private preview. The normal production build does not publish the review kit.
+
+## Product corrections
+
+Guests and members can flag a listing from its detail view or the Log a scent screen. Submissions stay private in catalog_reports. A repeat report by the same profile for the same issue and product updates the original row. Access is limited to the database team. Review the highest-volume issues first, then check product_id against the catalog and mark reviewed rows with resolved_at. Avoid sharing free text or profile IDs in the photo CSV.
+
+```sql
+select product_id, reason, count(*) as reports, max(reported_at) as latest
+from catalog_reports where resolved_at is null
+group by product_id, reason order by reports desc, latest desc;
+```
+
+## Price comparisons and ratings
+
+offers.json includes US price observations from December 12 and 13, 2026. Each row names the retailer, exact listing URL, size, store icon and listed price in USD. Source icon URLs are in docs/studio/store-icons.json. A crossed-out price is the seller’s stated comparison price. Taxes, shipping and subscription offers are excluded. Verify currency, availability, merchant permissions, imagery and exact variants before public use. No affiliate parameters are added. Ranking uses price for the same size within the product. Open /?product=B00XYM5Q2I&view=shop to test.
+
+For a later complete snapshot, use the studio store-offers.csv as a template. Update price and listPrice from permitted sources, retain the exact URLs and sizes, and run `python record_prices.py path/to/new.csv YYYY-MM-DD` with the observation date. Review the diff, restart the server and regenerate the kit. The trend uses the lowest observed listed price for each size and date. This process is manual. No background crawler is running. Price history expands when two or more dated observations exist. The 7, 30 and 90 day windows end on the latest observation for the selected size. The chart plots only recorded dates. “Similar scents for less” requires the same category and labeled size, at least two shared notes and a price at least 10% lower. These are suggestions based on notes. They have not been tested as dupes.
+
+Store links do not record purchases. Rate a scent after trying it, whether it was a sample, a gift or a purchase. Existing purchase records can still be removed from the product page without changing the star rating.
+
+## Cross-category research
+
+Run `python export_shelf.py` offline against a research-approved database with DATABASE_URL and a private random RESEARCH_EXPORT_KEY of at least 32 bytes. The script writes private_exports/shelf.csv once. Keep the key stable and separate from exports. Use only authorized participant records. Each profile has one pseudonym across quiz attempts. Multiple accounts on different devices cannot be linked reliably.
+
+The export covers the current non-deleted shelf ratings from all categories. A quiz suggestion means the item was offered in that questionnaire. Other rows may be self-selected or come from other surfaces. The legacy quiz-only data remains separate. Purchase markers and verdicts are outcomes, never pre-purchase features. The current quiz model has not been retrained on this file.
