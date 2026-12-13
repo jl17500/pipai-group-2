@@ -1,927 +1,3350 @@
 [
   {
-    "id": "care-4439539646534",
     "name": "Detox Shampoo",
     "brand": "OUAI",
     "category": "shampoo",
     "family": "floral",
+    "url": "https://theouai.com/products/detox-shampoo?variant=39726738407494",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_2_DetoxShampoo_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_11.jpg?v=1783623478&width=500",
+    "id": "care-4439539646534",
     "notes": [
       "rose",
-      "floral",
-      "bergamot"
-    ],
-    "url": "https://theouai.com/products/detox-shampoo?variant=39726738407494",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_2_DetoxShampoo_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_11.jpg?v=1783623478&width=500"
+      "bergamot",
+      "lychee"
+    ]
   },
   {
-    "id": "care-7677398155361",
-    "name": "Peppermint Shampoo",
-    "brand": "Malin+Goetz",
-    "category": "shampoo",
-    "family": "fresh",
-    "notes": [
-      "mint",
-      "herbal",
-      "aromatic"
-    ],
-    "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176229985",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/hair-peppermint-shampoo-8oz_1_1_1.jpg?v=1788803116&width=500"
-  },
-  {
-    "id": "care-8947985776814",
     "name": "Sandalwood & Coconut",
     "brand": "Native",
     "category": "shampoo",
     "family": "woody",
+    "url": "https://www.nativecos.com/products/shampoo-full-thick?variant=48017168433326",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Shampoo_16.5oz.png?v=1785198953&width=500",
+    "id": "care-8947985776814",
     "notes": [
       "sandalwood",
-      "coconut",
-      "woody"
-    ],
-    "url": "https://www.nativecos.com/products/shampoo-full-thick?variant=48017168433326",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Shampoo_16.5oz.png?v=1785198953&width=500"
+      "coconut"
+    ]
   },
   {
-    "id": "care-8947981680814",
     "name": "Citrus & Herbal Musk",
     "brand": "Native",
     "category": "shampoo",
     "family": "fresh",
+    "url": "https://www.nativecos.com/products/shampoo-daily-clean?variant=47268971544750",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Shampoo-Citrus_Herbal_Musk-Classic-16.5oz-80785211_488faae5-e131-4cd5-b2db-4035844dc262.png?v=1768496767&width=500",
+    "id": "care-8947981680814",
     "notes": [
       "citrus",
       "herbal",
       "musky"
-    ],
-    "url": "https://www.nativecos.com/products/shampoo-daily-clean?variant=47268971544750",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Shampoo-Citrus_Herbal_Musk-Classic-16.5oz-80785211_488faae5-e131-4cd5-b2db-4035844dc262.png?v=1768496767&width=500"
+    ]
   },
   {
-    "id": "care-8948014743726",
     "name": "Coconut & Vanilla",
     "brand": "Native",
     "category": "shampoo",
     "family": "sweet",
+    "url": "https://www.nativecos.com/products/shampoo-moisturizing?variant=47269039243438",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Shampoo-Coconut_Vanilla-Classic-16.5oz-80715259_578290e1-fcf9-4c62-ba00-40c546d43f9e.png?v=1768505699&width=500",
+    "id": "care-8948014743726",
     "notes": [
       "coconut",
-      "vanilla",
-      "sweet"
-    ],
-    "url": "https://www.nativecos.com/products/shampoo-moisturizing?variant=47269039243438",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Shampoo-Coconut_Vanilla-Classic-16.5oz-80715259_578290e1-fcf9-4c62-ba00-40c546d43f9e.png?v=1768505699&width=500"
+      "vanilla"
+    ]
   },
   {
-    "id": "care-8948051837102",
     "name": "Eucalyptus & Mint",
     "brand": "Native",
     "category": "shampoo",
     "family": "fresh",
+    "url": "https://www.nativecos.com/products/shampoo-scalp-detox?variant=47269133484206",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Scalp_Detox_Shampoo-Eucalyptus_Mint-Classic-16.5oz-80855741_eae2bc47-3a4b-494b-8997-0eb6e227152f.png?v=1768496927&width=500",
+    "id": "care-8948051837102",
     "notes": [
       "eucalyptus",
-      "mint",
-      "aromatic"
-    ],
-    "url": "https://www.nativecos.com/products/shampoo-scalp-detox?variant=47269133484206",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Scalp_Detox_Shampoo-Eucalyptus_Mint-Classic-16.5oz-80855741_eae2bc47-3a4b-494b-8997-0eb6e227152f.png?v=1768496927&width=500"
+      "mint"
+    ]
   },
   {
-    "id": "care-8948142440622",
     "name": "Cucumber & Mint",
     "brand": "Native",
     "category": "shampoo",
     "family": "fresh",
-    "notes": [
-      "cucumber",
-      "mint",
-      "green"
-    ],
     "url": "https://www.nativecos.com/products/shampoo-volumizing?variant=47269418729646",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Volumizing_Shampoo-Cucumber_Mint-Classic-16.5oz-80715258_107b9d62-b8d4-41a1-b7e4-8b4a4fcf9ce4.png?v=1768505707&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Volumizing_Shampoo-Cucumber_Mint-Classic-16.5oz-80715258_107b9d62-b8d4-41a1-b7e4-8b4a4fcf9ce4.png?v=1768505707&width=500",
+    "id": "care-8948142440622",
+    "notes": [
+      "mint",
+      "cucumber"
+    ]
   },
   {
-    "id": "care-4400320905318",
     "name": "Brazilian Joia",
     "brand": "Sol de Janeiro",
     "category": "shampoo",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-shampoo?variant=31578936082534",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_SHAMPOO_295ML_OVERHEAD_RGB_1452X1452_adff459e-a202-4be6-bc0b-71299156a44a.jpg?v=1788858640&width=500",
+    "id": "care-4400320905318",
     "notes": [
       "pistachio",
-      "caramel",
-      "vanilla"
-    ],
-    "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-shampoo?variant=31578936082534",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_SHAMPOO_295ML_OVERHEAD_RGB_1452X1452_adff459e-a202-4be6-bc0b-71299156a44a.jpg?v=1788858640&width=500"
+      "vanilla",
+      "caramel"
+    ]
   },
   {
-    "id": "care-10243017113930",
-    "name": "Honey Gloss",
-    "brand": "Gisou",
-    "category": "shampoo",
-    "family": "sweet",
-    "notes": [
-      "honey",
-      "floral"
-    ],
-    "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944481610",
-    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_HGCTHS_Shampoo_250ML.png?v=1790085918&width=500"
-  },
-  {
-    "id": "care-4406035939398",
     "name": "Fine Hair Shampoo",
     "brand": "OUAI",
     "category": "shampoo",
     "family": "floral",
-    "notes": [
-      "rose",
-      "jasmine",
-      "floral"
-    ],
     "url": "https://theouai.com/products/fine-hair-shampoo?variant=42200946573382",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_2_FineHairShampoo_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_2.jpg?v=1783623222&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_2_FineHairShampoo_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_2.jpg?v=1783623222&width=500",
+    "id": "care-4406035939398",
+    "notes": [
+      "lemon",
+      "rose",
+      "jasmine"
+    ]
   },
   {
-    "id": "care-538465337388",
     "name": "Brazilian Bum Bum Cream",
     "brand": "Sol de Janeiro",
     "category": "lotion",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=7006559436844",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=500",
+    "id": "care-538465337388",
     "notes": [
       "pistachio",
-      "vanilla",
       "caramel"
-    ],
-    "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=7006559436844",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=500"
+    ]
   },
   {
-    "id": "care-7971249717498",
-    "name": "Neroli & Basil",
-    "brand": "Salt & Stone",
-    "category": "lotion",
-    "family": "fresh",
-    "notes": [
-      "neroli",
-      "basil",
-      "green"
-    ],
-    "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636295418",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_N_B_-_Collection_Thumbnail.webp?v=1780796528&width=500"
-  },
-  {
-    "id": "care-7671431364705",
-    "name": "Rum Body Lotion",
-    "brand": "Malin+Goetz",
-    "category": "lotion",
-    "family": "woody",
-    "notes": [
-      "rum",
-      "amber",
-      "woody"
-    ],
-    "url": "https://www.malinandgoetz.com/products/rum-body-lotion?variant=46504737177697",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_rum-body-lotion-8.5oz_2.jpg?v=1788381860&width=500"
-  },
-  {
-    "id": "care-7306028351671",
-    "name": "Undaria Algae Body Lotion",
-    "brand": "OSEA",
-    "category": "lotion",
-    "family": "fresh",
-    "notes": [
-      "citrus",
-      "grapefruit",
-      "fresh"
-    ],
-    "url": "https://www.oseamalibu.com/products/undaria-algae-body-lotion?variant=41772083380407",
-    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/2024_UndariaAlgaeBodyLotion_UBCL-1_1000x1275_2c942a2b-0b2d-442e-8e96-7634a3b76d7b.jpg?v=1762200199&width=500"
-  },
-  {
-    "id": "care-6694127632486",
     "name": "Beija Flor Elasti-Cream",
     "brand": "Sol de Janeiro",
     "category": "lotion",
     "family": "floral",
+    "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=39553939013734",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BF_EC_240ML_OVERHEAD_RGB_1452X1452_0a32f8ff-05a1-4a36-9313-6bdc2e3def38.jpg?v=1788873342&width=500",
+    "id": "care-6694127632486",
     "notes": [
       "jasmine",
-      "fruity",
-      "floral"
-    ],
-    "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=39553939013734",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BF_EC_240ML_OVERHEAD_RGB_1452X1452_0a32f8ff-05a1-4a36-9313-6bdc2e3def38.jpg?v=1788873342&width=500"
+      "dragon fruit"
+    ]
   },
   {
-    "id": "care-6543712551014",
     "name": "Bom Dia Bright",
     "brand": "Sol de Janeiro",
     "category": "lotion",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/bom-dia-bright-body-cream?variant=39262789468262",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BD_BC_240ML_OVERHEAD_RGB_1452X1452_e863c481-13da-4ccb-a448-b53481a0c2b2.jpg?v=1788872872&width=500",
+    "id": "care-6543712551014",
     "notes": [
       "plum",
-      "vanilla",
-      "amber"
-    ],
-    "url": "https://soldejaneiro.com/products/bom-dia-bright-body-cream?variant=39262789468262",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BD_BC_240ML_OVERHEAD_RGB_1452X1452_e863c481-13da-4ccb-a448-b53481a0c2b2.jpg?v=1788872872&width=500"
+      "jasmine",
+      "vanilla"
+    ]
   },
   {
-    "id": "care-7634052218982",
     "name": "Body Badalada",
     "brand": "Sol de Janeiro",
     "category": "lotion",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/body-badalada-lotion?variant=42766641594470",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BADALADA_62_400ML_OVERHEAD_RGB_1452X1452_154daf01-5c9a-4bb2-9d87-1820662e65ba.jpg?v=1788859571&width=500",
+    "id": "care-7634052218982",
     "notes": [
       "pistachio",
       "vanilla",
       "caramel"
-    ],
-    "url": "https://soldejaneiro.com/products/body-badalada-lotion?variant=42766641594470",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BADALADA_62_400ML_OVERHEAD_RGB_1452X1452_154daf01-5c9a-4bb2-9d87-1820662e65ba.jpg?v=1788859571&width=500"
+    ]
   },
   {
-    "id": "care-8895355945210",
-    "name": "Santal & Vetiver",
-    "brand": "Salt & Stone",
-    "category": "lotion",
-    "family": "woody",
-    "notes": [
-      "sandalwood",
-      "vetiver",
-      "woody"
-    ],
-    "url": "https://www.saltandstone.com/products/body-cream?variant=47637116485882",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Santal_Vetiver_Collection_Thumbnail.webp?v=1780792227&width=500"
-  },
-  {
-    "id": "care-8828534128869",
-    "name": "Xtra Milk",
-    "brand": "DedCool",
-    "category": "lotion",
-    "family": "fresh",
-    "notes": [
-      "bergamot",
-      "musky",
-      "amber"
-    ],
-    "url": "https://dedcool.com/products/body-lotion-xtra-milk?variant=45791735283941",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_xtramilk.png?v=1739346119&width=500"
-  },
-  {
-    "id": "care-8828519350501",
-    "name": "Taunt",
-    "brand": "DedCool",
-    "category": "lotion",
-    "family": "sweet",
-    "notes": [
-      "vanilla",
-      "bergamot",
-      "amber"
-    ],
-    "url": "https://dedcool.com/products/body-lotion-01-taunt?variant=45791647564005",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_Taunt.png?v=1739215106&width=500"
-  },
-  {
-    "id": "care-8947845333166",
     "name": "Coconut & Vanilla",
     "brand": "Native",
     "category": "lotion",
     "family": "sweet",
+    "url": "https://www.nativecos.com/products/body-lotion?variant=47268090151086",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Lotion-Coconut_Vanilla-Classic-16.5oz-80788927_d2a5a5ab-23ea-42f2-9a08-9184cd8ef7c5.png?v=1768505689&width=500",
+    "id": "care-8947845333166",
     "notes": [
       "coconut",
-      "vanilla",
-      "sweet"
-    ],
-    "url": "https://www.nativecos.com/products/body-lotion?variant=47268090151086",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Lotion-Coconut_Vanilla-Classic-16.5oz-80788927_d2a5a5ab-23ea-42f2-9a08-9184cd8ef7c5.png?v=1768505689&width=500"
+      "vanilla"
+    ]
   },
   {
-    "id": "care-10186803052874",
-    "name": "Honey Infused Hair Oil",
-    "brand": "Gisou",
-    "category": "oil",
-    "family": "sweet",
-    "notes": [
-      "honey",
-      "floral"
-    ],
-    "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936161098",
-    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_HIHO_50ML.png?v=1790085918&width=500"
-  },
-  {
-    "id": "care-9843285508",
-    "name": "Amber Perfume Oil",
-    "brand": "Nemat",
-    "category": "oil",
-    "family": "sweet",
-    "notes": [
-      "amber",
-      "musky",
-      "warm"
-    ],
-    "url": "https://nematperfumes.com/products/amber?variant=34448465412",
-    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/Nemat-amber-perfume-oil-main.jpg?v=1777387245&width=500"
-  },
-  {
-    "id": "care-9072936747258",
-    "name": "Santal & Vetiver Body Oil",
-    "brand": "Salt & Stone",
-    "category": "oil",
-    "family": "woody",
-    "notes": [
-      "sandalwood",
-      "vetiver",
-      "woody"
-    ],
-    "url": "https://www.saltandstone.com/products/body-oil?variant=48289981563130",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Oil_Santal_-_Collection_Thumbnail.webp?v=1786488251&width=500"
-  },
-  {
-    "id": "care-8092623623",
-    "name": "Undaria Algae Body Oil",
-    "brand": "OSEA",
-    "category": "oil",
-    "family": "fresh",
-    "notes": [
-      "citrus",
-      "grapefruit",
-      "fresh"
-    ],
-    "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40990883414199",
-    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyOil_UAO-295-DTC-1_badgeless.jpg?v=1758087570&width=500"
-  },
-  {
-    "id": "care-7677398024289",
-    "name": "Leather Perfume Oil",
-    "brand": "Malin+Goetz",
-    "category": "oil",
-    "family": "woody",
-    "notes": [
-      "leather",
-      "woody"
-    ],
-    "url": "https://www.malinandgoetz.com/products/leather-fragrance-oil?variant=46533176033377",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/leather-perfume-oil-p1_1__2.jpg?v=1788803107&width=500"
-  },
-  {
-    "id": "care-4070460164",
     "name": "Hair Oil",
     "brand": "OUAI",
     "category": "oil",
     "family": "floral",
+    "url": "https://theouai.com/products/hair-oil?variant=31736266784838",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HairlOil-Old_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_14.jpg?v=1783623060&width=500",
+    "id": "care-4070460164",
     "notes": [
       "violet",
       "gardenia",
-      "floral"
-    ],
-    "url": "https://theouai.com/products/hair-oil?variant=31736266784838",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HairlOil-Old_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_14.jpg?v=1783623060&width=500"
+      "ylang ylang"
+    ]
   },
   {
-    "id": "care-7677397991521",
-    "name": "Dark Rum Perfume Oil",
-    "brand": "Malin+Goetz",
-    "category": "oil",
-    "family": "woody",
-    "notes": [
-      "rum",
-      "amber",
-      "leather"
-    ],
-    "url": "https://www.malinandgoetz.com/products/dark-rum-fragrance-oil?variant=46533175935073",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/p1-perfumeoil-packshot.jpg?v=1788803108&width=500"
-  },
-  {
-    "id": "care-7671431430241",
-    "name": "Strawberry Perfume Oil",
-    "brand": "Malin+Goetz",
-    "category": "oil",
-    "family": "floral",
-    "notes": [
-      "strawberry",
-      "fruity",
-      "musky"
-    ],
-    "url": "https://www.malinandgoetz.com/products/strawberry-fragrance-oil?variant=46504737276001",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/oil-strawberry-perfume-oil-7ml-may2025_1.jpg?v=1788381880&width=500"
-  },
-  {
-    "id": "care-7488445546598",
     "name": "Beija Flor Elasti-Body Oil",
     "brand": "Sol de Janeiro",
     "category": "oil",
     "family": "floral",
-    "notes": [
-      "jasmine",
-      "fruity",
-      "floral"
-    ],
     "url": "https://soldejaneiro.com/products/beija-flor-body-oil?variant=42606019051622",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFOIL_100ML_OVERHEAD_RGB_1452X1452_22efe212-bb95-46a0-8d88-ce9d02ab07d3.jpg?v=1788859451&width=500"
-  },
-  {
-    "id": "care-9843283844",
-    "name": "Jasmine Perfume Oil",
-    "brand": "Nemat",
-    "category": "oil",
-    "family": "floral",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFOIL_100ML_OVERHEAD_RGB_1452X1452_22efe212-bb95-46a0-8d88-ce9d02ab07d3.jpg?v=1788859451&width=500",
+    "id": "care-7488445546598",
     "notes": [
       "jasmine",
-      "floral"
-    ],
-    "url": "https://nematperfumes.com/products/jasmine?variant=34448463044",
-    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/jasmine-perfume-oil.jpg?v=1790839322&width=500"
+      "dragon fruit",
+      "ocean air"
+    ]
   },
   {
-    "id": "care-9843283588",
-    "name": "Lavender Perfume Oil",
-    "brand": "Nemat",
-    "category": "oil",
-    "family": "fresh",
-    "notes": [
-      "lavender",
-      "aromatic"
-    ],
-    "url": "https://nematperfumes.com/products/lavender-1?variant=34448460804",
-    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Lavender.jpg?v=1563822860&width=500"
-  },
-  {
-    "id": "care-9843280260",
-    "name": "Sandalwood Perfume Oil",
-    "brand": "Nemat",
-    "category": "oil",
-    "family": "woody",
-    "notes": [
-      "sandalwood",
-      "woody"
-    ],
-    "url": "https://nematperfumes.com/products/sandal-wood?variant=34448438276",
-    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/SandalwoodMinirate1_1.jpg?v=1775832313&width=500"
-  },
-  {
-    "id": "care-9843279556",
-    "name": "Vanilla Musk Perfume Oil",
-    "brand": "Nemat",
-    "category": "oil",
-    "family": "sweet",
-    "notes": [
-      "vanilla",
-      "musky"
-    ],
-    "url": "https://nematperfumes.com/products/vanilla-musk?variant=34448433092",
-    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL19181.jpg?v=1775831635&width=500"
-  },
-  {
-    "id": "care-6630346915889",
-    "name": "Bergamot & Hinoki",
-    "brand": "Salt & Stone",
-    "category": "wash",
-    "family": "woody",
-    "notes": [
-      "bergamot",
-      "hinoki",
-      "woody"
-    ],
-    "url": "https://www.saltandstone.com/products/body-wash?variant=39446676111409",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-BergamotHinoki-BaseImage_ad41dd0d-78d7-4c3f-b62d-cbd6757ac139.webp?v=1779929525&width=500"
-  },
-  {
-    "id": "care-7091182731334",
     "name": "St. Barts",
     "brand": "OUAI",
     "category": "wash",
     "family": "sweet",
-    "notes": [
-      "coconut",
-      "fruity",
-      "floral"
-    ],
     "url": "https://theouai.com/products/body-cleanser-st-barts-1?variant=40505840468038",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBodyCleanser-St.Barts_260611-17-07_Site_Asset_PDP_Product_Thumbnail_1440x1780_9.jpg?v=1783618207&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBodyCleanser-St.Barts_260611-17-07_Site_Asset_PDP_Product_Thumbnail_1440x1780_9.jpg?v=1783618207&width=500",
+    "id": "care-7091182731334",
+    "notes": [
+      "dragon fruit",
+      "orange blossom",
+      "tuberose",
+      "musky"
+    ]
   },
   {
-    "id": "care-6709437694022",
     "name": "Melrose Place",
     "brand": "OUAI",
     "category": "wash",
     "family": "floral",
-    "notes": [
-      "rose",
-      "bergamot",
-      "floral"
-    ],
     "url": "https://theouai.com/products/melrose-place-body-cleanser?variant=39557659230278",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBODYCLEANSER-MELROSEPLACE_260611-18-09_Site_Asset_PDP_Product_Thumbnail_1440x1780_14.jpg?v=1783618282&width=500"
-  },
-  {
-    "id": "care-7671432839265",
-    "name": "Eucalyptus",
-    "brand": "Malin+Goetz",
-    "category": "wash",
-    "family": "fresh",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBODYCLEANSER-MELROSEPLACE_260611-18-09_Site_Asset_PDP_Product_Thumbnail_1440x1780_14.jpg?v=1783618282&width=500",
+    "id": "care-6709437694022",
     "notes": [
-      "eucalyptus",
-      "aromatic"
-    ],
-    "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504738979937",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_eucalyptus_hand_body-wash_8.5oz_2.jpg?v=1788381880&width=500"
+      "lychee",
+      "rose",
+      "bergamot"
+    ]
   },
   {
-    "id": "care-7671431528545",
-    "name": "Bergamot",
-    "brand": "Malin+Goetz",
-    "category": "wash",
-    "family": "fresh",
-    "notes": [
-      "bergamot",
-      "citrus"
-    ],
-    "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737407073",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_bergamot_hand-and-body-wash-8.5oz_2_1_1.jpg?v=1788377021&width=500"
-  },
-  {
-    "id": "care-7759970500791",
-    "name": "Undaria Algae",
-    "brand": "OSEA",
-    "category": "wash",
-    "family": "fresh",
-    "notes": [
-      "citrus",
-      "grapefruit",
-      "fresh"
-    ],
-    "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43019312234679",
-    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyWash_UABW-1_Frontal.jpg?v=1762201589&width=500"
-  },
-  {
-    "id": "care-6866560057446",
     "name": "Beija Flor",
     "brand": "Sol de Janeiro",
     "category": "wash",
     "family": "floral",
-    "notes": [
-      "jasmine",
-      "fruity",
-      "floral"
-    ],
     "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=40163142434918",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFWash_385mL_Render_1452x1452_d92067ff-0a2f-4dd7-96b1-4df9e5cc7240.jpg?v=1788860535&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFWash_385mL_Render_1452x1452_d92067ff-0a2f-4dd7-96b1-4df9e5cc7240.jpg?v=1788860535&width=500",
+    "id": "care-6866560057446",
+    "notes": [
+      "dragon fruit",
+      "jasmine",
+      "ocean air"
+    ]
   },
   {
-    "id": "care-6763438964838",
     "name": "Bom Dia Bright",
     "brand": "Sol de Janeiro",
     "category": "wash",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=39745859813478",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BDWash_385mL_Render_1452x1452_300de05c-a5a0-4f35-837a-5f5fc13b3f1d.jpg?v=1788859005&width=500",
+    "id": "care-6763438964838",
     "notes": [
       "plum",
-      "vanilla",
-      "amber"
-    ],
-    "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=39745859813478",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BDWash_385mL_Render_1452x1452_300de05c-a5a0-4f35-837a-5f5fc13b3f1d.jpg?v=1788859005&width=500"
+      "jasmine",
+      "vanilla"
+    ]
   },
   {
-    "id": "care-8828537700581",
-    "name": "Xtra Milk",
-    "brand": "DedCool",
-    "category": "wash",
-    "family": "fresh",
-    "notes": [
-      "bergamot",
-      "musky",
-      "amber"
-    ],
-    "url": "https://dedcool.com/products/body-wash-xtra-milk?variant=45791765790949",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodywash_Xtramilk.png?v=1739215513&width=500"
-  },
-  {
-    "id": "care-8947834486958",
     "name": "Coconut & Vanilla",
     "brand": "Native",
     "category": "wash",
     "family": "sweet",
+    "url": "https://www.nativecos.com/products/body-wash?variant=47268046110894",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Coconut_Vanilla-Classic-18oz-80786615_929cca22-250b-4800-96fb-798781095cad.png?v=1768505727&width=500",
+    "id": "care-8947834486958",
     "notes": [
       "coconut",
-      "vanilla",
-      "sweet"
-    ],
-    "url": "https://www.nativecos.com/products/body-wash?variant=47268046110894",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Coconut_Vanilla-Classic-18oz-80786615_929cca22-250b-4800-96fb-798781095cad.png?v=1768505727&width=500"
+      "vanilla"
+    ]
   },
   {
-    "id": "care-6562357117030",
     "name": "Cheirosa 62",
     "brand": "Sol de Janeiro",
     "category": "mist",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39299178037350",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C62_240ML_OVERHEAD_RGB_1452X1452_222bd1a6-2a46-4d97-9101-d4c20edacc6c.jpg?v=1788866500&width=500",
+    "id": "care-6562357117030",
     "notes": [
       "pistachio",
       "caramel",
       "vanilla"
-    ],
-    "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39299178037350",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C62_240ML_OVERHEAD_RGB_1452X1452_222bd1a6-2a46-4d97-9101-d4c20edacc6c.jpg?v=1788866500&width=500"
+    ]
   },
   {
-    "id": "care-7934503125062",
     "name": "Melrose Place",
     "brand": "OUAI",
     "category": "mist",
     "family": "floral",
+    "url": "https://theouai.com/products/hair-and-body-fragrance-mist-melrose-place?variant=43739753119814",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM_Melrose_Place_260611-18-55_Site_Asset_PDP_Product_Thumbnail_1440x1780_c0d5ac0b-0b27-4f0f-8aef-8ac797d34ffe.jpg?v=1783622814&width=500",
+    "id": "care-7934503125062",
     "notes": [
       "rose",
-      "bergamot",
-      "floral"
-    ],
-    "url": "https://theouai.com/products/hair-and-body-fragrance-mist-melrose-place?variant=43739753119814",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM_Melrose_Place_260611-18-55_Site_Asset_PDP_Product_Thumbnail_1440x1780_c0d5ac0b-0b27-4f0f-8aef-8ac797d34ffe.jpg?v=1783622814&width=500"
+      "lychee",
+      "berry",
+      "pink peppercorn"
+    ]
   },
   {
-    "id": "care-7722263543878",
     "name": "St. Barts",
     "brand": "OUAI",
     "category": "mist",
     "family": "sweet",
-    "notes": [
-      "coconut",
-      "fruity",
-      "floral"
-    ],
     "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636907078",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM-ST.Barts_Full_Size_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_8.jpg?v=1783622874&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM-ST.Barts_Full_Size_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_8.jpg?v=1783622874&width=500",
+    "id": "care-7722263543878",
+    "notes": [
+      "dragon fruit",
+      "orange blossom",
+      "tuberose",
+      "musky"
+    ]
   },
   {
-    "id": "care-6715103903846",
     "name": "Cheirosa 68",
     "brand": "Sol de Janeiro",
     "category": "mist",
     "family": "floral",
-    "notes": [
-      "jasmine",
-      "fruity",
-      "floral"
-    ],
     "url": "https://soldejaneiro.com/products/cheirosa-68-perfume-mist?variant=39605854928998",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C68_240ML_OVERHEAD_RGB_1452X1452_9a200396-5fc7-4ce0-9587-0c32d7769b5b.jpg?v=1788866413&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C68_240ML_OVERHEAD_RGB_1452X1452_9a200396-5fc7-4ce0-9587-0c32d7769b5b.jpg?v=1788866413&width=500",
+    "id": "care-6715103903846",
+    "notes": [
+      "dragon fruit",
+      "jasmine",
+      "ocean air"
+    ]
   },
   {
-    "id": "care-6568925692006",
     "name": "Cheirosa 40",
     "brand": "Sol de Janeiro",
     "category": "mist",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/cheirosa-40-hair-body-fragrance-mist?variant=39417934315622",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C40_240ML_OVERHEAD_RGB_1452X1452_af46ed9e-898d-456a-88af-1c52b823a2a1.jpg?v=1788860832&width=500",
+    "id": "care-6568925692006",
     "notes": [
       "plum",
-      "vanilla",
-      "amber"
-    ],
-    "url": "https://soldejaneiro.com/products/cheirosa-40-hair-body-fragrance-mist?variant=39417934315622",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C40_240ML_OVERHEAD_RGB_1452X1452_af46ed9e-898d-456a-88af-1c52b823a2a1.jpg?v=1788860832&width=500"
+      "jasmine",
+      "vanilla"
+    ]
   },
   {
-    "id": "care-6942033313894",
     "name": "Cheirosa 59",
     "brand": "Sol de Janeiro",
     "category": "mist",
     "family": "woody",
+    "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457357295718",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C59_240ML_OVERHEAD_RGB_1452X1452_2160fcde-5658-4a0d-81b4-1c5ab925b55d.jpg?v=1788865662&width=500",
+    "id": "care-6942033313894",
     "notes": [
       "violet",
       "sandalwood",
       "vanilla"
-    ],
-    "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457357295718",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_C59_240ML_OVERHEAD_RGB_1452X1452_2160fcde-5658-4a0d-81b4-1c5ab925b55d.jpg?v=1788865662&width=500"
+    ]
   },
   {
-    "id": "care-8139772100858",
-    "name": "Saffron & Cedar",
-    "brand": "Salt & Stone",
-    "category": "mist",
-    "family": "woody",
-    "notes": [
-      "saffron",
-      "cedar",
-      "woody"
-    ],
-    "url": "https://www.saltandstone.com/products/body-mist?variant=47074988196090",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/2026-Body_Mist_S_C_-_Collection_Thumbnail.webp?v=1777317765&width=500"
-  },
-  {
-    "id": "care-8947984400558",
     "name": "Sandalwood & Coconut",
     "brand": "Native",
     "category": "conditioner",
     "family": "woody",
+    "url": "https://www.nativecos.com/products/conditioner-full-thick?variant=48017169383598",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Conditioner_16.5oz.png?v=1785198906&width=500",
+    "id": "care-8947984400558",
     "notes": [
       "sandalwood",
-      "coconut",
-      "woody"
-    ],
-    "url": "https://www.nativecos.com/products/conditioner-full-thick?variant=48017169383598",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Conditioner_16.5oz.png?v=1785198906&width=500"
+      "coconut"
+    ]
   },
   {
-    "id": "care-8947980927150",
     "name": "Citrus & Herbal Musk",
     "brand": "Native",
     "category": "conditioner",
     "family": "fresh",
+    "url": "https://www.nativecos.com/products/conditioner-daily-clean?variant=47268968923310",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Conditioner-Citrus_Herbal_Musk-Classic-16.5oz-80785213_a95688af-610a-407b-8441-bf62763c03c6.png?v=1768496783&width=500",
+    "id": "care-8947980927150",
     "notes": [
       "citrus",
       "herbal",
       "musky"
-    ],
-    "url": "https://www.nativecos.com/products/conditioner-daily-clean?variant=47268968923310",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Conditioner-Citrus_Herbal_Musk-Classic-16.5oz-80785213_a95688af-610a-407b-8441-bf62763c03c6.png?v=1768496783&width=500"
+    ]
   },
   {
-    "id": "care-8948005437614",
     "name": "Coconut & Vanilla",
     "brand": "Native",
     "category": "conditioner",
     "family": "sweet",
+    "url": "https://www.nativecos.com/products/conditioner-moisturizing?variant=47269027578030",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Conditioner-Coconut_Vanilla-Classic-16.5oz-80715260_a76fd037-8f90-4284-bea8-4cfee5da4e3a.png?v=1768505698&width=500",
+    "id": "care-8948005437614",
     "notes": [
       "coconut",
-      "vanilla",
-      "sweet"
-    ],
-    "url": "https://www.nativecos.com/products/conditioner-moisturizing?variant=47269027578030",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Conditioner-Coconut_Vanilla-Classic-16.5oz-80715260_a76fd037-8f90-4284-bea8-4cfee5da4e3a.png?v=1768505698&width=500"
+      "vanilla"
+    ]
   },
   {
-    "id": "care-8403624525894",
     "name": "Melrose Place Leave In",
     "brand": "OUAI",
     "category": "conditioner",
     "family": "floral",
+    "url": "https://theouai.com/products/leave-in-conditioner-melrose-place?variant=45064991408198",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_LIC-MELROSEPLACE_260611-18-26_Site_Asset_PDP_Product_Thumbnail_1440x1780_5.jpg?v=1783622735&width=500",
+    "id": "care-8403624525894",
     "notes": [
       "rose",
-      "bergamot",
-      "floral"
-    ],
-    "url": "https://theouai.com/products/leave-in-conditioner-melrose-place?variant=45064991408198",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_LIC-MELROSEPLACE_260611-18-26_Site_Asset_PDP_Product_Thumbnail_1440x1780_5.jpg?v=1783622735&width=500"
+      "lychee",
+      "berry",
+      "pink peppercorn"
+    ]
   },
   {
-    "id": "care-10243030024522",
-    "name": "Honey Gloss",
-    "brand": "Gisou",
-    "category": "conditioner",
-    "family": "sweet",
-    "notes": [
-      "honey",
-      "floral"
-    ],
-    "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952608074",
-    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_Conditioner_200ML.png?v=1790084831&width=500"
-  },
-  {
-    "id": "care-4400331817062",
     "name": "Brazilian Joia",
     "brand": "Sol de Janeiro",
     "category": "conditioner",
     "family": "sweet",
+    "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-conditioner?variant=31578861994086",
+    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_CONDITIONER_295ML_OVERHEAD_RGB_1452X1452_439cbd1d-c580-47f0-bba0-abe1721cbfe8.jpg?v=1788858732&width=500",
+    "id": "care-4400331817062",
     "notes": [
       "pistachio",
-      "caramel",
-      "vanilla"
-    ],
-    "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-conditioner?variant=31578861994086",
-    "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_CONDITIONER_295ML_OVERHEAD_RGB_1452X1452_439cbd1d-c580-47f0-bba0-abe1721cbfe8.jpg?v=1788858732&width=500"
+      "vanilla",
+      "caramel"
+    ]
   },
   {
-    "id": "care-7841586282566",
     "name": "Cape Town",
     "brand": "OUAI",
     "category": "deodorant",
-    "family": "woody",
+    "family": "fresh",
+    "url": "https://theouai.com/products/deodorant-cape-town?variant=42932533657670",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateDeo-CapeTown_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_3.jpg?v=1783617668&width=500",
+    "id": "care-7841586282566",
     "notes": [
       "ginger",
-      "wood",
-      "green"
-    ],
-    "url": "https://theouai.com/products/deodorant-cape-town?variant=42932533657670",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateDeo-CapeTown_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_3.jpg?v=1783617668&width=500"
+      "basil",
+      "mint"
+    ]
   },
   {
-    "id": "care-7841586905158",
     "name": "Melrose Place",
     "brand": "OUAI",
     "category": "deodorant",
     "family": "floral",
+    "url": "https://theouai.com/products/deodorant-melrose-place?variant=42932534509638",
+    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateDeo-MelrosePlace_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_4.jpg?v=1783617656&width=500",
+    "id": "care-7841586905158",
     "notes": [
       "rose",
-      "bergamot",
-      "floral"
-    ],
-    "url": "https://theouai.com/products/deodorant-melrose-place?variant=42932534509638",
-    "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateDeo-MelrosePlace_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_4.jpg?v=1783617656&width=500"
-  },
-  {
-    "id": "care-7671434018913",
-    "name": "Eucalyptus",
-    "brand": "Malin+Goetz",
-    "category": "deodorant",
-    "family": "fresh",
-    "notes": [
-      "eucalyptus",
-      "aromatic"
-    ],
-    "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740257889",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/euca_1ozdeo_packshot_new_1.jpg?v=1788381885&width=500"
-  },
-  {
-    "id": "care-7671433363553",
-    "name": "Bergamot",
-    "brand": "Malin+Goetz",
-    "category": "deodorant",
-    "family": "fresh",
-    "notes": [
-      "citrus",
       "bergamot"
-    ],
-    "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739536993",
-    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/mini_berg_deo_packshot_new.jpg?v=1788381878&width=500"
+    ]
   },
   {
-    "id": "care-7607065608442",
-    "name": "Bergamot & Hinoki",
-    "brand": "Salt & Stone",
-    "category": "deodorant",
-    "family": "woody",
-    "notes": [
-      "bergamot",
-      "hinoki",
-      "woody"
-    ],
-    "url": "https://www.saltandstone.com/products/natural-deodorant-gel?variant=42738051023098",
-    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_Gel_B_H_-_Collection_Thumbnail.webp?v=1779926642&width=500"
-  },
-  {
-    "id": "care-8947119161518",
     "name": "Coconut & Vanilla",
     "brand": "Native",
     "category": "deodorant",
     "family": "sweet",
+    "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695301806",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Coconut_Vanilla-Classic-2.65oz-80787310_849be23d-c46b-4380-9559-5f43ac85637b.png?v=1768505756&width=500",
+    "id": "care-8947119161518",
     "notes": [
       "coconut",
-      "vanilla",
-      "sweet"
-    ],
-    "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695301806",
-    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Coconut_Vanilla-Classic-2.65oz-80787310_849be23d-c46b-4380-9559-5f43ac85637b.png?v=1768505756&width=500"
+      "vanilla"
+    ]
   },
   {
-    "id": "care-9252660740325",
+    "name": "Peppermint Shampoo",
+    "brand": "Malin+Goetz",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176229985",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/hair-peppermint-shampoo-8oz_1_1_1.jpg?v=1788803116&width=500",
+    "id": "care-7677398155361",
+    "notes": [
+      "mint"
+    ]
+  },
+  {
+    "name": "Honey Gloss",
+    "brand": "Gisou",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944481610",
+    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_HGCTHS_Shampoo_250ML.png?v=1790085918&width=500",
+    "id": "care-10243017113930",
+    "notes": [
+      "honey"
+    ]
+  },
+  {
+    "name": "Neroli & Basil",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636295418",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_N_B_-_Collection_Thumbnail.webp?v=1780796528&width=500",
+    "id": "care-7971249717498",
+    "notes": [
+      "neroli",
+      "basil"
+    ]
+  },
+  {
+    "name": "Rum Body Lotion",
+    "brand": "Malin+Goetz",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.malinandgoetz.com/products/rum-body-lotion?variant=46504737177697",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_rum-body-lotion-8.5oz_2.jpg?v=1788381860&width=500",
+    "id": "care-7671431364705",
+    "notes": [
+      "rum"
+    ]
+  },
+  {
+    "name": "Undaria Algae Body Lotion",
+    "brand": "OSEA",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.oseamalibu.com/products/undaria-algae-body-lotion?variant=41772083380407",
+    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/2024_UndariaAlgaeBodyLotion_UBCL-1_1000x1275_2c942a2b-0b2d-442e-8e96-7634a3b76d7b.jpg?v=1762200199&width=500",
+    "id": "care-7306028351671",
+    "notes": [
+      "grapefruit",
+      "lime",
+      "cypress",
+      "mango",
+      "mandarin"
+    ]
+  },
+  {
+    "name": "Santal & Vetiver",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-cream?variant=47637116485882",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Santal_Vetiver_Collection_Thumbnail.webp?v=1780792227&width=500",
+    "id": "care-8895355945210",
+    "notes": [
+      "sandalwood",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Xtra Milk",
+    "brand": "DedCool",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://dedcool.com/products/body-lotion-xtra-milk?variant=45791735283941",
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_xtramilk.png?v=1739346119&width=500",
+    "id": "care-8828534128869",
+    "notes": [
+      "amber",
+      "bergamot",
+      "musky"
+    ]
+  },
+  {
+    "name": "Taunt",
+    "brand": "DedCool",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://dedcool.com/products/body-lotion-01-taunt?variant=45791647564005",
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_Taunt.png?v=1739215106&width=500",
+    "id": "care-8828519350501",
+    "notes": [
+      "bergamot",
+      "floral",
+      "vanilla",
+      "amber"
+    ]
+  },
+  {
+    "name": "Honey Infused Hair Oil",
+    "brand": "Gisou",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936161098",
+    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_HIHO_50ML.png?v=1790085918&width=500",
+    "id": "care-10186803052874",
+    "notes": [
+      "honey"
+    ]
+  },
+  {
+    "name": "Amber Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://nematperfumes.com/products/amber?variant=34448465412",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/Nemat-amber-perfume-oil-main.jpg?v=1777387245&width=500",
+    "id": "care-9843285508",
+    "notes": [
+      "amber"
+    ]
+  },
+  {
+    "name": "Santal & Vetiver Body Oil",
+    "brand": "Salt & Stone",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-oil?variant=48289981563130",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Oil_Santal_-_Collection_Thumbnail.webp?v=1786488251&width=500",
+    "id": "care-9072936747258",
+    "notes": [
+      "sandalwood",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Undaria Algae Body Oil",
+    "brand": "OSEA",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40990883414199",
+    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyOil_UAO-295-DTC-1_badgeless.jpg?v=1758087570&width=500",
+    "id": "care-8092623623",
+    "notes": [
+      "grapefruit",
+      "lime",
+      "cypress",
+      "mango",
+      "mandarin"
+    ]
+  },
+  {
+    "name": "Leather Perfume Oil",
+    "brand": "Malin+Goetz",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.malinandgoetz.com/products/leather-fragrance-oil?variant=46533176033377",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/leather-perfume-oil-p1_1__2.jpg?v=1788803107&width=500",
+    "id": "care-7677398024289",
+    "notes": [
+      "leather"
+    ]
+  },
+  {
+    "name": "Dark Rum Perfume Oil",
+    "brand": "Malin+Goetz",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.malinandgoetz.com/products/dark-rum-fragrance-oil?variant=46533175935073",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/p1-perfumeoil-packshot.jpg?v=1788803108&width=500",
+    "id": "care-7677397991521",
+    "notes": [
+      "rum"
+    ]
+  },
+  {
+    "name": "Strawberry Perfume Oil",
+    "brand": "Malin+Goetz",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.malinandgoetz.com/products/strawberry-fragrance-oil?variant=46504737276001",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/oil-strawberry-perfume-oil-7ml-may2025_1.jpg?v=1788381880&width=500",
+    "id": "care-7671431430241",
+    "notes": [
+      "strawberry"
+    ]
+  },
+  {
+    "name": "Jasmine Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://nematperfumes.com/products/jasmine?variant=34448463044",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/jasmine-perfume-oil.jpg?v=1790839322&width=500",
+    "id": "care-9843283844",
+    "notes": [
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Lavender Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://nematperfumes.com/products/lavender-1?variant=34448460804",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Lavender.jpg?v=1563822860&width=500",
+    "id": "care-9843283588",
+    "notes": [
+      "lavender"
+    ]
+  },
+  {
+    "name": "Sandalwood Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://nematperfumes.com/products/sandal-wood?variant=34448438276",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/SandalwoodMinirate1_1.jpg?v=1775832313&width=500",
+    "id": "care-9843280260",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Vanilla Musk Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://nematperfumes.com/products/vanilla-musk?variant=34448433092",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL19181.jpg?v=1775831635&width=500",
+    "id": "care-9843279556",
+    "notes": [
+      "vanilla",
+      "musky"
+    ]
+  },
+  {
+    "name": "Bergamot & Hinoki",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=39446676111409",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-BergamotHinoki-BaseImage_ad41dd0d-78d7-4c3f-b62d-cbd6757ac139.webp?v=1779929525&width=500",
+    "id": "care-6630346915889",
+    "notes": [
+      "bergamot",
+      "hinoki"
+    ]
+  },
+  {
+    "name": "Eucalyptus",
+    "brand": "Malin+Goetz",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504738979937",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_eucalyptus_hand_body-wash_8.5oz_2.jpg?v=1788381880&width=500",
+    "id": "care-7671432839265",
+    "notes": [
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "Bergamot",
+    "brand": "Malin+Goetz",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737407073",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_bergamot_hand-and-body-wash-8.5oz_2_1_1.jpg?v=1788377021&width=500",
+    "id": "care-7671431528545",
+    "notes": [
+      "bergamot"
+    ]
+  },
+  {
+    "name": "Undaria Algae",
+    "brand": "OSEA",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43019312234679",
+    "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyWash_UABW-1_Frontal.jpg?v=1762201589&width=500",
+    "id": "care-7759970500791",
+    "notes": [
+      "grapefruit",
+      "lime",
+      "cypress",
+      "mango",
+      "mandarin"
+    ]
+  },
+  {
+    "name": "Xtra Milk",
+    "brand": "DedCool",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://dedcool.com/products/body-wash-xtra-milk?variant=45791765790949",
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodywash_Xtramilk.png?v=1739215513&width=500",
+    "id": "care-8828537700581",
+    "notes": [
+      "amber",
+      "bergamot",
+      "musky"
+    ]
+  },
+  {
+    "name": "Saffron & Cedar",
+    "brand": "Salt & Stone",
+    "category": "mist",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-mist?variant=47074988196090",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/2026-Body_Mist_S_C_-_Collection_Thumbnail.webp?v=1777317765&width=500",
+    "id": "care-8139772100858",
+    "notes": [
+      "saffron",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Honey Gloss",
+    "brand": "Gisou",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952608074",
+    "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_Conditioner_200ML.png?v=1790084831&width=500",
+    "id": "care-10243030024522",
+    "notes": [
+      "honey"
+    ]
+  },
+  {
+    "name": "Eucalyptus",
+    "brand": "Malin+Goetz",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740257889",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/euca_1ozdeo_packshot_new_1.jpg?v=1788381885&width=500",
+    "id": "care-7671434018913",
+    "notes": [
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "Bergamot",
+    "brand": "Malin+Goetz",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739536993",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/mini_berg_deo_packshot_new.jpg?v=1788381878&width=500",
+    "id": "care-7671433363553",
+    "notes": [
+      "bergamot"
+    ]
+  },
+  {
+    "name": "Bergamot & Hinoki",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/natural-deodorant-gel?variant=42738051023098",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_Gel_B_H_-_Collection_Thumbnail.webp?v=1779926642&width=500",
+    "id": "care-7607065608442",
+    "notes": [
+      "bergamot",
+      "hinoki"
+    ]
+  },
+  {
     "name": "Dedtergent Mochi Milk",
     "brand": "DedCool",
     "category": "laundry",
     "family": "sweet",
-    "notes": [
-      "musky",
-      "vanilla",
-      "sweet"
-    ],
     "url": "https://dedcool.com/products/dedtergent-mochi-milk?variant=47581644128485",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/MMhero.png?v=1784922266&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/MMhero.png?v=1784922266&width=500",
+    "id": "care-9252660740325",
+    "notes": [
+      "marshmallow",
+      "sweet rice milk",
+      "vanilla"
+    ]
   },
   {
-    "id": "care-8733286007013",
     "name": "Dedtergent Xtra Milk",
     "brand": "DedCool",
     "category": "laundry",
     "family": "fresh",
-    "notes": [
-      "bergamot",
-      "musky",
-      "amber"
-    ],
     "url": "https://dedcool.com/products/dedtergent-xtra-milk?variant=45548250956005",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/XMhero.png?v=1784922361&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/XMhero.png?v=1784922361&width=500",
+    "id": "care-8733286007013",
+    "notes": [
+      "amber",
+      "bergamot",
+      "musky"
+    ]
   },
   {
-    "id": "care-4969962537004",
     "name": "Dedtergent 05 Spring",
     "brand": "DedCool",
     "category": "laundry",
     "family": "floral",
-    "notes": [
-      "floral",
-      "citrus"
-    ],
     "url": "https://dedcool.com/products/dedtergent-05-spring-1?variant=33493066809388",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/05_hero.png?v=1784922475&width=500"
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/05_hero.png?v=1784922475&width=500",
+    "id": "care-4969962537004",
+    "notes": [
+      "bergamot",
+      "cardamom",
+      "star anise",
+      "geranium",
+      "incense",
+      "lavender",
+      "moss",
+      "patchouli",
+      "vetiver"
+    ]
   },
   {
-    "id": "care-4652429606956",
     "name": "Dedtergent Taunt",
     "brand": "DedCool",
     "category": "laundry",
     "family": "sweet",
+    "url": "https://dedcool.com/products/dedtergent-taunt?variant=32640946438188",
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/01_1_9c282f4f-ba95-4eb7-86a5-577b234b1842.png?v=1784922514&width=500",
+    "id": "care-4652429606956",
+    "notes": [
+      "bergamot",
+      "vanilla",
+      "amber"
+    ]
+  },
+  {
+    "name": "Purple Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://ethique.com/products/purple-shampoo-bar?variant=42292791083123",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_PURPLE-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778088820&width=500",
+    "id": "care-v42292791083123",
+    "notes": [
+      "jasmine",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Lavender & Lychee Scalp Moisturizing Shampoo",
+    "brand": "Mielle",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-moisturizing-shampoo?variant=42936831213681",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/PI_Mielle_LavLychee_Shampoo_12oz_En_80878074.jpg?v=1767734479&width=500",
+    "id": "care-v42936831213681",
+    "notes": [
+      "lavender",
+      "lychee"
+    ]
+  },
+  {
+    "name": "Volumising Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://ethique.com/products/volumizing-shampoo-bar?variant=42276466491507",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_VOLUMISING-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778164026&width=500",
+    "id": "care-v42276466491507",
+    "notes": [
+      "orange",
+      "ginger"
+    ]
+  },
+  {
+    "name": "Clarifying Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://ethique.com/products/clarifying-shampoo-bar?variant=42276635705459",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_CLARIFYING-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778096610&width=500",
+    "id": "care-v42276635705459",
+    "notes": [
+      "lime",
+      "orange"
+    ]
+  },
+  {
+    "name": "Babassu & Mint Damage Repair Shampoo",
+    "brand": "Mielle",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.mielleorganics.com/products/ts-babassu-mint-damage-repair-shampoo?variant=42165454602353",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_Mielle_SHAseal_BabMint_Shamp_8oz_En_80835612_2048px.jpg?v=1759329321&width=500",
+    "id": "care-v42165454602353",
+    "notes": [
+      "mint"
+    ]
+  },
+  {
+    "name": "Palo Santo Hydration Shampoo",
+    "brand": "PATTERN",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://patternbeauty.com/products/palo-santo-hydration-shampoo?variant=52408861360499",
+    "image": "https://cdn.shopify.com/s/files/1/0149/4794/2500/files/Pattern_PDP_PaloSanto_hydrationshampoo_red_2000x2000copy_1_copy.jpg?v=1761950608&width=500",
+    "id": "care-v52408861360499",
+    "notes": [
+      "palo santo"
+    ]
+  },
+  {
+    "name": "Rosemary Mint Strengthening Shampoo",
+    "brand": "Mielle",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-shampoo?variant=41974298771569",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/SI00_Mielle_eContent_RosemaryMint_Shampoo_80822740.jpg?v=1790187099&width=500",
+    "id": "care-v41974298771569",
+    "notes": [
+      "rosemary",
+      "mint"
+    ]
+  },
+  {
+    "name": "Tea Tree + Scalp Care Shampoo",
+    "brand": "HASK",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-shampoo?variant=42501718933617",
+    "image": "https://cdn.shopify.com/s/files/1/0575/1390/2193/files/HK_Tea_Tree_Sh_Front.png?v=1796417445&width=500",
+    "id": "care-v42501718933617",
+    "notes": [
+      "tea tree"
+    ]
+  },
+  {
+    "name": "Scalp Health Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://ethique.com/products/shampoo-bar-for-dry-scalp?variant=52524081152371",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_SCALP-HEALTH-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778095778&width=500",
+    "id": "care-v52524081152371",
+    "notes": [
+      "lime",
+      "earthy"
+    ]
+  },
+  {
+    "name": "Repairing Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://ethique.com/products/repairing-shampoo-bar-with-rice-protein?variant=42276273029235",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_REPAIRING-Shampoo_ETHIQUE_2026_2000x2000-3.jpg?v=1778164866&width=500",
+    "id": "care-v42276273029235",
+    "notes": [
+      "passionfruit"
+    ]
+  },
+  {
+    "name": "Hydrating Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://ethique.com/products/hydrating-shampoo-bar?variant=42276697669747",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_HYDRATING-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778095454&width=500",
+    "id": "care-v42276697669747",
+    "notes": [
+      "pear",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Smoothing Shampoo Bar",
+    "brand": "Ethique",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://ethique.com/products/smoothing-shampoo-bar-for-frizzy-hair?variant=42292836302963",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_SMOOTHING-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778088081&width=500",
+    "id": "care-v42292836302963",
+    "notes": [
+      "coconut"
+    ]
+  },
+  {
+    "name": "Pomegranate & Honey Detangling Shampoo",
+    "brand": "Mielle",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-shampoo?variant=40260436983921",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/B07GZYV5ZX.MAIN.jpg?v=1761169163&width=500",
+    "id": "care-v40260436983921",
+    "notes": [
+      "honey"
+    ]
+  },
+  {
+    "name": "Purple Conditioner Bar",
+    "brand": "Ethique",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://ethique.com/products/purple-conditioner-bar?variant=42292814446707",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_PURPLE-Conditioner_ETHIQUE_2026_2000x2000_54469b67-a433-4771-a051-266ca5d9324e.jpg?v=1778089082&width=500",
+    "id": "care-v42292814446707",
+    "notes": [
+      "jasmine",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Lavender & Lychee Scalp Soothing Conditioner",
+    "brand": "Mielle",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-soothing-conditioner?variant=42936825380977",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_MI_LAV_LYCH_CN_12OZ_FOP_80878072.jpg?v=1775678160&width=500",
+    "id": "care-v42936825380977",
+    "notes": [
+      "lavender",
+      "lychee"
+    ]
+  },
+  {
+    "name": "Repairing Conditioner Bar",
+    "brand": "Ethique",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://ethique.com/products/repairing-conditioner-bar-with-rice-protein?variant=42276275585139",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_REPAIRING-Conditioner_ETHIQUE_2026_2000x2000_181165b1-e7ba-47e3-8de9-fe56d4e77fd1.jpg?v=1778164310&width=500",
+    "id": "care-v42276275585139",
+    "notes": [
+      "passionfruit"
+    ]
+  },
+  {
+    "name": "Hydrating Conditioner Bar",
+    "brand": "Ethique",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://ethique.com/products/hydrating-conditioner-bar?variant=42276699406451",
+    "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_HYDRATING-Conditioner_ETHIQUE_2026_2000x2000_c0a49dc9-e55d-4578-8f3b-3651a5b80857.jpg?v=1778094919&width=500",
+    "id": "care-v42276699406451",
+    "notes": [
+      "pear",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Babassu & Mint Deep Conditioner",
+    "brand": "Mielle",
+    "category": "conditioner",
+    "family": "fresh",
+    "url": "https://www.mielleorganics.com/products/babassu-mint-deep-conditioner?variant=42175335432305",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_Mielle_SHAseal_BabMint_DeepCond_8oz_En_80835620_2048px.jpg?v=1759329346&width=500",
+    "id": "care-v42175335432305",
+    "notes": [
+      "mint"
+    ]
+  },
+  {
+    "name": "Rosemary Mint Strengthening Conditioner",
+    "brand": "Mielle",
+    "category": "conditioner",
+    "family": "fresh",
+    "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-conditioner?variant=41975280664689",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/SI00_Mielle_eContent_RosemaryMint_Conditoner_80829132.jpg?v=1790187266&width=500",
+    "id": "care-v41975280664689",
+    "notes": [
+      "rosemary",
+      "mint"
+    ]
+  },
+  {
+    "name": "Tea Tree + Scalp Care Conditioner",
+    "brand": "HASK",
+    "category": "conditioner",
+    "family": "fresh",
+    "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-conditioner?variant=42501725749361",
+    "image": "https://cdn.shopify.com/s/files/1/0575/1390/2193/files/HK_Tea_Tree_Cd_Front.png?v=1796419022&width=500",
+    "id": "care-v42501725749361",
+    "notes": [
+      "tea tree"
+    ]
+  },
+  {
+    "name": "Guava Protect & Repair Conditioner",
+    "brand": "Ceremonia",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://www.ceremonia.com/products/guava-conditioner?variant=44416572686500",
+    "image": "https://cdn.shopify.com/s/files/1/0414/8301/0212/files/Ceremonia_ECOMM_GuavaConditioner.jpg?v=1762441796&width=500",
+    "id": "care-v44416572686500",
+    "notes": [
+      "guava"
+    ]
+  },
+  {
+    "name": "Pomegranate & Honey Detangling Conditioner",
+    "brand": "Mielle",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-conditioner?variant=41837381124209",
+    "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_12oz.jpg?v=1761169342&width=500",
+    "id": "care-v41837381124209",
+    "notes": [
+      "honey"
+    ]
+  },
+  {
+    "name": "Fresh Falls Full & Thick Shampoo",
+    "brand": "Dr. Squatch",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://drsquatch.com/products/fresh-falls-full-thick-shampoo?variant=42798378451049",
+    "image": "https://cdn.shopify.com/s/files/1/0275/7784/3817/files/FreshFalls_FullandThickShampoo.png?v=1775510612&width=500",
+    "id": "care-v42798378451049",
+    "notes": [
+      "driftwood",
+      "mint"
+    ]
+  },
+  {
+    "name": "Cool Fresh Aloe Full & Thick Shampoo",
+    "brand": "Dr. Squatch",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://drsquatch.com/products/cool-fresh-aloe-full-thick-shampoo?variant=42798377762921",
+    "image": "https://cdn.shopify.com/s/files/1/0275/7784/3817/files/CoolFreshAloe_FullandThickShampoo.png?v=1775510673&width=500",
+    "id": "care-v42798377762921",
+    "notes": [
+      "evergreen cypress"
+    ]
+  },
+  {
+    "name": "Shampoo - Forest Mint",
+    "brand": "Rocky Mountain Barber",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.rockymountainbarber.com/products/shampoo-forest-mint?variant=29574122602571",
+    "image": "https://cdn.shopify.com/s/files/1/1051/0294/files/NEWMAIN2048X2048.jpg?v=1730999488&width=500",
+    "id": "care-v29574122602571",
+    "notes": [
+      "mint",
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "Jasmine Peach Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.eosproducts.com/products/jasmine-peach-body-lotion?variant=32888811552829",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_JP_AllureBadge_2026_1000x1161_472f02f2-ab98-4258-9b7d-3bcb1d7154ea.jpg?v=1780656610&width=500",
+    "id": "care-v32888811552829",
+    "notes": [
+      "apricot",
+      "jasmine",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Pink Champagne Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.eosproducts.com/products/pink-champagne-body-lotion?variant=41375502663741",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_PC_AllureBadge_2026_1000x1161_e83f522f-3e70-4ca3-b28b-a2f5ced9d2db.jpg?v=1780655964&width=500",
+    "id": "care-v41375502663741",
+    "notes": [
+      "pear",
+      "pomegranate",
+      "plum"
+    ]
+  },
+  {
+    "name": "Strawberry Dream Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.eosproducts.com/products/strawberry-dream-body-lotion?variant=41375656640573",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_SD_AllureBadge_2026_1000x1161_33e8fb6c-3c91-40af-bc52-a94fe4d6019d.jpg?v=1780656306&width=500",
+    "id": "care-v41375656640573",
+    "notes": [
+      "strawberry",
+      "plum blossom",
+      "musky",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Crème de Pistachio Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.eosproducts.com/products/pistachio-body-lotion?variant=52284791357808",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_CDP_AllureBadge_2026_1000x1161_069ae4bc-510e-481b-96cf-4c2d43246ab1.jpg?v=1780656447&width=500",
+    "id": "care-v52284791357808",
+    "notes": [
+      "pistachio"
+    ]
+  },
+  {
+    "name": "Fresh & Cozy Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.eosproducts.com/products/fresh-and-cozy-body-lotion?variant=40138015113277",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_FC_AllureBadge_2026_1000x1161_b969797d-8a18-4ca3-a1b1-4f5d41053ff9.jpg?v=1780655767&width=500",
+    "id": "care-v40138015113277",
+    "notes": [
+      "cassis",
+      "musky"
+    ]
+  },
+  {
+    "name": "Beach Waves Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.eosproducts.com/products/beach-waves-body-lotion?variant=53702353617264",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BodyLotion_PDP_BeachWaveswithAllureBadge_2026_1000x1161_56abdf07-484b-481d-8499-ac660d76b937.jpg?v=1779467595&width=500",
+    "id": "care-v53702353617264",
+    "notes": [
+      "pineapple",
+      "mandarin",
+      "tiare flower",
+      "starfruit",
+      "coconut"
+    ]
+  },
+  {
+    "name": "Coconut Waters Body Lotion",
+    "brand": "eos",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.eosproducts.com/products/coconut-waters-body-lotion?variant=32888811520061",
+    "image": "https://cdn.shopify.com/s/files/1/0102/6949/1258/files/EOS_BLFlipCap_PDP_CW_AllureBadge_2026_1000x1161_8dff48e0-4891-4368-8420-30cd3cec5af0.jpg?v=1780656128&width=500",
+    "id": "care-v32888811520061",
+    "notes": [
+      "coconut",
+      "hibiscus",
+      "musky"
+    ]
+  },
+  {
+    "name": "Butta Drop Hydrating Body Milk — Vanilla Flowers",
+    "brand": "Fenty Beauty",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-vanilla-flowers?variant=66916437721133",
+    "image": "https://cdn.shopify.com/s/files/1/0341/3458/9485/files/FSB_SPR26_T2PRODUCT_ECOMM_BODYMILK_LOTION_VANILLAFLOWERS_1200X1500_72DPI.jpg?v=1782408007&width=500",
+    "id": "care-v66916437721133",
+    "notes": [
+      "vanilla orchid",
+      "woody",
+      "musky"
+    ]
+  },
+  {
+    "name": "Butta Drop Hydrating Body Milk — Hey, Bouquet",
+    "brand": "Fenty Beauty",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-hey-bouquet?variant=66916457381933",
+    "image": "https://cdn.shopify.com/s/files/1/0341/3458/9485/files/FSB_SPR26_T2PRODUCT_ECOMM_BODYMILK_LOTION_HEYBOUQUET_1200X1200_72DPI.jpg?v=1782408071&width=500",
+    "id": "care-v66916457381933",
+    "notes": [
+      "jasmine",
+      "pink peppercorn",
+      "orange zest"
+    ]
+  },
+  {
+    "name": "Butta Drop Whipped Oil Body Cream — Guava Getaway",
+    "brand": "Fenty Beauty",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.fentybeauty.com/products/butta-drop-whipped-oil-body-cream-with-tropical-oils-shea-butter-guava-getaway?variant=67460973035565",
+    "image": "https://cdn.shopify.com/s/files/1/0341/3458/9485/files/FSB_HOL26_T2PRODUCT_ECOMM_BD_GUAVA_GETAWAY_200ML_0602_1200X1500_72DPI.jpg?v=1788892411&width=500",
+    "id": "care-v67460973035565",
+    "notes": [
+      "guava"
+    ]
+  },
+  {
+    "name": "Bergamot & Hinoki Body Lotion",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496454394",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_B_H_-_Collection_Thumbnail.webp?v=1780797323&width=500",
+    "id": "care-v46655496454394",
+    "notes": [
+      "bergamot",
+      "hinoki"
+    ]
+  },
+  {
+    "name": "Saffron & Cedar Body Lotion",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-lotion?variant=47142675218682",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_S_C_-_Collection_Thumbnail.webp?v=1780797638&width=500",
+    "id": "care-v47142675218682",
+    "notes": [
+      "saffron",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Black Rose & Oud Body Lotion",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496519930",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_BR_O_-_Collection_Thumbnail.webp?v=1780797973&width=500",
+    "id": "care-v46655496519930",
+    "notes": [
+      "rose",
+      "oud"
+    ]
+  },
+  {
+    "name": "Bergamot & Hinoki Body Cream",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-cream?variant=47637116453114",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Bergamot_Hinoki_Collection_Thumbnail.webp?v=1780795214&width=500",
+    "id": "care-v47637116453114",
+    "notes": [
+      "bergamot",
+      "hinoki"
+    ]
+  },
+  {
+    "name": "Saffron & Cedar Body Cream",
+    "brand": "Salt & Stone",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-cream?variant=47637116518650",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Saffron_Cedar_Collection_Thumbnail.webp?v=1780795684&width=500",
+    "id": "care-v47637116518650",
+    "notes": [
+      "saffron",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Santal Ultra Restore Body Butter",
+    "brand": "Kopari",
+    "category": "lotion",
+    "family": "woody",
+    "url": "https://www.koparibeauty.com/products/jumbo-ultra-restore-body-butter-with-hyaluronic-acid?variant=44333302612055",
+    "image": "https://cdn.shopify.com/s/files/1/0777/7633/files/PDPImages-2026-08-19T115506.498.png?v=1787165711&width=500",
+    "id": "care-v44333302612055",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Cotton Candy Skies Cloud Swirl Body Lotion",
+    "brand": "Kopari",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=44123901165655",
+    "image": "https://cdn.shopify.com/s/files/1/0777/7633/files/cotton_candy_skies_cloud_swirl_pdp.png?v=1785867678&width=500",
+    "id": "care-v44123901165655",
+    "notes": [
+      "marshmallow",
+      "sugar",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Watermelon Sugar Cloud Swirl Body Lotion",
+    "brand": "Kopari",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437657175",
+    "image": "https://cdn.shopify.com/s/files/1/0777/7633/files/Paradiso_Watermelon_Sugar_Cloud_Swirl_Body_Lotion.jpg?v=1776875660&width=500",
+    "id": "care-v42717437657175",
+    "notes": [
+      "watermelon",
+      "peach",
+      "apple",
+      "kiwi"
+    ]
+  },
+  {
+    "name": "Peach Sky Cloud Swirl Body Lotion",
+    "brand": "Kopari",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437558871",
+    "image": "https://cdn.shopify.com/s/files/1/0777/7633/files/Paradiso_Peach_Sky_Cloud_Swirl_Body_Lotion.jpg?v=1779154375&width=500",
+    "id": "care-v42717437558871",
+    "notes": [
+      "peach",
+      "jasmine",
+      "musky"
+    ]
+  },
+  {
+    "name": "Vanilla Breeze Cloud Swirl Body Lotion",
+    "brand": "Kopari",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437624407",
+    "image": "https://cdn.shopify.com/s/files/1/0777/7633/files/Paradiso_Vanilla_Breeze_Cloud_Swirl_Body_Lotion.jpg?v=1776875639&width=500",
+    "id": "care-v42717437624407",
+    "notes": [
+      "macadamia nut",
+      "banana leaf",
+      "coconut",
+      "almond"
+    ]
+  },
+  {
+    "name": "Dedtergent Milk",
+    "brand": "DedCool",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://dedcool.com/products/dedtergent-milk?variant=36165726208157",
+    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/Milkhero.png?v=1784922407&width=500",
+    "id": "care-v36165726208157",
+    "notes": [
+      "bergamot",
+      "musky",
+      "amber"
+    ]
+  },
+  {
+    "name": "Gardenia Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/gardenia-1?variant=34448464516",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Gardenia.jpg?v=1563822629&width=500",
+    "id": "care-v34448464516",
+    "notes": [
+      "gardenia",
+      "white florals"
+    ]
+  },
+  {
+    "name": "Lotus Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/lotus?variant=34448460100",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Lotus.jpg?v=1563822969&width=500",
+    "id": "care-v34448460100",
+    "notes": [
+      "jasmine",
+      "rose",
+      "ylang ylang",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Ruh Gulab (Indian Rose) Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/ruh-gulab-rose?variant=34448438852",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/ruh-gulab-perfume-oil.jpg?v=1790839235&width=500",
+    "id": "care-v34448438852",
+    "notes": [
+      "rose",
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Nag Champa Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/nag-champa?variant=34448447748",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/NagChampa.jpg?v=1563823390&width=500",
+    "id": "care-v34448447748",
+    "notes": [
+      "tuberose",
+      "green",
+      "spicy"
+    ]
+  },
+  {
+    "name": "Musk Amber Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://www.nematperfumes.com/products/musk-amber?variant=34448448196",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL04641.jpg?v=1775828359&width=500",
+    "id": "care-v34448448196",
+    "notes": [
+      "amber",
+      "benzoin"
+    ]
+  },
+  {
+    "name": "Patchouli Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.nematperfumes.com/products/patchouli-1?variant=34448443268",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL04881.jpg?v=1776418594&width=500",
+    "id": "care-v34448443268",
+    "notes": [
+      "patchouli"
+    ]
+  },
+  {
+    "name": "Himalayan Musk Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.nematperfumes.com/products/himalayan-musk?variant=34448464068",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL9780-Edit1_2.jpg?v=1775836202&width=500",
+    "id": "care-v34448464068",
+    "notes": [
+      "musky",
+      "pine",
+      "earthy",
+      "incense"
+    ]
+  },
+  {
+    "name": "Narcissus Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/narcissus?variant=34448446212",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Narcissus.jpg?v=1563823518&width=500",
+    "id": "care-v34448446212",
+    "notes": [
+      "narcissus"
+    ]
+  },
+  {
+    "name": "Amber Body Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://www.nematperfumes.com/products/amber-body-oil?variant=43824016162934",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/amber-body-oil-lifestyle-shot-2.jpg?v=1793360296&width=500",
+    "id": "care-v43824016162934",
+    "notes": [
+      "amber"
+    ]
+  },
+  {
+    "name": "Vanilla Musk Body Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://www.nematperfumes.com/products/vanilla-musk-body-oil?variant=43824721952886",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/vanilla-musk-ingredient-lifestyle-image.jpg?v=1795070455&width=500",
+    "id": "care-v43824721952886",
     "notes": [
       "vanilla",
+      "musky"
+    ]
+  },
+  {
+    "name": "Cannabis Perfume Oil",
+    "brand": "Malin+Goetz",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.malinandgoetz.com/products/cannabis-fragrance-oil?variant=46504742158433",
+    "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/cannabis_perfume_oil_global__lo__1.jpg?v=1788381860&width=500",
+    "id": "care-v46504742158433",
+    "notes": [
+      "herbal",
+      "green"
+    ]
+  },
+  {
+    "name": "Egyptian Musk Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.nematperfumes.com/products/egyptian-musk?variant=34448464900",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/3I9A9766-Edit1.jpg?v=1775830300&width=500",
+    "id": "care-v34448464900",
+    "notes": [
+      "lily of the valley",
+      "linen",
+      "musky"
+    ]
+  },
+  {
+    "name": "Jannatul Firdaus Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.nematperfumes.com/products/jannatul-firdaus?variant=34448463428",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/products/Jannatul_Firdaus.jpg?v=1563822528&width=500",
+    "id": "care-v34448463428",
+    "notes": [
+      "citrus",
+      "spice"
+    ]
+  },
+  {
+    "name": "Tropical Bouquet Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/tropical-bouquet?variant=34448433732",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/tropical-boquet-perfume-oil.jpg?v=1790837693&width=500",
+    "id": "care-v34448433732",
+    "notes": [
+      "spice",
+      "geranium",
+      "woody"
+    ]
+  },
+  {
+    "name": "Mogra (Indian Jasmine) Perfume Oil",
+    "brand": "Nemat",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.nematperfumes.com/products/mogra-indian-jasmine?variant=34448448708",
+    "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/mogra-perfume-oil.jpg?v=1790837486&width=500",
+    "id": "care-v34448448708",
+    "notes": [
+      "orange blossom",
+      "jasmine",
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Sandalwood Shampoo Bar",
+    "brand": "ATTITUDE",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://www.attitudeliving.com/products/nourishing-shampoo-leaves-bar-sandalwood?variant=46393480151353",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/ATTITUDE-leaves-bar-nourishing-shampoo-sandalwood-17131_en_main_8b943335-8574-4ed4-aeea-8aa93bbfe242.jpg?v=1692011836&width=500",
+    "id": "care-v46393480151353",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Sea Salt Shampoo Bar",
+    "brand": "ATTITUDE",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.attitudeliving.com/products/detox-shampoo-leaves-bar-sea-salt?variant=46393476972857",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/ATTITUDE-leaves-bar-detox-shampoo-sea-salt-17133_en_main_31306453-0e54-49ca-9c1a-807548dede27.jpg?v=1692011323&width=500",
+    "id": "care-v46393476972857",
+    "notes": [
+      "sea salt"
+    ]
+  },
+  {
+    "name": "Herbal Musk Shampoo Bar",
+    "brand": "ATTITUDE",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.attitudeliving.com/products/hydrating-shampoo-leaves-bar-herbal-musk?variant=46393468420409",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/ATTITUDE-leaves-bar-hydrating-shampoo-herbal-musk-17132_en_main_4f7bbda5-0d0c-4e08-a5ef-1e400db426d7.jpg?v=1702325694&width=500",
+    "id": "care-v46393468420409",
+    "notes": [
+      "herbal",
+      "musky"
+    ]
+  },
+  {
+    "name": "Lavender & Rosemary Laundry Detergent",
+    "brand": "ATTITUDE",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952496441",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232192377_FT_01_b13bb4c1-52d7-496e-9fa6-a77c3fd9d223.jpg?v=1771876085&width=500",
+    "id": "care-v50856952496441",
+    "notes": [
+      "lavender",
+      "rosemary"
+    ]
+  },
+  {
+    "name": "Geranium & Lemongrass Laundry Detergent",
+    "brand": "ATTITUDE",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952529209",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232192384_FT_01.jpg?v=1771876085&width=500",
+    "id": "care-v50856952529209",
+    "notes": [
+      "geranium",
+      "lemongrass"
+    ]
+  },
+  {
+    "name": "Wildflowers Laundry Detergent",
+    "brand": "ATTITUDE",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393419825465",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232820904_FT_06.jpg?v=1713888693&width=500",
+    "id": "care-v46393419825465",
+    "notes": [
+      "wildflowers"
+    ]
+  },
+  {
+    "name": "Citrus Zest Laundry Detergent",
+    "brand": "ATTITUDE",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420054841",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232820829_FT_08_03070165-0e0c-44f4-89f8-f3eae3074c54.jpg?v=1796054311&width=500",
+    "id": "care-v46393420054841",
+    "notes": [
+      "citrus"
+    ]
+  },
+  {
+    "name": "Pink Grapefruit Laundry Detergent",
+    "brand": "ATTITUDE",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420316985",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232820867_FT_04.jpg?v=1750878038&width=500",
+    "id": "care-v46393420316985",
+    "notes": [
+      "grapefruit"
+    ]
+  },
+  {
+    "name": "Rose & White Flower Hair Oil",
+    "brand": "ATTITUDE",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.attitudeliving.com/products/nourishing-hair-oil?variant=51952834511161",
+    "image": "https://cdn.shopify.com/s/files/1/0785/4509/2921/files/626232112078-FT-01.jpg?v=1771448788&width=500",
+    "id": "care-v51952834511161",
+    "notes": [
+      "rose",
+      "white flower"
+    ]
+  },
+  {
+    "name": "Rosy Jasmine Shampoo Bar",
+    "brand": "The Earthling Co.",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://www.theearthlingco.com/products/shampoo-for-moisture-strength?variant=45219534373043",
+    "image": "https://cdn.shopify.com/s/files/1/2353/7403/files/shampoo-bar-for-moisture-strength-rosy-jasmine-724125.jpg?v=1774947130&width=500",
+    "id": "care-v45219534373043",
+    "notes": [
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Wild Lavender Shampoo Bar",
+    "brand": "The Earthling Co.",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754770611",
+    "image": "https://cdn.shopify.com/s/files/1/2353/7403/files/shampoo-bar-for-thickness-volume-395571.png?v=1774947062&width=500",
+    "id": "care-v37923754770611",
+    "notes": [
+      "lavender"
+    ]
+  },
+  {
+    "name": "Sweet Sandalwood Shampoo Bar",
+    "brand": "The Earthling Co.",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754410163",
+    "image": "https://cdn.shopify.com/s/files/1/2353/7403/files/shampoo-bar-for-thickness-volume-831399.png?v=1774947062&width=500",
+    "id": "care-v37923754410163",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Vanilla Coconut Shampoo Bar",
+    "brand": "The Earthling Co.",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754475699",
+    "image": "https://cdn.shopify.com/s/files/1/2353/7403/files/shampoo-bar-for-thickness-volume-367336.png?v=1774947062&width=500",
+    "id": "care-v37923754475699",
+    "notes": [
+      "vanilla",
+      "coconut"
+    ]
+  },
+  {
+    "name": "Citrus Sun Shampoo Bar",
+    "brand": "The Earthling Co.",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754606771",
+    "image": "https://cdn.shopify.com/s/files/1/2353/7403/files/shampoo-bar-for-thickness-volume-493644.png?v=1774947062&width=500",
+    "id": "care-v37923754606771",
+    "notes": [
+      "citrus"
+    ]
+  },
+  {
+    "name": "Men's Patchouli Shampoo Bar – Rice Water",
+    "brand": "Viori",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://viori.com/products/mens-shampoo-bars-charred-patchouli?variant=43137015185507",
+    "image": "https://cdn.shopify.com/s/files/1/0258/0214/5891/files/2G6A0133.jpg?v=1749053272&width=500",
+    "id": "care-v43137015185507",
+    "notes": [
+      "patchouli"
+    ]
+  },
+  {
+    "name": "Men's Sandalwood Shampoo Bar – Rice Water",
+    "brand": "Viori",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://viori.com/products/mens-shampoo-bars-aged-sandalwood?variant=43137013547107",
+    "image": "https://cdn.shopify.com/s/files/1/0258/0214/5891/files/2G6A0053_with_gradient.jpg?v=1749053212&width=500",
+    "id": "care-v43137013547107",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Men's Citron Ginger Shampoo Bar for Oily Scalp",
+    "brand": "Viori",
+    "category": "shampoo",
+    "family": "fresh",
+    "url": "https://viori.com/products/mens-hamish-citron-ginger-shampoo?variant=43137003585635",
+    "image": "https://cdn.shopify.com/s/files/1/0258/0214/5891/files/2G6A0231_tighter.jpg?v=1749053024&width=500",
+    "id": "care-v43137003585635",
+    "notes": [
+      "citron",
+      "ginger"
+    ]
+  },
+  {
+    "name": "Hair & Body Mist Vanilla Paradiso",
+    "brand": "TOCCA",
+    "category": "mist",
+    "family": "sweet",
+    "url": "https://www.tocca.com/products/hair-and-body-mist-vanilla-paradiso?variant=46629643223201",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-hair-body-mist-hair-and-body-mist-vanilla-paradiso-1248115621.jpg?v=1783462510&width=500",
+    "id": "care-v46629643223201",
+    "notes": [
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Hair & Body Mist Pear Provençale",
+    "brand": "TOCCA",
+    "category": "mist",
+    "family": "fresh",
+    "url": "https://www.tocca.com/products/hair-and-body-mist-pear-provencale?variant=46629635719329",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-hair-body-mist-hair-and-body-mist-pear-provencale-1248115625.jpg?v=1783462629&width=500",
+    "id": "care-v46629635719329",
+    "notes": [
+      "pear"
+    ]
+  },
+  {
+    "name": "Hair & Body Mist Jasmine Palazzo",
+    "brand": "TOCCA",
+    "category": "mist",
+    "family": "floral",
+    "url": "https://www.tocca.com/products/hair-and-body-mist-jasmine-palazzo?variant=46629605998753",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-hair-body-mist-hair-and-body-mist-jasmine-palazzo-1248115623.jpg?v=1783462750&width=500",
+    "id": "care-v46629605998753",
+    "notes": [
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Hair & Body Mist Sea Salt Riviera",
+    "brand": "TOCCA",
+    "category": "mist",
+    "family": "fresh",
+    "url": "https://www.tocca.com/products/hair-and-body-mist-sea-salt-riviera?variant=46629507137697",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-hair-body-mist-hair-and-body-mist-sea-salt-riviera-1248104310.jpg?v=1783456571&width=500",
+    "id": "care-v46629507137697",
+    "notes": [
+      "sea salt"
+    ]
+  },
+  {
+    "name": "Dry Body Oil Florence 100ml",
+    "brand": "TOCCA",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.tocca.com/products/olio-sublime-profumato-florence-100ml?variant=41654980051105",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-dry-oil-dry-body-oil-florence-100ml-1172654264.jpg?v=1749580002&width=500",
+    "id": "care-v41654980051105",
+    "notes": [
       "bergamot",
+      "violet",
+      "gardenia",
+      "pear"
+    ]
+  },
+  {
+    "name": "Dry Body Oil Giulietta 100ml",
+    "brand": "TOCCA",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.tocca.com/products/olio-sublime-profumato-giulietta-100ml?variant=41766662701217",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-dry-oil-dry-body-oil-giulietta-100ml-1172654270.jpg?v=1749580119&width=500",
+    "id": "care-v41766662701217",
+    "notes": [
+      "green apple",
+      "tulips",
+      "vanilla orchid"
+    ]
+  },
+  {
+    "name": "Dry Body Oil Cleopatra 100ml",
+    "brand": "TOCCA",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.tocca.com/products/olio-sublime-profumato-cleopatra-100ml?variant=41766653001889",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-dry-oil-dry-body-oil-cleopatra-100ml-1172654261.jpg?v=1749579994&width=500",
+    "id": "care-v41766653001889",
+    "notes": [
+      "jasmine",
+      "patchouli",
+      "vanilla",
+      "musky",
+      "grapefruit"
+    ]
+  },
+  {
+    "name": "Dry Body Oil Stella 100ml",
+    "brand": "TOCCA",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.tocca.com/products/olio-sublime-profumato-stella-100ml?variant=41766645530785",
+    "image": "https://cdn.shopify.com/s/files/1/0154/8399/files/tocca-dry-oil-dry-body-oil-stella-100ml-1172654267.jpg?v=1749580011&width=500",
+    "id": "care-v41766645530785",
+    "notes": [
+      "blood orange",
+      "lily",
+      "freesia"
+    ]
+  },
+  {
+    "name": "Bath & Body Oil: Patchouli Pine",
+    "brand": "Chagrin Valley",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-romantic-spirit?variant=34055829131",
+    "image": "https://cdn.shopify.com/s/files/1/2157/6253/files/PatchouliPineBathOil-1.jpg?v=1762457478&width=500",
+    "id": "care-v34055829131",
+    "notes": [
+      "patchouli",
+      "pine"
+    ]
+  },
+  {
+    "name": "Bath & Body Oil: Juniper Mint",
+    "brand": "Chagrin Valley",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-energize-sore-muscle-congestion-blend?variant=34055826443",
+    "image": "https://cdn.shopify.com/s/files/1/2157/6253/files/JuniperMintBathOil-2.jpg?v=1762457477&width=500",
+    "id": "care-v34055826443",
+    "notes": [
+      "juniper",
+      "mint"
+    ]
+  },
+  {
+    "name": "Bath & Body Oil: Grapefruit Ylang Ylang",
+    "brand": "Chagrin Valley",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-tranquil-spirit-blend?variant=34055821387",
+    "image": "https://cdn.shopify.com/s/files/1/2157/6253/files/GrapefruitYlandylang-BathOil-2.jpg?v=1762457475&width=500",
+    "id": "care-v34055821387",
+    "notes": [
+      "grapefruit",
+      "ylang ylang"
+    ]
+  },
+  {
+    "name": "Bath & Body Oil: Cedar Rose",
+    "brand": "Chagrin Valley",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-rose-garden?variant=34055830923",
+    "image": "https://cdn.shopify.com/s/files/1/2157/6253/files/CedarRoseBathOil-1.jpg?v=1762457478&width=500",
+    "id": "care-v34055830923",
+    "notes": [
+      "cedar",
+      "rose"
+    ]
+  },
+  {
+    "name": "Rosemary Mint Body Oil",
+    "brand": "Rocky Mountain Soap",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.rockymountainsoap.com/products/rosemary-mint-body-oil?variant=41889922023469",
+    "image": "https://cdn.shopify.com/s/files/1/0271/6071/files/Rebrand-BodyOil-RosemaryMint-1-cream.jpg?v=1789759871&width=500",
+    "id": "care-v41889922023469",
+    "notes": [
+      "rosemary",
+      "mint"
+    ]
+  },
+  {
+    "name": "Lavender Body Oil",
+    "brand": "Rocky Mountain Soap",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.rockymountainsoap.com/products/lavender-body-oil?variant=41889831944237",
+    "image": "https://cdn.shopify.com/s/files/1/0271/6071/files/Rebrand-BodyOil-Lavender-1-cream.jpg?v=1789759811&width=500",
+    "id": "care-v41889831944237",
+    "notes": [
+      "lavender"
+    ]
+  },
+  {
+    "name": "Grove Bath & Body Oil",
+    "brand": "Rocky Mountain Soap",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.rockymountainsoap.com/products/grove-bath-body-oil?variant=41281762557997",
+    "image": "https://cdn.shopify.com/s/files/1/0271/6071/files/RockyReserve-2025-1223-Edit.jpg?v=1743596965&width=500",
+    "id": "care-v41281762557997",
+    "notes": [
+      "cedar",
+      "balsam fir",
+      "mint"
+    ]
+  },
+  {
+    "name": "Rind Bath & Body Oil",
+    "brand": "Rocky Mountain Soap",
+    "category": "oil",
+    "family": "fresh",
+    "url": "https://www.rockymountainsoap.com/products/rind-bath-body-oil?variant=41281749614637",
+    "image": "https://cdn.shopify.com/s/files/1/0271/6071/files/RockyReserve-2025-1215-Edit.jpg?v=1743596967&width=500",
+    "id": "care-v41281749614637",
+    "notes": [
+      "neroli",
+      "litsea cubeba",
+      "citrus"
+    ]
+  },
+  {
+    "name": "Cedarwood & Lime Wild Kindness Shampoo",
+    "brand": "Rocky Mountain Soap",
+    "category": "shampoo",
+    "family": "woody",
+    "url": "https://www.rockymountainsoap.com/products/cedarwood-lime-natural-shampoo?variant=44032782368813",
+    "image": "https://cdn.shopify.com/s/files/1/0271/6071/files/Rebrand-Shampoo-360mL-CedarwoodLime-1-cream.jpg?v=1789752643&width=500",
+    "id": "care-v44032782368813",
+    "notes": [
+      "cedar",
+      "lime"
+    ]
+  },
+  {
+    "name": "Creamy Coconut Body Oil",
+    "brand": "Kuumba Made",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://www.kuumbamade.com/products/creamy-coconut-body-oil?variant=49654048030962",
+    "image": "https://cdn.shopify.com/s/files/1/0328/4942/8615/files/creamy-coconut-body-oil-hero-low-res.jpg?v=1780938914&width=500",
+    "id": "care-v49654048030962",
+    "notes": [
+      "coconut"
+    ]
+  },
+  {
+    "name": "Arabian Rose Body Oil",
+    "brand": "Kuumba Made",
+    "category": "oil",
+    "family": "floral",
+    "url": "https://www.kuumbamade.com/products/arabian-rose-body-oil?variant=49654033383666",
+    "image": "https://cdn.shopify.com/s/files/1/0328/4942/8615/files/arabian-rose-body-oil-hero-low-res.jpg?v=1780939078&width=500",
+    "id": "care-v49654033383666",
+    "notes": [
+      "rose"
+    ]
+  },
+  {
+    "name": "Amber & Sandalwood Body Oil",
+    "brand": "Kuumba Made",
+    "category": "oil",
+    "family": "woody",
+    "url": "https://www.kuumbamade.com/products/amber-sandalwood-body-oil?variant=40256824541334",
+    "image": "https://cdn.shopify.com/s/files/1/0328/4942/8615/files/amber-and-sandalwood-body-oil-hero-low-res2.jpg?v=1780937358&width=500",
+    "id": "care-v40256824541334",
+    "notes": [
+      "amber",
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Vanilla Bean Body Oil",
+    "brand": "Kuumba Made",
+    "category": "oil",
+    "family": "sweet",
+    "url": "https://www.kuumbamade.com/products/vanilla-bean-bath-body-oil?variant=40256825163926",
+    "image": "https://cdn.shopify.com/s/files/1/0328/4942/8615/files/vanilla-bean-body-oil-hero-low-res_2b54ee1e-073b-463e-9773-26d19a6979c5.jpg?v=1780938666&width=500",
+    "id": "care-v40256825163926",
+    "notes": [
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Body Milk Citrus",
+    "brand": "KORRES",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.korres.com/products/body-milk-citrus?variant=43786486054971",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPCITRUS_1440X1620_1.jpg?v=1789582407&width=500",
+    "id": "care-v43786486054971",
+    "notes": [
+      "citrus"
+    ]
+  },
+  {
+    "name": "Body Milk Lilac",
+    "brand": "KORRES",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.korres.com/products/body-milk-lilac?variant=43786466558011",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPLILAC_1440X1620_1.jpg?v=1789582279&width=500",
+    "id": "care-v43786466558011",
+    "notes": [
+      "lilac"
+    ]
+  },
+  {
+    "name": "Body Milk Mint Tea",
+    "brand": "KORRES",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.korres.com/products/body-milk-mint-tea?variant=43786405085243",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPMINTTEA_1440X1620_2.jpg?v=1789581795&width=500",
+    "id": "care-v43786405085243",
+    "notes": [
+      "mint",
+      "tea"
+    ]
+  },
+  {
+    "name": "Shower Gel Mint Tea 1 Liter",
+    "brand": "KORRES",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.korres.com/products/shower-gel-mint-tea-1-liter?variant=43784045133883",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPMINTTEA_1440X1620_1.jpg?v=1789581679&width=500",
+    "id": "care-v43784045133883",
+    "notes": [
+      "mint",
+      "tea"
+    ]
+  },
+  {
+    "name": "Shower Gel Citrus",
+    "brand": "KORRES",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.korres.com/products/shower-gel-citrus?variant=43784046608443",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPCITRUS_1440X1620_b9149467-1d8d-4fac-a273-ed8a8b285810.jpg?v=1789581462&width=500",
+    "id": "care-v43784046608443",
+    "notes": [
+      "citrus"
+    ]
+  },
+  {
+    "name": "Pure Greek Olive Shower Gel Velvet Rose 1 Liter",
+    "brand": "KORRES",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.korres.com/products/1-liter-pure-greek-olive-oil-body-cleanser-velvet-rose?variant=41108018855995",
+    "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDP_220527-25_1440X1620-1.jpg?v=1774986019&width=500",
+    "id": "care-v41108018855995",
+    "notes": [
+      "rose"
+    ]
+  },
+  {
+    "name": "Sicilian Citrus Body Cream",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.perlier.com/products/copy-of-sicilian-citrus-body-cream?variant=39359262916685",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/sicilian-citrus-body-cream-perlier-body-care-body-creams-butters-agrumarium-584119.jpg?v=1731882302&width=500",
+    "id": "care-v39359262916685",
+    "notes": [
+      "citrus"
+    ]
+  },
+  {
+    "name": "Shea +White Lily Body Butter",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/shea-butter-with-white-lily-extract-body-body-8-4-oz?variant=28281303466061",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/shea-butter-white-lily-body-butter-perlier-body-care-body-creams-butters-shea-butter-340383.jpg?v=1731881266&width=500",
+    "id": "care-v28281303466061",
+    "notes": [
+      "shea",
+      "white lily"
+    ]
+  },
+  {
+    "name": "Rose Moisturizing Body Cream",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/rose-moisturizing-body-cream?variant=39512180457549",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/rose-moisturizing-body-cream-perlier-body-care-body-creams-butters-kelemata-rose-578849.jpg?v=1731882233&width=500",
+    "id": "care-v39512180457549",
+    "notes": [
+      "rose"
+    ]
+  },
+  {
+    "name": "Lavender + White Musk Body Cream",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/lavender-white-musk-body-cream?variant=49828954702037",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/lavender-white-musk-body-cream-perlier-body-care-body-creams-butters-florals-413333.jpg?v=1731881825&width=500",
+    "id": "care-v49828954702037",
+    "notes": [
+      "lavender",
+      "musky"
+    ]
+  },
+  {
+    "name": "Lemon Verbena Moisturizing Body Cream",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.perlier.com/products/verbena-moisturizing-body-cream?variant=39512318378061",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/lemon-verbena-moisturizing-body-cream-perlier-body-care-body-creams-butters-kelemata-verbena-984399.jpg?v=1731882447&width=500",
+    "id": "care-v39512318378061",
+    "notes": [
+      "lemon verbena"
+    ]
+  },
+  {
+    "name": "Honey + Juliet's Rose Body Cream",
+    "brand": "Perlier",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/honey-juliets-rose-body-cream?variant=46791120519381",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/honey-juliets-rose-body-cream-perlier-body-care-bath-body-creams-honey-408823.jpg?v=1731881731&width=500",
+    "id": "care-v46791120519381",
+    "notes": [
+      "mandarin",
+      "tea rose",
+      "lily"
+    ]
+  },
+  {
+    "name": "Wild Flower + Green Tea Bath & Shower Gel",
+    "brand": "Perlier",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/wildflowers-green-tea-bath-shower-gel?variant=52255774179541",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/wild-flower-green-tea-bath-shower-gel-perlier-body-care-bath-shower-creams-floral-2-liter-3100335.jpg?v=1761577989&width=500",
+    "id": "care-v52255774179541",
+    "notes": [
+      "wild flower",
+      "green tea"
+    ]
+  },
+  {
+    "name": "Rose + Aloe Bath & Shower Gel",
+    "brand": "Perlier",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.perlier.com/products/rose-aloe-bath-shower-cream?variant=51963680358613",
+    "image": "https://cdn.shopify.com/s/files/1/1988/5375/files/rose-aloe-bath-shower-gel-perlier-body-care-bath-shower-creams-floral-2-liter-2161263.jpg?v=1756720718&width=500",
+    "id": "care-v51963680358613",
+    "notes": [
+      "rose",
+      "aloe"
+    ]
+  },
+  {
+    "name": "Santal & Vetiver",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=44179095093498",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-SantalVetiver-BaseImage.webp?v=1779930546&width=500",
+    "id": "care-v44179095093498",
+    "notes": [
+      "sandalwood",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Saffron & Cedar",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=46713358352634",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-SaffronCedar-BaseImage.webp?v=1779930870&width=500",
+    "id": "care-v46713358352634",
+    "notes": [
+      "saffron",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Neroli & Basil",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=47268533076218",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-NeroliBasil-BaseImage.webp?v=1779934649&width=500",
+    "id": "care-v47268533076218",
+    "notes": [
+      "neroli",
+      "basil"
+    ]
+  },
+  {
+    "name": "Black Rose & Oud",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=44605931520250",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-BlackRoseOud-BaseImage.webp?v=1779935894&width=500",
+    "id": "care-v44605931520250",
+    "notes": [
+      "rose",
+      "oud"
+    ]
+  },
+  {
+    "name": "Lily & Yuzu",
+    "brand": "Salt & Stone",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.saltandstone.com/products/body-wash?variant=48966465749242",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Lily_Yuzu_-_Collection_Thumbnail.webp?v=1780696123&width=500",
+    "id": "care-v48966465749242",
+    "notes": [
+      "lily",
+      "yuzu"
+    ]
+  },
+  {
+    "name": "Toasted Vanilla & Honey",
+    "brand": "Native",
+    "category": "wash",
+    "family": "sweet",
+    "url": "https://www.nativecos.com/products/body-wash?variant=47268047061166",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Toasted_Vanilla_Honey-Classic-18oz-80810879_f5274469-c7ef-4278-96e2-bd458d57ae80.png?v=1768505727&width=500",
+    "id": "care-v47268047061166",
+    "notes": [
+      "vanilla",
+      "honey"
+    ]
+  },
+  {
+    "name": "Cashmere & Rain",
+    "brand": "Native",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.nativecos.com/products/body-wash?variant=47268046176430",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Cashmere_Rain-Classic-18oz-80786883_4f6978e8-c31c-408c-862c-d45867388e81.png?v=1768505727&width=500",
+    "id": "care-v47268046176430",
+    "notes": [
+      "cashmere",
+      "rain"
+    ]
+  },
+  {
+    "name": "Cocoa Butter & Vanilla",
+    "brand": "Native",
+    "category": "wash",
+    "family": "sweet",
+    "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268073767086",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Body_Wash-Cocoa_Butter_Vanilla-Classic-22oz-80878985_7a58382d-7b61-4ece-ad40-438b6859b47a.png?v=1768505670&width=500",
+    "id": "care-v47268073767086",
+    "notes": [
+      "cocoa",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Peach & Orange Blossom",
+    "brand": "Native",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268074291374",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Body_Wash-Peach_Orange_Blossom-Classic-22oz-80810484_607c56f2-8236-4193-ba15-3ef9f278a4c1.png?v=1768505670&width=500",
+    "id": "care-v47268074291374",
+    "notes": [
+      "peach",
+      "orange blossom"
+    ]
+  },
+  {
+    "name": "Pineapple & Coconut Milk",
+    "brand": "Native",
+    "category": "wash",
+    "family": "sweet",
+    "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47290856112302",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Body_Wash-Pineapple_Coconut_Milk-Classic-22oz-nan_818c6e76-1980-47b1-bff4-f5d8d724a9b0.png?v=1768505670&width=500",
+    "id": "care-v47290856112302",
+    "notes": [
+      "pineapple",
+      "coconut"
+    ]
+  },
+  {
+    "name": "Sea Salt & Cedar",
+    "brand": "Native",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.nativecos.com/products/body-wash?variant=47268046962862",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Sea_Salt_Cedar-Classic-18oz-80786613_8c451caf-23e6-405c-a1d8-2fdac78ced56.png?v=1768505727&width=500",
+    "id": "care-v47268046962862",
+    "notes": [
+      "cedar",
+      "sea salt"
+    ]
+  },
+  {
+    "name": "Santal & Vetiver",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010095866",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_S_V_-_Collection_Thumbnail_-_v2.webp?v=1779917586&width=500",
+    "id": "care-v42738010095866",
+    "notes": [
+      "sandalwood",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Saffron & Cedar",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/natural-deodorant?variant=46713340854522",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_S_C_-_Collection_Thumbnail_69516733-ee28-4f95-be9a-d459c29a8c9a.webp?v=1779919459&width=500",
+    "id": "care-v46713340854522",
+    "notes": [
+      "saffron",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Neroli & Basil",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010063098",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_N_B_-_Collection_Thumbnail_91b37529-cbc6-4b4a-9f74-fa68a3d8ef10.webp?v=1779919782&width=500",
+    "id": "care-v42738010063098",
+    "notes": [
+      "neroli",
+      "basil"
+    ]
+  },
+  {
+    "name": "Black Rose & Oud",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.saltandstone.com/products/natural-deodorant?variant=44363764924666",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_BR_O_-_Collection_Thumbnail_f9d7486e-82df-4b3c-9523-78753751672b.webp?v=1779920054&width=500",
+    "id": "care-v44363764924666",
+    "notes": [
+      "rose",
+      "oud"
+    ]
+  },
+  {
+    "name": "Lily & Yuzu",
+    "brand": "Salt & Stone",
+    "category": "deodorant",
+    "family": "floral",
+    "url": "https://www.saltandstone.com/products/natural-deodorant?variant=48964459561210",
+    "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_L_Y_-_Collection_Thumbnail.webp?v=1780685242&width=500",
+    "id": "care-v48964459561210",
+    "notes": [
+      "lily",
+      "yuzu"
+    ]
+  },
+  {
+    "name": "Sea Salt & Cedar",
+    "brand": "Native",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265696448686",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Sea_Salt_Cedar-Classic-2.65oz-80879808_7d06f3a1-cb04-4888-96ac-608bebc7310f.png?v=1768505756&width=500",
+    "id": "care-v47265696448686",
+    "notes": [
+      "sea salt",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Eucalyptus & Mint",
+    "brand": "Native",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695957166",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Eucalyptus_Mint-Classic-2.65oz-80787305_174ffc00-3f73-4ff1-bbcf-48a3a2840c53.png?v=1768505756&width=500",
+    "id": "care-v47265695957166",
+    "notes": [
+      "eucalyptus",
+      "mint"
+    ]
+  },
+  {
+    "name": "Coconut & Vanilla Sensitive Deodorant",
+    "brand": "Native",
+    "category": "deodorant",
+    "family": "sweet",
+    "url": "https://www.nativecos.com/products/deodorant-stick-sensitive?variant=47265934868654",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Sensitive_Deodorant_Stick-Coconut_Vanilla-Classic-2.65oz-80880726_cbb2622c-013c-456a-a2b4-b5c1713972f5.png?v=1768505663&width=500",
+    "id": "care-v47265934868654",
+    "notes": [
+      "coconut",
+      "vanilla"
+    ]
+  },
+  {
+    "name": "Toasted Vanilla & Honey",
+    "brand": "Native",
+    "category": "deodorant",
+    "family": "sweet",
+    "url": "https://www.nativecos.com/products/deodorant-spray?variant=47265812807854",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Spray-Toasted_Vanilla_Honey-Classic-3.5oz-80874670_b18d31bc-cdb8-46cd-942c-649acdfdecb9.png?v=1768505665&width=500",
+    "id": "care-v47265812807854",
+    "notes": [
+      "vanilla",
+      "honey"
+    ]
+  },
+  {
+    "name": "Lilac & White Tea",
+    "brand": "Native",
+    "category": "deodorant",
+    "family": "floral",
+    "url": "https://www.nativecos.com/products/whole-body-deodorant-stick?variant=47266597830830",
+    "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Whole_Body_Deodorant_Stick-Lilac_White_Tea-Classic-2.4oz-80825692_5f1bc83d-e987-4989-9ec5-f0b82a7c59cf.png?v=1768505667&width=500",
+    "id": "care-v47266597830830",
+    "notes": [
+      "lilac",
+      "white tea"
+    ]
+  },
+  {
+    "name": "Santal",
+    "brand": "Nécessaire",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse?variant=40937932456049",
+    "image": "https://cdn.shopify.com/s/files/1/0034/8812/0947/files/01_THEBODYWASH_SA_PDP_d5375d99-cc8c-4d2c-a92b-84a50e3795aa.jpg?v=1758837743&width=500",
+    "id": "care-v40937932456049",
+    "notes": [
+      "sandalwood",
+      "black pepper",
+      "iris",
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Hinoki",
+    "brand": "Nécessaire",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse-hinoki?variant=40937861873777",
+    "image": "https://cdn.shopify.com/s/files/1/0034/8812/0947/files/01_THEBODYWASH_HI_PDP_531d4e0f-510d-4d28-bacb-304b71764d0d.jpg?v=1758838142&width=500",
+    "id": "care-v40937861873777",
+    "notes": [
+      "hinoki",
+      "basil",
+      "magnolia",
+      "vetiver"
+    ]
+  },
+  {
+    "name": "Sandalwood Teak",
+    "brand": "Every Man Jack",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.everymanjack.com/products/body-wash?variant=41679644360866",
+    "image": "https://cdn.shopify.com/s/files/1/0574/3709/4050/files/878639000100-everymanjack-bodywash-16.9oz-sandalteak-main.png?v=1782514563&width=500",
+    "id": "care-v41679644360866",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Cedarwood Amber",
+    "brand": "Every Man Jack",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.everymanjack.com/products/body-wash?variant=41679643967650",
+    "image": "https://cdn.shopify.com/s/files/1/0574/3709/4050/files/878639000087-everymanjack-bodywash-16.9oz-cedaramber-main.png?v=1782513812&width=500",
+    "id": "care-v41679643967650",
+    "notes": [
+      "cedar"
+    ]
+  },
+  {
+    "name": "Pacific Cypress",
+    "brand": "Every Man Jack",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.everymanjack.com/products/body-wash?variant=43732346929314",
+    "image": "https://cdn.shopify.com/s/files/1/0574/3709/4050/files/878639013766-everymanjack-bodywash-13.5oz-pc-main.png?v=1771463396&width=500",
+    "id": "care-v43732346929314",
+    "notes": [
+      "cypress"
+    ]
+  },
+  {
+    "name": "Crimson Oak",
+    "brand": "Every Man Jack",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.everymanjack.com/products/body-wash?variant=41679644229794",
+    "image": "https://cdn.shopify.com/s/files/1/0574/3709/4050/files/878639017719-everymanjack-bodywash-16.9oz-crimsonoak-main.png?v=1771463303&width=500",
+    "id": "care-v41679644229794",
+    "notes": [
+      "oak"
+    ]
+  },
+  {
+    "name": "Smooth Rose Hips Hair Smoothing Shampoo",
+    "brand": "Herbal Essences",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/smooth-rose-hips-shampoo",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Rose_Hips_Smooth_Shampoo__13.5_fl_oz.jpg?v=1790981322",
+    "id": "care-herbal-rose",
+    "notes": [
+      "rose hips"
+    ]
+  },
+  {
+    "name": "Smooth Rose Hips Hair Smoothing Conditioner",
+    "brand": "Herbal Essences",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/smooth-rose-hips-conditioner",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Rose_Hips_Smooth_Conditioner__13.5_fl_oz.jpg?v=1790981220",
+    "id": "care-herbalessences-afd5df14af",
+    "notes": [
+      "rose hips"
+    ]
+  },
+  {
+    "name": "Hydrating Coconut Water & Jasmine Shampoo",
+    "brand": "Herbal Essences",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/coconut-water-jasmine-shampoo",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Coconut_Water___Jasmine_Shampoo_13.5_fl_oz.jpg?v=1790980914",
+    "id": "care-herbalessences-030e41f52e",
+    "notes": [
+      "coconut",
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Hydrating Coconut Water & Jasmine Conditioner",
+    "brand": "Herbal Essences",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/coconut-water-jasmine-conditioner",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Coconut_Water___Jasmine_Conditioner_13.5_fl_oz.jpg?v=1790980965",
+    "id": "care-herbalessences-3546b16252",
+    "notes": [
+      "coconut",
+      "jasmine"
+    ]
+  },
+  {
+    "name": "Chamomile Shine Shampoo",
+    "brand": "Herbal Essences",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/shine-chamomile-shampoo",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Chamomile_Shine_Shampoo__13.5_fl_oz.jpg?v=1790981067",
+    "id": "care-herbalessences-29a9120f6c",
+    "notes": [
+      "chamomile"
+    ]
+  },
+  {
+    "name": "Chamomile Shine Conditioner",
+    "brand": "Herbal Essences",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://herbalessences.com/en-us/products/shine-chamomile-conditioner",
+    "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Chamomile_Shine_Conditioner__13.5_fl_oz.jpg?v=1790981118",
+    "id": "care-herbalessences-179d5ab82f",
+    "notes": [
+      "chamomile"
+    ]
+  },
+  {
+    "name": "Miracle Moisture Boost Rose Water Sulfate Free Shampoo",
+    "brand": "Pantene",
+    "category": "shampoo",
+    "family": "floral",
+    "url": "https://pantene.com/en-us/products/miracle-moisture-boost-shampoo-with-rose-water",
+    "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878190959_C1N1_1_d87d1ebc-1258-416a-81f5-7594b44ddef4.jpg?v=1785946169",
+    "id": "care-pantene-rose",
+    "notes": [
+      "rose water"
+    ]
+  },
+  {
+    "name": "Miracle Moisture Boost Rose Water Sulfate Free Conditioner",
+    "brand": "Pantene",
+    "category": "conditioner",
+    "family": "floral",
+    "url": "https://pantene.com/en-us/products/miracle-moisture-boost-conditioner-with-rose-water",
+    "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878190966_C1N1_1_7ca36e1d-2fd3-43e8-8df6-5909397d93f2.jpg?v=1785946173",
+    "id": "care-pantene-b9593154f1",
+    "notes": [
+      "rose water"
+    ]
+  },
+  {
+    "name": "Curl Define & Shine Coconut + Shea Sulfate-Free Shampoo",
+    "brand": "Pantene",
+    "category": "shampoo",
+    "family": "sweet",
+    "url": "https://pantene.com/en-us/products/curl-define-shine-shampoo",
+    "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878200252_C1N1_1_747d41a5-97f7-40af-aa81-7d842459de9c.jpg?v=1785946193",
+    "id": "care-pantene-b3f0f0b5c1",
+    "notes": [
+      "coconut",
+      "shea"
+    ]
+  },
+  {
+    "name": "Curl Define & Shine Coconut + Shea 1 Minute Miracle Conditioner",
+    "brand": "Pantene",
+    "category": "conditioner",
+    "family": "sweet",
+    "url": "https://pantene.com/en-us/products/curl-define-shine-conditioner",
+    "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878200245_C1N1_1_5b49a723-168b-45b7-8b61-b35babd4327f.jpg?v=1785946195",
+    "id": "care-pantene-1e7dac217f",
+    "notes": [
+      "coconut",
+      "shea"
+    ]
+  },
+  {
+    "name": "Original Liquid Laundry Detergent",
+    "brand": "Gain",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://ilovegain.com/en-us/shop-products/by-type/liquid-detergent/original",
+    "image": "https://images.ctfassets.net/rpbo86nkmwf5/udWaHFPIeULMddG6gJi03/d05ca6fedd4777fbbfe8ddccb89df3d7/PI_80865598_30772225790_Gain_HDL_Orig_45ld_enUS_Mild_primary_1000x1000.png?w=500&fm=webp",
+    "id": "care-gain-original",
+    "notes": [
+      "green",
+      "clean",
+      "airy"
+    ]
+  },
+  {
+    "name": "Island Fresh Liquid Laundry Detergent",
+    "brand": "Gain",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://ilovegain.com/en-us/shop-products/by-type/liquid-detergent/island-fresh",
+    "image": "https://images.ctfassets.net/rpbo86nkmwf5/7ixZzSpiSE6TYQzpA8yjlN/5107c8a2f626aac1bcb42cd628da52e1/Gain_IslandFresh_HDL_Primary_Image_536x536.png?w=500&fm=webp",
+    "id": "care-gain-356cad3798",
+    "notes": [
+      "floral"
+    ]
+  },
+  {
+    "name": "Plus Moonlight Breeze Liquid Laundry Detergent",
+    "brand": "Gain",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://ilovegain.com/en-us/shop-products/by-type/liquid-detergent/plus-moonlight-breeze",
+    "image": "https://images.ctfassets.net/rpbo86nkmwf5/2cjRsK2QduWhWjtxghgeTq/f0abf380543d7df6159c33e2bfc86b5e/PI_80867947_30772229279_Gain_Plus_HDL_MB_45ld_enUS_Mild_primary_1000x1000.png?w=500&fm=webp",
+    "id": "care-gain-5300bb433c",
+    "notes": [
+      "dark fruits",
+      "floral"
+    ]
+  },
+  {
+    "name": "Plus OxiClean Fresh Scent Liquid Laundry Detergent",
+    "brand": "ARM & HAMMER",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.armandhammer.com/en/laundry/liquid-laundry-detergent/liquid-laundry-detergent/plus-oxiclean-fresh-scent-35-loads",
+    "image": "https://www.armandhammer.com/-/media/aah/feature/product/laundry-concentrated/fresh-scent/033200300021_ldlbf-30002-01_35loads.png",
+    "id": "care-armhammer-731beb887e",
+    "notes": [
+      "fresh scent"
+    ],
+    "scentLabel": true
+  },
+  {
+    "name": "Plus OxiClean Odor Blasters Fresh Burst Liquid Laundry Detergent",
+    "brand": "ARM & HAMMER",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.armandhammer.com/en/laundry/liquid-laundry-detergent/liquid-laundry-detergent/plus-oxiclean-odor-blasters-fresh-burst-35-loads",
+    "image": "https://www.armandhammer.com/-/media/aah/feature/product/laundry-concentrated/odor-blasters/033200300038_ldlbf-30003-01_35loads.png",
+    "id": "care-armhammer-1784042d16",
+    "notes": [
+      "fresh burst"
+    ],
+    "scentLabel": true
+  },
+  {
+    "name": "Plus OxiClean Odor Blasters Fresh Botanical Liquid Laundry Detergent",
+    "brand": "ARM & HAMMER",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.armandhammer.com/en/laundry/liquid-laundry-detergent/liquid-laundry-detergent/plus-oxiclean-odor-blasters-fresh-botanical-35-loads",
+    "image": "https://www.armandhammer.com/-/media/aah/feature/product/laundry-concentrated/odor-blasters-fresh-botanicals/033200942351_ldlbf-94235-01_35loads.png",
+    "id": "care-armhammer-ddcf0b84f7",
+    "notes": [
+      "fresh botanical"
+    ],
+    "scentLabel": true
+  },
+  {
+    "name": "Clean Burst Liquid Laundry Detergent",
+    "brand": "ARM & HAMMER",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://www.armandhammer.com/en/laundry/liquid-laundry-detergent/liquid-laundry-detergent/clean-burst-50-loads",
+    "image": "https://www.armandhammer.com/-/media/aah/feature/product/laundry-concentrated/clean-burst/033200976158_ldlbf-97615-01_50loads.png",
+    "id": "care-armhammer-b3c473f3ff",
+    "notes": [
+      "clean burst"
+    ],
+    "scentLabel": true
+  },
+  {
+    "name": "Cherry Blossom & Jojoba Oil Infused Lotion",
+    "brand": "NIVEA",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.niveausa.com/products/cherry-blossom-and-jojoba-oil-infused-lotion-721400221980079.html",
+    "image": "https://assets.beiersdorf.com/-/media/images/d/f/8/4/0441a13e9ae44a5f9b7e211f6ebc88df-web_1010x1180_transparent_png.png?ctx=us&mw=512&hash=b1ead0bd6e3be9524433efaeff984ec3",
+    "id": "care-nivea-blossom",
+    "notes": [
+      "cherry blossom"
+    ]
+  },
+  {
+    "name": "Vanilla & Almond Oil Infused Lotion",
+    "brand": "NIVEA",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.niveausa.com/products/vanilla-and-almond-oil-infused-lotion-721400221810079.html",
+    "image": "https://assets.beiersdorf.com/-/media/images/5/c/2/c/63eba871a9664b5494fca6a083fe2898-web_1010x1180_transparent_png.png?ctx=us&mw=512&hash=ca1b1af1e29cab1ac8165e4c36006bd3",
+    "id": "care-nivea-354edcc008",
+    "notes": [
+      "vanilla",
+      "almond"
+    ]
+  },
+  {
+    "name": "Orchid & Argan Oil Infused Lotion",
+    "brand": "NIVEA",
+    "category": "lotion",
+    "family": "floral",
+    "url": "https://www.niveausa.com/products/orchid-and-argan-oil-infused-lotion-721400222040079.html",
+    "image": "https://assets.beiersdorf.com/-/media/images/0/6/f/2/15c9da228c244046b3fc5357512449df-web_1010x1180_transparent_png.png?ctx=us&mw=512&hash=fe9492a8d0f82474de475079c3aa07e5",
+    "id": "care-nivea-b2319438d2",
+    "notes": [
+      "orchid"
+    ]
+  },
+  {
+    "name": "Coconut & Monoi Oil Infused Lotion",
+    "brand": "NIVEA",
+    "category": "lotion",
+    "family": "fresh",
+    "url": "https://www.niveausa.com/products/oil-infused-lotion-with-coconut-and-monoi-oil-0721400253280079.html",
+    "image": "https://assets.beiersdorf.com/-/media/images/7/8/8/1/e0e81a585cc54a63b15c2c48450898ec-web_1010x1180_transparent_png.png?ctx=us&mw=512&hash=a0119664447b38f2e2acb37ba718e931",
+    "id": "care-nivea-efa2434c2f",
+    "notes": [
+      "coconut"
+    ]
+  },
+  {
+    "name": "Cocoa Butter Body Cream",
+    "brand": "NIVEA",
+    "category": "lotion",
+    "family": "sweet",
+    "url": "https://www.niveausa.com/products/nivea-cocoa-butter-body-cream-0721400213990079.html",
+    "image": "https://assets.beiersdorf.com/-/media/images/7/5/d/f/00df716360a24b75842d2ae017dbc90f-web_1010x1180_transparent_png.png?ctx=us&mw=512&hash=6297a74a97ffd41786512c69e6760ec6",
+    "id": "care-nivea-c5d3d20832",
+    "notes": [
+      "cocoa butter"
+    ]
+  },
+  {
+    "name": "Original Liquid Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-original-liquid",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/4Vl475GU54B4vUU3TW5z4Q/27ff25453e533deb741969255e1a2b3f/Tide_TheRock_EN-US_20250811_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-original",
+    "notes": [
+      "tide original"
+    ],
+    "scentLabel": true,
+    "average": 4.4,
+    "reviewCount": 3206
+  },
+  {
+    "name": "PODS Laundry Detergent Original Scent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-pods-laundry-detergent",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/76Sls8UMzuH5vBw4kCe9ja/fc5f003f88e0d196b7d9a0ac5ffe4482/Tide_Belize_SUD_Original_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-pods",
+    "notes": [
+      "tide original"
+    ],
+    "scentLabel": true,
+    "average": 4.2,
+    "reviewCount": 4651
+  },
+  {
+    "name": "PODS Laundry Detergent Spring Meadow Scent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-pods-spring-meadow-scent",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/62ehT2UTUO2lek9cKbaq8Z/870ab906cd69273034d92eaeb5d15d98/Tide_Belize_SUD_Spring_Meadow_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-b238ff3323",
+    "notes": [
+      "spring meadow"
+    ],
+    "scentLabel": true,
+    "average": 4.2,
+    "reviewCount": 551
+  },
+  {
+    "name": "Clean Breeze Liquid Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-clean-breeze-liquid",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/6ocRVd8Zj4kZYUOcJbXk0W/7ec79eaffb0678757c3c7972d227c855/50310_Tide_Belize_Clean_Breeze_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-f21d237377",
+    "notes": [
+      "clean breeze"
+    ],
+    "scentLabel": true,
+    "average": 2.9,
+    "reviewCount": 40
+  },
+  {
+    "name": "Spring Meadow Liquid Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-spring-meadow-liquid",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/5cKy8onKZoMv1I24t8k1XC/19b49fdde82a73b2c74d4381e0e3e7b0/Tide_Spring_Meadow_HDL_most_trusted_20250403_hero_SP_748x748_2025.jpg?w=500&fm=webp",
+    "id": "care-tide-bc29303619",
+    "notes": [
+      "spring meadow",
+      "floral"
+    ],
+    "average": 4.7,
+    "reviewCount": 149
+  },
+  {
+    "name": "Fresh & Gentle Soft Lavender Liquid Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-fresh-and-gentle-soft-lavender",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/3IS4eQ45j6ezZ5i1LwGdkg/dc3ed6ffab6eebb744407e09a4b4b50a/Tide_Fresh_and_Gentle_Lavander_HDL_PI_SP_748x748_20260930.jpg?w=500&fm=webp",
+    "id": "care-tide-db3b678458",
+    "notes": [
+      "lavender",
+      "citrus",
+      "apple",
+      "floral",
+      "amber"
+    ]
+  },
+  {
+    "name": "Simply All-In-One Liquid Laundry Detergent, Berry Blossom",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "sweet",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-simply-all-in-one-berry-blossom",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/PJwxC2VbqwM4LXhSxdH9A/33f72073b2a789523b1120ccefc09818/Tide_Simply_All_in_One_BB_EN-US_20250520_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-0b8e51b0dd",
+    "notes": [
+      "red berries"
+    ],
+    "average": 4.8,
+    "reviewCount": 26
+  },
+  {
+    "name": "Simply All-In-One Liquid Laundry Detergent, Daybreak Fresh",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-simply-all-in-one-daybreak-fresh",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/42d35sY9TeE4x1P8JdXRDF/6a9f87c8a441a1e1dd740ef15cb01153/Tide_Simply_All_in_One_DF_EN-US_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-27b3ed71c4",
+    "notes": [
+      "daybreak fresh"
+    ],
+    "scentLabel": true,
+    "average": 4.6,
+    "reviewCount": 16
+  },
+  {
+    "name": "Simply All-In-One Liquid Laundry Detergent, Refreshing Breeze",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-simply-all-in-one-refreshing-breeze",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/45ac94qVOggugHPTuWCW6b/7f2d3b5e29750088fcccfbc636cca687/Tide_Simply_All_in_One_RB_EN-US_20250520_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-62768301f4",
+    "notes": [
+      "refreshing breeze"
+    ],
+    "scentLabel": true,
+    "average": 3.5,
+    "reviewCount": 323
+  },
+  {
+    "name": "Original Powder Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/powder/tide-original-powder",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/7itBn56qJDuAgKOVba3ZRx/d5499bbcfe1c7c62e7b9f27d93e9de80/Tide_Powder_Original_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-5fd3118c35",
+    "notes": [
+      "tide original"
+    ],
+    "scentLabel": true,
+    "average": 2.7,
+    "reviewCount": 343
+  },
+  {
+    "name": "Clean Breeze Powder Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/powder/tide-clean-breeze-powder",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/2GtOnTQbaQKUdIGlZriNnk/d9b470b540add490fcaa43bf12c5bd91/Tide_Powder_Clean_Breeze_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-68760a7c3a",
+    "notes": [
+      "clean breeze"
+    ],
+    "scentLabel": true,
+    "average": 4.8,
+    "reviewCount": 33
+  },
+  {
+    "name": "PODS 4in1 Plus Downy April Fresh Scent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-pods-plus-downy-april-fresh",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/6BBwJtMd7P1djr4StuVk9L/8e20957be8c1ac08126fc0c1e26791c6/_hero_SP_748x748.jpg?w=500&fm=webp",
+    "id": "care-tide-9a7135e80f",
+    "notes": [
+      "april fresh"
+    ],
+    "scentLabel": true,
+    "average": 4.6,
+    "reviewCount": 1120
+  },
+  {
+    "name": "Fresh & Gentle Coastal Oasis Liquid Laundry Detergent",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "fresh",
+    "url": "https://tide.com/en-us/shop/type/liquid/tide-fresh-and-gentle-coastal-oasis",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/5qYRo8YukscD5SJgXvCOyp/409366832741e5e8f7d39d7a4db874b4/9e145140-488b-43c0-a103-79e2a71938b9.png?w=500&fm=webp",
+    "id": "care-tide-df1159f4fb",
+    "notes": [
+      "pear",
+      "linen",
+      "water",
+      "floral",
       "amber"
     ],
-    "url": "https://dedcool.com/products/dedtergent-taunt?variant=32640946438188",
-    "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/01_1_9c282f4f-ba95-4eb7-86a5-577b234b1842.png?v=1784922514&width=500"
+    "average": 4.9,
+    "reviewCount": 107
+  },
+  {
+    "name": "Power PODS Febreze Odor Eliminators + Lasting Freshness Spring & Renewal",
+    "brand": "Tide",
+    "category": "laundry",
+    "family": "floral",
+    "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-power-pods-spring-renewal-detergent",
+    "image": "https://images.ctfassets.net/ajjw8wywicb3/1yXVV1sBJuWDzfuzVDlK1L/2d8434d7f81e54c365a08756c4a81204/Tide_Value_SUD_FebrezeSR_EN-US_listing_520x520.png?w=500&fm=webp",
+    "id": "care-tide-82f5decee8",
+    "notes": [
+      "spring & renewal"
+    ],
+    "scentLabel": true,
+    "average": 4.8,
+    "reviewCount": 182
+  },
+  {
+    "name": "Uplift Body Wash",
+    "brand": "Dove",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.dove.com/us/en/p/uplift-body-wash.html/00011111054103",
+    "image": "https://assets.unileversolutions.com/v1/131331297.png",
+    "id": "care-dove-uplift",
+    "notes": [
+      "sakura blossom",
+      "rose",
+      "orchard fruits"
+    ]
+  },
+  {
+    "name": "Renew Body Wash",
+    "brand": "Dove",
+    "category": "wash",
+    "family": "floral",
+    "url": "https://www.dove.com/us/en/p/renew-body-wash.html/00011111527201",
+    "image": "https://assets.unileversolutions.com/v1/91334841.png",
+    "id": "care-dove-e13f5e553f",
+    "notes": [
+      "peony",
+      "rose oil"
+    ]
+  },
+  {
+    "name": "Replenish Body Wash",
+    "brand": "Dove",
+    "category": "wash",
+    "family": "sweet",
+    "url": "https://www.dove.com/us/en/p/replenish-body-wash.html/00011111054097",
+    "image": "https://assets.unileversolutions.com/v1/132182580.png",
+    "id": "care-dove-294b66d125",
+    "notes": [
+      "coconut",
+      "dragon fruit"
+    ]
+  },
+  {
+    "name": "Invigorate Body Wash",
+    "brand": "Dove",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.dove.com/us/en/p/invigorate-body-wash.html/00011111631540",
+    "image": "https://assets.unileversolutions.com/v1/133002575.png",
+    "id": "care-dove-789cae93c1",
+    "notes": [
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "Rustic Sandalwood Dry Spray Antiperspirant",
+    "brand": "Dove Men+Care",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.dove.com/us/en/p/men-care-rustic-sandalwood-dry-spray-antiperspirant.html/00079400600608",
+    "image": "https://assets.unileversolutions.com/v1/130464594.png",
+    "id": "care-dovemencare-4a12b831e4",
+    "notes": [
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Wild Eucalyptus Dry Spray Antiperspirant",
+    "brand": "Dove Men+Care",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.dove.com/us/en/p/men-care-wild-eucalyptus-dry-spray-antiperspirant.html/00079400478764",
+    "image": "https://assets.unileversolutions.com/v1/130219279.png",
+    "id": "care-dovemencare-d9fa0e930b",
+    "notes": [
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "Apollo Body Wash",
+    "brand": "AXE",
+    "category": "wash",
+    "family": "woody",
+    "url": "https://www.axe.com/us/en/p/apollo-body-wash.html/00011111262850",
+    "image": "https://assets.unileversolutions.com/v1/131624289.png",
+    "id": "care-axe-107ef3da60",
+    "notes": [
+      "sage",
+      "cedar"
+    ]
+  },
+  {
+    "name": "Aqua Bergamot Premium Body Wash",
+    "brand": "AXE",
+    "category": "wash",
+    "family": "fresh",
+    "url": "https://www.axe.com/us/en/p/aqua-bergamot-premium-body-wash.html/00011111033474",
+    "image": "https://assets.unileversolutions.com/v1/124724440.png",
+    "id": "care-axe-52875cb487",
+    "notes": [
+      "bergamot",
+      "sage",
+      "juniper"
+    ]
+  },
+  {
+    "name": "Black Vanilla Premium Deodorant Body Spray",
+    "brand": "AXE",
+    "category": "deodorant",
+    "family": "sweet",
+    "url": "https://www.axe.com/us/en/p/black-vanilla-premium-deodorant-body-spray.html/00079400523327",
+    "image": "https://assets.unileversolutions.com/v1/143276856.png",
+    "id": "care-axe-b21a3e2e9c",
+    "notes": [
+      "vanilla",
+      "orange",
+      "sandalwood"
+    ]
+  },
+  {
+    "name": "Aqua Bergamot Premium Deodorant Body Spray",
+    "brand": "AXE",
+    "category": "deodorant",
+    "family": "fresh",
+    "url": "https://www.axe.com/us/en/p/aqua-bergamot-premium-deodorant-body-spray.html/00079400523303",
+    "image": "https://assets.unileversolutions.com/v1/143651104.png",
+    "id": "care-axe-d27aa50e74",
+    "notes": [
+      "bergamot",
+      "sage",
+      "juniper"
+    ]
+  },
+  {
+    "name": "Emerald Sage Premium Deodorant Body Spray",
+    "brand": "AXE",
+    "category": "deodorant",
+    "family": "woody",
+    "url": "https://www.axe.com/us/en/p/emerald-sage-premium-deodorant-body-spray.html/00079400523273",
+    "image": "https://assets.unileversolutions.com/v1/143806622.png",
+    "id": "care-axe-a3fce2c01e",
+    "notes": [
+      "geranium",
+      "cedar"
+    ]
   }
 ]

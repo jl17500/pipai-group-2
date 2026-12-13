@@ -12,7 +12,7 @@ import {
   Star,
 } from "lucide-react";
 import { Art, Tile, notes } from "./Art";
-import { alternatives, categories, search } from "./catalog";
+import { alternatives, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { SearchBox } from "./UI";
 import { money, forLess } from "./pricing";
@@ -56,21 +56,22 @@ function Name({ p }) {
   );
 }
 
-export function Grid({ items, matches }) {
-  const { open, rated, update, busy } = useApp();
+export function Grid({ items, matches, showMatch = false }) {
+  const { open, rated, update, busy, profile } = useApp();
   return (
     <div className="grid">
       {items.map((p, i) => {
         const match = matches?.[i],
           rating = rated[p.id];
+        const prediction = match?.predicted ?? (showMatch ? scoreFor(profile, p) : null);
         return (
           <article className="card" key={p.id}>
             <button className="view" onClick={() => open("detail", p.id, null, p.deal?.size)}>
               <Art p={p} />
-              {match && (
+              {prediction != null && (
                 <span className="match">
                   <Sparkles />
-                  {percent(match.predicted)}
+                  {percent(prediction)}
                 </span>
               )}
               <Name p={p} />
@@ -256,7 +257,13 @@ function FriendRatings({ friends }) {
 
 function Scores({ p }) {
   const { profile, open } = useApp();
-  const prediction = profile.estimates?.[p.mix] ?? profile.matches?.find((m) => m.id === p.id)?.predicted;
+  const prediction = scoreFor(profile, p);
+  const adjusted = profile.personal?.[p.id] != null;
+  const basis = adjusted
+    ? profile.estimates
+      ? "Your quiz and ratings"
+      : "Based on your ratings"
+    : "Based on your quiz";
   const friends = Object.entries(profile.friends || {})
     .flatMap(([name, ratings]) => {
       const rating = ratings.find((r) => r.id === p.id);
@@ -267,25 +274,27 @@ function Scores({ p }) {
   const average = count ? friends.reduce((sum, r) => sum + r.stars, 0) / count : 0;
   const [info, setInfo] = useState("");
   const toggle = (key) => setInfo(info === key ? "" : key);
-  if (!prediction && !p.mix && !count) return null;
   return (
     <div className="scores">
-      {(prediction || p.mix) && (
-        <button
-          className="score-line"
-          aria-expanded={prediction ? info === "quiz" : undefined}
-          onClick={() => (prediction ? toggle("quiz") : open("quiz"))}
-        >
-          <b>{prediction ? Math.round(20 * prediction) + "%" : <Sparkles />}</b>
-          <span>
-            <strong>Your match</strong>
-            {prediction ? "Based on your quiz" : "Take the quiz"}
-          </span>
-          <ChevronRight />
-        </button>
-      )}
+      <button
+        className="score-line"
+        aria-expanded={prediction ? info === "quiz" : undefined}
+        onClick={() => (prediction ? toggle("quiz") : open("quiz"))}
+      >
+        <b>{prediction ? Math.round(20 * prediction) + "%" : <Sparkles />}</b>
+        <span>
+          <strong>Your match</strong>
+          {prediction ? basis : "Take the quiz"}
+        </span>
+        <ChevronRight />
+      </button>
       {info === "quiz" && prediction && (
-        <p>Predicted {prediction.toFixed(2)} out of 5. The quiz model was trained on simulated ratings.</p>
+        <p>
+          Estimated {prediction.toFixed(1)} out of 5.{" "}
+          {profile.estimates && "The quiz model uses simulated ratings. "}
+          {adjusted && "Your ratings for related scents help refine this estimate. "}
+          {!p.mix && "Experimental estimate based on patterns learned from perfumes and candles."}
+        </p>
       )}
       {count > 0 && (
         <button
@@ -450,10 +459,10 @@ export function Detail({ p, section, initialSize, comparison, active }) {
               ·{" "}
               <a
                 className="review-link"
-                href={"https://www.amazon.com/dp/" + p.id}
+                href={p.url || "https://www.amazon.com/dp/" + p.id}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Amazon Reviews 2023"
+                title={p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
               >
                 {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")})
               </a>
@@ -486,7 +495,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
         <div className={panel === "shop" ? "detail-sections prices-first" : "detail-sections"}>
           {p.notes.length > 0 && (
             <section className="scent-notes">
-              <h3>Scent notes</h3>
+              <h3>{p.scentLabel ? "Scent" : "Scent notes"}</h3>
               <div className="note-gallery">
                 {p.notes.map((n) => (
                   <div key={n}>

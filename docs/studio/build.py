@@ -64,16 +64,45 @@ for cat in sorted({p["category"] for p in CATALOG}):
     targets.append([cat, sum(n), *n, *(max(0, 5-v) for v in n), sum(max(0, 5-v) for v in n)])
 assert sum(row[1] for row in targets) == len(CATALOG)
 write_csv("coverage.csv", [["category","total", *families, *("need_"+f for f in families), "need_total"]] + targets)
-# Each slot is one distinct formula. Sizes, bundles and store offers do not fill extra slots.
-slots = []
-columns = ["slot", "category", "target_family", "brand", "product_name", "formula_or_version",
-           "product_url", "notes", "notes_source_url", "image_url", "image_rights", "size", "barcode",
-           "store", "offer_url", "price_usd", "observed_date", "review_status"]
-for category in ("shampoo", "wash", "lotion", "oil"):
-    for family in families:
-        for i in range(max(0, 5 - counts[category, family])):
-            slots.append([f"{category}-{family}-{i+1}", category, family] + [""] * (len(columns)-4) + ["Pending"])
-write_csv("collection.csv", [columns] + slots)
+# Preserve the original intake cohort so a rebuild never replaces completed
+# research with a new blank template when a coverage goal is reached.
+with (ROOT / "care_sources.csv").open(encoding="utf8") as source:
+    sources = {r["product_id"]: r for r in csv.DictReader(source)}
+care = sorted((p for p in CATALOG if "mix" not in p), key=lambda p: (p["category"], p["brand"], p["name"]))
+assert {p["id"] for p in care} == set(sources)
+fields = ["product_id", "category", "brand", "name", "family", "notes", "image", "average", "reviewCount"]
+metadata = [k for k in next(iter(sources.values())) if k != "product_id"]
+
+
+def product_row(p):
+    src = sources[p["id"]]
+    data = {**p, "product_id": p["id"], "notes": "; ".join(p["notes"])}
+    return [data.get(k, "") for k in fields] + [src[k] for k in metadata]
+
+
+header = fields + metadata
+for name, batch in (("care-audit", "original"), ("new-products", "new"), ("care-catalog", None)):
+    write_csv(name + ".csv", [header] + [
+        product_row(p) for p in care if not batch or sources[p["id"]]["batch"] == batch
+    ])
+
+# The collection brief specified counts in fresh, floral, woody, sweet order.
+slots = [["slot", *header]]
+for category, needs in {"shampoo": [1,3,4,2], "wash": [1,3,4,2],
+                        "lotion": [2,4,3,0], "oil": [3,1,1,2]}.items():
+    for family, need in zip(families, needs):
+        candidates = [p for p in care if p["category"] == category and p["family"] == family
+                      and sources[p["id"]]["batch"] == "new"]
+        candidates.sort(key=lambda p: (-len(p["notes"]), p["id"]))
+        assert len(candidates) >= need, (category, family)
+        for idx, p in enumerate(candidates[:need], 1):
+            slots.append([f"{category}-{family}-{idx}", *product_row(p)])
+write_csv("collection.csv", slots)
+with ZipFile(OUT / "care-research.zip", "w", ZIP_DEFLATED) as archive:
+    for filename in ["care-audit.csv", "new-products.csv", "care-catalog.csv", "collection.csv", "coverage.csv"]:
+        archive.write(OUT / filename, filename)
+    archive.write(ROOT / "docs" / "catalog-sources.md", "README.md")
+(OUT / "model-plan.md").write_bytes((ROOT / "docs" / "model-plan.md").read_bytes())
 offer_fields = ["store", "size", "url", "price", "listPrice", "date"]
 write_csv("store-offers.csv", [["product_id", *offer_fields]] + [
     [p["id"], *(offer.get(field, "") for field in offer_fields)]

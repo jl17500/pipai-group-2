@@ -193,7 +193,7 @@ export default function Prices({ p, variant, setSize }) {
         {rows.map((o, i) => (
           <a className="store-line" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
             <span className="store-logo">
-              <img src={"/stores/" + o.icon} alt="" />
+              {o.icon ? <img src={"/stores/" + o.icon} alt="" /> : o.store[0]}
             </span>
             <span className="store-name">
               {o.store}

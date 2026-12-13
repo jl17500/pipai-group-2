@@ -18,7 +18,7 @@ import {
   Wind,
 } from "lucide-react";
 import { Tile } from "./Art";
-import { categories, personalPicks, search } from "./catalog";
+import { bestMatch, categories, personalPicks, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, invalidBudget, noBudget, priced } from "./pricing";
 import { Empty, Modal, SearchBox, PriceRange } from "./UI";
@@ -79,7 +79,7 @@ function Hero({ personal = false }) {
 }
 
 export function Discover({ brandPath }) {
-  const { products: catalog, rated } = useApp();
+  const { products: catalog, rated, profile } = useApp();
   const products = useMemo(
     () =>
       brandPath
@@ -107,10 +107,11 @@ export function Discover({ brandPath }) {
       compare,
       sort,
     );
+    if (sort === "match") results.sort(bestMatch(profile));
     if (sort === "Name A–Z") results.sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "Top review scores") results.sort((a, b) => (b.average || 0) - (a.average || 0));
     return results;
-  }, [products, query, category, family, hideTried, sort, rated, compare, budget]);
+  }, [products, query, category, family, hideTried, sort, rated, compare, budget, profile]);
   const count =
     Number(category !== "all") +
     Number(hasBudget(budget)) +
@@ -220,7 +221,7 @@ export function Discover({ brandPath }) {
             </button>
           </div>
         )}
-        <Grid items={visible.slice(0, limit)} />
+        <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
         {brandPath && !visible.length && (
           <button className="link" onClick={clear}>
             No matches · Reset filters
@@ -266,6 +267,7 @@ export function Discover({ brandPath }) {
                   {["Featured", "Name A–Z", "Top review scores"].map((o) => (
                     <option key={o}>{o}</option>
                   ))}
+                  {(profile.estimates || profile.personal) && <option value="match">Best match</option>}
                   <option value="price">Lowest price</option>
                   <option value="high">Highest price</option>
                 </select>
@@ -331,7 +333,7 @@ export function Discover({ brandPath }) {
 export function Matches() {
   const { profile, products, byId, open, update, busy } = useApp();
   const [routine, setRoutine] = useState("all");
-  const picks = personalPicks(products, profile.ratings, profile.family, byId, routine);
+  const picks = personalPicks(products, profile, routine);
   const matches = profile.matches?.filter((m) => byId[m.id]);
   return (
     <section className="page">
@@ -358,9 +360,9 @@ export function Matches() {
           <details>
             <summary>How are matches calculated?</summary>
             <p>
-              The quiz model estimates a rating out of five for perfume and candles. We multiply it by 20 to
-              show a match score. A 90% match means a predicted 4.5 stars. The model currently uses simulated
-              survey data, so treat these as suggestions.
+              A 90% match means an estimated 4.5 out of 5. The quiz model learned from simulated ratings. Your
+              ratings refine matches using patterns from perfume and candle reviews. Estimates for other
+              categories are experimental.
             </p>
           </details>
         </>
@@ -380,7 +382,7 @@ export function Matches() {
             </select>
           </div>
           <p>These picks use shared notes and scent families. They change as you rate.</p>
-          {picks.length ? <Grid items={picks} /> : <p>Try another category or rate a favorite.</p>}
+          {picks.length ? <Grid items={picks} showMatch /> : <p>Try another category or rate a favorite.</p>}
         </>
       )}
       {!profile.ratings.length && !matches && (

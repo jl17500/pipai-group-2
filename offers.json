@@ -237,36 +237,6 @@
       ]
     }
   ],
-  "care-10243017113930": [
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "250 ml",
-      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944481610",
-      "price": 27.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          27.0
-        ]
-      ]
-    },
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "75 ml",
-      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944514378",
-      "price": 16.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          16.0
-        ]
-      ]
-    }
-  ],
   "care-4406035939398": [
     {
       "store": "OUAI",
@@ -584,34 +554,6 @@
     }
   ],
   "care-10186803052874": [
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "50 ml",
-      "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936161098",
-      "price": 40.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          40.0
-        ]
-      ]
-    },
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "20 ml",
-      "url": "https://gisou.com/products/honey-infused-hair-oil?variant=50869936128330",
-      "price": 24.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          24.0
-        ]
-      ]
-    },
     {
       "store": "Sephora",
       "icon": "sephora.ico",
@@ -1590,36 +1532,6 @@
       ]
     }
   ],
-  "care-10243030024522": [
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "200 ml",
-      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952608074",
-      "price": 27.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          27.0
-        ]
-      ]
-    },
-    {
-      "store": "Gisou",
-      "icon": "gisou.png",
-      "size": "50 ml",
-      "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952640842",
-      "price": 16.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          16.0
-        ]
-      ]
-    }
-  ],
   "care-4400331817062": [
     {
       "store": "Sol de Janeiro",
@@ -2537,6 +2449,1263 @@
           499.98
         ]
       ]
+    }
+  ],
+  "care-v42292791083123": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/purple-shampoo-bar?variant=42292791083123",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42936831213681": [
+    {
+      "store": "Mielle",
+      "size": "Standard",
+      "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-moisturizing-shampoo?variant=42936831213681",
+      "price": 13.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276466491507": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/volumizing-shampoo-bar?variant=42276466491507",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276635705459": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/clarifying-shampoo-bar?variant=42276635705459",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42165454602353": [
+    {
+      "store": "Mielle",
+      "size": "Standard",
+      "url": "https://www.mielleorganics.com/products/ts-babassu-mint-damage-repair-shampoo?variant=42165454602353",
+      "price": 13.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v52408861360499": [
+    {
+      "store": "PATTERN",
+      "size": "Standard",
+      "url": "https://patternbeauty.com/products/palo-santo-hydration-shampoo?variant=52408861360499",
+      "price": 20.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41974298771569": [
+    {
+      "store": "Mielle",
+      "size": "12 oz",
+      "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-shampoo?variant=41974298771569",
+      "price": 9.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42501718933617": [
+    {
+      "store": "HASK",
+      "size": "Standard",
+      "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-shampoo?variant=42501718933617",
+      "price": 8.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v52524081152371": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/shampoo-bar-for-dry-scalp?variant=52524081152371",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276273029235": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/repairing-shampoo-bar-with-rice-protein?variant=42276273029235",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276697669747": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/hydrating-shampoo-bar?variant=42276697669747",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42292836302963": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/smoothing-shampoo-bar-for-frizzy-hair?variant=42292836302963",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v40260436983921": [
+    {
+      "store": "Mielle",
+      "size": "12 oz",
+      "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-shampoo?variant=40260436983921",
+      "price": 12.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42292814446707": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/purple-conditioner-bar?variant=42292814446707",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42936825380977": [
+    {
+      "store": "Mielle",
+      "size": "Standard",
+      "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-soothing-conditioner?variant=42936825380977",
+      "price": 13.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276275585139": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/repairing-conditioner-bar-with-rice-protein?variant=42276275585139",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42276699406451": [
+    {
+      "store": "Ethique",
+      "size": "1 bar",
+      "url": "https://ethique.com/products/hydrating-conditioner-bar?variant=42276699406451",
+      "price": 14.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42175335432305": [
+    {
+      "store": "Mielle",
+      "size": "Standard",
+      "url": "https://www.mielleorganics.com/products/babassu-mint-deep-conditioner?variant=42175335432305",
+      "price": 13.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41975280664689": [
+    {
+      "store": "Mielle",
+      "size": "20 oz",
+      "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-conditioner?variant=41975280664689",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42501725749361": [
+    {
+      "store": "HASK",
+      "size": "Standard",
+      "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-conditioner?variant=42501725749361",
+      "price": 8.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v44416572686500": [
+    {
+      "store": "Ceremonia",
+      "size": "8.45 fl oz",
+      "url": "https://www.ceremonia.com/products/guava-conditioner?variant=44416572686500",
+      "price": 27.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41837381124209": [
+    {
+      "store": "Mielle",
+      "size": "32 oz",
+      "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-conditioner?variant=41837381124209",
+      "price": 29.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42798378451049": [
+    {
+      "store": "Dr. Squatch",
+      "size": "Standard",
+      "url": "https://drsquatch.com/products/fresh-falls-full-thick-shampoo?variant=42798378451049",
+      "price": 16.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42798377762921": [
+    {
+      "store": "Dr. Squatch",
+      "size": "Standard",
+      "url": "https://drsquatch.com/products/cool-fresh-aloe-full-thick-shampoo?variant=42798377762921",
+      "price": 16.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v29574122602571": [
+    {
+      "store": "Rocky Mountain Barber",
+      "size": "Standard",
+      "url": "https://www.rockymountainbarber.com/products/shampoo-forest-mint?variant=29574122602571",
+      "price": 14.49,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v32888811552829": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/jasmine-peach-body-lotion?variant=32888811552829",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41375502663741": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/pink-champagne-body-lotion?variant=41375502663741",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41375656640573": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/strawberry-dream-body-lotion?variant=41375656640573",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v52284791357808": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/pistachio-body-lotion?variant=52284791357808",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v40138015113277": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/fresh-and-cozy-body-lotion?variant=40138015113277",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v53702353617264": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/beach-waves-body-lotion?variant=53702353617264",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v32888811520061": [
+    {
+      "store": "eos",
+      "size": "Standard",
+      "url": "https://www.eosproducts.com/products/coconut-waters-body-lotion?variant=32888811520061",
+      "price": 10.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v66916437721133": [
+    {
+      "store": "Fenty Beauty",
+      "size": "Standard",
+      "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-vanilla-flowers?variant=66916437721133",
+      "price": 36.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v66916457381933": [
+    {
+      "store": "Fenty Beauty",
+      "size": "Standard",
+      "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-hey-bouquet?variant=66916457381933",
+      "price": 36.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v67460973035565": [
+    {
+      "store": "Fenty Beauty",
+      "size": "Standard",
+      "url": "https://www.fentybeauty.com/products/butta-drop-whipped-oil-body-cream-with-tropical-oils-shea-butter-guava-getaway?variant=67460973035565",
+      "price": 46.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46655496454394": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496454394",
+      "price": 49.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47142675218682": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-lotion?variant=47142675218682",
+      "price": 49.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v46655496519930": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496519930",
+      "price": 49.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47637116453114": [
+    {
+      "store": "Salt & Stone",
+      "size": "6.7 fl oz",
+      "url": "https://www.saltandstone.com/products/body-cream?variant=47637116453114",
+      "price": 42.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47637116518650": [
+    {
+      "store": "Salt & Stone",
+      "size": "6.7 fl oz",
+      "url": "https://www.saltandstone.com/products/body-cream?variant=47637116518650",
+      "price": 42.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v44333302612055": [
+    {
+      "store": "Kopari",
+      "size": "Standard",
+      "url": "https://www.koparibeauty.com/products/jumbo-ultra-restore-body-butter-with-hyaluronic-acid?variant=44333302612055",
+      "price": 49.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v44123901165655": [
+    {
+      "store": "Kopari",
+      "size": "Standard",
+      "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=44123901165655",
+      "price": 24.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42717437657175": [
+    {
+      "store": "Kopari",
+      "size": "Standard",
+      "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437657175",
+      "price": 24.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42717437558871": [
+    {
+      "store": "Kopari",
+      "size": "Standard",
+      "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437558871",
+      "price": 24.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v42717437624407": [
+    {
+      "store": "Kopari",
+      "size": "Standard",
+      "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437624407",
+      "price": 24.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v36165726208157": [
+    {
+      "store": "DedCool",
+      "size": "32 oz",
+      "url": "https://dedcool.com/products/dedtergent-milk?variant=36165726208157",
+      "price": 35.0,
+      "date": "2026-12-13",
+      "icon": "dedcool.png"
+    }
+  ],
+  "care-v34448464516": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/gardenia-1?variant=34448464516",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448460100": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/lotus?variant=34448460100",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448438852": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/ruh-gulab-rose?variant=34448438852",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448447748": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/nag-champa?variant=34448447748",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448448196": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/musk-amber?variant=34448448196",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448443268": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/patchouli-1?variant=34448443268",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448464068": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/himalayan-musk?variant=34448464068",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448446212": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/narcissus?variant=34448446212",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v43824016162934": [
+    {
+      "store": "Nemat",
+      "size": "4 oz",
+      "url": "https://www.nematperfumes.com/products/amber-body-oil?variant=43824016162934",
+      "price": 34.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v43824721952886": [
+    {
+      "store": "Nemat",
+      "size": "4 oz",
+      "url": "https://www.nematperfumes.com/products/vanilla-musk-body-oil?variant=43824721952886",
+      "price": 34.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v46504742158433": [
+    {
+      "store": "Malin+Goetz",
+      "size": "0.2 floz",
+      "url": "https://www.malinandgoetz.com/products/cannabis-fragrance-oil?variant=46504742158433",
+      "price": 40.0,
+      "date": "2026-12-13",
+      "icon": "malinandgoetz.png"
+    }
+  ],
+  "care-v34448464900": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/egyptian-musk?variant=34448464900",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448463428": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/jannatul-firdaus?variant=34448463428",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448433732": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/tropical-bouquet?variant=34448433732",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v34448448708": [
+    {
+      "store": "Nemat",
+      "size": "Standard",
+      "url": "https://www.nematperfumes.com/products/mogra-indian-jasmine?variant=34448448708",
+      "price": 20.99,
+      "date": "2026-12-13",
+      "icon": "nematperfumes.png"
+    }
+  ],
+  "care-v46393480151353": [
+    {
+      "store": "ATTITUDE",
+      "size": "4 oz",
+      "url": "https://www.attitudeliving.com/products/nourishing-shampoo-leaves-bar-sandalwood?variant=46393480151353",
+      "price": 11.15,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46393476972857": [
+    {
+      "store": "ATTITUDE",
+      "size": "4 oz",
+      "url": "https://www.attitudeliving.com/products/detox-shampoo-leaves-bar-sea-salt?variant=46393476972857",
+      "price": 11.15,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46393468420409": [
+    {
+      "store": "ATTITUDE",
+      "size": "4 oz",
+      "url": "https://www.attitudeliving.com/products/hydrating-shampoo-leaves-bar-herbal-musk?variant=46393468420409",
+      "price": 11.15,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v50856952496441": [
+    {
+      "store": "ATTITUDE",
+      "size": "32 floz",
+      "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952496441",
+      "price": 17.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v50856952529209": [
+    {
+      "store": "ATTITUDE",
+      "size": "32 floz",
+      "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952529209",
+      "price": 17.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46393419825465": [
+    {
+      "store": "ATTITUDE",
+      "size": "135.2 fl oz",
+      "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393419825465",
+      "price": 38.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46393420054841": [
+    {
+      "store": "ATTITUDE",
+      "size": "135.2 fl oz",
+      "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420054841",
+      "price": 38.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46393420316985": [
+    {
+      "store": "ATTITUDE",
+      "size": "135.2 fl oz",
+      "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420316985",
+      "price": 38.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v51952834511161": [
+    {
+      "store": "ATTITUDE",
+      "size": "3 fl oz",
+      "url": "https://www.attitudeliving.com/products/nourishing-hair-oil?variant=51952834511161",
+      "price": 26.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v45219534373043": [
+    {
+      "store": "The Earthling Co.",
+      "size": "Standard",
+      "url": "https://www.theearthlingco.com/products/shampoo-for-moisture-strength?variant=45219534373043",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v37923754770611": [
+    {
+      "store": "The Earthling Co.",
+      "size": "Standard",
+      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754770611",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v37923754410163": [
+    {
+      "store": "The Earthling Co.",
+      "size": "Standard",
+      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754410163",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v37923754475699": [
+    {
+      "store": "The Earthling Co.",
+      "size": "Standard",
+      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754475699",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v37923754606771": [
+    {
+      "store": "The Earthling Co.",
+      "size": "Standard",
+      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754606771",
+      "price": 15.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43137015185507": [
+    {
+      "store": "Viori",
+      "size": "Standard",
+      "url": "https://viori.com/products/mens-shampoo-bars-charred-patchouli?variant=43137015185507",
+      "price": 11.75,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43137013547107": [
+    {
+      "store": "Viori",
+      "size": "Standard",
+      "url": "https://viori.com/products/mens-shampoo-bars-aged-sandalwood?variant=43137013547107",
+      "price": 11.75,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43137003585635": [
+    {
+      "store": "Viori",
+      "size": "Standard",
+      "url": "https://viori.com/products/mens-hamish-citron-ginger-shampoo?variant=43137003585635",
+      "price": 11.75,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46629643223201": [
+    {
+      "store": "TOCCA",
+      "size": "150 ml",
+      "url": "https://www.tocca.com/products/hair-and-body-mist-vanilla-paradiso?variant=46629643223201",
+      "price": 38.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46629635719329": [
+    {
+      "store": "TOCCA",
+      "size": "150 ml",
+      "url": "https://www.tocca.com/products/hair-and-body-mist-pear-provencale?variant=46629635719329",
+      "price": 38.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46629605998753": [
+    {
+      "store": "TOCCA",
+      "size": "150 ml",
+      "url": "https://www.tocca.com/products/hair-and-body-mist-jasmine-palazzo?variant=46629605998753",
+      "price": 38.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46629507137697": [
+    {
+      "store": "TOCCA",
+      "size": "150 ml",
+      "url": "https://www.tocca.com/products/hair-and-body-mist-sea-salt-riviera?variant=46629507137697",
+      "price": 38.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41654980051105": [
+    {
+      "store": "TOCCA",
+      "size": "100 ml",
+      "url": "https://www.tocca.com/products/olio-sublime-profumato-florence-100ml?variant=41654980051105",
+      "price": 56.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41766662701217": [
+    {
+      "store": "TOCCA",
+      "size": "100 ml",
+      "url": "https://www.tocca.com/products/olio-sublime-profumato-giulietta-100ml?variant=41766662701217",
+      "price": 56.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41766653001889": [
+    {
+      "store": "TOCCA",
+      "size": "100 ml",
+      "url": "https://www.tocca.com/products/olio-sublime-profumato-cleopatra-100ml?variant=41766653001889",
+      "price": 56.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41766645530785": [
+    {
+      "store": "TOCCA",
+      "size": "100 ml",
+      "url": "https://www.tocca.com/products/olio-sublime-profumato-stella-100ml?variant=41766645530785",
+      "price": 56.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v34055829131": [
+    {
+      "store": "Chagrin Valley",
+      "size": "4 fl oz",
+      "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-romantic-spirit?variant=34055829131",
+      "price": 16.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v34055826443": [
+    {
+      "store": "Chagrin Valley",
+      "size": "4 fl oz",
+      "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-energize-sore-muscle-congestion-blend?variant=34055826443",
+      "price": 16.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v34055821387": [
+    {
+      "store": "Chagrin Valley",
+      "size": "4 fl oz",
+      "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-tranquil-spirit-blend?variant=34055821387",
+      "price": 16.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v34055830923": [
+    {
+      "store": "Chagrin Valley",
+      "size": "4 fl oz",
+      "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-rose-garden?variant=34055830923",
+      "price": 16.95,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v49654048030962": [
+    {
+      "store": "Kuumba Made",
+      "size": "5.4 oz",
+      "url": "https://www.kuumbamade.com/products/creamy-coconut-body-oil?variant=49654048030962",
+      "price": 19.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v49654033383666": [
+    {
+      "store": "Kuumba Made",
+      "size": "5.4 oz",
+      "url": "https://www.kuumbamade.com/products/arabian-rose-body-oil?variant=49654033383666",
+      "price": 19.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v40256824541334": [
+    {
+      "store": "Kuumba Made",
+      "size": "5.4 oz",
+      "url": "https://www.kuumbamade.com/products/amber-sandalwood-body-oil?variant=40256824541334",
+      "price": 19.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v40256825163926": [
+    {
+      "store": "Kuumba Made",
+      "size": "5.4 oz",
+      "url": "https://www.kuumbamade.com/products/vanilla-bean-bath-body-oil?variant=40256825163926",
+      "price": 19.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43786486054971": [
+    {
+      "store": "KORRES",
+      "size": "Standard",
+      "url": "https://www.korres.com/products/body-milk-citrus?variant=43786486054971",
+      "price": 30.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43786466558011": [
+    {
+      "store": "KORRES",
+      "size": "Standard",
+      "url": "https://www.korres.com/products/body-milk-lilac?variant=43786466558011",
+      "price": 30.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43786405085243": [
+    {
+      "store": "KORRES",
+      "size": "Standard",
+      "url": "https://www.korres.com/products/body-milk-mint-tea?variant=43786405085243",
+      "price": 30.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43784045133883": [
+    {
+      "store": "KORRES",
+      "size": "1 liter",
+      "url": "https://www.korres.com/products/shower-gel-mint-tea-1-liter?variant=43784045133883",
+      "price": 39.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43784046608443": [
+    {
+      "store": "KORRES",
+      "size": "Standard",
+      "url": "https://www.korres.com/products/shower-gel-citrus?variant=43784046608443",
+      "price": 19.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41108018855995": [
+    {
+      "store": "KORRES",
+      "size": "1 liter",
+      "url": "https://www.korres.com/products/1-liter-pure-greek-olive-oil-body-cleanser-velvet-rose?variant=41108018855995",
+      "price": 39.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v39359262916685": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/copy-of-sicilian-citrus-body-cream?variant=39359262916685",
+      "price": 35.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v28281303466061": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/shea-butter-with-white-lily-extract-body-body-8-4-oz?variant=28281303466061",
+      "price": 25.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v39512180457549": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/rose-moisturizing-body-cream?variant=39512180457549",
+      "price": 35.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v49828954702037": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/lavender-white-musk-body-cream?variant=49828954702037",
+      "price": 35.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v39512318378061": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/verbena-moisturizing-body-cream?variant=39512318378061",
+      "price": 35.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v46791120519381": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/honey-juliets-rose-body-cream?variant=46791120519381",
+      "price": 35.99,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v52255774179541": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/wildflowers-green-tea-bath-shower-gel?variant=52255774179541",
+      "price": 85.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v51963680358613": [
+    {
+      "store": "Perlier",
+      "size": "Standard",
+      "url": "https://www.perlier.com/products/rose-aloe-bath-shower-cream?variant=51963680358613",
+      "price": 85.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v44179095093498": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=44179095093498",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v46713358352634": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=46713358352634",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47268533076218": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=47268533076218",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v44605931520250": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=44605931520250",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v48966465749242": [
+    {
+      "store": "Salt & Stone",
+      "size": "15.2 fl oz",
+      "url": "https://www.saltandstone.com/products/body-wash?variant=48966465749242",
+      "price": 36.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47268047061166": [
+    {
+      "store": "Native",
+      "size": "18 oz",
+      "url": "https://www.nativecos.com/products/body-wash?variant=47268047061166",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47268046176430": [
+    {
+      "store": "Native",
+      "size": "18 oz",
+      "url": "https://www.nativecos.com/products/body-wash?variant=47268046176430",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47268073767086": [
+    {
+      "store": "Native",
+      "size": "22 oz",
+      "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268073767086",
+      "price": 13.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47268074291374": [
+    {
+      "store": "Native",
+      "size": "22 oz",
+      "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268074291374",
+      "price": 13.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47290856112302": [
+    {
+      "store": "Native",
+      "size": "22 oz",
+      "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47290856112302",
+      "price": 13.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47268046962862": [
+    {
+      "store": "Native",
+      "size": "18 oz",
+      "url": "https://www.nativecos.com/products/body-wash?variant=47268046962862",
+      "price": 11.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v42738010095866": [
+    {
+      "store": "Salt & Stone",
+      "size": "2.6 oz",
+      "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010095866",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v46713340854522": [
+    {
+      "store": "Salt & Stone",
+      "size": "2.6 oz",
+      "url": "https://www.saltandstone.com/products/natural-deodorant?variant=46713340854522",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v42738010063098": [
+    {
+      "store": "Salt & Stone",
+      "size": "2.6 oz",
+      "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010063098",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v44363764924666": [
+    {
+      "store": "Salt & Stone",
+      "size": "2.6 oz",
+      "url": "https://www.saltandstone.com/products/natural-deodorant?variant=44363764924666",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v48964459561210": [
+    {
+      "store": "Salt & Stone",
+      "size": "2.6 oz",
+      "url": "https://www.saltandstone.com/products/natural-deodorant?variant=48964459561210",
+      "price": 20.0,
+      "date": "2026-12-13",
+      "icon": "saltandstone.png"
+    }
+  ],
+  "care-v47265696448686": [
+    {
+      "store": "Native",
+      "size": "2.65 oz",
+      "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265696448686",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47265695957166": [
+    {
+      "store": "Native",
+      "size": "2.65 oz",
+      "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695957166",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47265934868654": [
+    {
+      "store": "Native",
+      "size": "2.65 oz",
+      "url": "https://www.nativecos.com/products/deodorant-stick-sensitive?variant=47265934868654",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47265812807854": [
+    {
+      "store": "Native",
+      "size": "3.5 oz",
+      "url": "https://www.nativecos.com/products/deodorant-spray?variant=47265812807854",
+      "price": 15.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v47266597830830": [
+    {
+      "store": "Native",
+      "size": "2.4 oz",
+      "url": "https://www.nativecos.com/products/whole-body-deodorant-stick?variant=47266597830830",
+      "price": 14.0,
+      "date": "2026-12-13",
+      "icon": "nativecos.png"
+    }
+  ],
+  "care-v40937932456049": [
+    {
+      "store": "Nécessaire",
+      "size": "250 ml",
+      "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse?variant=40937932456049",
+      "price": 28.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v40937861873777": [
+    {
+      "store": "Nécessaire",
+      "size": "250 ml",
+      "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse-hinoki?variant=40937861873777",
+      "price": 28.0,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41679644360866": [
+    {
+      "store": "Every Man Jack",
+      "size": "Standard",
+      "url": "https://www.everymanjack.com/products/body-wash?variant=41679644360866",
+      "price": 9.49,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41679643967650": [
+    {
+      "store": "Every Man Jack",
+      "size": "Standard",
+      "url": "https://www.everymanjack.com/products/body-wash?variant=41679643967650",
+      "price": 9.49,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v43732346929314": [
+    {
+      "store": "Every Man Jack",
+      "size": "Standard",
+      "url": "https://www.everymanjack.com/products/body-wash?variant=43732346929314",
+      "price": 9.49,
+      "date": "2026-12-13"
+    }
+  ],
+  "care-v41679644229794": [
+    {
+      "store": "Every Man Jack",
+      "size": "Standard",
+      "url": "https://www.everymanjack.com/products/body-wash?variant=41679644229794",
+      "price": 9.49,
+      "date": "2026-12-13"
     }
   ]
 }
