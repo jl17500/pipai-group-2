@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Scentbook</title>
+  <!-- A flower rising from the pages of an open book. -->
+  <path fill="#7841BD" d="M32 4C22 14 21 24 32 41 43 24 42 14 32 4Z"/>
+  <path fill="#AC79DE" d="M10 13Q24 15 30 43 7 34 10 13Zm44 0Q40 15 34 43 57 34 54 13Z"/>
+  <path fill="#7942B4" d="M1 26Q21 30 30 49 4 45 1 26Zm62 0Q43 30 34 49 60 45 63 26Z"/>
+  <path fill="#482370" d="M3 43Q21 44 32 53 43 44 61 43L59 51Q45 52 34 60Q32 61.5 30 60Q19 52 5 51Z"/>
+</svg>

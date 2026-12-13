@@ -1,344 +1,298 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Bookmark, Check, Compass, Plus, Sparkles, UserRound, UsersRound, X } from "lucide-react";
+import { catalog } from "./catalog";
+import { Store } from "./store";
+import { Empty, Modal } from "./UI";
+import { Detail, Log } from "./Product";
+import { Discover, Matches } from "./Discover";
+import { Lists, Friends, Account, TestProfiles } from "./Library";
+import Quiz from "./Quiz";
 
-// The Find Your Scent survey (model/INTEGRATION.md, section 3).
-const ABOUT_YOU = [
-  ["gender", "Gender", ["Male", "Female", "Prefer not to say"]],
-  ["age_range", "Age range", ["Under 18", "18-20", "21-24", "25-35", "Over 35"]],
-  ["employment", "Current employment status", ["Student", "Professional", "Other"]],
-  ["wear_frequency", "How often do you wear perfume or cologne?", ["Everyday", "Special occasions", "Never"]],
+const nav = [
+  ["discover", Compass, "Discover"],
+  ["matches", Sparkles, "For you"],
+  ["lists", Bookmark, "My lists"],
+  ["friends", UsersRound, "Friends"],
 ];
+const empty = { saved: [], ratings: [] };
+const currentPage = () =>
+  location.hash.startsWith("#brand/")
+    ? location.hash.slice(1)
+    : nav.find(([key]) => location.hash === "#" + key)?.[0] || "discover";
 
-const GRIDS = [
-  ["scent", "Which scents do you like most?", [
-    ["clean_linen", "Clean linen"], ["fresh_flowers", "Fresh flowers"], ["leather", "Leather"], ["coconut", "Coconut"]]],
-  ["aroma", "Which aromas do you like most?", [
-    ["air_after_rain", "Air after rain"], ["spring_garden", "Spring garden"],
-    ["cabin_wood_fire", "Cabin with wood fire"], ["bakery", "Bakery"]]],
-  ["perfume", "Which perfumes or colognes do you like most?", [
-    ["bergamot_lemon", "Bergamot, lemon"], ["rose_peony", "Rose, peony, soft florals"],
-    ["cedar_sandalwood", "Cedar, sandalwood"], ["vanilla_tonka", "Vanilla, tonka bean"]]],
-];
+const previewKey = "scentbook.testProfile";
+let activeTest = sessionStorage.getItem(previewKey);
 
-const STEPS = 1 + GRIDS.length; // about you, then one step per grid
-
-function emptyAnswers() {
-  return Object.fromEntries(ABOUT_YOU.map(([key]) => [key, ""]));
+async function api(path, body, testName = activeTest) {
+  const headers = {};
+  if (testName && !path.startsWith("catalog")) headers["X-Test-Profile"] = testName;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const response = await fetch("/api/" + path, {
+    headers,
+    method: body === undefined ? "GET" : "POST",
+    body: JSON.stringify(body),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Please try again.");
+  return result;
 }
 
-function visitorId() {
-  let id = localStorage.getItem("visitor_id");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("visitor_id", id);
+// Share the initial request between StrictMode renders to avoid creating duplicate guest sessions.
+let initialProfile, initialCatalog;
+export default function App() {
+  const [profile, setProfile] = useState(empty);
+  const [products, setProducts] = useState([]);
+  const [page, setPage] = useState(currentPage);
+  const [modal, setModal] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [list, setList] = useState("saved");
+  const byId = useMemo(() => Object.fromEntries(products.map((p) => [p.id, p])), [products]);
+  const rated = useMemo(() => Object.fromEntries(profile.ratings.map((r) => [r.id, r])), [profile]);
+
+  useEffect(() => {
+    initialProfile ??= api("profile").catch((error) => {
+      if (!activeTest) throw error;
+      activeTest = null;
+      sessionStorage.removeItem(previewKey);
+      return api("profile");
+    });
+    initialProfile.then(setProfile).catch(() => setUnavailable(true));
+    initialCatalog ??= api("catalog?offers=3").then(catalog);
+    initialCatalog.then(setProducts).catch(() => setFailed(true));
+    function navigate() {
+      setPage(currentPage());
+      open(null);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (!profile.testProfiles || !url.searchParams.has("profiles")) return;
+    url.searchParams.delete("profiles");
+    history.replaceState(history.state, "", url);
+    open("profiles");
+  }, [profile]);
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get("quiz") === "1") {
+      url.searchParams.delete("quiz");
+      history.replaceState(history.state, "", url);
+      open("quiz");
+      return;
+    }
+    const product = url.searchParams.get("product");
+    if (!product || !byId[product]) return;
+    const section = url.searchParams.get("view");
+    setModal({ type: "detail", id: product, section: ["shop", "rate"].includes(section) ? section : null });
+    url.searchParams.delete("product");
+    url.searchParams.delete("view");
+    history.replaceState(history.state, "", url);
+  }, [byId]);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(""), 2100);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function open(type, id, section, size, comparison) {
+    setError("");
+    setToast("");
+    setModal((previous) =>
+      type ? { type, id, section, size, comparison, back: type === "detail" ? previous : null } : null,
+    );
   }
-  return id;
-}
+  function go(key) {
+    open(null);
+    location.hash = key;
+    window.scrollTo(0, 0);
+  }
+  async function update(action, data, message = "") {
+    if (busy) return false;
+    setBusy(true);
+    setError("");
+    try {
+      const next = await api(action, data);
+      setProfile(action === "logout" ? await api("profile") : next);
+      setUnavailable(false);
+      setToast(message);
+      return true;
+    } catch (e) {
+      setError(
+        e instanceof TypeError || e instanceof SyntaxError ? "Connection failed. Try again." : e.message,
+      );
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function selectProfile(name) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const next = await api("profile", undefined, name);
+      if (name) sessionStorage.setItem(previewKey, name);
+      else sessionStorage.removeItem(previewKey);
+      activeTest = name;
+      setProfile(next);
+      setList("saved");
+      go("lists");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function finish(answers) {
+    if (await update("matches", { answers })) go("matches");
+  }
+  // A recommendation opens in the same sheet. Keep each earlier product's
+  // controls and scroll position alive until the user backs out or closes it.
+  const details = [];
+  for (let entry = modal; entry?.type === "detail"; entry = entry.back) {
+    details.push(entry);
+  }
+  details.reverse();
 
-function Progress({ step }) {
-  return (
-    <div className="progress" aria-label={`Step ${step} of ${STEPS}`}>
-      <div className="progress-bar" style={{ width: `${(step / STEPS) * 100}%` }} />
-      <span>Step {step} of {STEPS}</span>
-    </div>
-  );
-}
-
-function AboutYou({ answers, setAnswer }) {
-  return (
+  const status = (
     <>
-      <h2>A bit about you</h2>
-      {ABOUT_YOU.map(([key, label, choices]) => (
-        <div className="question" key={key}>
-          <p>{label}</p>
-          <div className="choices">
-            {choices.map((choice) => (
-              <button type="button" key={choice} className={answers[key] === choice ? "chip selected" : "chip"}
-                onClick={() => setAnswer(key, choice)}>
-                {choice}
-              </button>
+      {error && (
+        <div className="error" role="alert">
+          {error}
+          <button aria-label="Dismiss" onClick={() => setError("")}>
+            <X />
+          </button>
+        </div>
+      )}
+      {toast && (
+        <div className="toast" role="status">
+          <Check />
+          {toast}
+        </div>
+      )}
+    </>
+  );
+  const log = (
+    <button onClick={() => open("log")} className="log" aria-label="Log a scent" title="Log a scent">
+      <Plus aria-hidden="true" />
+    </button>
+  );
+  return (
+    <Store.Provider value={{ products, byId, profile, rated, open, go, update, busy, list, setList }}>
+      <header className="top">
+        <div className="wrap">
+          <a href="#discover" className="logo">
+            <img src="/scentbook.svg" alt="" />
+            Scentbook
+          </a>
+          <nav aria-label="Main">
+            {nav.map(([key, Icon, label]) => (
+              <a
+                href={"#" + key}
+                key={key}
+                aria-current={
+                  page === key || (key === "discover" && page.startsWith("brand/")) ? "page" : undefined
+                }
+              >
+                <Icon />
+                {label}
+              </a>
             ))}
+            {log}
+          </nav>
+          <div className="tools">
+            {log}
+            <button
+              className={profile.isTest ? "account test-account" : "account"}
+              aria-label={
+                profile.isTest
+                  ? "Test profile " + profile.username
+                  : profile.username || "Account and sign in"
+              }
+              onClick={() => open("account")}
+            >
+              {profile.isTest ? (
+                <>
+                  <span>Test</span> {profile.username}
+                </>
+              ) : (
+                profile.username?.[0] || <UserRound />
+              )}
+            </button>
           </div>
         </div>
-      ))}
-    </>
-  );
-}
-
-// Tap options in order of preference; tap a ranked option again to remove it.
-function RankGrid({ grid, title, options, answers, setAnswers }) {
-  const order = options.map(([option]) => option)
-    .filter((option) => answers[`${grid}_${option}`])
-    .sort((a, b) => answers[`${grid}_${a}`] - answers[`${grid}_${b}`]);
-
-  function tap(option) {
-    const next = order.includes(option) ? order.filter((o) => o !== option) : [...order, option];
-    setAnswers((current) => {
-      const updated = { ...current };
-      options.forEach(([o]) => delete updated[`${grid}_${o}`]);
-      next.forEach((o, i) => { updated[`${grid}_${o}`] = i + 1; });
-      return updated;
-    });
-  }
-
-  return (
-    <>
-      <h2>{title}</h2>
-      <p className="hint">Tap them from favorite to least favorite.</p>
-      <div className="rank-list">
-        {options.map(([option, label]) => {
-          const rank = answers[`${grid}_${option}`];
-          return (
-            <button type="button" key={option} className={rank ? "rank-option ranked" : "rank-option"} onClick={() => tap(option)}>
-              <span className="rank-badge">{rank || ""}</span>
-              {label}
+      </header>
+      <main className="wrap" key={profile.isTest ? profile.username : "personal"}>
+        {unavailable && (
+          <p role="alert">
+            Your library couldn’t load.{" "}
+            <button className="link" onClick={() => location.reload()}>
+              Retry
             </button>
-          );
-        })}
-      </div>
-    </>
-  );
-}
-
-function Stars({ value, onChange }) {
-  return (
-    <div className="stars" role="radiogroup" aria-label="Your rating">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <button type="button" key={n} role="radio" aria-checked={value === n} aria-label={`${n} star${n > 1 ? "s" : ""}`}
-          className={n <= (value || 0) ? "star on" : "star"} onClick={() => onChange(value === n ? undefined : n)}>
-          ★
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// Ask first whether they've smelled it: Yes -> rate how much they liked it; No -> swap the card.
-function ProductCard({ product, rank, rating, setRating, onSwap, swapping }) {
-  return (
-    <li className="card">
-      {product.wildcard && <span className="tag">Something different</span>}
-      <div className="card-head">
-        <span className="rank">{rank}</span>
-        <div>
-          <h3>{product.name}</h3>
-          <p className="meta">
-            {product.category === "candle" ? "Candle" : "Perfume"} · {product.family}
-            {product.notes.length > 0 && <> · {product.notes.join(", ")}</>}
           </p>
-        </div>
-        <span className="predicted" title="How much the model thinks you'll like it">
-          {product.predicted_rating.toFixed(1)}★
-        </span>
-      </div>
-      <div className="card-rate">
-        {rating.smelled ? (
-          <>
-            <span className="ask">How much did you like it?</span>
-            <Stars value={rating.stars} onChange={(stars) => setRating({ stars })} />
-          </>
+        )}
+        {failed ? (
+          <Empty title="Couldn’t load the catalog" action="Try again" click={() => location.reload()} />
+        ) : !products.length ? (
+          <p role="status">Loading scents…</p>
         ) : (
           <>
-            <span className="ask">Have you smelled this?</span>
-            <div className="yes-no">
-              <button type="button" onClick={() => setRating({ smelled: true })}>Yes</button>
-              <button type="button" disabled={swapping} onClick={onSwap}>{swapping ? "Finding another…" : "No, show another"}</button>
+            <div hidden={page !== "discover"}>
+              <Discover />
             </div>
+            {page.startsWith("brand/") && <Discover key={page} brandPath={page.slice(6)} />}
+            {page === "matches" && <Matches />}
+            {page === "lists" && <Lists />}
+            {page === "friends" && <Friends />}
           </>
         )}
-      </div>
-    </li>
-  );
-}
-
-export default function App() {
-  const [screen, setScreen] = useState("welcome"); // welcome | survey | results | thanks
-  const [step, setStep] = useState(1);
-  const [answers, setAnswers] = useState(emptyAnswers);
-  const [result, setResult] = useState(null);
-  const [shown, setShown] = useState([]); // every product id shown so far, so "5 more" are new
-  const [ratings, setRatings] = useState({});
-  const [responseId, setResponseId] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [swapping, setSwapping] = useState(null); // product id being swapped
-  const [error, setError] = useState("");
-
-  const stepDone = step === 1
-    ? ABOUT_YOU.every(([key]) => answers[key])
-    : GRIDS[step - 2][2].every(([option]) => answers[`${GRIDS[step - 2][0]}_${option}`]);
-
-  function setAnswer(key, value) {
-    setAnswers((current) => ({ ...current, [key]: value }));
-  }
-
-  async function loadRecommendations(exclude) {
-    setBusy(true);
-    setError("");
-    const query = new URLSearchParams(answers);
-    query.set("limit", "5");
-    query.set("wildcard", "1");
-    if (exclude.length) query.set("exclude", exclude.join(","));
-    try {
-      const response = await fetch("/api/recommend?" + query);
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error);
-      setResult(payload);
-      setShown([...exclude, ...payload.products.map((p) => p.product_id)]);
-      setRatings({});
-      setScreen("results");
-      window.scrollTo(0, 0);
-    } catch (e) {
-      setError(e.message || "Could not load recommendations. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  // "No, I haven't smelled it": replace that card with the next best product of the same kind
-  // (same category, or another "something different" one) that hasn't been shown yet.
-  async function swapProduct(product) {
-    setSwapping(product.product_id);
-    setError("");
-    const query = new URLSearchParams(answers);
-    query.set("limit", "1");
-    query.set("exclude", shown.join(","));
-    if (product.wildcard) query.set("wildcard", "1");
-    else query.set("category", product.category);
-    try {
-      const response = await fetch("/api/recommend?" + query);
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error);
-      const next = payload.products[0];
-      setShown((current) => (next ? [...current, next.product_id] : current));
-      setResult((current) => {
-        const others = current.products.filter((p) => p.product_id !== product.product_id);
-        const products = next ? [...others, next] : others;
-        // keep the order: highest predicted rating first, "something different" last
-        products.sort((a, b) => (a.wildcard - b.wildcard) || (b.predicted_rating - a.predicted_rating));
-        return { ...current, products };
-      });
-    } catch (e) {
-      setError(e.message || "Could not load another product. Please try again.");
-    } finally {
-      setSwapping(null);
-    }
-  }
-
-  async function submitRatings() {
-    const rated = result.products
-      .map((product, i) => ({ product, i, rating: ratings[product.product_id] }))
-      .filter(({ rating }) => rating?.smelled && rating?.stars)
-      .map(({ product, i, rating }) => ({
-        product_id: product.product_id, stars: rating.stars, smelled: true, shown_rank: i + 1,
-        wildcard: product.wildcard, predicted_rating: product.predicted_rating,
-      }));
-    setBusy(true);
-    setError("");
-    try {
-      const response = await fetch("/api/ratings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitor_id: visitorId(), response_id: responseId, answers, ratings: rated }),
-      });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error);
-      setResponseId(payload.response_id);
-      setScreen("thanks");
-    } catch (e) {
-      setError(e.message || "Could not save your ratings. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function startOver() {
-    setAnswers(emptyAnswers());
-    setStep(1);
-    setResult(null);
-    setShown([]);
-    setRatings({});
-    setResponseId(null);
-    setError("");
-    setScreen("welcome");
-  }
-
-  const ratedCount = result ? result.products.filter((p) => ratings[p.product_id]?.smelled && ratings[p.product_id]?.stars).length : 0;
-
-  return (
-    <main>
-      <header>
-        <h1>Smell Optimizer</h1>
-      </header>
-
-      {screen === "welcome" && (
-        <section className="panel center">
-          <h2>Find your scent</h2>
-          <p>Answer four quick questions and we'll pick perfumes and candles you're likely to love.</p>
-          <button className="primary" onClick={() => setScreen("survey")}>Start</button>
-        </section>
+      </main>
+      {!modal && status}
+      {modal && (
+        <Modal
+          close={() => open(null)}
+          back={
+            modal.back
+              ? () => {
+                  setModal(modal.back);
+                  setError("");
+                  setToast("");
+                }
+              : null
+          }
+          title={modal.type}
+          key={modal.type}
+        >
+          {modal.type === "quiz" && <Quiz finish={finish} busy={busy} />}
+          {details.map((entry, depth) => (
+            <Detail
+              key={depth + ":" + entry.id}
+              active={entry === modal}
+              p={byId[entry.id]}
+              section={entry.section}
+              initialSize={entry.size}
+              comparison={entry.comparison}
+            />
+          ))}
+          {modal.type === "account" && <Account selectProfile={selectProfile} />}
+          {modal.type === "profiles" && <TestProfiles selectProfile={selectProfile} />}
+          {modal.type === "log" && (
+            <Log
+              onRated={(stars) => {
+                if (page === "lists" && stars) setList("tried");
+                setModal(null);
+              }}
+              failed={failed}
+            />
+          )}
+          {status}
+        </Modal>
       )}
-
-      {screen === "survey" && (
-        <section className="panel">
-          <Progress step={step} />
-          {step === 1
-            ? <AboutYou answers={answers} setAnswer={setAnswer} />
-            : <RankGrid grid={GRIDS[step - 2][0]} title={GRIDS[step - 2][1]} options={GRIDS[step - 2][2]}
-                answers={answers} setAnswers={setAnswers} />}
-          <div className="nav">
-            <button className="secondary" onClick={() => (step === 1 ? setScreen("welcome") : setStep(step - 1))}>Back</button>
-            {step < STEPS
-              ? <button className="primary" disabled={!stepDone} onClick={() => setStep(step + 1)}>Next</button>
-              : <button className="primary" disabled={!stepDone || busy} onClick={() => loadRecommendations([])}>
-                  {busy ? "Finding matches…" : "See my matches"}
-                </button>}
-          </div>
-        </section>
-      )}
-
-      {screen === "results" && result && (
-        <section>
-          <div className="panel center">
-            <p className="eyebrow">Your scent family</p>
-            <h2 className="family">You're a {result.top_family} person</h2>
-            <p>Here are 5 picks for you, best match first. If you've smelled one, tell us how much you liked it. It helps the model get better.</p>
-          </div>
-          <ol className="cards">
-            {result.products.map((product, i) => (
-              <ProductCard key={product.product_id} product={product} rank={i + 1}
-                rating={ratings[product.product_id] || {}}
-                setRating={(change) => setRatings((current) => ({ ...current, [product.product_id]: { ...current[product.product_id], ...change } }))}
-                onSwap={() => swapProduct(product)} swapping={swapping === product.product_id} />
-            ))}
-          </ol>
-          <div className="nav">
-            <button className="secondary" onClick={startOver}>Start over</button>
-            {ratedCount > 0 ? (
-              <button className="primary" disabled={busy} onClick={submitRatings}>
-                {busy ? "Saving…" : `Submit ${ratedCount} rating${ratedCount === 1 ? "" : "s"}`}
-              </button>
-            ) : (
-              <button className="primary" disabled={busy} onClick={() => loadRecommendations(shown)}>
-                {busy ? "Finding more…" : "Show me 5 more"}
-              </button>
-            )}
-          </div>
-        </section>
-      )}
-
-      {screen === "thanks" && (
-        <section className="panel center">
-          <h2>Thanks!</h2>
-          <p>Your ratings are saved. They'll be used the next time the model is retrained.</p>
-          <div className="nav center">
-            <button className="secondary" onClick={startOver}>Start over</button>
-            <button className="primary" disabled={busy} onClick={() => loadRecommendations(shown)}>
-              {busy ? "Finding more…" : "Show me 5 more"}
-            </button>
-          </div>
-        </section>
-      )}
-
-      {error && <p className="error" role="alert">{error}</p>}
-    </main>
+    </Store.Provider>
   );
 }

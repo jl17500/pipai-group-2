@@ -1,0 +1,511 @@
+import { Art, Tile } from "./Art";
+import { useState } from "react";
+import {
+  Check,
+  UsersRound,
+  Bookmark,
+  ChevronRight,
+  Heart,
+  List,
+  LayoutGrid,
+  EllipsisVertical,
+  SlidersHorizontal,
+  ShoppingBag,
+  Plus,
+  Star,
+} from "lucide-react";
+import { categories, search } from "./catalog";
+import { useApp } from "./store";
+import { hasBudget, noBudget, priced, money } from "./pricing";
+import { Empty, SearchBox, PriceRange } from "./UI";
+import { Row, Grid } from "./Product";
+
+const dateText = (value) =>
+  new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+function ListItem({ p, showMatch, position }) {
+  const { profile, rated, open, update, busy } = useApp();
+  const [menu, setMenu] = useState(false);
+  const saved = profile.saved.includes(p.id);
+  const stars = rated[p.id]?.stars;
+  const estimate = showMatch && profile.estimates?.[p.mix];
+  function jump(section) {
+    setMenu(false);
+    open("detail", p.id, section, p.deal?.size);
+  }
+  return (
+    <div className="entry list-item">
+      <button className="row" onClick={() => jump()}>
+        <span className="list-art">
+          <Art p={p} />
+          {estimate ? (
+            <span className="score-badge" aria-label="Quiz match">
+              {Math.round(estimate * 20)}%
+            </span>
+          ) : stars ? (
+            <span className="score-badge stars-label">
+              <Star />
+              {stars.toFixed(1)}
+            </span>
+          ) : null}
+        </span>
+        <span className="identity">
+          <strong>
+            {position && <span className="rank-number">{position}. </span>}
+            {p.name}
+          </strong>
+          <span className="list-meta">{[p.brand, categories[p.category]].filter(Boolean).join(" · ")}</span>
+          <span className="descriptor">
+            {showMatch
+              ? [p.family, p.deal && money(p.deal.price) + " · " + p.deal.size].filter(Boolean).join(" · ")
+              : dateText(rated[p.id].date)}
+          </span>
+        </span>
+      </button>
+      <div
+        className="list-actions"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setMenu(false);
+            e.currentTarget.firstElementChild.focus();
+          }
+        }}
+      >
+        <button aria-expanded={menu} aria-label={"Options for " + p.name} onClick={() => setMenu(!menu)}>
+          <EllipsisVertical />
+        </button>
+        {menu && (
+          <div className="quick-menu">
+            <button onClick={() => jump("rate")}>
+              <Star />
+              {stars ? "Edit rating" : "Rate scent"}
+            </button>
+            <button onClick={() => jump("shop")}>
+              <ShoppingBag />
+              Compare prices
+            </button>
+            <button
+              disabled={busy}
+              onClick={() => {
+                setMenu(false);
+                update(
+                  "bookmark",
+                  { id: p.id, saved: !saved },
+                  saved ? "Removed from Want to try" : "Saved to Want to try",
+                );
+              }}
+            >
+              <Bookmark />
+              {saved ? "Remove bookmark" : "Want to try"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function Lists() {
+  const { profile, rated, byId, open, go, list, setList } = useApp();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [order, setOrder] = useState("");
+  const [grid, setGrid] = useState(false);
+  const [filters, setFilters] = useState(false);
+  const [budget, setBudget] = useState(noBudget);
+  function resetFilters() {
+    setBudget(noBudget);
+    setCategory("all");
+    setQuery("");
+    setOrder("");
+    setFilters(false);
+  }
+  const tried = profile.ratings.map((r) => r.id);
+  const favorites = tried.filter((id) => rated[id].stars >= 4.5);
+  const ids = { saved: profile.saved, tried, favorites };
+  const visible = priced(
+    search(ids[list].map((id) => byId[id]).filter(Boolean), query, category),
+    budget,
+    false,
+    order,
+  );
+  const ranked = order === "top" || (list === "favorites" && !order);
+
+  if (ranked) visible.sort((a, b) => (rated[b.id]?.stars || 0) - (rated[a.id]?.stars || 0));
+  if (order === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
+
+  if (order === "match")
+    visible.sort((a, b) => (profile.estimates?.[b.mix] || 0) - (profile.estimates?.[a.mix] || 0));
+  return (
+    <section className="page narrow">
+      <div className="title">
+        <h1>My lists</h1>
+        <button className="chip" onClick={() => open("log")}>
+          <Plus /> Add scent
+        </button>
+      </div>
+      <div className="tabs">
+        {[
+          ["saved", Bookmark, "Want to try"],
+          ["tried", Star, "Tried"],
+          ["favorites", Heart, "Favorites"],
+        ].map(([k, Icon, name]) => (
+          <button
+            key={k}
+            aria-pressed={list === k}
+            onClick={() => {
+              setList(k);
+              resetFilters();
+            }}
+          >
+            <Icon />
+            {name} · {ids[k].length}
+          </button>
+        ))}
+      </div>
+      {!!ids[list].length && (
+        <>
+          <div className="list-tools">
+            <SearchBox value={query} onChange={setQuery} placeholder="Search list" />
+            <button
+              className="circle"
+              aria-label="Filter and sort"
+              aria-expanded={filters}
+              aria-pressed={filters || category !== "all" || !!order || hasBudget(budget)}
+              onClick={() => setFilters(!filters)}
+            >
+              <SlidersHorizontal />
+            </button>
+            <button
+              className="circle"
+              aria-label={grid ? "Show list" : "Show grid"}
+              onClick={() => setGrid(!grid)}
+            >
+              {grid ? <List /> : <LayoutGrid />}
+            </button>
+          </div>
+          {filters && (
+            <>
+              <div className="list-filters">
+                <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
+                  {Object.entries(categories).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {k === "all" ? "All categories" : v}
+                    </option>
+                  ))}
+                </select>
+                <select aria-label="Sort list" value={order} onChange={(e) => setOrder(e.target.value)}>
+                  <option value="">{list === "favorites" ? "Top rated" : "Recent"}</option>
+                  {list === "favorites" ? (
+                    <option value="recent">Recent</option>
+                  ) : (
+                    <option value="top">Top rated</option>
+                  )}
+                  <option value="name">Name A–Z</option>
+                  <option value="price">Lowest price</option>
+                  <option value="high">Highest price</option>
+                  {profile.estimates && <option value="match">Best match</option>}
+                </select>
+              </div>
+              <PriceRange value={budget} onChange={setBudget} />
+              <button className="link" onClick={resetFilters}>
+                Clear filters
+              </button>
+            </>
+          )}
+        </>
+      )}
+      {list === "favorites" && ids[list].length > 0 && (
+        <p className="hint">Scents you rated 4.5 stars or higher.</p>
+      )}
+      {grid && visible.length > 0 ? (
+        <Grid items={visible} />
+      ) : (
+        visible.map((p, i) => (
+          <ListItem key={p.id} p={p} showMatch={list === "saved"} position={ranked ? i + 1 : null} />
+        ))
+      )}
+      {!visible.length &&
+        (query || category !== "all" || hasBudget(budget) ? (
+          <p>
+            No results in this list.{" "}
+            {!filters && (
+              <button className="link" onClick={resetFilters}>
+                Clear filters
+              </button>
+            )}
+          </p>
+        ) : list === "saved" ? (
+          <Empty
+            title="Save a scent for later"
+            text="Tap the bookmark on any product to keep it here."
+            action="Explore scents"
+            click={() => go("discover")}
+          />
+        ) : (
+          <Empty
+            title={list === "tried" ? "What have you tried?" : "Find your favorites"}
+            text="Log a scent and give it a rating."
+            action="Log a scent"
+            click={() => open("log")}
+          />
+        ))}
+      {!profile.username && (
+        <p className="notice">
+          Using a guest library.{" "}
+          <button className="link" onClick={() => open("account")}>
+            Create an account
+          </button>{" "}
+          to keep your lists across devices.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function TestProfiles({ selectProfile }) {
+  const { profile, busy } = useApp();
+  return (
+    <>
+      <h2>Test profiles</h2>
+      <p>Anyone with preview access can see and edit these sample libraries.</p>
+      <div className="profile-picker">
+        {profile.testProfiles.map(({ name, family, notes }) => {
+          const selected = profile.isTest && profile.username === name;
+          return (
+            <button key={name} disabled={busy} aria-pressed={!!selected} onClick={() => selectProfile(name)}>
+              <Tile index={{ Fresh: 8, Floral: 1, Woody: 10, Sweet: 11 }[family]} />
+              <span>
+                <strong className="capitalize">{name}</strong>
+                <span>
+                  {family} · {notes}
+                </span>
+              </span>
+              {selected ? <Check /> : <ChevronRight />}
+            </button>
+          );
+        })}
+      </div>
+      {profile.isTest && (
+        <button className="link leave-test" disabled={busy} onClick={() => selectProfile(null)}>
+          Exit test profile
+        </button>
+      )}
+    </>
+  );
+}
+
+export function Account({ selectProfile }) {
+  const { profile, update, open, busy, go } = useApp();
+  const [register, setRegister] = useState(true);
+  const switcher = profile.testProfiles && (
+    <button className="switch-test" onClick={() => open("profiles")}>
+      <UsersRound />
+      {profile.isTest ? "Switch test profile" : "Try a test profile"}
+      <ChevronRight />
+    </button>
+  );
+  if (profile.username)
+    return (
+      <>
+        <h2>@{profile.username}</h2>
+        <p>
+          {profile.ratings.length} tried · {profile.saved.length} saved
+        </p>
+        <button className="chip" onClick={() => go("lists")}>
+          My lists <ChevronRight />
+        </button>
+        {switcher}
+        <h3>Privacy</h3>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={profile.sharing}
+            disabled={busy}
+            onChange={(e) => update("sharing", { public: e.target.checked }, "Privacy updated")}
+          />
+          Share my ratings
+        </label>
+        <p className="hint">
+          {profile.isTest
+            ? "Sharing shows ratings in the other test profiles’ feeds. Turning it off removes followers."
+            : "When enabled, anyone with your username can follow you and see your latest 50 ratings and dates. Your bookmarks and quiz answers stay private. Turning sharing off removes your followers."}
+        </p>
+        {profile.isTest ? (
+          <button className="primary" disabled={busy} onClick={() => selectProfile(null)}>
+            Exit test profile
+          </button>
+        ) : (
+          <button
+            className="primary"
+            disabled={busy}
+            onClick={async () => {
+              if (await update("logout", {})) go("discover");
+            }}
+          >
+            Sign out
+          </button>
+        )}
+      </>
+    );
+  const activity = profile.saved.length || profile.ratings.length || profile.family;
+  return (
+    <>
+      {switcher}
+      <img className="account-mark" alt="" src="/scentbook.svg" />
+      <h2>{register ? "Create account" : "Sign in"}</h2>
+      <p>
+        {register
+          ? "Keep your lists, ratings and quiz results across devices. Your profile starts private."
+          : activity
+            ? "Signing in replaces this guest library with your account’s lists. Create a new account to keep this guest activity."
+            : "Welcome back to your scent library."}
+      </p>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (await update(register ? "register" : "login", Object.fromEntries(new FormData(e.target))))
+            open(null);
+        }}
+      >
+        <label>
+          Username
+          <input
+            name="username"
+            minLength={3}
+            maxLength={32}
+            autoComplete="username"
+            required
+            placeholder="Your username"
+          />
+        </label>
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            minLength={10}
+            maxLength={128}
+            autoComplete={register ? "new-password" : "current-password"}
+            required
+            placeholder="At least 10 characters"
+          />
+        </label>
+        <button className="primary" disabled={busy}>
+          {register ? "Create account" : "Sign in"}
+        </button>
+      </form>
+      <p>
+        {register ? "Have an account?" : "New here?"}{" "}
+        <button className="link" onClick={() => setRegister(!register)}>
+          {register ? "Sign in" : "Create account"}
+        </button>
+      </p>
+    </>
+  );
+}
+
+export function Friends() {
+  const { profile, open, update, busy, byId, rated } = useApp();
+  const [person, setPerson] = useState("");
+  const [shared, setShared] = useState(false);
+  if (!profile.username)
+    return (
+      <Empty
+        title="Friends"
+        text="Follow friends by username and see which scents they’ve rated. You choose whether to share yours."
+        action="Create account or sign in"
+        click={() => open("account")}
+      />
+    );
+  const friends = profile.friends;
+  const rows = Object.entries(friends)
+    .flatMap(([name, ratings]) => (!person || name === person ? ratings.map((r) => ({ ...r, name })) : []))
+    .filter((r) => byId[r.id] && (!shared || rated[r.id]))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const common = rows.filter((r) => rated[r.id]);
+  const similarity = common.length
+    ? Math.round(
+        100 *
+          (1 - common.reduce((s, r) => s + Math.abs(r.stars - rated[r.id].stars), 0) / (4.5 * common.length)),
+      )
+    : null;
+  return (
+    <section className="page narrow">
+      <h1>Friends</h1>
+      <p>
+        Follow a friend who shares their ratings.{" "}
+        <button className="link" onClick={() => open("account")}>
+          My sharing settings
+        </button>
+      </p>
+      <form
+        className="follow"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const form = e.currentTarget;
+          const username = form.username.value.trim().toLowerCase();
+          if (await update("follow", { username, follow: true })) {
+            setPerson(username);
+            form.reset();
+          }
+        }}
+      >
+        <input
+          name="username"
+          aria-label="Friend’s username"
+          placeholder="Friend’s username"
+          maxLength={32}
+          required
+        />
+        <button className="primary" disabled={busy}>
+          Follow
+        </button>
+      </form>
+      <div className="choices">
+        {["", ...Object.keys(friends)].map((name) => (
+          <button className="chip" key={name} aria-pressed={person === name} onClick={() => setPerson(name)}>
+            {name ? "@" + name : "All activity"}
+          </button>
+        ))}
+      </div>
+      {person && (
+        <div className="title">
+          {common.length > 0 && (
+            <p>
+              {similarity}% similar across {common.length} shared ratings
+            </p>
+          )}
+          <button
+            className="plain"
+            onClick={async () => {
+              if (await update("follow", { username: person, follow: false })) setPerson("");
+            }}
+          >
+            Unfollow
+          </button>
+        </div>
+      )}
+      {Object.keys(friends).length > 0 && (
+        <button className="chip overlap" aria-pressed={shared} onClick={() => setShared(!shared)}>
+          Rated by both · {new Set(common.map((r) => r.id)).size}
+        </button>
+      )}
+      {rows.map((r) => (
+        <Row
+          key={r.id + r.name}
+          p={byId[r.id]}
+          stars={r.stars}
+          sub={"@" + r.name + " · " + dateText(r.date)}
+        />
+      ))}
+      {!rows.length && shared && (
+        <button className="link" onClick={() => setShared(false)}>
+          Show all activity
+        </button>
+      )}
+    </section>
+  );
+}
