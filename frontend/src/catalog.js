@@ -1,4 +1,4 @@
-import { variantsFor } from "./pricing";
+import { variantsFor } from "./pricing.js";
 // The position of each illustration in the four-by-four product sheet.
 const featured = [
   ["B0C4CG4NCZ", "Byredo", "Bal d’Afrique"],
@@ -24,6 +24,7 @@ const order = [
   "care-4439539646534",
   "care-538465337388",
   "care-10186803052874",
+  "care-tide-original",
   "B001DTSDEM",
   "care-6630346915889",
   "B0B8V1FD2D",
@@ -35,6 +36,12 @@ const order = [
   "B07DFC7RBL",
   "care-9072936747258",
   "B000VWP3GS",
+  "care-herbal-rose",
+  "care-dove-uplift",
+  "care-nivea-blossom",
+  "care-gain-original",
+  "care-pantene-rose",
+  "care-tide-pods",
   ...featured.map(([id]) => id),
 ];
 
@@ -75,7 +82,10 @@ export function catalog(rows) {
           .trim()
           .replace(/^[-–—]+ */, "") ||
         p.name;
-      const search = normalize([brand, name, p.name, categories[p.category], p.family, ...p.notes].join(" "));
+      const aliases = p.category === "laundry" ? "detergent" : p.category === "wash" ? "shower gel" : "";
+      const search = normalize(
+        [brand, name, p.name, categories[p.category], aliases, p.family, ...p.notes].join(" "),
+      );
       const variants = variantsFor(p.offers);
       return {
         ...p,
@@ -92,13 +102,17 @@ export function catalog(rows) {
 }
 
 export function search(products, query, category = "all", family = "") {
-  const terms = normalize(query).split(" ");
-  return products.filter(
+  const text = normalize(query).trim();
+  const terms = text.split(" ");
+  const results = products.filter(
     (p) =>
       (category === "all" || p.category === category) &&
       (!family || p.family === family) &&
       terms.every((t) => p.search.includes(t)),
   );
+  // Give complete names precedence over accidental substrings, e.g. Tide vs High Tides.
+  if (!text || !results.some((p) => p.brand && normalize(p.brand).trim() === text)) return results;
+  return results.filter((p) => (" " + p.search + " ").includes(" " + text + " "));
 }
 
 // Scent overlap is a browsing aid, separate from the survey model's predictions.
@@ -116,25 +130,34 @@ export function alternatives(products, item) {
     .map((r) => r.p);
 }
 
-export function personalPicks(products, ratings, family, byId, category) {
-  const history = ratings.filter((r) => byId[r.id]).slice(0, 40);
-  const seen = new Set(ratings.map((r) => r.id));
-  const scores = products
-    .filter((p) => (!family || p.image) && !seen.has(p.id) && (category === "all" || category === p.category))
-    .map((p) => ({
-      p,
-      score:
-        (p.family === family ? 1 : 0) +
-        history.reduce((sum, r) => sum + (r.stars - 3) * similarity(p, byId[r.id]), 0),
-    }))
-    .sort((a, b) => b.score - a.score);
+export function scoreFor(profile, p) {
+  return profile.personal?.[p.id] ?? profile.estimates?.[p.mix ?? p.id];
+}
+
+export function bestMatch(profile) {
+  return (a, b) => (scoreFor(profile, b) ?? 0) - (scoreFor(profile, a) ?? 0);
+}
+
+export function personalPicks(products, profile, category) {
+  const seen = new Set([
+    ...profile.ratings.map((r) => r.id),
+    ...(profile.matches || []).map((m) => m.id),
+    ...(profile.swapped || []),
+  ]);
   const used = new Set();
-  return scores
-    .filter(({ p, score }) => {
-      if ((category === "all" && used.has(p.category)) || score <= 0) return false;
+  return products
+    .filter(
+      (p) =>
+        !seen.has(p.id) &&
+        (category === "all" || category === p.category) &&
+        (!profile.family || !p.mix) &&
+        scoreFor(profile, p) > (profile.family ? 3 : 4),
+    )
+    .sort(bestMatch(profile))
+    .filter((p) => {
+      if (category === "all" && used.has(p.category)) return false;
       used.add(p.category);
       return true;
     })
-    .slice(0, 5)
-    .map(({ p }) => p);
+    .slice(0, 5);
 }

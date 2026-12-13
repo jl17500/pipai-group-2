@@ -14,7 +14,7 @@ import {
   Plus,
   Star,
 } from "lucide-react";
-import { categories, search } from "./catalog";
+import { bestMatch, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, noBudget, priced, money } from "./pricing";
 import { Empty, SearchBox, PriceRange } from "./UI";
@@ -27,7 +27,7 @@ function ListItem({ p, showMatch, position }) {
   const [menu, setMenu] = useState(false);
   const saved = profile.saved.includes(p.id);
   const stars = rated[p.id]?.stars;
-  const estimate = showMatch && profile.estimates?.[p.mix];
+  const estimate = showMatch && scoreFor(profile, p);
   function jump(section) {
     setMenu(false);
     open("detail", p.id, section, p.deal?.size);
@@ -38,7 +38,7 @@ function ListItem({ p, showMatch, position }) {
         <span className="list-art">
           <Art p={p} />
           {estimate ? (
-            <span className="score-badge" aria-label="Quiz match">
+            <span className="score-badge" aria-label="Your match">
               {Math.round(estimate * 20)}%
             </span>
           ) : stars ? (
@@ -136,8 +136,7 @@ export function Lists() {
   if (ranked) visible.sort((a, b) => (rated[b.id]?.stars || 0) - (rated[a.id]?.stars || 0));
   if (order === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
 
-  if (order === "match")
-    visible.sort((a, b) => (profile.estimates?.[b.mix] || 0) - (profile.estimates?.[a.mix] || 0));
+  if (order === "match") visible.sort(bestMatch(profile));
   return (
     <section className="page narrow">
       <div className="title">
@@ -206,7 +205,7 @@ export function Lists() {
                   <option value="name">Name A–Z</option>
                   <option value="price">Lowest price</option>
                   <option value="high">Highest price</option>
-                  {profile.estimates && <option value="match">Best match</option>}
+                  {(profile.estimates || profile.personal) && <option value="match">Best match</option>}
                 </select>
               </div>
               <PriceRange value={budget} onChange={setBudget} />
@@ -221,7 +220,7 @@ export function Lists() {
         <p className="hint">Scents you rated 4.5 stars or higher.</p>
       )}
       {grid && visible.length > 0 ? (
-        <Grid items={visible} />
+        <Grid items={visible} showMatch={list === "saved" || order === "match"} />
       ) : (
         visible.map((p, i) => (
           <ListItem key={p.id} p={p} showMatch={list === "saved"} position={ranked ? i + 1 : null} />

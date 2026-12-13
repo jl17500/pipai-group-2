@@ -8,3 +8,10 @@ node_modules/
 frontend/dist/
 
 private_exports/
+
+# Local research and backups may contain reviewer identifiers.
+private_backups/
+data/
+*.dump
+*.jsonl.gz
+*.part

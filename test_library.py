@@ -1,4 +1,5 @@
 """Run against a disposable database using TEST_DATABASE_URL."""
+import csv
 import os
 import unittest
 from uuid import uuid4
@@ -10,7 +11,7 @@ from app import app
 from export_shelf import shelf_rows
 from record_prices import merge
 from pathlib import Path
-from library_api import CATALOG, valid_stars
+from library_api import CATALOG, MATCHER, POLICY, valid_stars
 from model.survey_model import ABOUT_YOU, GRIDS
 
 
@@ -18,6 +19,26 @@ class CatalogTest(unittest.TestCase):
     def test_ids(self):
         self.assertEqual(len(CATALOG), len({p["id"] for p in CATALOG}))
         self.assertEqual(len({p["category"] for p in CATALOG}), 10)
+
+    def test_care_catalog_sources(self):
+        with Path(__file__).with_name("care_sources.csv").open(encoding="utf8") as f:
+            rows = list(csv.DictReader(f))
+        care = {p["id"]: p for p in CATALOG if "mix" not in p}
+        self.assertEqual(len(rows), len(care))
+        self.assertEqual({r["product_id"] for r in rows}, set(care))
+        self.assertEqual(len({r["product_url"] for r in rows}), len(care))
+        for r in rows:
+            product = care[r["product_id"]]
+            self.assertEqual(product["url"], r["product_url"])
+            self.assertTrue(product["image"].startswith("https://"))
+            self.assertTrue(r["source_terms"] and product["notes"])
+            if r["candidate_parent_asin"]:
+                self.assertEqual(r["amazon_status"], "unconfirmed")
+                self.assertNotIn("average", product)
+        self.assertEqual(care["care-tide-original"]["brand"], "Tide")
+        self.assertEqual(care["care-tide-original"]["category"], "laundry")
+        self.assertEqual(care["care-tide-original"]["reviewCount"], 3206)
+        self.assertNotIn("average", care["care-gain-original"])
 
     def test_displayed_rating(self):
         item = next(p for p in CATALOG if p["id"] == "B0C4CG4NCZ")
@@ -32,7 +53,10 @@ class CatalogTest(unittest.TestCase):
             for o in p.get("offers", []):
                 self.assertTrue(o["url"].startswith("https://"))
                 self.assertGreater(o["price"], 0)
-                self.assertTrue((Path(__file__).parent/"frontend"/"public"/"stores"/o["icon"]).is_file())
+                if "icon" in o:
+                    self.assertTrue((Path(__file__).parent/"frontend"/"public"/"stores"/o["icon"]).is_file())
+                else:
+                    self.assertEqual(o["store"], p["brand"])
                 self.assertNotIn((o["store"], o["size"]), seen)
                 seen.add((o["store"], o["size"]))
                 if "listPrice" in o:
@@ -170,16 +194,50 @@ class LibraryTest(unittest.TestCase):
                               (note,)).fetchall()
         self.assertEqual(rows, [(pid, "photo", note)])
 
+    def test_rating_adjustment(self):
+        source, shampoo, mist = "care-4439539646534", "care-4406035939398", "care-7934503125062"
+        self.assertNotIn("personal", self.post("bookmark", id=source, saved=True))
+        high = self.post("rate", id=source, stars=5)["personal"]
+        low = self.post("rate", id=source, stars=0.5)["personal"]
+        self.assertNotIn(source, high)
+        for pid in shampoo, mist:
+            self.assertGreater(high[pid], low[pid])
+        self.assertNotIn("personal", self.post("rate", id=source, stars=None))
+
+    def test_independent_rating_keeps_quiz_context(self):
+        answers = {k: v[0] for k, v in ABOUT_YOU.items()}
+        answers.update({g + "_" + opt: i for g, options in GRIDS.items()
+                        for i, opt in enumerate(options, 1)})
+        first = self.post("matches", answers=answers)
+        pid = next(pid for pid in MATCHER.care if pid not in {p["id"] for p in first["matches"]})
+        self.post("rate", id=pid, stars=4.5)
+        self.post("matches", answers={k: 5-v if type(v) is int else v for k, v in answers.items()})
+        self.post("rate", id=pid, stars=2)
+        with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
+            import hashlib
+            import hmac
+            token = self.client.get_cookie("scent_session").value
+            uid, = db.execute("select profile_id from profile_sessions where token_hash=%s",
+                              (hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
+            key = os.urandom(32)
+            person = hmac.new(key, uid.encode(), hashlib.sha256).hexdigest()
+            row, = [r for r in shelf_rows(db, key) if r["user_id"] == person]
+        self.assertEqual(row["source"], "other_or_unknown")
+        self.assertEqual(row["scent_clean_linen"], 1)
+        self.assertNotIn("gender", row)
+        self.assertAlmostEqual(row["prior_prediction"], first["estimates"][pid], places=5)
+        self.assertEqual(row["rating"], 2)
+
     def test_edit_after_swap_and_retake(self):
         answers = {k: v[0] for k, v in ABOUT_YOU.items()}
         answers.update({g + "_" + opt: i for g, options in GRIDS.items()
                         for i, opt in enumerate(options, 1)})
         state = self.post("matches", answers=answers)
         picks = state["matches"]
-        self.assertEqual(set(state["estimates"]), {p["mix"] for p in CATALOG if "mix" in p})
-        self.assertFalse(any("mix" in p for p in CATALOG if p["category"] not in ("perfume", "candle")))
+        self.assertEqual(set(state["estimates"]), {p.get("mix", p["id"]) for p in CATALOG})
+        self.assertEqual(len({MATCHER.items[m["id"]]["category"] for m in picks[:4]}), 4)
         for pick in picks:
-            mix = next(p["mix"] for p in CATALOG if p["id"] == pick["id"])
+            mix = MATCHER.items[pick["id"]].get("mix", pick["id"])
             self.assertAlmostEqual(state["estimates"][mix], pick["predicted"], places=5)
         pid = picks[0]["id"]
         self.assertEqual(len(picks), 5)
@@ -191,7 +249,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(swapped[:7] + swapped[8:], expanded[:7] + expanded[8:])
         self.assertNotEqual(swapped[7]["id"], expanded[7]["id"])
         self.post("rate", id=pid, stars=4)
-        self.assertNotIn(picks[1], self.post("matches", swap=picks[1]["id"])["matches"])
+        self.assertNotIn(picks[1]["id"], [m["id"] for m in self.post("matches", swap=picks[1]["id"])["matches"]])
         self.assertNotIn(pid, [p["id"] for p in self.post("matches", answers=answers)["matches"]])
         self.post("rate", id=pid, stars=3.5)
         with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
@@ -202,5 +260,14 @@ class LibraryTest(unittest.TestCase):
                        join profile_sessions s on r.visitor_id=s.profile_id where s.token_hash=%s"""
             args = (hashlib.sha256(token.encode()).hexdigest(),)
             self.assertEqual(db.execute(query, args).fetchall(), [(pid, 3.5)])
+            snapshot = """select prior_prediction,prediction_version,first_rated_at,stars
+                          from shelf join profile_sessions using(profile_id)
+                          where token_hash=%s and product_id=%s"""
+            before = db.execute(snapshot, (*args, pid)).fetchone()
+            self.assertAlmostEqual(before[0], picks[0]["predicted"], places=5)
+            self.assertEqual(before[1], POLICY)
+            self.assertIsNotNone(before[2])
+            self.assertEqual(before[3], 3.5)
             self.post("rate", id=pid, stars=None)
             self.assertEqual(db.execute(query, args).fetchall(), [])
+            self.assertEqual(db.execute(snapshot, (*args, pid)).fetchone(), (None,) * 4)

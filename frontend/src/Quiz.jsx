@@ -23,11 +23,11 @@ const GRIDS = [
   ],
   [
     "aroma",
-    "Which aromas do you like most?",
+    "Which smells do you love?",
     [
       ["air_after_rain", "Air after rain"],
       ["spring_garden", "Spring garden"],
-      ["cabin_wood_fire", "Cabin with wood fire"],
+      ["cabin_wood_fire", "Wood fire"],
       ["bakery", "Bakery"],
     ],
   ],
@@ -35,10 +35,10 @@ const GRIDS = [
     "perfume",
     "Which notes do you like most?",
     [
-      ["bergamot_lemon", "Bergamot, lemon"],
-      ["rose_peony", "Rose, peony, soft florals"],
-      ["cedar_sandalwood", "Cedar, sandalwood"],
-      ["vanilla_tonka", "Vanilla, tonka bean"],
+      ["bergamot_lemon", "Lemon & bergamot"],
+      ["rose_peony", "Rose & peony"],
+      ["cedar_sandalwood", "Cedar & sandalwood"],
+      ["vanilla_tonka", "Vanilla & tonka bean"],
     ],
   ],
 ];
@@ -86,14 +86,26 @@ function AboutYou({ answers, setAnswer }) {
   );
 }
 
-// Tap options in order of preference; tap a ranked option again to remove it.
+// The fourth choice is implied. Keep it out of state so undo works on Back, too.
+function completeRanks(answers) {
+  const payload = { ...answers };
+  for (const [grid, , options] of GRIDS) {
+    for (const [option] of options) {
+      payload[`${grid}_${option}`] ??= options.length;
+    }
+  }
+  return payload;
+}
+
 function RankGrid({ grid, title, options, answers, setAnswers }) {
   const order = options
     .map(([option]) => option)
     .filter((option) => answers[`${grid}_${option}`])
     .sort((a, b) => answers[`${grid}_${a}`] - answers[`${grid}_${b}`]);
 
+  const done = order.length === options.length - 1;
   function tap(option) {
+    if (done && !order.includes(option)) return;
     const next = order.includes(option) ? order.filter((o) => o !== option) : [...order, option];
     setAnswers((current) => {
       const updated = { ...current };
@@ -108,7 +120,9 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
   return (
     <>
       <h2>{title}</h2>
-      <p className="hint">Tap them from favorite to least favorite. Tap again to undo.</p>
+      <p className="hint" aria-live="polite">
+        {done ? "Last place filled in. Tap a pick to change it." : "Pick your top three in order, favorite first."}
+      </p>
       <div className="rank-list">
         {options.map(([option, label], i) => {
           const rank = answers[`${grid}_${option}`];
@@ -117,11 +131,13 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
               type="button"
               key={option}
               aria-pressed={!!rank}
+              aria-label={rank ? `${label}, rank ${rank}` : done ? `${label}, fourth by default` : label}
+              disabled={done && !rank}
               className={rank ? "rank-option ranked" : "rank-option"}
               onClick={() => tap(option)}
             >
               <Tile index={GRIDS.findIndex((g) => g[0] === grid) * 4 + i} />
-              <span className="rank-badge">{rank || ""}</span>
+              <span className="rank-badge">{rank || (done ? options.length : "")}</span>
               {label}
             </button>
           );
@@ -137,7 +153,7 @@ export default function Quiz({ finish, busy }) {
   const grid = GRIDS[step - 2];
   const ready = !grid
     ? ABOUT_YOU.every(([key]) => answers[key])
-    : grid[2].every(([key]) => answers[grid[0] + "_" + key]);
+    : grid[2].filter(([key]) => answers[grid[0] + "_" + key]).length === grid[2].length - 1;
   function move(delta) {
     setStep((s) => s + delta);
     document.querySelector("dialog")?.scrollTo(0, 0);
@@ -170,7 +186,7 @@ export default function Quiz({ finish, busy }) {
         <button
           className="primary"
           disabled={!ready || busy}
-          onClick={step < STEPS ? () => move(1) : () => finish(answers)}
+          onClick={step < STEPS ? () => move(1) : () => finish(completeRanks(answers))}
         >
           {step < STEPS ? "Next" : busy ? "Finding matches…" : "See my matches"} <ArrowRight />
         </button>

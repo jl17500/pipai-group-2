@@ -1,6 +1,8 @@
 """Session-owned guest libraries, accounts, and the quiz feedback loop."""
+from datetime import datetime, timezone
 from functools import wraps
 import gzip
+import os
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -13,8 +15,9 @@ from flask import current_app, Blueprint, Response, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from load_schema import database_url
-from model.recommender import PRODUCTS, recommend, top_family
-from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS, VERSION, check_answers, person_features, predict_rating
+from model.recommender import PRODUCTS, top_family
+from model.personalization import Matcher, POLICY, score_for
+from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS, check_answers
 
 api = Blueprint("library", __name__, url_prefix="/api")
 KEYS = list(ABOUT_YOU) + [f"{g}_{o}" for g, opts in GRIDS.items() for o in opts]
@@ -42,6 +45,12 @@ for item in CATALOG:
         if average and count:
             item.update(average=average, reviewCount=count)
 CATEGORIES = {p["id"]: p["category"] for p in CATALOG}
+if os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
+    from model.profile_matcher import ProfileMatcher
+    MATCHER = ProfileMatcher(CATALOG, MIXES)
+    POLICY = "v2+profile-pooling-experimental-1"
+else:
+    MATCHER = Matcher(CATALOG, MIXES)
 CATALOG_BYTES = json.dumps(CATALOG, separators=(",", ":")).encode()
 COMPRESSED_CATALOG = gzip.compress(CATALOG_BYTES)
 
@@ -67,28 +76,37 @@ def digest(token):
     return sha256(token.encode()).hexdigest()
 
 
+def recent_ratings(db, uid):
+    rows = db.execute("""select product_id, stars, rated_at from shelf where profile_id=%s
+                         and stars is not null order by rated_at desc, product_id""", (uid,))
+    return [dict(id=p, stars=s, date=d.isoformat()) for p, s, d in rows]
+
+
 def state(db, uid):
     username, rid, sharing = db.execute("select username, current_response, sharing from profiles where id=%s", (uid,)).fetchone()
     saved = db.execute("select product_id from shelf where profile_id=%s and saved_at is not null "
                        "order by saved_at desc", (uid,)).fetchall()
-    rated = db.execute("select product_id, stars, rated_at from shelf where profile_id=%s "
-                       "and stars is not null order by rated_at desc", (uid,))
-    result = dict(username=username, sharing=sharing, saved=[r[0] for r in saved],
-                  ratings=[dict(id=p, stars=s, date=d.isoformat()) for p, s, d in rated])
+    ratings = recent_ratings(db, uid)
+    result = dict(username=username, sharing=sharing, saved=[r[0] for r in saved], ratings=ratings)
     result["purchases"] = dict(db.execute(
         "select product_id, verdict from purchase_feedback where profile_id=%s order by marked_at desc",
         (uid,)).fetchall())
+    answers = answers_for(db, rid) if rid else None
+    scores = MATCHER.scores(answers, ratings)
+    if scores[1]:
+        result["personal"] = scores[1]
     if rid:
-        answers = answers_for(db, rid)
         result["family"] = top_family(answers)
-        person = person_features(answers)
-        result["estimates"] = {
-            key: round(min(max(predict_rating(person, category, shares), 1.0), 5.0), 2)
-            for key, (category, shares) in MIXES.items()
-        }
-        rows = db.execute("""select product_id, wildcard, predicted_rating from suggestions
-                             where response_id=%s and state='current' order by shown_rank""", (rid,))
-        result["matches"] = [dict(id=p, wildcard=w, predicted=pred) for p, w, pred in rows]
+        result["estimates"] = scores[0]
+        rows = db.execute("""select product_id, wildcard, state from suggestions
+                             where response_id=%s order by shown_rank""", (rid,)).fetchall()
+        result["swapped"] = [p for p, _, status in rows if status == "swapped"]
+        # Keep the issued prediction immutable in SQL. Cards always show the
+        # same current estimate as the product sheet, even after a rating edit.
+        result["matches"] = [
+            dict(id=p, wildcard=w, predicted=score_for(MATCHER.items[p], scores))
+            for p, w, status in rows if status == "current" and p in MATCHER.items
+        ]
     if current_app.config.get("PREVIEW_PROFILES"):
         result["testProfiles"] = current_app.config["PREVIEW_PROFILES"]
     if username:
@@ -271,16 +289,34 @@ def rate(db, uid, username, rid, data):
     if "stars" not in data or (stars is not None and not valid_stars(stars)):
         raise ValueError("Choose a rating from 0.5 to 5 stars in half-star steps.")
     # An edit stays tied to the original exposure, even after taking another quiz.
-    previous = db.execute("select response_id from shelf where profile_id=%s and product_id=%s and stars is not null",
+    previous = db.execute("""select response_id, first_rated_at, prior_prediction, prediction_version, prediction_response_id
+                             from shelf where profile_id=%s and product_id=%s and stars is not null""",
                           (uid, pid)).fetchone()
+    first = prediction = version = context = None
     if previous:
-        rid = previous[0]
-    elif rid and not db.execute("select 1 from suggestions where response_id=%s and product_id=%s",
-                                (rid, pid)).fetchone():
-        rid = None  # A self-selected rating is not a model recommendation.
-    db.execute("""insert into shelf (profile_id,product_id,stars,rated_at,response_id) values (%s,%s,%s,now(),%s)
+        rid, first, prediction, version, context = previous
+    elif stars is not None:
+        # Snapshot the server estimate before accepting the label. This is
+        # distinct from the original quiz suggestion and does not imply a view.
+        first = datetime.now(timezone.utc)
+        scores = MATCHER.scores(answers_for(db, rid) if rid else None, recent_ratings(db, uid))
+        prediction = score_for(MATCHER.items[pid], scores)
+        version = POLICY
+        context = rid
+        if rid and not db.execute("select 1 from suggestions where response_id=%s and product_id=%s",
+                                  (rid, pid)).fetchone():
+            rid = None
+    if stars is None:
+        first = prediction = version = context = None
+    db.execute("""insert into shelf (profile_id,product_id,stars,rated_at,response_id,
+                                    first_rated_at,prior_prediction,prediction_version,prediction_response_id)
+                  values (%s,%s,%s,clock_timestamp(),%s,%s,%s,%s,%s)
                   on conflict (profile_id,product_id) do update set stars=excluded.stars,
-                  rated_at=now(), response_id=excluded.response_id""", (uid, pid, stars, rid))
+                  rated_at=excluded.rated_at, response_id=excluded.response_id,
+                  first_rated_at=excluded.first_rated_at, prior_prediction=excluded.prior_prediction,
+                  prediction_version=excluded.prediction_version,
+                  prediction_response_id=excluded.prediction_response_id""",
+               (uid, pid, stars, rid if stars is not None else None, first, prediction, version, context))
     if rid and stars is not None:
         db.execute("""insert into product_ratings
             (response_id,product_id,category,stars,smelled,shown_rank,wildcard,predicted_rating,model_version)
@@ -323,11 +359,17 @@ def create_matches(db, uid, rid, data):
                 raise ValueError("Refresh your matches and try again.")
     else:
         raise ValueError("Take the quiz first.")
-    seen = db.execute("""select product_id from suggestions where response_id=%s
-                         union select product_id from shelf where profile_id=%s and stars is not null""", (rid, uid))
-    picks = recommend(answers, top_n=1 if swap else 5, wildcard=swap[1] if swap else True,
-                      category=CATEGORIES[pid] if swap and not swap[1] else None,
-                      exclude=[r[0] for r in seen])["products"]
+    ratings = recent_ratings(db, uid)
+    seen = {r["id"] for r in ratings}
+    seen.update(r[0] for r in db.execute("select product_id from suggestions where response_id=%s", (rid,)))
+    scores = MATCHER.scores(answers, ratings)
+    picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+                         count=1 if swap else 5, wildcard=swap[1] if swap else True,
+                         category=CATEGORIES[pid] if swap and not swap[1] else None)
+    if swap and not picks:
+        # Small categories can run out. Refill the slot without repeating a product.
+        picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+                             count=1, wildcard=swap[1])
     if not picks:
         raise ValueError("No more matches to show. Try exploring the catalog.")
     last_rank = db.execute("""select coalesce(max(shown_rank),0) from suggestions
@@ -336,7 +378,7 @@ def create_matches(db, uid, rid, data):
         db.execute("""insert into suggestions
                    (response_id, product_id, shown_rank, wildcard, predicted_rating, model_version)
                    values (%s,%s,%s,%s,%s,%s)""",
-                   (rid, pick["product_id"], swap[0] if swap else i, pick["wildcard"], pick["predicted_rating"], VERSION))
+                   (rid, pick["product_id"], swap[0] if swap else i, pick["wildcard"], pick["predicted_rating"], POLICY))
     return uid
 
 

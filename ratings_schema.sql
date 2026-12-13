@@ -27,7 +27,7 @@ create table if not exists product_ratings (
   id bigint generated always as identity primary key,
   response_id bigint not null references survey_responses (id),
   created_at timestamptz not null default now(),
-  product_id text not null,             -- Amazon ASIN, as in model/recommender.py
+  product_id text not null,             -- stable app ID (ASIN or care ID)
   category text not null,
   stars real not null check (stars between 0.5 and 5 and stars * 2 = floor(stars * 2)),
   smelled boolean not null default false,  -- "I've smelled this"
@@ -72,6 +72,14 @@ create table if not exists shelf (
   response_id bigint references survey_responses(id),
   primary key (profile_id, product_id)
 );
+
+-- Keep a pre-rating estimate for evaluation, including self-selected products.
+-- Older ratings have unknown context and remain null.
+alter table shelf add column if not exists first_rated_at timestamptz;
+alter table shelf add column if not exists prior_prediction real;
+alter table shelf add column if not exists prediction_version text;
+-- Quiz in effect at first rating, whether or not it suggested this item.
+alter table shelf add column if not exists prediction_response_id bigint references survey_responses(id);
 
 -- Keep which products were offered even if a person skips them. A skip is not a rating.
 create table if not exists suggestions (
