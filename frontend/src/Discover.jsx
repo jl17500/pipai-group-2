@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -8,7 +8,6 @@ import {
   Flame,
   LayoutGrid,
   PerfumeBottle,
-  Plus,
   RotateCw,
   Shirt,
   SlidersHorizontal,
@@ -78,6 +77,8 @@ function Hero({ personal = false }) {
   );
 }
 
+const batchSize = 20;
+
 export function Discover({ brandPath }) {
   const { products: catalog, rated, profile } = useApp();
   const products = useMemo(
@@ -99,7 +100,8 @@ export function Discover({ brandPath }) {
   const [sort, setSort] = useState("Featured");
   const [more, setMore] = useState(false);
   const [filtering, setFiltering] = useState(false);
-  const [limit, setLimit] = useState(20);
+  const [limit, setLimit] = useState(batchSize);
+  const nextBatch = useRef(null);
   const visible = useMemo(() => {
     const results = priced(
       search(products, query, category, family).filter((p) => !hideTried || !rated[p.id]),
@@ -112,6 +114,21 @@ export function Discover({ brandPath }) {
     if (sort === "Top review scores") results.sort((a, b) => (b.average || 0) - (a.average || 0));
     return results;
   }, [products, query, category, family, hideTried, sort, rated, compare, budget, profile]);
+  useEffect(() => {
+    if (!nextBatch.current) return;
+    // Recheck after each batch so tall viewports can fill without another scroll.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          setLimit(limit + batchSize);
+        }
+      },
+      { rootMargin: "0px 0px 480px" },
+    );
+    observer.observe(nextBatch.current);
+    return () => observer.disconnect();
+  }, [limit, visible.length]);
   const count =
     Number(category !== "all") +
     Number(hasBudget(budget)) +
@@ -127,7 +144,7 @@ export function Discover({ brandPath }) {
     setHideTried(false);
     setCompare(false);
     setBudget(noBudget);
-    setLimit(20);
+    setLimit(batchSize);
   }
   return (
     <>
@@ -153,7 +170,7 @@ export function Discover({ brandPath }) {
             value={query}
             onChange={(q) => {
               setQuery(q);
-              setLimit(20);
+              setLimit(batchSize);
             }}
           />
           <button className={"filters chip" + (count ? " selected" : "")} onClick={() => setFiltering(true)}>
@@ -170,7 +187,7 @@ export function Discover({ brandPath }) {
                 aria-pressed={category === key}
                 onClick={(e) => {
                   setCategory(key);
-                  setLimit(20);
+                  setLimit(batchSize);
                   e.currentTarget.scrollIntoView({ inline: "nearest", block: "nearest" });
                 }}
               >
@@ -199,7 +216,7 @@ export function Discover({ brandPath }) {
                     onClick={() => {
                       setCategory(key);
                       setMore(false);
-                      setLimit(20);
+                      setLimit(batchSize);
                     }}
                   >
                     <Icon />
@@ -235,11 +252,7 @@ export function Discover({ brandPath }) {
             click={clear}
           />
         )}
-        {visible.length > limit && (
-          <button className="chip more" onClick={() => setLimit(limit + 20)}>
-            Show more <Plus />
-          </button>
-        )}
+        {visible.length > limit && <div className="next-batch" ref={nextBatch} aria-hidden="true" />}
         {filtering && (
           <Modal title="Filters" close={() => setFiltering(false)}>
             <h2>Filters</h2>
@@ -251,7 +264,7 @@ export function Discover({ brandPath }) {
                   value={category}
                   onChange={(e) => {
                     setCategory(e.target.value);
-                    setLimit(20);
+                    setLimit(batchSize);
                   }}
                 >
                   {groups.map(([key, name]) => (
@@ -263,7 +276,14 @@ export function Discover({ brandPath }) {
               </label>
               <label>
                 Sort by
-                <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
+                <select
+                  aria-label="Sort by"
+                  value={sort}
+                  onChange={(e) => {
+                    setSort(e.target.value);
+                    setLimit(batchSize);
+                  }}
+                >
                   {["Featured", "Name A–Z", "Top review scores"].map((o) => (
                     <option key={o}>{o}</option>
                   ))}
@@ -277,7 +297,7 @@ export function Discover({ brandPath }) {
               value={budget}
               onChange={(v) => {
                 setBudget(v);
-                setLimit(20);
+                setLimit(batchSize);
               }}
             />
             <h3>Scent family</h3>
@@ -289,7 +309,7 @@ export function Discover({ brandPath }) {
                   aria-pressed={family === f}
                   onClick={() => {
                     setFamily(f);
-                    setLimit(20);
+                    setLimit(batchSize);
                   }}
                 >
                   {f || "All"}
@@ -297,7 +317,14 @@ export function Discover({ brandPath }) {
               ))}
             </div>
             <label className="toggle">
-              <input type="checkbox" checked={hideTried} onChange={() => setHideTried(!hideTried)} />
+              <input
+                type="checkbox"
+                checked={hideTried}
+                onChange={() => {
+                  setHideTried(!hideTried);
+                  setLimit(batchSize);
+                }}
+              />
               Hide scents I’ve tried
             </label>
             <label className="toggle">
@@ -306,7 +333,7 @@ export function Discover({ brandPath }) {
                 checked={compare}
                 onChange={() => {
                   setCompare(!compare);
-                  setLimit(20);
+                  setLimit(batchSize);
                 }}
               />
               Compare prices across stores

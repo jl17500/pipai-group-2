@@ -1,19 +1,25 @@
 """Optional private preview fixtures. All data lives in a separate PostgreSQL schema."""
 from pathlib import Path
 
+from random import Random
+
 import psycopg
 from flask import jsonify
 
-from library_api import CATEGORIES, create_matches, state, valid_stars
+from library_api import CATALOG, CATEGORIES, create_matches, state, valid_stars
 from load_schema import database_url
 from model.survey_model import GRIDS
 
-# The four columns below follow this order. None means the scent has not been rated.
+# The original sample columns follow the first four profiles. None means the scent has not been rated.
 PROFILES = {
     "maya": ("Fresh", "Bergamot & mint", [1, 3, 2, 4]),
     "iris": ("Floral", "Rose & jasmine", [2, 1, 4, 3]),
     "theo": ("Woody", "Cedar & sandalwood", [2, 4, 1, 3]),
     "luna": ("Sweet", "Vanilla & coconut", [3, 2, 4, 1]),
+    "zoe": ("Fresh", "Citrus & linen", [1, 2, 4, 3]),
+    "kai": ("Woody", "Oud & smoke", [4, 3, 1, 2]),
+    "nina": ("Floral", "Peony & green tea", [3, 1, 2, 4]),
+    "remy": ("Sweet", "Caramel & coffee", [2, 4, 3, 1]),
 }
 SAMPLES = [
     ("B0C4CG4NCZ", 5, 4, 4.5, 3),                  # Bal d'Afrique
@@ -39,29 +45,70 @@ SAVED = {
 }
 
 
+def expand_library(db, name, i, ranks):
+    """Add a repeatable selection once, preserving earlier edits, removals and saves."""
+    added = db.execute("""insert into fixture_updates (profile_id, version) values (%s, 2)
+                          on conflict do nothing returning version""", (name,)).fetchone()
+    if not added:
+        return
+    rng = Random(f"library-2-{name}")
+    prefs = dict(zip(("fresh", "floral", "woody", "sweet"), ranks))
+    excluded = {row[0] for row in db.execute(
+        "select product_id from shelf where profile_id=%s", (name,))}
+    excluded.update(SAVED.get(name, []))
+    if name in SAVED:
+        excluded.update(row[0] for row in SAMPLES)
+    products = {p["id"]: p for p in CATALOG}
+    shared = [row[0] for row in SAMPLES[:8]] + ["care-tide-original"]
+    to_rate = [products[pid] for pid in shared if pid not in excluded]
+    excluded.update(shared)
+    to_save = []
+    for category in sorted(set(CATEGORIES.values())):
+        pool = [p for p in CATALOG if p["category"] == category and p["id"] not in excluded]
+        rng.shuffle(pool)
+        # Keep a priced example in the wishlist wherever possible.
+        pool.sort(key=lambda p: not p.get("offers"))
+        to_save.extend(pool[:1])
+        to_rate.extend(rng.sample(pool[1:], min(max(0, len(pool) - 1), 2 + i % 3)))
+    rng.shuffle(to_rate)
+    for j, p in enumerate(to_rate):
+        base = (4.5, 3.5, 2.5, 1.5)[prefs[p["family"]] - 1]
+        stars = max(.5, min(5, base + rng.choice([-1, -.5, 0, .5, 1])))
+        db.execute("""insert into shelf(profile_id,product_id,stars,rated_at)
+                      values (%s,%s,%s,now() - %s * interval '1 hour')""",
+                   (name, p["id"], stars, j * 17 + i + 1))
+    for j, p in enumerate(to_save):
+        db.execute("""insert into shelf(profile_id,product_id,saved_at)
+                      values (%s,%s,now() - %s * interval '1 day')""", (name, p["id"], j + 5))
+
+
 def seed(db):
     db.execute("select pg_advisory_xact_lock(181027)")
     db.execute("create schema if not exists scentbook_demo")
     db.execute("set local search_path to scentbook_demo")
     db.execute(Path(__file__).with_name("ratings_schema.sql").read_text())
+    db.execute("""create table if not exists fixture_updates
+                  (profile_id text, version integer, primary key(profile_id,version))""")
     for i, (name, (_, _, ranks)) in enumerate(PROFILES.items()):
         created = db.execute("""insert into profiles (id,username,sharing) values (%s,%s,true)
                                 on conflict (id) do nothing returning id""", (name, name)).fetchone()
         if not created:
+            expand_library(db, name, i, ranks)
             continue  # Keep edits, follow choices and quiz retakes through restarts.
         for j, (pid, *stars) in enumerate(SAMPLES):
-            if stars[i] is None:
+            if i >= len(stars) or stars[i] is None:
                 continue
             if pid not in CATEGORIES or not valid_stars(stars[i]):
                 raise ValueError(pid)
             db.execute("""insert into shelf(profile_id,product_id,stars,rated_at)
                           values (%s,%s,%s,now() - %s * interval '1 hour')""",
                        (name, pid, stars[i], ((j + i*3) % len(SAMPLES))*29 + i + 1))
-        for j, pid in enumerate(SAVED[name]):
+        for j, pid in enumerate(SAVED.get(name, [])):
             if pid not in CATEGORIES:
                 raise ValueError(pid)
             db.execute("""insert into shelf(profile_id,product_id,saved_at)
                           values (%s,%s,now() - %s * interval '1 day')""", (name, pid, j))
+        expand_library(db, name, i, ranks)
         answers = dict(gender="Prefer not to say", age_range="25-35", employment="Professional", wear_frequency="Everyday")
         answers.update({f"{group}_{opt}": rank for group, options in GRIDS.items()
                         for opt, rank in zip(options, ranks)})

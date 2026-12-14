@@ -25,9 +25,9 @@ The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATAB
 
 ## Test profiles in a private preview
 
-After building the frontend and setting a development DATABASE_URL, run `.venv/bin/gunicorn --bind 0.0.0.0:3000 preview:app`. Open `/?profiles=1` or choose **Try a test profile** in Account. Maya prefers fresh scents, Iris floral, Theo woody and Luna sweet. Select a profile to open its lists. Use the account button to switch or exit. The app keeps your original session.
+After building the frontend and setting a development DATABASE_URL, run `.venv/bin/gunicorn --bind 0.0.0.0:3000 preview:app`. Open `/?profiles=1` or choose **Try a test profile** in Account. Maya and Zoe prefer fresh scents, Iris and Nina floral, Theo and Kai woody, Luna and Remy sweet. Each starts with ratings and saves across ten categories. Compare Bal d’Afrique or Tide Original across all eight. Select a profile to open its lists. Use the account button to switch or exit. The app keeps your original session.
 
-The four profiles share synthetic activity. Anyone with preview access can edit them. Changes persist across restarts. They use the separate PostgreSQL schema `scentbook_demo` and stay out of the normal shelf export. Use only fictional data in the preview profiles. The production entry point `app:app` disables profile switching.
+The eight profiles share synthetic activity. Anyone with preview access can edit them. Changes persist across restarts. They use the separate PostgreSQL schema `scentbook_demo` and stay out of the normal shelf export. Use only fictional data in the preview profiles. The production entry point `app:app` disables profile switching.
 
 ## Interface and data
 
@@ -72,3 +72,16 @@ Store links do not record purchases. Rate a scent after trying it, whether it wa
 Run `python export_shelf.py` offline against a research-approved database with DATABASE_URL and a private random RESEARCH_EXPORT_KEY of at least 32 bytes. The script writes private_exports/shelf.csv once. Keep the key stable and separate from exports. Use only authorized participant records. Each profile has one pseudonym across quiz attempts. Multiple accounts on different devices cannot be linked reliably.
 
 The export covers the current non-deleted shelf ratings from all categories. A quiz suggestion means the item was offered in that questionnaire. Other rows may be self-selected or come from other surfaces. The legacy quiz-only data remains separate. Purchase markers and verdicts are outcomes, never pre-purchase features. The current quiz model has not been retrained on this file.
+
+## Check a prediction before the first rating
+
+In a fresh guest session, take the quiz. Use + to search for a familiar scent and rate it. When a prediction exists, the log flow hides it until the first save. The comparison uses the server’s pre-rating snapshot and requires a match with the estimate the browser held before submission. Rating edits preserve that snapshot. Removing a rating clears it. The owner receives the snapshot in firstPrediction. The friends feed excludes it.
+
+This interaction demonstrates inference. A user could already have seen a score in another view, and an app demo does not measure population accuracy. For a live demo, have the participant choose the product and write down the rating before opening the app.
+
+For a repeatable browser check, build the frontend and start app:app on loopback port 3083 with DATABASE_URL set to a disposable test database. The script creates guest ratings. Install Playwright in a separate test environment, then run the commands below. The checks cover a close example, a large miss, edits, and mobile search focus.
+
+```sh
+python -m playwright install chromium
+python docs/check_prediction_flow.py --test-url http://127.0.0.1:3083
+```

@@ -4,7 +4,7 @@ import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
 import { useApp } from "./store";
 
-export function Modal({ close, back, title, children }) {
+export function Modal({ close, back, backLabel, title, children }) {
   const ref = useRef();
   useEffect(() => {
     const dialog = ref.current;
@@ -28,6 +28,28 @@ export function Modal({ close, back, title, children }) {
       dialog.close();
     };
   }, []);
+  useEffect(() => {
+    if (title !== "detail") return;
+    const dialog = ref.current;
+    const tools = dialog.querySelector(".modal-tools");
+    function syncIndicator() {
+      const { clientHeight, scrollHeight, scrollTop } = dialog;
+      const range = scrollHeight - clientHeight;
+      const track = Math.max(0, clientHeight - 44);
+      const height = range > 0 ? Math.max(28, (track * clientHeight) / scrollHeight) : 0;
+      const progress = range > 0 ? Math.max(0, Math.min(1, scrollTop / range)) : 0;
+      tools.style.setProperty("--thumb-height", height + "px");
+      tools.style.setProperty("--thumb-offset", progress * (track - height) + "px");
+    }
+    const observer = new ResizeObserver(syncIndicator);
+    observer.observe(dialog);
+    observer.observe(dialog.querySelector(".sheet"));
+    dialog.addEventListener("scroll", syncIndicator, { passive: true });
+    return () => {
+      observer.disconnect();
+      dialog.removeEventListener("scroll", syncIndicator);
+    };
+  }, [title]);
   return (
     <dialog
       ref={ref}
@@ -45,7 +67,7 @@ export function Modal({ close, back, title, children }) {
       <div className="sheet">
         <div className="modal-tools">
           {back && (
-            <button className="back circle" aria-label="Previous product" onClick={back}>
+            <button className="back circle" aria-label={backLabel} onClick={back}>
               <ArrowLeft />
             </button>
           )}
