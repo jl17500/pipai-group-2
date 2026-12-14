@@ -109,8 +109,13 @@ class LibraryTest(unittest.TestCase):
                 self.assertEqual(profile["family"], family.lower())
                 self.assertEqual(set(profile["friends"]), PROFILES.keys() - {name})
                 self.assertEqual(len(profile["matches"]), 5)
-                self.assertEqual(len(profile["saved"]), 5)
-                self.assertEqual(len(profile["ratings"]), 11)
+                categories = {p["id"]: p["category"] for p in CATALOG}
+                self.assertGreaterEqual(len(profile["saved"]), 10)
+                self.assertGreaterEqual(len(profile["ratings"]), 25)
+                self.assertEqual(len({categories[r["id"]] for r in profile["ratings"]}), 10)
+                self.assertEqual(len({categories[pid] for pid in profile["saved"]}), 10)
+                self.assertTrue(all(any(r["id"] == "B0C4CG4NCZ" for r in rows)
+                                    for rows in profile["friends"].values()))
             self.assertEqual(self.client.get("/api/profile", headers={"X-Test-Profile":"someone"}).status_code, 400)
             self.assertEqual(self.client.post("/api/login", headers=headers, json={}).status_code, 400)
             pid = "B0C4CG4NCZ"
@@ -141,6 +146,7 @@ class LibraryTest(unittest.TestCase):
         self.post("sharing", public=True)
         result = peer.post("/api/follow", json=follow).json
         self.assertEqual(result["friends"][user["username"]][0]["stars"], 2.5)
+        self.assertNotIn("firstPrediction", result["friends"][user["username"]][0])
         self.assertEqual(result["saved"], [])
         self.post("sharing", public=False)
         self.assertEqual(peer.get("/api/profile").json["friends"], {})
@@ -203,6 +209,27 @@ class LibraryTest(unittest.TestCase):
         for pid in shampoo, mist:
             self.assertGreater(high[pid], low[pid])
         self.assertNotIn("personal", self.post("rate", id=source, stars=None))
+
+    def test_prediction_reveal_uses_pre_rating_snapshot(self):
+        pid = "care-4439539646534"
+        first = self.post("rate", id=pid, stars=3)
+        self.assertIsNone(first["ratings"][0]["firstPrediction"])
+        self.post("rate", id=pid, stars=None)
+        answers = {k: v[0] for k, v in ABOUT_YOU.items()}
+        answers.update({g + "_" + opt: i for g, options in GRIDS.items()
+                        for i, opt in enumerate(options, 1)})
+        self.post("matches", answers=answers)
+        before = self.post("rate", id="care-6709437694022", stars=4.5)
+        self.assertIn(pid, before["personal"])
+        expected = before["personal"][pid]
+        result = self.post("rate", id=pid, stars=0.5, firstPrediction=0.5)
+        self.assertEqual(result["ratings"][0]["firstPrediction"], expected)
+        self.assertEqual(result["ratings"][0]["stars"], 0.5)
+        changed = self.post("matches", answers={k: 5-v if type(v) is int else v for k, v in answers.items()})
+        self.assertNotEqual(changed["personal"][pid], expected)
+        edited = self.post("rate", id=pid, stars=5)
+        self.assertEqual(edited["ratings"][0]["firstPrediction"], expected)
+        self.assertEqual(edited["ratings"][0]["stars"], 5)
 
     def test_independent_rating_keeps_quiz_context(self):
         answers = {k: v[0] for k, v in ABOUT_YOU.items()}

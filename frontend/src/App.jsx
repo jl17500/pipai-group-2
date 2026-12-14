@@ -1,5 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
-import { Bookmark, Check, Compass, Plus, Sparkles, UserRound, UsersRound, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Bookmark,
+  Check,
+  ChevronDown,
+  Compass,
+  Plus,
+  Sparkles,
+  UserRound,
+  UsersRound,
+  X,
+} from "lucide-react";
+import { notePhoto } from "./scents";
 import { catalog } from "./catalog";
 import { Store } from "./store";
 import { Empty, Modal } from "./UI";
@@ -41,6 +52,16 @@ async function api(path, body, testName = activeTest) {
 let initialProfile, initialCatalog;
 export default function App() {
   const [profile, setProfile] = useState(empty);
+  const header = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.target.classList.toggle("scrolled", entry.intersectionRatio < 0.95),
+      { threshold: 0.95 },
+    );
+    observer.observe(header.current);
+    return () => observer.disconnect();
+  }, []);
+  const testUser = profile.isTest && profile.testProfiles.find((p) => p.name === profile.username);
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(currentPage);
   const [modal, setModal] = useState(null);
@@ -121,7 +142,7 @@ export default function App() {
       setProfile(action === "logout" ? await api("profile") : next);
       setUnavailable(false);
       setToast(message);
-      return true;
+      return next;
     } catch (e) {
       setError(
         e instanceof TypeError || e instanceof SyntaxError ? "Connection failed. Try again." : e.message,
@@ -158,6 +179,8 @@ export default function App() {
     details.push(entry);
   }
   details.reverse();
+  // Product details opened from the log share its dialog and keep the draft mounted.
+  const fromLog = modal?.type === "log" || details[0]?.back?.type === "log";
 
   const status = (
     <>
@@ -184,7 +207,7 @@ export default function App() {
   );
   return (
     <Store.Provider value={{ products, byId, profile, rated, open, go, update, busy, list, setList }}>
-      <header className="top">
+      <header className="top" ref={header}>
         <div className="wrap">
           <a href="#discover" className="logo">
             <img src="/scentbook.svg" alt="" />
@@ -216,9 +239,14 @@ export default function App() {
               }
               onClick={() => open("account")}
             >
-              {profile.isTest ? (
+              {testUser ? (
                 <>
-                  <span>Test</span> {profile.username}
+                  <img alt="" src={notePhoto(testUser.notes.split(" & ")[0])} />
+                  <span>
+                    <strong className="capitalize">{profile.username}</strong>
+                    Test profile
+                  </span>
+                  <ChevronDown />
                 </>
               ) : (
                 profile.username?.[0] || <UserRound />
@@ -266,7 +294,8 @@ export default function App() {
               : null
           }
           title={modal.type}
-          key={modal.type}
+          backLabel={modal.back?.type === "log" ? "Back to log" : "Previous product"}
+          key={fromLog ? "log" : modal.type}
         >
           {modal.type === "quiz" && <Quiz finish={finish} busy={busy} />}
           {details.map((entry, depth) => (
@@ -281,8 +310,9 @@ export default function App() {
           ))}
           {modal.type === "account" && <Account selectProfile={selectProfile} />}
           {modal.type === "profiles" && <TestProfiles selectProfile={selectProfile} />}
-          {modal.type === "log" && (
+          {fromLog && (
             <Log
+              active={modal.type === "log"}
               onRated={(stars) => {
                 if (page === "lists" && stars) setList("tried");
                 setModal(null);

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
+  Check,
   Leaf,
   ShoppingBag,
   Bookmark,
@@ -11,7 +12,8 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { Art, Tile, notes } from "./Art";
+import { Art } from "./Art";
+import { notePhoto } from "./scents";
 import { alternatives, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { SearchBox } from "./UI";
@@ -114,21 +116,24 @@ export function Grid({ items, matches, showMatch = false }) {
 }
 
 function Rating({ p, onRated }) {
-  const { rated, busy, update } = useApp();
+  const { profile, rated, busy, update } = useApp();
   const previous = rated[p.id]?.stars;
+  // Only the log picker withholds the score. Product detail already displays it.
+  const forecast = onRated && !previous ? scoreFor(profile, p) : null;
+  const reveal = forecast != null;
   const [stars, setStars] = useState(rated[p.id]?.stars || 0);
   const [hover, setHover] = useState(0);
   async function rate(value) {
-    if (
-      await update(
-        "rate",
-        { id: p.id, stars: value },
-        !value ? "Rating removed" : previous ? "Rating updated" : "Added to Tried",
-      )
-    ) {
-      setStars(value || 0);
-      onRated?.(value);
-    }
+    const saved = await update(
+      "rate",
+      { id: p.id, stars: value },
+      !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
+    );
+    if (!saved) return;
+    setStars(value || 0);
+    const snapshot = saved.ratings.find((r) => r.id === p.id)?.firstPrediction;
+    // An intervening change in another tab can make the local forecast stale.
+    onRated?.(value, reveal && snapshot === forecast ? snapshot : null);
   }
   return (
     <section className="rating">
@@ -157,13 +162,14 @@ function Rating({ p, onRated }) {
         </div>
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
+      <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
       <div className="actions">
         <button
           className="primary"
           onClick={() => rate(stars)}
           disabled={!stars || previous === stars || busy}
         >
-          {previous ? "Update rating" : "Save rating"}
+          {previous ? "Update rating" : reveal ? "Save & see prediction" : "Save rating"}
         </button>
         {previous && (
           <button className="plain" disabled={busy} onClick={() => rate(null)}>
@@ -499,7 +505,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
               <div className="note-gallery">
                 {p.notes.map((n) => (
                   <div key={n}>
-                    <span>{notes[n] !== undefined ? <Tile index={notes[n]} /> : <Leaf />}</span>
+                    <span>{notePhoto(n) ? <img loading="lazy" src={notePhoto(n)} alt="" /> : <Leaf />}</span>
                     {n}
                   </div>
                 ))}
@@ -575,15 +581,67 @@ export function Row({ p, sub, stars, rank, onSelect, saved }) {
   );
 }
 
-export function Log({ onRated, failed }) {
-  const { products, rated, profile, busy } = useApp();
+function PredictionResult({ result, done, again }) {
+  const { prediction, stars } = result;
+  return (
+    <div className="prediction-result">
+      <div role="status">
+        <h3>
+          <Check /> Rating saved
+        </h3>
+        <dl>
+          <div>
+            <dt>Scentbook predicted</dt>
+            <dd>
+              {prediction.toFixed(1)} <Star aria-hidden="true" />
+            </dd>
+          </div>
+          <div>
+            <dt>You rated</dt>
+            <dd>
+              {stars.toFixed(1)} <Star aria-hidden="true" />
+            </dd>
+          </div>
+        </dl>
+        <p className="hint">{percent(prediction)} before you rated this scent.</p>
+      </div>
+      <div className="actions">
+        <button className="link" onClick={again}>
+          Log another
+        </button>
+        <button autoFocus className="primary" onClick={done}>
+          Done
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function Log({ active, onRated, failed }) {
+  const { products, rated, profile, busy, open } = useApp();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [limit, setLimit] = useState(20);
   const [selected, setSelected] = useState(null);
+  const [result, setResult] = useState(null);
+  const [expanded, setExpanded] = useState(false);
   const resultsPane = useRef(null);
   const lastRow = useRef(null);
+  const summary = useRef(null);
+  const logScroll = useRef(null);
+  useLayoutEffect(() => {
+    if (!active || logScroll.current === null || !summary.current) return;
+    summary.current.closest("dialog").scrollTop = logScroll.current;
+    summary.current.focus({ preventScroll: true });
+    logScroll.current = null;
+  }, [active]);
   const results = search(products, query, category);
+
+  function backToResults() {
+    setSelected(null);
+    setResult(null);
+    requestAnimationFrame(() => lastRow.current?.focus({ preventScroll: true }));
+  }
 
   function filter(text, group) {
     setQuery(text);
@@ -594,7 +652,15 @@ export function Log({ onRated, failed }) {
 
   return (
     <>
-      <div className="log-picker" hidden={!!selected}>
+      {/* Keep rows still when focus moves from the search box to a result. */}
+      <div
+        className="log-picker"
+        hidden={!!selected}
+        data-expanded={expanded}
+        onFocusCapture={(e) => {
+          if (e.target.type === "search") setExpanded(true);
+        }}
+      >
         <h2>Log a scent</h2>
         <SearchBox value={query} onChange={(value) => filter(value, category)} focus />
         <div className="log-filters">
@@ -657,25 +723,48 @@ export function Log({ onRated, failed }) {
         </div>
       </div>
       {selected && (
-        <div className="log-product">
-          <button
-            className="plain"
-            autoFocus
-            disabled={busy}
-            onClick={() => {
-              setSelected(null);
-              requestAnimationFrame(() => lastRow.current?.focus({ preventScroll: true }));
-            }}
-          >
+        <div className="log-product" hidden={!active}>
+          <button className="plain" autoFocus disabled={busy} onClick={backToResults}>
             <ArrowLeft /> Back to results
           </button>
-          <div className="log-summary">
+          <button
+            ref={summary}
+            type="button"
+            className="log-summary"
+            disabled={busy}
+            aria-label={`View ${selected.brand || ""} ${selected.name} details`}
+            onClick={(event) => {
+              logScroll.current = event.currentTarget.closest("dialog").scrollTop;
+              open("detail", selected.id);
+            }}
+          >
             <Art p={selected} />
             <Name p={selected} />
-          </div>
-          <Rating p={selected} onRated={onRated} />
-          <Save p={selected} full />
-          <Report p={selected} />
+            <ChevronRight aria-hidden="true" />
+          </button>
+          {result && rated[selected.id]?.stars === result.stars ? (
+            <PredictionResult
+              result={result}
+              done={() => onRated(result.stars)}
+              again={() => {
+                filter("", category);
+                backToResults();
+              }}
+            />
+          ) : (
+            <>
+              <Rating
+                key={rated[selected.id]?.stars ?? "new"}
+                p={selected}
+                onRated={(stars, prediction) => {
+                  if (prediction != null) setResult({ prediction, stars });
+                  else onRated(stars);
+                }}
+              />
+              <Save p={selected} full />
+              <Report p={selected} />
+            </>
+          )}
         </div>
       )}
     </>

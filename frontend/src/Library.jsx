@@ -1,8 +1,11 @@
-import { Art, Tile } from "./Art";
-import { useState } from "react";
+import { Art } from "./Art";
+import { notePhoto } from "./scents";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   UsersRound,
+  UserPlus,
+  Settings2,
   Bookmark,
   ChevronRight,
   Heart,
@@ -275,7 +278,7 @@ export function TestProfiles({ selectProfile }) {
           const selected = profile.isTest && profile.username === name;
           return (
             <button key={name} disabled={busy} aria-pressed={!!selected} onClick={() => selectProfile(name)}>
-              <Tile index={{ Fresh: 8, Floral: 1, Woody: 10, Sweet: 11 }[family]} />
+              <img className="note" alt="" src={notePhoto(notes.split(" & ")[0])} />
               <span>
                 <strong className="capitalize">{name}</strong>
                 <span>
@@ -410,6 +413,21 @@ export function Friends() {
   const { profile, open, update, busy, byId, rated } = useApp();
   const [person, setPerson] = useState("");
   const [shared, setShared] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [options, setOptions] = useState(false);
+  const [limit, setLimit] = useState(10);
+  const strip = useRef(null);
+  useEffect(() => {
+    if (!person) return;
+    const button = strip.current?.querySelector('[aria-pressed="true"]');
+    button?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [person]);
+  function select(name) {
+    setPerson(name);
+    setShared(false);
+    setOptions(false);
+    setLimit(10);
+  }
   if (!profile.username)
     return (
       <Empty
@@ -419,91 +437,181 @@ export function Friends() {
         click={() => open("account")}
       />
     );
-  const friends = profile.friends;
-  const rows = Object.entries(friends)
-    .flatMap(([name, ratings]) => (!person || name === person ? ratings.map((r) => ({ ...r, name })) : []))
-    .filter((r) => byId[r.id] && (!shared || rated[r.id]))
+  const names = Object.keys(profile.friends);
+  const selected = names.includes(person) ? person : "";
+  const avatars = new Map(
+    profile.isTest ? profile.testProfiles.map((p) => [p.name, notePhoto(p.notes.split(" & ")[0])]) : [],
+  );
+  const activity = (selected ? [selected] : names)
+    .flatMap((name) => profile.friends[name].map((r) => ({ ...r, name })))
+    .filter((r) => byId[r.id])
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const common = rows.filter((r) => rated[r.id]);
-  const similarity = common.length
-    ? Math.round(
-        100 *
-          (1 - common.reduce((s, r) => s + Math.abs(r.stars - rated[r.id].stars), 0) / (4.5 * common.length)),
-      )
-    : null;
+  const common = activity.filter((r) => rated[r.id]);
+  const rows = shared ? common : activity;
+  const count = new Set(common.map((r) => r.id)).size;
+  const similarity =
+    selected && count
+      ? Math.round(
+          100 *
+            (1 - common.reduce((sum, r) => sum + Math.abs(r.stars - rated[r.id].stars), 0) / (4.5 * count)),
+        )
+      : null;
+  const showForm = adding || !names.length;
   return (
-    <section className="page narrow">
-      <h1>Friends</h1>
-      <p>
-        Follow a friend who shares their ratings.{" "}
-        <button className="link" onClick={() => open("account")}>
-          My sharing settings
-        </button>
-      </p>
-      <form
-        className="follow"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          const form = e.currentTarget;
-          const username = form.username.value.trim().toLowerCase();
-          if (await update("follow", { username, follow: true })) {
-            setPerson(username);
-            form.reset();
-          }
-        }}
-      >
-        <input
-          name="username"
-          aria-label="Friend’s username"
-          placeholder="Friend’s username"
-          maxLength={32}
-          required
-        />
-        <button className="primary" disabled={busy}>
-          Follow
-        </button>
-      </form>
-      <div className="choices">
-        {["", ...Object.keys(friends)].map((name) => (
-          <button className="chip" key={name} aria-pressed={person === name} onClick={() => setPerson(name)}>
-            {name ? "@" + name : "All activity"}
+    <section className="page narrow friends-page">
+      <div className="friends-head">
+        <h1>Friends</h1>
+        {!!names.length && (
+          <button className="add-friend" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+            <UserPlus /> {adding ? "Cancel" : "Follow"}
           </button>
-        ))}
+        )}
+        <button className="circle" aria-label="My sharing settings" onClick={() => open("account")}>
+          <Settings2 />
+        </button>
       </div>
-      {person && (
-        <div className="title">
-          {common.length > 0 && (
-            <p>
-              {similarity}% similar across {common.length} shared ratings
-            </p>
-          )}
-          <button
-            className="plain"
-            onClick={async () => {
-              if (await update("follow", { username: person, follow: false })) setPerson("");
+      {showForm && (
+        <>
+          <p>Enter a friend’s username to follow their shared ratings.</p>
+          <form
+            className="follow"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const username = form.username.value.trim().replace(/^@/, "").toLowerCase();
+              if (await update("follow", { username, follow: true })) {
+                select(username);
+                setAdding(false);
+                form.reset();
+              }
             }}
           >
-            Unfollow
-          </button>
-        </div>
+            <input
+              name="username"
+              aria-label="Friend’s username"
+              placeholder="@username"
+              required
+              maxLength={33}
+            />
+            <button className="primary" disabled={busy}>
+              Follow
+            </button>
+          </form>
+        </>
       )}
-      {Object.keys(friends).length > 0 && (
-        <button className="chip overlap" aria-pressed={shared} onClick={() => setShared(!shared)}>
-          Rated by both · {new Set(common.map((r) => r.id)).size}
-        </button>
-      )}
-      {rows.map((r) => (
-        <Row
-          key={r.id + r.name}
-          p={byId[r.id]}
-          stars={r.stars}
-          sub={"@" + r.name + " · " + dateText(r.date)}
-        />
-      ))}
-      {!rows.length && shared && (
-        <button className="link" onClick={() => setShared(false)}>
-          Show all activity
-        </button>
+      {!!names.length && (
+        <>
+          <div ref={strip} className="friend-strip" role="group" aria-label="Filter by friend">
+            {["", ...names].map((name) => (
+              <button
+                key={name}
+                aria-label={name ? "@" + name : "All activity"}
+                aria-pressed={selected === name}
+                onClick={() => select(name)}
+              >
+                <span className="friend-face">
+                  {!name ? (
+                    <UsersRound />
+                  ) : avatars.get(name) ? (
+                    <img alt="" src={avatars.get(name)} />
+                  ) : (
+                    name[0].toUpperCase()
+                  )}
+                </span>
+                <span>{name || "All"}</span>
+              </button>
+            ))}
+          </div>
+          {selected && (
+            <div className="taste-card">
+              {similarity !== null && <strong className="taste-score">{similarity}%</strong>}
+              <div>
+                <h3>@{selected}</h3>
+                <span>
+                  {count
+                    ? `Taste match · ${count} shared ${count === 1 ? "rating" : "ratings"}`
+                    : "No scents rated by both of you"}
+                </span>
+              </div>
+              <button
+                aria-label={"Manage @" + selected}
+                aria-expanded={options}
+                onClick={() => setOptions(!options)}
+              >
+                <EllipsisVertical />
+              </button>
+              {options && (
+                <button
+                  className="unfollow"
+                  disabled={busy}
+                  onClick={async () => {
+                    if (await update("follow", { username: selected, follow: false })) select("");
+                  }}
+                >
+                  Unfollow @{selected}
+                </button>
+              )}
+            </div>
+          )}
+          <div className="feed-filter" role="group" aria-label="Activity type">
+            <button
+              aria-pressed={!shared}
+              onClick={() => {
+                setShared(false);
+                setLimit(10);
+              }}
+            >
+              {selected ? "Activity" : "All activity"}
+            </button>
+            <button
+              aria-pressed={shared}
+              disabled={!count && !shared}
+              onClick={() => {
+                setShared(true);
+                setLimit(10);
+              }}
+            >
+              {selected ? "Both rated" : "Also rated by me"} · {count}
+            </button>
+          </div>
+          {shared && selected && count > 0 && (
+            <p className="taste-help">Closer star ratings give you a higher taste match.</p>
+          )}
+          {rows.slice(0, limit).map((r) => {
+            const p = byId[r.id];
+            return shared ? (
+              <button className="row paired" key={r.name + ":" + r.id} onClick={() => open("detail", p.id)}>
+                <Art p={p} />
+                <span className="identity">
+                  <strong>{p.name}</strong>
+                  <span className="descriptor">{p.brand}</span>
+                  <span className="paired-stars">
+                    <span>
+                      You <Star /> {rated[r.id].stars.toFixed(1)}
+                    </span>
+                    <span>
+                      @{r.name} <Star /> {r.stars.toFixed(1)}
+                    </span>
+                  </span>
+                </span>
+                <ChevronRight />
+              </button>
+            ) : (
+              <Row
+                key={r.name + ":" + r.id}
+                p={p}
+                stars={r.stars}
+                sub={(selected ? "" : "@" + r.name + " · ") + dateText(r.date)}
+              />
+            );
+          })}
+          {!rows.length && <p>{shared ? "No shared ratings" : "No ratings to show"}</p>}
+          {rows.length > limit && (
+            <button className="link more-activity" onClick={() => setLimit(limit + 10)}>
+              Show {Math.min(10, rows.length - limit)} more
+            </button>
+          )}
+        </>
       )}
     </section>
   );

@@ -77,9 +77,12 @@ def digest(token):
 
 
 def recent_ratings(db, uid):
-    rows = db.execute("""select product_id, stars, rated_at from shelf where profile_id=%s
+    rows = db.execute("""select product_id, stars, rated_at, prior_prediction from shelf where profile_id=%s
                          and stars is not null order by rated_at desc, product_id""", (uid,))
-    return [dict(id=p, stars=s, date=d.isoformat()) for p, s, d in rows]
+    # Only the owner gets this snapshot. The friend feed has a separate projection.
+    return [dict(id=p, stars=s, date=d.isoformat(),
+                 firstPrediction=round(prior, 2) if prior is not None else None)
+            for p, s, d, prior in rows]
 
 
 def state(db, uid):
