@@ -14,10 +14,10 @@ import {
 } from "lucide-react";
 import { Art } from "./Art";
 import { notePhoto } from "./scents";
-import { alternatives, categories, scoreFor, search } from "./catalog";
+import { recommendations, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { SearchBox } from "./UI";
-import { money, forLess } from "./pricing";
+import { money } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
 
@@ -357,13 +357,14 @@ function Recommendation({ item, source, deal = item.deal, savings }) {
 }
 
 export function Detail({ p, section, initialSize, comparison, active }) {
-  const { products, rated, open } = useApp();
+  const { products, rated, open, profile } = useApp();
   const [size, setSize] = useState(initialSize);
   const variant = p.variants.find((v) => v.size === size) || p.deal;
   const shared = comparison ? p.notes.filter((n) => comparison.source.notes.includes(n)) : [];
-  const cheaper = useMemo(() => forLess(products, p, variant), [products, p, variant]);
-  const related = useMemo(() => alternatives(products, p), [products, p]);
-  const similar = related.filter((item) => !cheaper.some((other) => other.p.id === item.id));
+  const { cheaper, similar } = useMemo(
+    () => recommendations(products, p, variant, profile),
+    [products, p, variant, profile],
+  );
   const [panel, setPanel] = useState(section || null);
   const heading = useRef(null);
   const [compact, setCompact] = useState(false);

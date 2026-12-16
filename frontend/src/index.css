@@ -2563,57 +2563,103 @@ dialog.log .sheet {
   transform: rotate(180deg);
 }
 .chart {
-  --trend-ink: #7546aa;
-  --trend-fill: #f1ebfa;
-  padding: 16px;
-  background: linear-gradient(180deg, #faf8fe, #fff);
+  padding: 14px 16px 12px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fcfaff, white 62%);
   font-variant-numeric: tabular-nums;
+  container-type: inline-size;
 }
-.price-series.lower {
-  --trend-ink: #176851;
-  --trend-fill: #e2f5ea;
+.price-windows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  border-radius: 13px;
+  background: #f1edf7;
+  padding: 3px;
 }
-.chart-head,
-.chart-head span,
-.price-dates {
+.price-windows button {
+  font-size: 13px;
+  height: 35px;
+  color: #665d73;
+  border-radius: 10px;
+  font-weight: 650;
+}
+.price-windows button[aria-pressed="true"] {
+  color: var(--plum);
+  background: white;
+  box-shadow: 0 1px 5px #34135f22;
+}
+.chart-head, .chart-amount, .date-stepper, .price-dates {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.chart-head strong {
+.chart-head {
+  margin-top: 15px;
+  gap: 4px;
+  align-items: flex-start;
+}
+.chart-label {
+  font-size: 13px;
+  font-weight: 550;
+  color: #685d77;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.chart-amount {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  justify-content: flex-start;
+}
+.chart-amount strong {
   color: var(--ink);
-  font-size: 26px;
-  letter-spacing: -0.04em;
+  font-size: 29px;
+  letter-spacing: -.045em;
+  line-height: 1.25;
 }
-.chart-head span {
-  color: var(--trend-ink);
-  background: var(--trend-fill);
-  font-weight: 700;
-  font-size: 14px;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 20px;
+.chart-amount span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
 }
-.chart-head svg {
-  width: 17px;
-  height: 17px;
+.chart-amount svg {width: 16px; height: 16px}
+.chart-amount .fall, .price-context b {color: #116954}
+.chart-amount .rise {color: #a54932}
+.date-stepper {
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 650;
+  flex-shrink: 0;
+  margin: 3px -7px 0 0;
 }
-.price-series > p {
-  margin: 1px 0 0;
-  font-size: 14px;
-  color: #645c70;
+.date-stepper button {
+  height: 38px;
+  width: 34px;
+  border-radius: 50%;
 }
+.date-stepper button:disabled {opacity: .25}
+.date-stepper button:enabled:hover {background: var(--pale)}
+.price-context {
+  font-size: 13px;
+  color: #655c71;
+  margin-top: 2px;
+}
+.price-context b {font-weight: 700}
 .chart-plot {
   position: relative;
-  margin: 25px 9px 33px 53px;
-  height: 122px;
-  color: var(--trend-ink);
-  font-size: 13px;
+  height: 136px;
+  margin: 21px 9px 36px 50px;
+  color: var(--muted);
+  font-size: 12px;
 }
+.chart-plot.flat {height: 83px}
+.chart-plot.flat .price-tick:nth-child(even) {display: none}
 .chart-plot svg {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -2622,25 +2668,24 @@ dialog.log .sheet {
 .price-tick {
   position: absolute;
   width: 100%;
-  border-top: 1px dashed #e0dce9;
+  border-top: 1px dashed #e5dfed;
 }
 .price-tick span {
   position: absolute;
-  right: calc(100% + 12px);
+  right: calc(100% + 10px);
   transform: translateY(-55%);
-  color: #645c70;
+  white-space: nowrap;
 }
 .price-guide {
   position: absolute;
   height: 100%;
-  border-left: 1px dashed currentColor;
-  opacity: 0.55;
+  border-left: 1px dashed #bbaaca;
 }
 .price-point {
   position: absolute;
   z-index: 2;
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: white;
@@ -2650,48 +2695,19 @@ dialog.log .sheet {
   z-index: 3;
   background: currentColor;
   border: 2px solid white;
-  width: 15px;
-  height: 15px;
-  box-shadow: 0 0 0 5px var(--trend-fill);
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
 }
 .price-dates {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   width: 100%;
-  color: #645c70;
-}
-.price-windows {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 3px;
-  margin-top: 16px;
-  background: #f5f2f9;
-  border-radius: 13px;
-}
-.price-windows button {
-  color: #635970;
-  font-size: 14px;
-  font-weight: 650;
-  height: 38px;
-  border-radius: 10px;
-  background: transparent;
-}
-.price-windows button[aria-pressed="true"] {
-  color: var(--plum);
-  background: white;
-  box-shadow: 0 1px 5px #33105224;
-}
-.window-caption {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 9px;
-}
-.price-series {
-  display: flow-root;
+  white-space: nowrap;
 }
 .chart-plot input[type="range"] {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -2699,33 +2715,70 @@ dialog.log .sheet {
 }
 .price-scrubber {
   position: absolute;
-  z-index: 3;
-  inset: -8px;
+  z-index: 4;
+  inset: -9px;
   touch-action: pan-y;
   cursor: ew-resize;
 }
 .chart-plot:has(:focus-visible) {
   outline: 2px solid var(--purple);
-  outline-offset: 4px;
+  outline-offset: 5px;
+}
+.store-key {
+  display: grid;
+  margin: 12px -6px 4px;
+}
+.store-key button {
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 14px;
+  min-height: 40px;
+  border-radius: 10px;
+  justify-content: flex-start;
+  color: var(--ink);
+  gap: 10px;
+}
+.store-key button[aria-pressed=true] {
+  background: color-mix(in srgb, var(--line) 8%, white);
+}
+.store-key:has([aria-pressed=true]) button[aria-pressed=false] {color: var(--muted)}
+.store-key b {margin-left: auto; font-weight: 700;}
+.key-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 2px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.key-symbol::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: -3px;
+  background: var(--line);
+}
+.window-caption {
+  border-top: 1px solid #ece7f1;
+  padding-top: 10px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  margin-top: 12px;
+}
+@container (max-width: 300px) {
+  .chart-amount strong {font-size: 25px}
+  .date-stepper button {width: 29px}
+  .chart-plot {margin-left: 46px; height: 110px}
+  .chart-plot.flat {height: 76px}
+  .price-dates {font-size: 11px}
+  .store-key button {font-size: 13px; gap: 6px}
+  .date-stepper {font-size: 12px}
 }
 @media (max-width: 370px) {
-  .chart {
-    padding: 13px 11px;
-  }
-  .chart-head strong {
-    font-size: 22px;
-  }
-  .chart-head span {
-    font-size: 13px;
-    padding: 4px 7px;
-  }
-  .price-series > p {
-    font-size: 13px;
-  }
-  .chart-plot {
-    font-size: 12px;
-    margin-left: 50px;
-  }
+  .chart {padding: 11px}
 }
 @media (max-width: 370px) {
   .stores {

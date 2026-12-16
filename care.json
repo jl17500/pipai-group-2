@@ -21,6 +21,7 @@
     "url": "https://www.nativecos.com/products/shampoo-full-thick?variant=48017168433326",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Shampoo_16.5oz.png?v=1785198953&width=500",
     "id": "care-8947985776814",
+    "scentGroup": "native-sandalwood-coconut",
     "notes": [
       "sandalwood",
       "coconut"
@@ -34,6 +35,7 @@
     "url": "https://www.nativecos.com/products/shampoo-daily-clean?variant=47268971544750",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Shampoo-Citrus_Herbal_Musk-Classic-16.5oz-80785211_488faae5-e131-4cd5-b2db-4035844dc262.png?v=1768496767&width=500",
     "id": "care-8947981680814",
+    "scentGroup": "native-citrus-herbal-musk",
     "notes": [
       "citrus",
       "herbal",
@@ -48,6 +50,7 @@
     "url": "https://www.nativecos.com/products/shampoo-moisturizing?variant=47269039243438",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Shampoo-Coconut_Vanilla-Classic-16.5oz-80715259_578290e1-fcf9-4c62-ba00-40c546d43f9e.png?v=1768505699&width=500",
     "id": "care-8948014743726",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -61,6 +64,7 @@
     "url": "https://www.nativecos.com/products/shampoo-scalp-detox?variant=47269133484206",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Scalp_Detox_Shampoo-Eucalyptus_Mint-Classic-16.5oz-80855741_eae2bc47-3a4b-494b-8997-0eb6e227152f.png?v=1768496927&width=500",
     "id": "care-8948051837102",
+    "scentGroup": "native-eucalyptus-mint",
     "notes": [
       "eucalyptus",
       "mint"
@@ -87,6 +91,7 @@
     "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-shampoo?variant=31578936082534",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_SHAMPOO_295ML_OVERHEAD_RGB_1452X1452_adff459e-a202-4be6-bc0b-71299156a44a.jpg?v=1788858640&width=500",
     "id": "care-4400320905318",
+    "scentGroup": "sol-de-janeiro-brazilian-joia",
     "notes": [
       "pistachio",
       "vanilla",
@@ -128,6 +133,7 @@
     "url": "https://soldejaneiro.com/products/beija-flor-elasti-cream?variant=39553939013734",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BF_EC_240ML_OVERHEAD_RGB_1452X1452_0a32f8ff-05a1-4a36-9313-6bdc2e3def38.jpg?v=1788873342&width=500",
     "id": "care-6694127632486",
+    "scentGroup": "sol-de-janeiro-beija-flor",
     "notes": [
       "jasmine",
       "dragon fruit"
@@ -141,6 +147,7 @@
     "url": "https://soldejaneiro.com/products/bom-dia-bright-body-cream?variant=39262789468262",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BD_BC_240ML_OVERHEAD_RGB_1452X1452_e863c481-13da-4ccb-a448-b53481a0c2b2.jpg?v=1788872872&width=500",
     "id": "care-6543712551014",
+    "scentGroup": "sol-de-janeiro-bom-dia-bright",
     "notes": [
       "plum",
       "jasmine",
@@ -169,6 +176,7 @@
     "url": "https://www.nativecos.com/products/body-lotion?variant=47268090151086",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Lotion-Coconut_Vanilla-Classic-16.5oz-80788927_d2a5a5ab-23ea-42f2-9a08-9184cd8ef7c5.png?v=1768505689&width=500",
     "id": "care-8947845333166",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -196,6 +204,7 @@
     "url": "https://soldejaneiro.com/products/beija-flor-body-oil?variant=42606019051622",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFOIL_100ML_OVERHEAD_RGB_1452X1452_22efe212-bb95-46a0-8d88-ce9d02ab07d3.jpg?v=1788859451&width=500",
     "id": "care-7488445546598",
+    "scentGroup": "sol-de-janeiro-beija-flor",
     "notes": [
       "jasmine",
       "dragon fruit",
@@ -210,6 +219,7 @@
     "url": "https://theouai.com/products/body-cleanser-st-barts-1?variant=40505840468038",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBodyCleanser-St.Barts_260611-17-07_Site_Asset_PDP_Product_Thumbnail_1440x1780_9.jpg?v=1783618207&width=500",
     "id": "care-7091182731334",
+    "scentGroup": "ouai-st-barts",
     "notes": [
       "dragon fruit",
       "orange blossom",
@@ -225,6 +235,7 @@
     "url": "https://theouai.com/products/melrose-place-body-cleanser?variant=39557659230278",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateBODYCLEANSER-MELROSEPLACE_260611-18-09_Site_Asset_PDP_Product_Thumbnail_1440x1780_14.jpg?v=1783618282&width=500",
     "id": "care-6709437694022",
+    "scentGroup": "ouai-melrose-place",
     "notes": [
       "lychee",
       "rose",
@@ -239,6 +250,7 @@
     "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=40163142434918",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BFWash_385mL_Render_1452x1452_d92067ff-0a2f-4dd7-96b1-4df9e5cc7240.jpg?v=1788860535&width=500",
     "id": "care-6866560057446",
+    "scentGroup": "sol-de-janeiro-beija-flor",
     "notes": [
       "dragon fruit",
       "jasmine",
@@ -253,6 +265,7 @@
     "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=39745859813478",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_BDWash_385mL_Render_1452x1452_300de05c-a5a0-4f35-837a-5f5fc13b3f1d.jpg?v=1788859005&width=500",
     "id": "care-6763438964838",
+    "scentGroup": "sol-de-janeiro-bom-dia-bright",
     "notes": [
       "plum",
       "jasmine",
@@ -267,6 +280,7 @@
     "url": "https://www.nativecos.com/products/body-wash?variant=47268046110894",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Coconut_Vanilla-Classic-18oz-80786615_929cca22-250b-4800-96fb-798781095cad.png?v=1768505727&width=500",
     "id": "care-8947834486958",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -294,6 +308,7 @@
     "url": "https://theouai.com/products/hair-and-body-fragrance-mist-melrose-place?variant=43739753119814",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM_Melrose_Place_260611-18-55_Site_Asset_PDP_Product_Thumbnail_1440x1780_c0d5ac0b-0b27-4f0f-8aef-8ac797d34ffe.jpg?v=1783622814&width=500",
     "id": "care-7934503125062",
+    "scentGroup": "ouai-melrose-place",
     "notes": [
       "rose",
       "lychee",
@@ -309,6 +324,7 @@
     "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636907078",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_HBM-ST.Barts_Full_Size_260611-17-43_Site_Asset_PDP_Product_Thumbnail_1440x1780_8.jpg?v=1783622874&width=500",
     "id": "care-7722263543878",
+    "scentGroup": "ouai-st-barts",
     "notes": [
       "dragon fruit",
       "orange blossom",
@@ -366,6 +382,7 @@
     "url": "https://www.nativecos.com/products/conditioner-full-thick?variant=48017169383598",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/PLP_Thumbnail_CSN_WellCrafted_SandalwoodCoconut_Conditioner_16.5oz.png?v=1785198906&width=500",
     "id": "care-8947984400558",
+    "scentGroup": "native-sandalwood-coconut",
     "notes": [
       "sandalwood",
       "coconut"
@@ -379,6 +396,7 @@
     "url": "https://www.nativecos.com/products/conditioner-daily-clean?variant=47268968923310",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Daily_Clean_Conditioner-Citrus_Herbal_Musk-Classic-16.5oz-80785213_a95688af-610a-407b-8441-bf62763c03c6.png?v=1768496783&width=500",
     "id": "care-8947980927150",
+    "scentGroup": "native-citrus-herbal-musk",
     "notes": [
       "citrus",
       "herbal",
@@ -393,6 +411,7 @@
     "url": "https://www.nativecos.com/products/conditioner-moisturizing?variant=47269027578030",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Moisturizing_Conditioner-Coconut_Vanilla-Classic-16.5oz-80715260_a76fd037-8f90-4284-bea8-4cfee5da4e3a.png?v=1768505698&width=500",
     "id": "care-8948005437614",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -406,6 +425,7 @@
     "url": "https://theouai.com/products/leave-in-conditioner-melrose-place?variant=45064991408198",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/Update_3_LIC-MELROSEPLACE_260611-18-26_Site_Asset_PDP_Product_Thumbnail_1440x1780_5.jpg?v=1783622735&width=500",
     "id": "care-8403624525894",
+    "scentGroup": "ouai-melrose-place",
     "notes": [
       "rose",
       "lychee",
@@ -421,6 +441,7 @@
     "url": "https://soldejaneiro.com/products/brazilian-joia-strengthening-smoothing-conditioner?variant=31578861994086",
     "image": "https://cdn.shopify.com/s/files/1/2826/2250/files/01_SDJ_PPage_DTC_JOIA_CONDITIONER_295ML_OVERHEAD_RGB_1452X1452_439cbd1d-c580-47f0-bba0-abe1721cbfe8.jpg?v=1788858732&width=500",
     "id": "care-4400331817062",
+    "scentGroup": "sol-de-janeiro-brazilian-joia",
     "notes": [
       "pistachio",
       "vanilla",
@@ -449,6 +470,7 @@
     "url": "https://theouai.com/products/deodorant-melrose-place?variant=42932534509638",
     "image": "https://cdn.shopify.com/s/files/1/1043/7322/files/UpdateDeo-MelrosePlace_260611-17-23_Site_Asset_PDP_Product_Thumbnail_1440x1780_4.jpg?v=1783617656&width=500",
     "id": "care-7841586905158",
+    "scentGroup": "ouai-melrose-place",
     "notes": [
       "rose",
       "bergamot"
@@ -462,6 +484,7 @@
     "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695301806",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Coconut_Vanilla-Classic-2.65oz-80787310_849be23d-c46b-4380-9559-5f43ac85637b.png?v=1768505756&width=500",
     "id": "care-8947119161518",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -487,6 +510,7 @@
     "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-shampoo?variant=53718944481610",
     "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_HGCTHS_Shampoo_250ML.png?v=1790085918&width=500",
     "id": "care-10243017113930",
+    "scentGroup": "gisou-honey-gloss",
     "notes": [
       "honey"
     ]
@@ -499,6 +523,7 @@
     "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636295418",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_N_B_-_Collection_Thumbnail.webp?v=1780796528&width=500",
     "id": "care-7971249717498",
+    "scentGroup": "salt-stone-neroli-basil",
     "notes": [
       "neroli",
       "basil"
@@ -524,6 +549,7 @@
     "url": "https://www.oseamalibu.com/products/undaria-algae-body-lotion?variant=41772083380407",
     "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/2024_UndariaAlgaeBodyLotion_UBCL-1_1000x1275_2c942a2b-0b2d-442e-8e96-7634a3b76d7b.jpg?v=1762200199&width=500",
     "id": "care-7306028351671",
+    "scentGroup": "osea-undaria-algae",
     "notes": [
       "grapefruit",
       "lime",
@@ -540,6 +566,7 @@
     "url": "https://www.saltandstone.com/products/body-cream?variant=47637116485882",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Santal_Vetiver_Collection_Thumbnail.webp?v=1780792227&width=500",
     "id": "care-8895355945210",
+    "scentGroup": "salt-stone-santal-vetiver",
     "notes": [
       "sandalwood",
       "vetiver"
@@ -553,6 +580,7 @@
     "url": "https://dedcool.com/products/body-lotion-xtra-milk?variant=45791735283941",
     "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_xtramilk.png?v=1739346119&width=500",
     "id": "care-8828534128869",
+    "scentGroup": "dedcool-xtra-milk",
     "notes": [
       "amber",
       "bergamot",
@@ -567,6 +595,7 @@
     "url": "https://dedcool.com/products/body-lotion-01-taunt?variant=45791647564005",
     "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodylotion_Taunt.png?v=1739215106&width=500",
     "id": "care-8828519350501",
+    "scentGroup": "dedcool-taunt",
     "notes": [
       "bergamot",
       "floral",
@@ -594,6 +623,7 @@
     "url": "https://nematperfumes.com/products/amber?variant=34448465412",
     "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/Nemat-amber-perfume-oil-main.jpg?v=1777387245&width=500",
     "id": "care-9843285508",
+    "scentGroup": "nemat-amber",
     "notes": [
       "amber"
     ]
@@ -606,6 +636,7 @@
     "url": "https://www.saltandstone.com/products/body-oil?variant=48289981563130",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Oil_Santal_-_Collection_Thumbnail.webp?v=1786488251&width=500",
     "id": "care-9072936747258",
+    "scentGroup": "salt-stone-santal-vetiver",
     "notes": [
       "sandalwood",
       "vetiver"
@@ -619,6 +650,7 @@
     "url": "https://www.oseamalibu.com/products/undaria-algae-oil?variant=40990883414199",
     "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyOil_UAO-295-DTC-1_badgeless.jpg?v=1758087570&width=500",
     "id": "care-8092623623",
+    "scentGroup": "osea-undaria-algae",
     "notes": [
       "grapefruit",
       "lime",
@@ -707,6 +739,7 @@
     "url": "https://nematperfumes.com/products/vanilla-musk?variant=34448433092",
     "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/MGL19181.jpg?v=1775831635&width=500",
     "id": "care-9843279556",
+    "scentGroup": "nemat-vanilla-musk",
     "notes": [
       "vanilla",
       "musky"
@@ -720,6 +753,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=39446676111409",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-BergamotHinoki-BaseImage_ad41dd0d-78d7-4c3f-b62d-cbd6757ac139.webp?v=1779929525&width=500",
     "id": "care-6630346915889",
+    "scentGroup": "salt-stone-bergamot-hinoki",
     "notes": [
       "bergamot",
       "hinoki"
@@ -733,6 +767,7 @@
     "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504738979937",
     "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_eucalyptus_hand_body-wash_8.5oz_2.jpg?v=1788381880&width=500",
     "id": "care-7671432839265",
+    "scentGroup": "malin-goetz-eucalyptus",
     "notes": [
       "eucalyptus"
     ]
@@ -745,6 +780,7 @@
     "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737407073",
     "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/body_bergamot_hand-and-body-wash-8.5oz_2_1_1.jpg?v=1788377021&width=500",
     "id": "care-7671431528545",
+    "scentGroup": "malin-goetz-bergamot",
     "notes": [
       "bergamot"
     ]
@@ -757,6 +793,7 @@
     "url": "https://www.oseamalibu.com/products/undaria-algae-body-wash?variant=43019312234679",
     "image": "https://cdn.shopify.com/s/files/1/1368/9993/files/OSEA_UndariaAlgaeBodyWash_UABW-1_Frontal.jpg?v=1762201589&width=500",
     "id": "care-7759970500791",
+    "scentGroup": "osea-undaria-algae",
     "notes": [
       "grapefruit",
       "lime",
@@ -773,6 +810,7 @@
     "url": "https://dedcool.com/products/body-wash-xtra-milk?variant=45791765790949",
     "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/bodywash_Xtramilk.png?v=1739215513&width=500",
     "id": "care-8828537700581",
+    "scentGroup": "dedcool-xtra-milk",
     "notes": [
       "amber",
       "bergamot",
@@ -787,6 +825,7 @@
     "url": "https://www.saltandstone.com/products/body-mist?variant=47074988196090",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/2026-Body_Mist_S_C_-_Collection_Thumbnail.webp?v=1777317765&width=500",
     "id": "care-8139772100858",
+    "scentGroup": "salt-stone-saffron-cedar",
     "notes": [
       "saffron",
       "cedar"
@@ -800,6 +839,7 @@
     "url": "https://gisou.com/products/honey-gloss-ceramide-therapy-hydrating-conditioner?variant=53718952608074",
     "image": "https://cdn.shopify.com/s/files/1/0361/1987/1619/files/01_PDP_DTC_Conditioner_200ML.png?v=1790084831&width=500",
     "id": "care-10243030024522",
+    "scentGroup": "gisou-honey-gloss",
     "notes": [
       "honey"
     ]
@@ -812,6 +852,7 @@
     "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740257889",
     "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/euca_1ozdeo_packshot_new_1.jpg?v=1788381885&width=500",
     "id": "care-7671434018913",
+    "scentGroup": "malin-goetz-eucalyptus",
     "notes": [
       "eucalyptus"
     ]
@@ -824,6 +865,7 @@
     "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739536993",
     "image": "https://cdn.shopify.com/s/files/1/0643/1398/3073/files/mini_berg_deo_packshot_new.jpg?v=1788381878&width=500",
     "id": "care-7671433363553",
+    "scentGroup": "malin-goetz-bergamot",
     "notes": [
       "bergamot"
     ]
@@ -836,6 +878,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant-gel?variant=42738051023098",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_Gel_B_H_-_Collection_Thumbnail.webp?v=1779926642&width=500",
     "id": "care-7607065608442",
+    "scentGroup": "salt-stone-bergamot-hinoki",
     "notes": [
       "bergamot",
       "hinoki"
@@ -863,6 +906,7 @@
     "url": "https://dedcool.com/products/dedtergent-xtra-milk?variant=45548250956005",
     "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/XMhero.png?v=1784922361&width=500",
     "id": "care-8733286007013",
+    "scentGroup": "dedcool-xtra-milk",
     "notes": [
       "amber",
       "bergamot",
@@ -897,6 +941,7 @@
     "url": "https://dedcool.com/products/dedtergent-taunt?variant=32640946438188",
     "image": "https://cdn.shopify.com/s/files/1/2340/6095/files/01_1_9c282f4f-ba95-4eb7-86a5-577b234b1842.png?v=1784922514&width=500",
     "id": "care-4652429606956",
+    "scentGroup": "dedcool-taunt",
     "notes": [
       "bergamot",
       "vanilla",
@@ -911,6 +956,7 @@
     "url": "https://ethique.com/products/purple-shampoo-bar?variant=42292791083123",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_PURPLE-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778088820&width=500",
     "id": "care-v42292791083123",
+    "scentGroup": "ethique-purple",
     "notes": [
       "jasmine",
       "vanilla"
@@ -924,6 +970,7 @@
     "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-moisturizing-shampoo?variant=42936831213681",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/PI_Mielle_LavLychee_Shampoo_12oz_En_80878074.jpg?v=1767734479&width=500",
     "id": "care-v42936831213681",
+    "scentGroup": "mielle-lavender-lychee",
     "notes": [
       "lavender",
       "lychee"
@@ -963,6 +1010,7 @@
     "url": "https://www.mielleorganics.com/products/ts-babassu-mint-damage-repair-shampoo?variant=42165454602353",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_Mielle_SHAseal_BabMint_Shamp_8oz_En_80835612_2048px.jpg?v=1759329321&width=500",
     "id": "care-v42165454602353",
+    "scentGroup": "mielle-babassu-mint",
     "notes": [
       "mint"
     ]
@@ -987,6 +1035,7 @@
     "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-shampoo?variant=41974298771569",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/SI00_Mielle_eContent_RosemaryMint_Shampoo_80822740.jpg?v=1790187099&width=500",
     "id": "care-v41974298771569",
+    "scentGroup": "mielle-rosemary-mint-strengthening",
     "notes": [
       "rosemary",
       "mint"
@@ -1000,6 +1049,7 @@
     "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-shampoo?variant=42501718933617",
     "image": "https://cdn.shopify.com/s/files/1/0575/1390/2193/files/HK_Tea_Tree_Sh_Front.png?v=1796417445&width=500",
     "id": "care-v42501718933617",
+    "scentGroup": "hask-tea-tree-scalp-care",
     "notes": [
       "tea tree"
     ]
@@ -1025,6 +1075,7 @@
     "url": "https://ethique.com/products/repairing-shampoo-bar-with-rice-protein?variant=42276273029235",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_REPAIRING-Shampoo_ETHIQUE_2026_2000x2000-3.jpg?v=1778164866&width=500",
     "id": "care-v42276273029235",
+    "scentGroup": "ethique-repairing",
     "notes": [
       "passionfruit"
     ]
@@ -1037,6 +1088,7 @@
     "url": "https://ethique.com/products/hydrating-shampoo-bar?variant=42276697669747",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_HYDRATING-Shampoo_ETHIQUE_2026_2000x2000-1.jpg?v=1778095454&width=500",
     "id": "care-v42276697669747",
+    "scentGroup": "ethique-hydrating",
     "notes": [
       "pear",
       "vanilla"
@@ -1062,6 +1114,7 @@
     "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-shampoo?variant=40260436983921",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/B07GZYV5ZX.MAIN.jpg?v=1761169163&width=500",
     "id": "care-v40260436983921",
+    "scentGroup": "mielle-pomegranate-honey-detangling",
     "notes": [
       "honey"
     ]
@@ -1074,6 +1127,7 @@
     "url": "https://ethique.com/products/purple-conditioner-bar?variant=42292814446707",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_PURPLE-Conditioner_ETHIQUE_2026_2000x2000_54469b67-a433-4771-a051-266ca5d9324e.jpg?v=1778089082&width=500",
     "id": "care-v42292814446707",
+    "scentGroup": "ethique-purple",
     "notes": [
       "jasmine",
       "vanilla"
@@ -1087,6 +1141,7 @@
     "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-soothing-conditioner?variant=42936825380977",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_MI_LAV_LYCH_CN_12OZ_FOP_80878072.jpg?v=1775678160&width=500",
     "id": "care-v42936825380977",
+    "scentGroup": "mielle-lavender-lychee",
     "notes": [
       "lavender",
       "lychee"
@@ -1100,6 +1155,7 @@
     "url": "https://ethique.com/products/repairing-conditioner-bar-with-rice-protein?variant=42276275585139",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_REPAIRING-Conditioner_ETHIQUE_2026_2000x2000_181165b1-e7ba-47e3-8de9-fe56d4e77fd1.jpg?v=1778164310&width=500",
     "id": "care-v42276275585139",
+    "scentGroup": "ethique-repairing",
     "notes": [
       "passionfruit"
     ]
@@ -1112,6 +1168,7 @@
     "url": "https://ethique.com/products/hydrating-conditioner-bar?variant=42276699406451",
     "image": "https://cdn.shopify.com/s/files/1/0025/1717/2339/files/PDP_HYDRATING-Conditioner_ETHIQUE_2026_2000x2000_c0a49dc9-e55d-4578-8f3b-3651a5b80857.jpg?v=1778094919&width=500",
     "id": "care-v42276699406451",
+    "scentGroup": "ethique-hydrating",
     "notes": [
       "pear",
       "vanilla"
@@ -1125,6 +1182,7 @@
     "url": "https://www.mielleorganics.com/products/babassu-mint-deep-conditioner?variant=42175335432305",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_Mielle_SHAseal_BabMint_DeepCond_8oz_En_80835620_2048px.jpg?v=1759329346&width=500",
     "id": "care-v42175335432305",
+    "scentGroup": "mielle-babassu-mint",
     "notes": [
       "mint"
     ]
@@ -1137,6 +1195,7 @@
     "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-conditioner?variant=41975280664689",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/SI00_Mielle_eContent_RosemaryMint_Conditoner_80829132.jpg?v=1790187266&width=500",
     "id": "care-v41975280664689",
+    "scentGroup": "mielle-rosemary-mint-strengthening",
     "notes": [
       "rosemary",
       "mint"
@@ -1150,6 +1209,7 @@
     "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-conditioner?variant=42501725749361",
     "image": "https://cdn.shopify.com/s/files/1/0575/1390/2193/files/HK_Tea_Tree_Cd_Front.png?v=1796419022&width=500",
     "id": "care-v42501725749361",
+    "scentGroup": "hask-tea-tree-scalp-care",
     "notes": [
       "tea tree"
     ]
@@ -1174,6 +1234,7 @@
     "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-conditioner?variant=41837381124209",
     "image": "https://cdn.shopify.com/s/files/1/0763/8199/files/Packshot_12oz.jpg?v=1761169342&width=500",
     "id": "care-v41837381124209",
+    "scentGroup": "mielle-pomegranate-honey-detangling",
     "notes": [
       "honey"
     ]
@@ -1362,6 +1423,7 @@
     "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496454394",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_B_H_-_Collection_Thumbnail.webp?v=1780797323&width=500",
     "id": "care-v46655496454394",
+    "scentGroup": "salt-stone-bergamot-hinoki",
     "notes": [
       "bergamot",
       "hinoki"
@@ -1375,6 +1437,7 @@
     "url": "https://www.saltandstone.com/products/body-lotion?variant=47142675218682",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_S_C_-_Collection_Thumbnail.webp?v=1780797638&width=500",
     "id": "care-v47142675218682",
+    "scentGroup": "salt-stone-saffron-cedar",
     "notes": [
       "saffron",
       "cedar"
@@ -1388,6 +1451,7 @@
     "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496519930",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Lotion_450ml_BR_O_-_Collection_Thumbnail.webp?v=1780797973&width=500",
     "id": "care-v46655496519930",
+    "scentGroup": "salt-stone-black-rose-oud",
     "notes": [
       "rose",
       "oud"
@@ -1401,6 +1465,7 @@
     "url": "https://www.saltandstone.com/products/body-cream?variant=47637116453114",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Bergamot_Hinoki_Collection_Thumbnail.webp?v=1780795214&width=500",
     "id": "care-v47637116453114",
+    "scentGroup": "salt-stone-bergamot-hinoki",
     "notes": [
       "bergamot",
       "hinoki"
@@ -1414,6 +1479,7 @@
     "url": "https://www.saltandstone.com/products/body-cream?variant=47637116518650",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Body_Cream_-_Saffron_Cedar_Collection_Thumbnail.webp?v=1780795684&width=500",
     "id": "care-v47637116518650",
+    "scentGroup": "salt-stone-saffron-cedar",
     "notes": [
       "saffron",
       "cedar"
@@ -1618,6 +1684,7 @@
     "url": "https://www.nematperfumes.com/products/amber-body-oil?variant=43824016162934",
     "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/amber-body-oil-lifestyle-shot-2.jpg?v=1793360296&width=500",
     "id": "care-v43824016162934",
+    "scentGroup": "nemat-amber",
     "notes": [
       "amber"
     ]
@@ -1630,6 +1697,7 @@
     "url": "https://www.nematperfumes.com/products/vanilla-musk-body-oil?variant=43824721952886",
     "image": "https://cdn.shopify.com/s/files/1/1739/0033/files/vanilla-musk-ingredient-lifestyle-image.jpg?v=1795070455&width=500",
     "id": "care-v43824721952886",
+    "scentGroup": "nemat-vanilla-musk",
     "notes": [
       "vanilla",
       "musky"
@@ -2195,6 +2263,7 @@
     "url": "https://www.korres.com/products/body-milk-citrus?variant=43786486054971",
     "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPCITRUS_1440X1620_1.jpg?v=1789582407&width=500",
     "id": "care-v43786486054971",
+    "scentGroup": "korres-citrus",
     "notes": [
       "citrus"
     ]
@@ -2219,6 +2288,7 @@
     "url": "https://www.korres.com/products/body-milk-mint-tea?variant=43786405085243",
     "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPMINTTEA_1440X1620_2.jpg?v=1789581795&width=500",
     "id": "care-v43786405085243",
+    "scentGroup": "korres-mint-tea",
     "notes": [
       "mint",
       "tea"
@@ -2232,6 +2302,7 @@
     "url": "https://www.korres.com/products/shower-gel-mint-tea-1-liter?variant=43784045133883",
     "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPMINTTEA_1440X1620_1.jpg?v=1789581679&width=500",
     "id": "care-v43784045133883",
+    "scentGroup": "korres-mint-tea",
     "notes": [
       "mint",
       "tea"
@@ -2245,6 +2316,7 @@
     "url": "https://www.korres.com/products/shower-gel-citrus?variant=43784046608443",
     "image": "https://cdn.shopify.com/s/files/1/0287/4019/0267/files/PDPCITRUS_1440X1620_b9149467-1d8d-4fac-a273-ed8a8b285810.jpg?v=1789581462&width=500",
     "id": "care-v43784046608443",
+    "scentGroup": "korres-citrus",
     "notes": [
       "citrus"
     ]
@@ -2371,6 +2443,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=44179095093498",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-SantalVetiver-BaseImage.webp?v=1779930546&width=500",
     "id": "care-v44179095093498",
+    "scentGroup": "salt-stone-santal-vetiver",
     "notes": [
       "sandalwood",
       "vetiver"
@@ -2384,6 +2457,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=46713358352634",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-SaffronCedar-BaseImage.webp?v=1779930870&width=500",
     "id": "care-v46713358352634",
+    "scentGroup": "salt-stone-saffron-cedar",
     "notes": [
       "saffron",
       "cedar"
@@ -2397,6 +2471,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=47268533076218",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-NeroliBasil-BaseImage.webp?v=1779934649&width=500",
     "id": "care-v47268533076218",
+    "scentGroup": "salt-stone-neroli-basil",
     "notes": [
       "neroli",
       "basil"
@@ -2410,6 +2485,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=44605931520250",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/BodyWash-BlackRoseOud-BaseImage.webp?v=1779935894&width=500",
     "id": "care-v44605931520250",
+    "scentGroup": "salt-stone-black-rose-oud",
     "notes": [
       "rose",
       "oud"
@@ -2423,6 +2499,7 @@
     "url": "https://www.saltandstone.com/products/body-wash?variant=48966465749242",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Lily_Yuzu_-_Collection_Thumbnail.webp?v=1780696123&width=500",
     "id": "care-v48966465749242",
+    "scentGroup": "salt-stone-lily-yuzu",
     "notes": [
       "lily",
       "yuzu"
@@ -2436,6 +2513,7 @@
     "url": "https://www.nativecos.com/products/body-wash?variant=47268047061166",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Toasted_Vanilla_Honey-Classic-18oz-80810879_f5274469-c7ef-4278-96e2-bd458d57ae80.png?v=1768505727&width=500",
     "id": "care-v47268047061166",
+    "scentGroup": "native-toasted-vanilla-honey",
     "notes": [
       "vanilla",
       "honey"
@@ -2501,6 +2579,7 @@
     "url": "https://www.nativecos.com/products/body-wash?variant=47268046962862",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Body_Wash-Sea_Salt_Cedar-Classic-18oz-80786613_8c451caf-23e6-405c-a1d8-2fdac78ced56.png?v=1768505727&width=500",
     "id": "care-v47268046962862",
+    "scentGroup": "native-sea-salt-cedar",
     "notes": [
       "cedar",
       "sea salt"
@@ -2514,6 +2593,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010095866",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_S_V_-_Collection_Thumbnail_-_v2.webp?v=1779917586&width=500",
     "id": "care-v42738010095866",
+    "scentGroup": "salt-stone-santal-vetiver",
     "notes": [
       "sandalwood",
       "vetiver"
@@ -2527,6 +2607,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant?variant=46713340854522",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_S_C_-_Collection_Thumbnail_69516733-ee28-4f95-be9a-d459c29a8c9a.webp?v=1779919459&width=500",
     "id": "care-v46713340854522",
+    "scentGroup": "salt-stone-saffron-cedar",
     "notes": [
       "saffron",
       "cedar"
@@ -2540,6 +2621,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010063098",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_N_B_-_Collection_Thumbnail_91b37529-cbc6-4b4a-9f74-fa68a3d8ef10.webp?v=1779919782&width=500",
     "id": "care-v42738010063098",
+    "scentGroup": "salt-stone-neroli-basil",
     "notes": [
       "neroli",
       "basil"
@@ -2553,6 +2635,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant?variant=44363764924666",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_BR_O_-_Collection_Thumbnail_f9d7486e-82df-4b3c-9523-78753751672b.webp?v=1779920054&width=500",
     "id": "care-v44363764924666",
+    "scentGroup": "salt-stone-black-rose-oud",
     "notes": [
       "rose",
       "oud"
@@ -2566,6 +2649,7 @@
     "url": "https://www.saltandstone.com/products/natural-deodorant?variant=48964459561210",
     "image": "https://cdn.shopify.com/s/files/1/1916/1271/files/Deodorant_L_Y_-_Collection_Thumbnail.webp?v=1780685242&width=500",
     "id": "care-v48964459561210",
+    "scentGroup": "salt-stone-lily-yuzu",
     "notes": [
       "lily",
       "yuzu"
@@ -2579,6 +2663,7 @@
     "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265696448686",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Sea_Salt_Cedar-Classic-2.65oz-80879808_7d06f3a1-cb04-4888-96ac-608bebc7310f.png?v=1768505756&width=500",
     "id": "care-v47265696448686",
+    "scentGroup": "native-sea-salt-cedar",
     "notes": [
       "sea salt",
       "cedar"
@@ -2592,6 +2677,7 @@
     "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695957166",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Stick-Eucalyptus_Mint-Classic-2.65oz-80787305_174ffc00-3f73-4ff1-bbcf-48a3a2840c53.png?v=1768505756&width=500",
     "id": "care-v47265695957166",
+    "scentGroup": "native-eucalyptus-mint",
     "notes": [
       "eucalyptus",
       "mint"
@@ -2605,6 +2691,7 @@
     "url": "https://www.nativecos.com/products/deodorant-stick-sensitive?variant=47265934868654",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Sensitive_Deodorant_Stick-Coconut_Vanilla-Classic-2.65oz-80880726_cbb2622c-013c-456a-a2b4-b5c1713972f5.png?v=1768505663&width=500",
     "id": "care-v47265934868654",
+    "scentGroup": "native-coconut-vanilla",
     "notes": [
       "coconut",
       "vanilla"
@@ -2618,6 +2705,7 @@
     "url": "https://www.nativecos.com/products/deodorant-spray?variant=47265812807854",
     "image": "https://cdn.shopify.com/s/files/1/1361/9483/files/image00-Deodorant_Spray-Toasted_Vanilla_Honey-Classic-3.5oz-80874670_b18d31bc-cdb8-46cd-942c-649acdfdecb9.png?v=1768505665&width=500",
     "id": "care-v47265812807854",
+    "scentGroup": "native-toasted-vanilla-honey",
     "notes": [
       "vanilla",
       "honey"
@@ -2722,6 +2810,7 @@
     "url": "https://herbalessences.com/en-us/products/smooth-rose-hips-shampoo",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Rose_Hips_Smooth_Shampoo__13.5_fl_oz.jpg?v=1790981322",
     "id": "care-herbal-rose",
+    "scentGroup": "herbal-essences-smooth-rose-hips-hair-smoothing",
     "notes": [
       "rose hips"
     ]
@@ -2734,6 +2823,7 @@
     "url": "https://herbalessences.com/en-us/products/smooth-rose-hips-conditioner",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Rose_Hips_Smooth_Conditioner__13.5_fl_oz.jpg?v=1790981220",
     "id": "care-herbalessences-afd5df14af",
+    "scentGroup": "herbal-essences-smooth-rose-hips-hair-smoothing",
     "notes": [
       "rose hips"
     ]
@@ -2746,6 +2836,7 @@
     "url": "https://herbalessences.com/en-us/products/coconut-water-jasmine-shampoo",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Coconut_Water___Jasmine_Shampoo_13.5_fl_oz.jpg?v=1790980914",
     "id": "care-herbalessences-030e41f52e",
+    "scentGroup": "herbal-essences-hydrating-coconut-water-jasmine",
     "notes": [
       "coconut",
       "jasmine"
@@ -2759,6 +2850,7 @@
     "url": "https://herbalessences.com/en-us/products/coconut-water-jasmine-conditioner",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Coconut_Water___Jasmine_Conditioner_13.5_fl_oz.jpg?v=1790980965",
     "id": "care-herbalessences-3546b16252",
+    "scentGroup": "herbal-essences-hydrating-coconut-water-jasmine",
     "notes": [
       "coconut",
       "jasmine"
@@ -2772,6 +2864,7 @@
     "url": "https://herbalessences.com/en-us/products/shine-chamomile-shampoo",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Chamomile_Shine_Shampoo__13.5_fl_oz.jpg?v=1790981067",
     "id": "care-herbalessences-29a9120f6c",
+    "scentGroup": "herbal-essences-chamomile-shine",
     "notes": [
       "chamomile"
     ]
@@ -2784,6 +2877,7 @@
     "url": "https://herbalessences.com/en-us/products/shine-chamomile-conditioner",
     "image": "https://cdn.shopify.com/s/files/1/0741/2459/1206/files/Herbal_Essences_Chamomile_Shine_Conditioner__13.5_fl_oz.jpg?v=1790981118",
     "id": "care-herbalessences-179d5ab82f",
+    "scentGroup": "herbal-essences-chamomile-shine",
     "notes": [
       "chamomile"
     ]
@@ -2796,6 +2890,7 @@
     "url": "https://pantene.com/en-us/products/miracle-moisture-boost-shampoo-with-rose-water",
     "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878190959_C1N1_1_d87d1ebc-1258-416a-81f5-7594b44ddef4.jpg?v=1785946169",
     "id": "care-pantene-rose",
+    "scentGroup": "pantene-miracle-moisture-boost-rose-water-sulfate-free",
     "notes": [
       "rose water"
     ]
@@ -2808,6 +2903,7 @@
     "url": "https://pantene.com/en-us/products/miracle-moisture-boost-conditioner-with-rose-water",
     "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878190966_C1N1_1_7ca36e1d-2fd3-43e8-8df6-5909397d93f2.jpg?v=1785946173",
     "id": "care-pantene-b9593154f1",
+    "scentGroup": "pantene-miracle-moisture-boost-rose-water-sulfate-free",
     "notes": [
       "rose water"
     ]
@@ -2820,6 +2916,7 @@
     "url": "https://pantene.com/en-us/products/curl-define-shine-shampoo",
     "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878200252_C1N1_1_747d41a5-97f7-40af-aa81-7d842459de9c.jpg?v=1785946193",
     "id": "care-pantene-b3f0f0b5c1",
+    "scentGroup": "pantene-curl-define-shine-coconut-shea",
     "notes": [
       "coconut",
       "shea"
@@ -2833,6 +2930,7 @@
     "url": "https://pantene.com/en-us/products/curl-define-shine-conditioner",
     "image": "https://cdn.shopify.com/s/files/1/0751/8103/1598/files/00080878200245_C1N1_1_5b49a723-168b-45b7-8b61-b35babd4327f.jpg?v=1785946195",
     "id": "care-pantene-1e7dac217f",
+    "scentGroup": "pantene-curl-define-shine-coconut-shea",
     "notes": [
       "coconut",
       "shea"
@@ -2998,6 +3096,7 @@
     "url": "https://tide.com/en-us/shop/type/liquid/tide-original-liquid",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/4Vl475GU54B4vUU3TW5z4Q/27ff25453e533deb741969255e1a2b3f/Tide_TheRock_EN-US_20250811_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-original",
+    "scentGroup": "tide-original",
     "notes": [
       "tide original"
     ],
@@ -3013,6 +3112,7 @@
     "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-pods-laundry-detergent",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/76Sls8UMzuH5vBw4kCe9ja/fc5f003f88e0d196b7d9a0ac5ffe4482/Tide_Belize_SUD_Original_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-pods",
+    "scentGroup": "tide-original",
     "notes": [
       "tide original"
     ],
@@ -3028,6 +3128,7 @@
     "url": "https://tide.com/en-us/shop/type/laundry-pods/tide-pods-spring-meadow-scent",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/62ehT2UTUO2lek9cKbaq8Z/870ab906cd69273034d92eaeb5d15d98/Tide_Belize_SUD_Spring_Meadow_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-b238ff3323",
+    "scentGroup": "tide-spring-meadow",
     "notes": [
       "spring meadow"
     ],
@@ -3043,6 +3144,7 @@
     "url": "https://tide.com/en-us/shop/type/liquid/tide-clean-breeze-liquid",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/6ocRVd8Zj4kZYUOcJbXk0W/7ec79eaffb0678757c3c7972d227c855/50310_Tide_Belize_Clean_Breeze_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-f21d237377",
+    "scentGroup": "tide-clean-breeze",
     "notes": [
       "clean breeze"
     ],
@@ -3058,6 +3160,7 @@
     "url": "https://tide.com/en-us/shop/type/liquid/tide-spring-meadow-liquid",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/5cKy8onKZoMv1I24t8k1XC/19b49fdde82a73b2c74d4381e0e3e7b0/Tide_Spring_Meadow_HDL_most_trusted_20250403_hero_SP_748x748_2025.jpg?w=500&fm=webp",
     "id": "care-tide-bc29303619",
+    "scentGroup": "tide-spring-meadow",
     "notes": [
       "spring meadow",
       "floral"
@@ -3133,6 +3236,7 @@
     "url": "https://tide.com/en-us/shop/type/powder/tide-original-powder",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/7itBn56qJDuAgKOVba3ZRx/d5499bbcfe1c7c62e7b9f27d93e9de80/Tide_Powder_Original_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-5fd3118c35",
+    "scentGroup": "tide-original",
     "notes": [
       "tide original"
     ],
@@ -3148,6 +3252,7 @@
     "url": "https://tide.com/en-us/shop/type/powder/tide-clean-breeze-powder",
     "image": "https://images.ctfassets.net/ajjw8wywicb3/2GtOnTQbaQKUdIGlZriNnk/d9b470b540add490fcaa43bf12c5bd91/Tide_Powder_Clean_Breeze_hero_SP_748x748.jpg?w=500&fm=webp",
     "id": "care-tide-68760a7c3a",
+    "scentGroup": "tide-clean-breeze",
     "notes": [
       "clean breeze"
     ],
@@ -3300,6 +3405,7 @@
     "url": "https://www.axe.com/us/en/p/aqua-bergamot-premium-body-wash.html/00011111033474",
     "image": "https://assets.unileversolutions.com/v1/124724440.png",
     "id": "care-axe-52875cb487",
+    "scentGroup": "axe-aqua-bergamot",
     "notes": [
       "bergamot",
       "sage",
@@ -3328,6 +3434,7 @@
     "url": "https://www.axe.com/us/en/p/aqua-bergamot-premium-deodorant-body-spray.html/00079400523303",
     "image": "https://assets.unileversolutions.com/v1/143651104.png",
     "id": "care-axe-d27aa50e74",
+    "scentGroup": "axe-aqua-bergamot",
     "notes": [
       "bergamot",
       "sage",

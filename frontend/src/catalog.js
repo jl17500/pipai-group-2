@@ -1,4 +1,4 @@
-import { variantsFor } from "./pricing.js";
+import { forLess, variantsFor } from "./pricing.js";
 // The position of each illustration in the four-by-four product sheet.
 const featured = [
   ["B0C4CG4NCZ", "Byredo", "Bal d’Afrique"],
@@ -118,16 +118,43 @@ export function search(products, query, category = "all", family = "") {
 // Scent overlap is a browsing aid, separate from the survey model's predictions.
 function similarity(a, b) {
   const common = a.notes.filter((n) => b.notes.includes(n)).length;
-  return (2 * common) / (a.notes.length + b.notes.length) + (a.family === b.family ? 0.35 : 0);
+  return (2 * common) / Math.max(1, a.notes.length + b.notes.length) + (a.family === b.family ? 0.35 : 0);
 }
 
-export function alternatives(products, item) {
-  return products
-    .filter((p) => p.id !== item.id && p.name !== item.name)
-    .map((p) => ({ p, score: similarity(item, p) + (p.category === item.category ? 0.25 : 0) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map((r) => r.p);
+const line = (p) => p.scentGroup ?? p.id;
+
+function seenLines(products, profile, includeMatches) {
+  const seen = new Set([
+    ...profile.ratings.map((r) => r.id),
+    ...(profile.swapped || []),
+    ...(includeMatches ? (profile.matches || []).map((m) => m.id) : []),
+  ]);
+  return new Set(products.filter((p) => seen.has(p.id)).map(line));
+}
+
+export function recommendations(products, item, variant, profile) {
+  const used = seenLines(products, profile, false);
+  used.add(line(item));
+  const pool = products.filter((p) => !used.has(line(p)) && p.name !== item.name);
+  const cheaper = forLess(pool, item, variant);
+  for (const { p } of cheaper) used.add(line(p));
+
+  // Scent similarity comes first. Personal predictions break ties rather
+  // than promoting unrelated products with a high predicted rating.
+  const compare = bestMatch(profile);
+  const ranked = pool
+    .map((p) => ({ p, overlap: similarity(item, p) }))
+    .filter(({ overlap }) => overlap > 0)
+    .map(({ p, overlap }) => ({ p, score: overlap + (p.category === item.category ? 0.25 : 0) }))
+    .sort((a, b) => b.score - a.score || compare(a.p, b.p));
+  const similar = [];
+  for (const { p } of ranked) {
+    if (used.has(line(p))) continue;
+    used.add(line(p));
+    similar.push(p);
+    if (similar.length === 4) break;
+  }
+  return { cheaper, similar };
 }
 
 export function scoreFor(profile, p) {
@@ -139,23 +166,20 @@ export function bestMatch(profile) {
 }
 
 export function personalPicks(products, profile, category) {
-  const seen = new Set([
-    ...profile.ratings.map((r) => r.id),
-    ...(profile.matches || []).map((m) => m.id),
-    ...(profile.swapped || []),
-  ]);
+  const seen = seenLines(products, profile, true);
   const used = new Set();
   return products
     .filter(
       (p) =>
-        !seen.has(p.id) &&
+        !seen.has(line(p)) &&
         (category === "all" || category === p.category) &&
-        (!profile.family || !p.mix) &&
+        (category !== "all" || !profile.family || !p.mix) &&
         scoreFor(profile, p) > (profile.family ? 3 : 4),
     )
     .sort(bestMatch(profile))
     .filter((p) => {
-      if (category === "all" && used.has(p.category)) return false;
+      if (seen.has(line(p)) || (category === "all" && used.has(p.category))) return false;
+      seen.add(line(p));
       used.add(p.category);
       return true;
     })

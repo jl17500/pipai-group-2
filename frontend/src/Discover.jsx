@@ -399,13 +399,11 @@ export function Matches() {
           <div className="title routine">
             <h2>{profile.family ? "Across your routine" : "Inspired by your ratings"}</h2>
             <select aria-label="Choose category" value={routine} onChange={(e) => setRoutine(e.target.value)}>
-              {Object.entries(categories)
-                .filter(([key]) => !profile.family || !["perfume", "candle"].includes(key))
-                .map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {key === "all" ? "All categories" : label}
-                  </option>
-                ))}
+              {Object.entries(categories).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {key === "all" ? (profile.family ? "Daily care" : "All categories") : label}
+                </option>
+              ))}
             </select>
           </div>
           <p>These picks use shared notes and scent families. They change as you rate.</p>

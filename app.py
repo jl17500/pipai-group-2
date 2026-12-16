@@ -30,6 +30,7 @@ app.register_blueprint(api)
 
 
 @app.get("/")
+@app.get("/quiz", strict_slashes=False)
 def index():
     return send_from_directory(app.static_folder, "index.html")
 

@@ -26,6 +26,8 @@ const nav = [
   ["friends", UsersRound, "Friends"],
 ];
 const empty = { saved: [], ratings: [] };
+const isQuizLink = (url) =>
+  url.pathname === "/quiz" || url.pathname === "/quiz/" || url.searchParams.get("quiz") === "1";
 const currentPage = () =>
   location.hash.startsWith("#brand/")
     ? location.hash.slice(1)
@@ -64,7 +66,7 @@ export default function App() {
   const testUser = profile.isTest && profile.testProfiles.find((p) => p.name === profile.username);
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(currentPage);
-  const [modal, setModal] = useState(null);
+  const [modal, setModal] = useState(() => (isQuizLink(new URL(location.href)) ? { type: "quiz" } : null));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -94,19 +96,14 @@ export default function App() {
   }, []);
   useEffect(() => {
     const url = new URL(location.href);
-    if (!profile.testProfiles || !url.searchParams.has("profiles")) return;
+    if (isQuizLink(url) || !profile.testProfiles || !url.searchParams.has("profiles")) return;
     url.searchParams.delete("profiles");
     history.replaceState(history.state, "", url);
     open("profiles");
   }, [profile]);
   useEffect(() => {
     const url = new URL(location.href);
-    if (url.searchParams.get("quiz") === "1") {
-      url.searchParams.delete("quiz");
-      history.replaceState(history.state, "", url);
-      open("quiz");
-      return;
-    }
+    if (isQuizLink(url)) return;
     const product = url.searchParams.get("product");
     if (!product || !byId[product]) return;
     const section = url.searchParams.get("view");
@@ -122,6 +119,15 @@ export default function App() {
   }, [toast]);
 
   function open(type, id, section, size, comparison) {
+    // Keep the entry URL reloadable until the visitor closes or finishes the quiz.
+    if (!type) {
+      const url = new URL(location.href);
+      if (isQuizLink(url)) {
+        url.pathname = "/";
+        url.searchParams.delete("quiz");
+        history.replaceState(history.state, "", url);
+      }
+    }
     setError("");
     setToast("");
     setModal((previous) =>

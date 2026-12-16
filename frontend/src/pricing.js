@@ -58,6 +58,7 @@ export function priced(items, budget, compare = false, order = "") {
 export function forLess(products, item, variant) {
   if (!variant || !/^\d+(\.\d+)?\s*(ml|fl\.?\s*oz\.?|oz\.?|g|liter)$/i.test(variant.size)) return [];
   const key = (size) => size.toLowerCase().replace(/\s/g, "");
+  const seen = new Set([item.scentGroup ?? item.id]);
   return products
     .flatMap((p) => {
       if (p.category !== item.category || p.id === item.id || p.name === item.name) return [];
@@ -69,6 +70,12 @@ export function forLess(products, item, variant) {
       return shared.length >= 2 ? [{ p, deal, shared }] : [];
     })
     .sort((a, b) => b.shared.length - a.shared.length || a.deal.price - b.deal.price)
+    .filter(({ p }) => {
+      const group = p.scentGroup ?? p.id;
+      if (seen.has(group)) return false;
+      seen.add(group);
+      return true;
+    })
     .slice(0, 2);
 }
 
@@ -104,4 +111,42 @@ export function priceWindow(history, days) {
     ? new Date(Date.parse(end) - (days - 1) * 86400000).toISOString().slice(0, 10)
     : history[0][0];
   return { start, end, points: history.filter(([date]) => date >= start) };
+}
+
+// A variant's rows are already restricted to one exact size. Keep each store's
+// observations so a change in which retailer is cheapest doesn't become a
+// fictitious discount at a particular store.
+export function priceTimeline(offers, days) {
+  const history = priceHistory(offers);
+  if (!history) return null;
+  const { points, start, end } = priceWindow(history, days);
+  const dates = points.map(([date]) => date);
+  const series = offers
+    .map(({ store, price, date, history = [] }, index) => {
+      const prices = new Map([...history, [date, price]]);
+      return { store, index, values: dates.map((d) => prices.get(d) ?? null) };
+    })
+    .filter((row) => row.values.some((price) => price !== null));
+  // Collapse exactly matching histories into one line, including matching gaps.
+  const groups = new Map();
+  for (const row of series) {
+    const key = JSON.stringify(row.values);
+    if (!groups.has(key)) groups.set(key, { ...row, stores: [] });
+    groups.get(key).stores.push(row.store);
+  }
+  return { dates, start, end, points, lines: [...groups.values()] };
+}
+
+// Only compare shops observed on the selected date. Use integer cents, and
+// don't claim savings if two retailers already tie for the lowest offer.
+export function priceComparison(lines, index) {
+  const rows = lines
+    .flatMap(({ stores, values }) =>
+      values[index] == null ? [] : stores.map((store) => ({ store, price: values[index] })),
+    )
+    .sort((a, b) => a.price - b.price);
+  if (!rows.length) return null;
+  const [best, next] = rows;
+  const gap = next ? (Math.round(next.price * 100) - Math.round(best.price * 100)) / 100 : null;
+  return { ...best, gap, next: next?.store, count: rows.length };
 }

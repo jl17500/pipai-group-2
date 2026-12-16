@@ -5,14 +5,47 @@ from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_discovery(page, url, profile):
+    rows = page.request.get(url + "api/catalog").json()
+    groups = {p["id"]: p.get("scentGroup", p["id"]) for p in rows}
+    cards = page.locator(".grid:visible").first.locator(".card")
+    expect(cards).to_have_count(5)
+    initial = profile()["matches"]
+    titles = cards.locator(".view").all_text_contents()
+    page.get_by_role("button", name="Show 5 more").click()
+    expect(cards).to_have_count(10)
+    assert cards.locator(".view").all_text_contents()[:5] == titles
+    expanded = profile()["matches"]
+    assert expanded[:5] == initial
+    with page.expect_response("**/api/matches") as response:
+        cards.nth(1).get_by_role("button", name="Swap").click()
+    swapped = response.value.json()["matches"]
+    assert swapped[:1] + swapped[2:] == expanded[:1] + expanded[2:]
+    assert len({groups[p["id"]] for p in [*expanded, swapped[1]]}) == 11
+    expect(cards.nth(1).locator(".view")).not_to_have_text(titles[1])
+    category = page.get_by_label("Choose category")
+    for key in ("perfume", "candle"):
+        category.select_option(key)
+        expect(page.locator(".grid:visible").nth(1).locator(".card").first).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+
 def run(browser, url, width, height, stars):
     page = browser.new_page(
         viewport={"width": width, "height": height},
         is_mobile=width < 600, has_touch=width < 600,
     )
     page.set_default_timeout(8000)
-    page.goto(url + "?quiz=1", wait_until="domcontentloaded")
+    entry = {390: "quiz", 320: "quiz/", 1180: "?quiz=1"}[width]
+    page.goto(url + entry, wait_until="domcontentloaded")
     dialog = page.locator("dialog")
+    expect(dialog.locator(".quiz")).to_be_visible()
+    page.reload(wait_until="domcontentloaded")
+    expect(dialog.locator(".quiz")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(page).to_have_url(url)
+    page.goto(url + entry, wait_until="domcontentloaded")
     for index, choice in enumerate([2, 3, 1, 0]):
         dialog.locator(".question").nth(index).locator("button").nth(choice).click()
     dialog.locator(".actions .primary").click()
@@ -21,9 +54,12 @@ def run(browser, url, width, height, stars):
             dialog.locator(".rank-option").nth(index).click()
         dialog.locator(".actions .primary").click()
     page.locator(".profile-banner").wait_for()
+    expect(page).to_have_url(url + "#matches")
 
     def profile():
         return page.request.get(url + "api/profile").json()
+
+    check_discovery(page, url, profile)
 
     def select_shampoo():
         page.locator("button.log:visible").first.click()
@@ -78,5 +114,5 @@ if __name__ == "__main__":
         scores = [run(browser, args.test_url.rstrip("/") + "/", *case)
                   for case in [(390, 844, 4), (320, 568, 1), (1180, 721, 1)]]
         assert len(set(scores)) == 1, "Identical histories should have identical forecasts."
-        print("First ratings, misses and edits verified at three viewport sizes.")
+        print("Discovery, swaps, first ratings and edits verified at three viewport sizes.")
         browser.close()

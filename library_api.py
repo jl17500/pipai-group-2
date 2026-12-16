@@ -17,6 +17,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from load_schema import database_url
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
+from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS, check_answers
 
 api = Blueprint("library", __name__, url_prefix="/api")
@@ -51,6 +52,14 @@ if os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
     POLICY = "v2+profile-pooling-experimental-1"
 else:
     MATCHER = Matcher(CATALOG, MIXES)
+# Separate new recommendation batches in top_five_report without relabeling
+# historical suggestions or changing the underlying prediction model.
+RANKING_POLICY = POLICY + "+distinct-lines-1"
+NOTE_LINKS = None
+if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES"):
+    NOTE_LINKS = load_links(note_source, CATALOG)
+    RANKING_POLICY += "+cue-1-" + sha256(json.dumps(NOTE_LINKS, sort_keys=True).encode()).hexdigest()[:10]
+PROMOTION_LINKS = promotion_links(NOTE_LINKS, CATALOG) if NOTE_LINKS else {}
 CATALOG_BYTES = json.dumps(CATALOG, separators=(",", ":")).encode()
 COMPRESSED_CATALOG = gzip.compress(CATALOG_BYTES)
 
@@ -366,13 +375,20 @@ def create_matches(db, uid, rid, data):
     seen = {r["id"] for r in ratings}
     seen.update(r[0] for r in db.execute("select product_id from suggestions where response_id=%s", (rid,)))
     scores = MATCHER.scores(answers, ratings)
+    note_ties = tie_scores(NOTE_LINKS, answers) if NOTE_LINKS is not None else None
+    favorites = None
+    ranking_policy = RANKING_POLICY
+    if current_app.config.get("FAVORITE_FOURTH") and PROMOTION_LINKS and not swap:
+        favorites = favorite_evidence(PROMOTION_LINKS, answers)
+        ranking_policy += "+favorite-fourth-1"
     picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
                          count=1 if swap else 5, wildcard=swap[1] if swap else True,
-                         category=CATEGORIES[pid] if swap and not swap[1] else None)
+                         category=CATEGORIES[pid] if swap and not swap[1] else None,
+                         note_ties=note_ties, favorites=favorites)
     if swap and not picks:
         # Small categories can run out. Refill the slot without repeating a product.
         picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
-                             count=1, wildcard=swap[1])
+                             count=1, wildcard=swap[1], note_ties=note_ties)
     if not picks:
         raise ValueError("No more matches to show. Try exploring the catalog.")
     last_rank = db.execute("""select coalesce(max(shown_rank),0) from suggestions
@@ -381,7 +397,7 @@ def create_matches(db, uid, rid, data):
         db.execute("""insert into suggestions
                    (response_id, product_id, shown_rank, wildcard, predicted_rating, model_version)
                    values (%s,%s,%s,%s,%s,%s)""",
-                   (rid, pick["product_id"], swap[0] if swap else i, pick["wildcard"], pick["predicted_rating"], POLICY))
+                   (rid, pick["product_id"], swap[0] if swap else i, pick["wildcard"], pick["predicted_rating"], ranking_policy))
     return uid
 
 

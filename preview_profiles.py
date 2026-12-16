@@ -1,4 +1,5 @@
 """Optional private preview fixtures. All data lives in a separate PostgreSQL schema."""
+import os
 from pathlib import Path
 
 from random import Random
@@ -135,7 +136,8 @@ def dispatch(fn, name, data):
 
 
 def enable(app):
-    with psycopg.connect(database_url(), connect_timeout=5) as db:
+    app.config["FAVORITE_FOURTH"] = os.getenv("SCENTBOOK_FOURTH_PICK") == "1"
+    with app.app_context(), psycopg.connect(database_url(), connect_timeout=5) as db:
         seed(db)
     app.config["PREVIEW_HANDLER"] = dispatch
     app.config["PREVIEW_PROFILES"] = [

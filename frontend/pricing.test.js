@@ -4,6 +4,8 @@ import {
   variantsFor,
   sizeOptions,
   priceHistory,
+  priceTimeline,
+  priceComparison,
   priceScale,
   priceWindow,
   priced,
@@ -119,4 +121,59 @@ test("History windows include their first day, skip gaps and end on the latest r
   assert.deepEqual(priceWindow(history, 30).points, history);
   assert.deepEqual(priceWindow(history, 90).points, history);
   assert.equal(priceWindow([history[0], history[2]], 7).points.length, 1);
+});
+
+test("Tied stores share a line and don't imply a saving against a third store", () => {
+  const offers = ["A", "B", "C"].map((store) => ({
+    store,
+    date: "2026-12-13",
+    price: store === "C" ? 35 : 34,
+    history: [["2026-12-12", 34]],
+  }));
+  const { lines } = priceTimeline(offers, 0);
+  assert.equal(lines.length, 2);
+  assert.deepEqual(lines[0].stores, ["A", "B"]);
+  assert.equal(priceComparison(lines, 1).gap, 0);
+  assert.equal(priceComparison(lines, 1).count, 3);
+});
+test("Missing observations break a store's line and never count toward a saving", () => {
+  const { lines } = priceTimeline(
+    [
+      { store: "A", date: "2026-12-13", price: 30, history: [["2026-12-11", 31]] },
+      { store: "B", date: "2026-12-13", price: 30, history: [["2026-12-12", 32]] },
+    ],
+    0,
+  );
+  assert.deepEqual(
+    lines.map((l) => l.values),
+    [
+      [31, null, 30],
+      [null, 32, 30],
+    ],
+  );
+  assert.equal(priceComparison(lines, 1).gap, null);
+  assert.equal(priceComparison([lines[1]], 0), null);
+});
+test("A short window with one observation has no invented earlier quotes", () => {
+  const offers = [
+    { store: "A", date: "2026-12-13", price: 30 },
+    { store: "B", date: "2026-12-01", price: 25 },
+  ];
+  assert.equal(priceTimeline(offers.slice(0, 1), 0), null);
+  const { lines, dates } = priceTimeline(offers, 7);
+  assert.deepEqual(dates, ["2026-12-13"]);
+  assert.equal(lines.length, 1);
+  assert.equal(priceComparison(lines, 0).gap, null);
+});
+test("Savings use the next cheapest observed store that day, to the cent", () => {
+  const { lines } = priceTimeline(
+    [
+      { store: "A", date: "2026-12-13", price: 229.99, history: [["2026-12-12", 260]] },
+      { store: "B", date: "2026-12-13", price: 330, history: [["2026-12-12", 220]] },
+      { store: "C", date: "2026-12-13", price: 238.11, history: [["2026-12-12", 259]] },
+    ],
+    30,
+  );
+  assert.equal(priceComparison(lines, 0).store, "B");
+  assert.deepEqual(priceComparison(lines, 1), { store: "A", price: 229.99, next: "C", gap: 8.12, count: 3 });
 });

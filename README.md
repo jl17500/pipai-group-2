@@ -6,6 +6,8 @@ A mobile-first library for scented products from PiPAI Fall 2026, Group 2. Searc
 
 ## Local development
 
+See the [cold-start audit and optional quiz ranking test](docs/cold-start.md) for the catalog fingerprints, the existing quiz's note signals and the limits of the match percentages.
+
 Use Node 22.12+ and Python 3.12. Set DATABASE_URL to a development PostgreSQL database, using the environment or a git-ignored .env file. Use a separate database for tests.
 
 ```bash
@@ -63,7 +65,7 @@ group by product_id, reason order by reports desc, latest desc;
 
 offers.json includes US price observations from December 12 and 13, 2026. Each row names the retailer, exact listing URL, size, store icon and listed price in USD. Source icon URLs are in docs/studio/store-icons.json. A crossed-out price is the seller’s stated comparison price. Taxes, shipping and subscription offers are excluded. Verify currency, availability, merchant permissions, imagery and exact variants before public use. No affiliate parameters are added. Ranking uses price for the same size within the product. Open /?product=B00XYM5Q2I&view=shop to test.
 
-For a later complete snapshot, use the studio store-offers.csv as a template. Update price and listPrice from permitted sources, retain the exact URLs and sizes, and run `python record_prices.py path/to/new.csv YYYY-MM-DD` with the observation date. Review the diff, restart the server and regenerate the kit. The trend uses the lowest observed listed price for each size and date. This process is manual. No background crawler is running. Price history expands when two or more dated observations exist. The 7, 30 and 90 day windows end on the latest observation for the selected size. The chart plots only recorded dates. “Similar scents for less” requires the same category and labeled size, at least two shared notes and a price at least 10% lower. These are suggestions based on notes. They have not been tested as dupes.
+For a later complete snapshot, use the studio store-offers.csv as a template. Update price and listPrice from permitted sources, retain the exact URLs and sizes, and run `python record_prices.py path/to/new.csv YYYY-MM-DD` with the observation date. Review the diff, restart the server and regenerate the kit. The chart compares retailers for the selected size. Tap a store to isolate its history, or drag across the chart to inspect prices by date. Stores with identical histories share a line. The headline compares the selected price with the first observation in the window. If unchanged, it shows the gap to the next retailer when there is a single cheapest offer. This process is manual. No background crawler is running. Price history expands when two or more dated observations exist. The 7, 30 and 90 day windows end on the latest observation for the selected size. The chart plots only recorded dates. “Similar scents for less” requires the same category and labeled size, at least two shared notes and a price at least 10% lower. These are suggestions based on notes. They have not been tested as dupes.
 
 Store links do not record purchases. Rate a scent after trying it, whether it was a sample, a gift or a purchase. Existing purchase records can still be removed from the product page without changing the star rating.
 

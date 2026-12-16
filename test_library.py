@@ -255,6 +255,27 @@ class LibraryTest(unittest.TestCase):
         self.assertAlmostEqual(row["prior_prediction"], first["estimates"][pid], places=5)
         self.assertEqual(row["rating"], 2)
 
+    def test_private_fourth_pick_keeps_snapshots_and_swap_behavior(self):
+        from cold_start_audit import scenarios
+        from model.cold_start import load_links, promotion_links
+        answers = list(scenarios())[3]
+        links = load_links("catalog", CATALOG)
+        with patch.multiple("library_api", NOTE_LINKS=links, PROMOTION_LINKS=promotion_links(links, CATALOG)):
+            baseline = self.post("matches", answers=answers)["matches"]
+            with patch.dict(app.config, FAVORITE_FOURTH=True):
+                picks = self.post("matches", answers=answers)["matches"]
+                self.assertNotEqual(picks[3], baseline[3])
+                self.assertEqual(picks[3]["id"], "B000MGVQ4Q")
+                self.assertEqual(picks[3]["predicted"], 4.35)
+                self.assertEqual(picks[:3] + picks[4:], baseline[:3] + baseline[4:])
+                more = self.post("matches")["matches"]
+                self.assertEqual(more[:5], picks)
+                swapped = self.post("matches", swap=picks[3]["id"])["matches"]
+                self.assertEqual(swapped[:3] + swapped[4:], more[:3] + more[4:])
+                self.assertEqual(MATCHER.items[swapped[3]["id"]]["category"], "candle")
+            self.assertEqual(self.client.get("/api/profile").json["matches"], swapped)
+            self.assertEqual(self.post("matches", answers=answers)["matches"], baseline)
+
     def test_edit_after_swap_and_retake(self):
         answers = {k: v[0] for k, v in ABOUT_YOU.items()}
         answers.update({g + "_" + opt: i for g, options in GRIDS.items()

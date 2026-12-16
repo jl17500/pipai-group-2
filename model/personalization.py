@@ -50,6 +50,9 @@ class Matcher:
         self.centers = model["centers"]
         self.default_center = mean(self.centers.values())
         self.items = {p["id"]: p for p in catalog}
+        # Only editorially linked formats share a discovery slot. Keep separate
+        # IDs for scores, shelf entries and prices even within the same line.
+        self.lines = {pid: p.get("scentGroup", pid) for pid, p in self.items.items()}
         self.mixes = mixes
         self.care = {p["id"]: care_mix(p) for p in catalog if "mix" not in p}
         self.tags = {pid: frozenset(item["notes"]) for pid, item in self.items.items()}
@@ -111,20 +114,25 @@ class Matcher:
                 personal[pid] = clipped(center + delta)
         return base, personal
 
-    def rank(self, scores, family, gender, exclude, *, count=5, category=None, wildcard=True):
+    def rank(self, scores, family, gender, exclude, *, count=5, category=None, wildcard=True,
+             note_ties=None, favorites=None):
         """Select a diverse batch. Keep an exploration slot when possible."""
-        excluded = set(exclude)
+        taken = {self.lines[pid] for pid in exclude if pid in self.lines}
         skip = SKIP_GENDER.get(gender)
         candidates = [
             p for pid, p in self.items.items()
-            if pid not in excluded and (not category or category == p["category"])
+            if self.lines[pid] not in taken and (not category or category == p["category"])
             and (not skip or LABELS.get(pid) != skip)
         ]
-        candidates.sort(key=lambda p: (score_for(p, scores), TIE_BREAK.get(p["id"], 0)), reverse=True)
-        taken, categories, picks = set(), set(), []
+        # Experimental quiz evidence only resolves equal two-decimal star estimates.
+        # Preserve the existing rating-based fallback when note evidence also ties.
+        ties = note_ties or {}
+        candidates.sort(key=lambda p: (score_for(p, scores), ties.get(p["id"], 0),
+                                       TIE_BREAK.get(p["id"], 0)), reverse=True)
+        categories, picks = set(), []
 
         def take(item, wild):
-            taken.add(item["id"])
+            taken.add(self.lines[item["id"]])
             categories.add(item["category"])
             picks.append(dict(product_id=item["id"], wildcard=wild, predicted_rating=score_for(item, scores)))
 
@@ -132,18 +140,51 @@ class Matcher:
             for p in candidates:
                 if len(picks) >= count - int(wildcard):
                     break
-                if p["id"] in taken or (distinct and p["category"] in categories):
+                if self.lines[p["id"]] in taken or (distinct and p["category"] in categories):
                     continue
                 take(p, False)
         picks.sort(key=lambda p: p["predicted_rating"], reverse=True)
         if wildcard:
-            remaining = [p for p in candidates if p["id"] not in taken]
+            remaining = [p for p in candidates if self.lines[p["id"]] not in taken]
             wild = next((p for p in remaining if p["family"] != family), None)
             if wild:
                 take(wild, True)
             elif remaining:
                 take(remaining[0], False)
+        if favorites and count == 5 and wildcard and not category and len(picks) == 5:
+            self._refine_fourth(picks, candidates, scores, ties, favorites, taken)
         return picks
+
+    def _refine_fourth(self, picks, candidates, scores, ties, favorites, taken):
+        """Only a stronger favorite match may displace the fourth pick.
+
+        Candidates are already sorted by stars, quiz fit and the usual fallback.
+        Reserve all five original lines, including the wildcard, during selection.
+        """
+        fourth = picks[3]
+        original = fourth["product_id"]
+        reserved = {self.items[p["product_id"]]["category"] for p in picks[:3]}
+        if len(reserved) < 3 or self.items[original]["category"] in reserved:
+            return
+        # Integer hundredths avoid floating point errors at exactly four points.
+        cutoff = round(fourth["predicted_rating"] * 100) - 20
+        old_count, old_weight = favorites.get(original, (0, 0))
+        best_count = old_count
+        for item in candidates:
+            stars = score_for(item, scores)
+            if round(stars * 100) < cutoff:
+                break
+            pid = item["id"]
+            if self.lines[pid] in taken or item["category"] in reserved:
+                continue
+            count, weight = favorites.get(pid, (0, 0))
+            if count <= best_count or weight <= old_weight:
+                continue
+            # Don't trade away the rest of the person's preferences.
+            if ties.get(pid, 0) <= max(0, ties.get(original, 0)):
+                continue
+            picks[3] = dict(product_id=pid, wildcard=False, predicted_rating=stars)
+            best_count = count
 
 
 def score_for(item, scores):
