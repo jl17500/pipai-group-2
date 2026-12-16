@@ -363,7 +363,7 @@ export function Matches() {
   const picks = personalPicks(products, profile, routine);
   const matches = profile.matches?.filter((m) => byId[m.id]);
   return (
-    <section className="page">
+    <section className="page match-page">
       {!matches ? (
         <Hero personal />
       ) : (
@@ -372,14 +372,16 @@ export function Matches() {
             <Tile index={{ fresh: 8, sweet: 11, floral: 9, woody: 10 }[profile.family]} />
             <div>
               <small>Your scent family</small>
-              <h1 className="capitalize">{profile.family}</h1>
+              <h1 tabIndex={-1} className="capitalize" aria-label={`Your scent family is ${profile.family}`}>
+                {profile.family}
+              </h1>
             </div>
             <button className="chip" onClick={() => open("quiz")}>
               <RotateCw /> Retake quiz
             </button>
           </div>
           <h2>Your matches</h2>
-          <p>Swap a scent you haven’t tried or rate one you know.</p>
+          <p>Rate a scent you know or swap it for another.</p>
           <Grid items={matches.map((m) => byId[m.id])} matches={matches} />
           <button className="chip more" disabled={busy} onClick={() => update("matches", {})}>
             Show 5 more <ArrowRight />

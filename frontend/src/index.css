@@ -3350,3 +3350,25 @@ dialog.log .sheet {
 .prediction-result .primary {
   min-width: 45%;
 }
+
+.match-explanation p span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.profile-banner h1[tabindex="-1"]:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .match-page .profile-banner {
+    animation: reveal-matches 220ms ease-out backwards;
+  }
+  .match-page .profile-banner ~ .grid {
+    animation: reveal-matches 240ms 40ms ease-out backwards;
+  }
+}
+@keyframes reveal-matches {
+  from { opacity: 0; transform: translateY(6px); }
+}

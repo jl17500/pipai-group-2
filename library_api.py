@@ -46,7 +46,11 @@ for item in CATALOG:
         if average and count:
             item.update(average=average, reviewCount=count)
 CATEGORIES = {p["id"]: p["category"] for p in CATALOG}
-if os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
+if os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1":
+    from model.quiz_candidate import QuizCandidate
+    MATCHER = QuizCandidate(CATALOG, MIXES)
+    POLICY = "synthetic-quiz-1-" + sha256(json.dumps(MATCHER.weights, sort_keys=True).encode()).hexdigest()[:10]
+elif os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
     from model.profile_matcher import ProfileMatcher
     MATCHER = ProfileMatcher(CATALOG, MIXES)
     POLICY = "v2+profile-pooling-experimental-1"
@@ -109,6 +113,8 @@ def state(db, uid):
         result["personal"] = scores[1]
     if rid:
         result["family"] = top_family(answers)
+        result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
+                                  if answers[f"{grid}_{o}"] == 1]
         result["estimates"] = scores[0]
         rows = db.execute("""select product_id, wildcard, state from suggestions
                              where response_id=%s order by shown_rank""", (rid,)).fetchall()

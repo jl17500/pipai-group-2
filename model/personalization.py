@@ -189,4 +189,4 @@ class Matcher:
 
 def score_for(item, scores):
     base, personal = scores
-    return personal.get(item["id"], base.get(item.get("mix", item["id"])))
+    return personal.get(item["id"], base.get(item["id"], base.get(item.get("mix"))))

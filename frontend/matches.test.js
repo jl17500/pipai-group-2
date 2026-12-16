@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bestMatch, scoreFor, personalPicks, recommendations, search, catalog } from "./src/catalog.js";
+import {
+  matchReason,
+  bestMatch,
+  scoreFor,
+  personalPicks,
+  recommendations,
+  search,
+  catalog,
+} from "./src/catalog.js";
 
 const products = [
   { id: "a", category: "shampoo" },
@@ -64,23 +72,50 @@ test("routine shows one format per scent and respects past choices across format
 
 test("product suggestions skip repeats, use match scores for ties, and keep real price comparisons", () => {
   const make = (id, group, price) => ({
-    id, name: id, category: "wash", notes: ["rose", "jasmine"], family: "floral",
-    scentGroup: group, variants: [{ size: "50 ml", price }],
+    id,
+    name: id,
+    category: "wash",
+    notes: ["rose", "jasmine"],
+    family: "floral",
+    scentGroup: group,
+    variants: [{ size: "50 ml", price }],
   });
   const source = make("original", "rose", 50);
   const items = [
-    source, make("sibling", "rose", 12), make("tried", "bad", 10), make("other-format", "bad", 9),
-    make("swapped", "skip", 18), make("deal", "deal", 30), make("other-deal", "deal", 40),
-    make("low", "lower", 60), make("high", "higher", 60), make("copy", "higher", 80),
+    source,
+    make("sibling", "rose", 12),
+    make("tried", "bad", 10),
+    make("other-format", "bad", 9),
+    make("swapped", "skip", 18),
+    make("deal", "deal", 30),
+    make("other-deal", "deal", 40),
+    make("low", "lower", 60),
+    make("high", "higher", 60),
+    make("copy", "higher", 80),
     { ...make("unrelated", "mint", 60), notes: ["mint"], family: "fresh" },
   ];
   const user = {
-    ratings: [{ id: "tried", stars: 1 }], swapped: ["swapped"],
+    ratings: [{ id: "tried", stars: 1 }],
+    swapped: ["swapped"],
     personal: { high: 4.6, low: 4, copy: 4.1, unrelated: 5 },
   };
   const picks = recommendations(items, source, source.variants[0], user);
-  assert.deepEqual(picks.cheaper.map((row) => row.p.id), ["deal"]);
-  assert.deepEqual(picks.similar.map((p) => p.id), ["high", "low"]);
+  assert.deepEqual(
+    picks.cheaper.map((row) => row.p.id),
+    ["deal"],
+  );
+  assert.deepEqual(
+    picks.similar.map((p) => p.id),
+    ["high", "low"],
+  );
   user.personal.low = 5;
   assert.equal(recommendations(items, source, source.variants[0], user).similar[0].id, "low");
+});
+
+test("a quiz link is specific only when the catalog supports it", () => {
+  const profile = { family: "sweet", firstChoices: ["coconut", "bakery", "vanilla_tonka"] };
+  assert.match(matchReason(profile, { notes: ["coconut"] }), /coconut/);
+  assert.doesNotMatch(matchReason(profile, { family: "sweet", notes: ["caramel"] }), /coconut|vanilla/);
+  assert.equal(matchReason(profile, { family: "fresh", notes: ["mint"] }), "");
+  assert.equal(scoreFor({ estimates: { "fresh:1": 3, d: 4 } }, products[3]), 4);
 });

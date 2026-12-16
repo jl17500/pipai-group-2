@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Art } from "./Art";
 import { notePhoto } from "./scents";
-import { recommendations, categories, scoreFor, search } from "./catalog";
+import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
 import { SearchBox } from "./UI";
 import { money } from "./pricing";
@@ -295,12 +295,18 @@ function Scores({ p }) {
         <ChevronRight />
       </button>
       {info === "quiz" && prediction && (
-        <p>
-          Estimated {prediction.toFixed(1)} out of 5.{" "}
-          {profile.estimates && "The quiz model uses simulated ratings. "}
-          {adjusted && "Your ratings for related scents help refine this estimate. "}
-          {!p.mix && "Experimental estimate based on patterns learned from perfumes and candles."}
-        </p>
+        <div className="match-explanation">
+          <p>
+            {matchReason(profile, p) ||
+              (adjusted ? "Your ratings help shape this estimate." : "Based on your quiz rankings.")}
+            <span>
+              Estimated {prediction.toFixed(1)} / 5
+              {profile.estimates && " · Quiz model trained on simulated ratings"}
+              {!p.mix && " · Experimental"}
+            </span>
+          </p>
+          {adjusted && <SharedNotes p={p} />}
+        </div>
       )}
       {count > 0 && (
         <button
@@ -516,7 +522,6 @@ export function Detail({ p, section, initialSize, comparison, active }) {
                   Shares {new Intl.ListFormat("en").format(shared.slice(0, 3))} with {comparison.source.name}.
                 </p>
               )}
-              <SharedNotes p={p} />
             </section>
           )}
           <div id={active ? "price-panel" : undefined} hidden={panel === "rate" || panel === "report"}>

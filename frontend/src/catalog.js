@@ -158,7 +158,7 @@ export function recommendations(products, item, variant, profile) {
 }
 
 export function scoreFor(profile, p) {
-  return profile.personal?.[p.id] ?? profile.estimates?.[p.mix ?? p.id];
+  return profile.personal?.[p.id] ?? profile.estimates?.[p.id] ?? profile.estimates?.[p.mix];
 }
 
 export function bestMatch(profile) {
@@ -184,4 +184,31 @@ export function personalPicks(products, profile, category) {
       return true;
     })
     .slice(0, 5);
+}
+
+// Use literal overlap only. A shared family is not evidence of a specific note.
+const exactChoices = {
+  clean_linen: ["linen", "clean linen"],
+  fresh_flowers: ["floral"],
+  leather: ["leather"],
+  coconut: ["coconut"],
+  air_after_rain: ["rain"],
+  spring_garden: ["spring garden"],
+  cabin_wood_fire: ["wood fire"],
+  bakery: ["bakery"],
+  bergamot_lemon: ["bergamot", "lemon"],
+  rose_peony: ["rose", "peony"],
+  cedar_sandalwood: ["cedar", "sandalwood"],
+  vanilla_tonka: ["vanilla", "tonka", "tonka bean"],
+};
+
+export function matchReason(profile, product) {
+  for (const option of profile.firstChoices || []) {
+    const note = exactChoices[option]?.find((n) => product.notes.includes(n));
+    if (note === "floral") return "You picked fresh flowers first. This scent has floral notes.";
+    if (note) return "One of your top picks included " + note + ".";
+  }
+  if (profile.family && profile.family === product.family)
+    return "This scent fits your " + product.family + " scent family.";
+  return "";
 }

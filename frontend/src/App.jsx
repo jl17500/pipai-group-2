@@ -176,7 +176,14 @@ export default function App() {
     }
   }
   async function finish(answers) {
-    if (await update("matches", { answers })) go("matches");
+    if (await update("matches", { answers })) {
+      // Switch content in the same render as closing the sheet, including on retakes.
+      setPage("matches");
+      go("matches");
+      requestAnimationFrame(() =>
+        document.querySelector(".profile-banner h1")?.focus({ preventScroll: true }),
+      );
+    }
   }
   // A recommendation opens in the same sheet. Keep each earlier product's
   // controls and scroll position alive until the user backs out or closes it.

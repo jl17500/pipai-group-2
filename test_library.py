@@ -265,14 +265,17 @@ class LibraryTest(unittest.TestCase):
             with patch.dict(app.config, FAVORITE_FOURTH=True):
                 picks = self.post("matches", answers=answers)["matches"]
                 self.assertNotEqual(picks[3], baseline[3])
-                self.assertEqual(picks[3]["id"], "B000MGVQ4Q")
-                self.assertEqual(picks[3]["predicted"], 4.35)
+                # The same fourth-slot rule acts on two different star rankings.
+                expected = ("care-8947834486958", 4.16, "wash") if os.getenv(
+                    "SCENTBOOK_QUIZ_CANDIDATE") == "1" else ("B000MGVQ4Q", 4.35, "candle")
+                self.assertEqual(picks[3]["id"], expected[0])
+                self.assertEqual(picks[3]["predicted"], expected[1])
                 self.assertEqual(picks[:3] + picks[4:], baseline[:3] + baseline[4:])
                 more = self.post("matches")["matches"]
                 self.assertEqual(more[:5], picks)
                 swapped = self.post("matches", swap=picks[3]["id"])["matches"]
                 self.assertEqual(swapped[:3] + swapped[4:], more[:3] + more[4:])
-                self.assertEqual(MATCHER.items[swapped[3]["id"]]["category"], "candle")
+                self.assertEqual(MATCHER.items[swapped[3]["id"]]["category"], expected[2])
             self.assertEqual(self.client.get("/api/profile").json["matches"], swapped)
             self.assertEqual(self.post("matches", answers=answers)["matches"], baseline)
 
@@ -282,10 +285,12 @@ class LibraryTest(unittest.TestCase):
                         for i, opt in enumerate(options, 1)})
         state = self.post("matches", answers=answers)
         picks = state["matches"]
-        self.assertEqual(set(state["estimates"]), {p.get("mix", p["id"]) for p in CATALOG})
+        detailed = os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1"
+        self.assertEqual(state['firstChoices'], ['clean_linen', 'air_after_rain', 'bergamot_lemon'])
+        self.assertEqual(set(state["estimates"]), {p["id"] if detailed else p.get("mix", p["id"]) for p in CATALOG})
         self.assertEqual(len({MATCHER.items[m["id"]]["category"] for m in picks[:4]}), 4)
         for pick in picks:
-            mix = MATCHER.items[pick["id"]].get("mix", pick["id"])
+            mix = pick["id"] if detailed else MATCHER.items[pick["id"]].get("mix", pick["id"])
             self.assertAlmostEqual(state["estimates"][mix], pick["predicted"], places=5)
         pid = picks[0]["id"]
         self.assertEqual(len(picks), 5)

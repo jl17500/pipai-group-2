@@ -59,6 +59,16 @@ def run(browser, url, width, height, stars):
     def profile():
         return page.request.get(url + "api/profile").json()
 
+    expect(page.locator(".profile-banner h1")).to_be_focused()
+    first = page.locator(".grid:visible").first.locator(".card .view").first
+    first.click()
+    expect(dialog.locator(".match-explanation")).to_have_count(0)
+    dialog.locator(".score-line").first.click()
+    expect(dialog.locator(".match-explanation")).to_be_visible()
+    assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+    dialog.locator(".score-line").first.click()
+    expect(dialog.locator(".match-explanation")).to_have_count(0)
+    page.keyboard.press("Escape")
     check_discovery(page, url, profile)
 
     def select_shampoo():
