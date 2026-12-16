@@ -78,6 +78,20 @@ function Hero({ personal = false }) {
   );
 }
 
+export function LoadingGrid() {
+  return (
+    <div className="grid loading-grid" role="status" aria-label="Loading scents">
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} aria-hidden="true">
+          <span className="art" />
+          <span />
+          <span />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const batchSize = 20;
 
 export function Discover({ brandPath }) {
@@ -238,7 +252,7 @@ export function Discover({ brandPath }) {
             </div>
           </Modal>
         )}
-        {(query || count > 0) && (
+        {catalog.length > 0 && (query || count > 0) && (
           <div className="result-count">
             {visible.length.toLocaleString()} results
             {family && " · " + family}
@@ -249,13 +263,17 @@ export function Discover({ brandPath }) {
             </button>
           </div>
         )}
-        <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
+        {catalog.length ? (
+          <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
+        ) : (
+          <LoadingGrid />
+        )}
         {brandPath && !visible.length && (
           <button className="link" onClick={clear}>
             No matches · Reset filters
           </button>
         )}
-        {!brandPath && !visible.length && (
+        {catalog.length > 0 && !brandPath && !visible.length && (
           <Empty
             title="No scents found"
             text="Try another brand, note or category."

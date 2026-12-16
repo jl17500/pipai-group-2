@@ -17,7 +17,7 @@ import { Art } from "./Art";
 import { notePhoto } from "./scents";
 import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
-import { SearchBox } from "./UI";
+import { FormError, SearchBox } from "./UI";
 import { money, shopLabel } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
@@ -130,11 +130,15 @@ function Rating({ p, onRated }) {
   const reveal = forecast != null;
   const [stars, setStars] = useState(rated[p.id]?.stars || 0);
   const [hover, setHover] = useState(0);
+  const [ratingError, setRatingError] = useState("");
   async function rate(value) {
+    setRatingError("");
     const saved = await update(
       "rate",
       { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail") },
       !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
+      (message) =>
+        setRatingError((value ? "Couldn’t save your rating. " : "Couldn’t remove your rating. ") + message),
     );
     if (!saved) return;
     setStars(value || 0);
@@ -160,6 +164,7 @@ function Rating({ p, onRated }) {
               }}
               onClick={() => {
                 setHover(0);
+                setRatingError("");
                 setStars(n);
               }}
             >
@@ -169,7 +174,11 @@ function Rating({ p, onRated }) {
         </div>
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
-      <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
+      {ratingError ? (
+        <FormError message={ratingError} />
+      ) : (
+        <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
+      )}
       <div className="actions">
         <button
           className="primary"

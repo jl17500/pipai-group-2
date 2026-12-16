@@ -1,3 +1,4 @@
+import { ImageOff } from "lucide-react";
 import { useState } from "react";
 
 export function Tile({ index, product = false }) {
@@ -11,35 +12,6 @@ export function Tile({ index, product = false }) {
   );
 }
 
-export const notes = {
-  bergamot: 8,
-  jasmine: 13,
-  lavender: 1,
-  musk: 0,
-  powdery: 0,
-  sandalwood: 10,
-  cedar: 10,
-  mint: 4,
-  "fresh spicy": 4,
-  fresh: 0,
-  floral: 1,
-  leather: 2,
-  coconut: 3,
-  green: 4,
-  aromatic: 4,
-  smoky: 6,
-  sweet: 7,
-  citrus: 8,
-  rose: 9,
-  woody: 10,
-  vanilla: 11,
-  marine: 12,
-  aquatic: 12,
-  "white floral": 13,
-  herbal: 14,
-  fruity: 15,
-  cherry: 15,
-};
 // The light in .art fades into these deeper edge colors.
 const colors = [
   "#cbb7ef",
@@ -61,36 +33,46 @@ const colors = [
 ];
 
 export function Art({ p }) {
-  const [missing, setMissing] = useState(false);
-  const [loaded, setLoaded] = useState(false);
   const tone = p.tile >= 0 ? colors[p.tile] : colors[parseInt(p.id.slice(-2), 36) % colors.length];
   const bg = p.category === "lotion" ? "#f8ce8d" : p.category === "oil" ? "#f6b8ae" : tone;
-  const note = notes[p.notes[0]] ?? notes[p.family];
   return (
     <span className={"art " + p.category} style={{ backgroundColor: bg }}>
-      {p.tile >= 0 ? (
-        <Tile product index={p.tile} />
-      ) : (
-        <>
-          {!missing && p.id !== "B005OTXMWU" && (
-            <img
-              alt=""
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              className={(p.image ? "brand-image" : "listing-image") + (loaded ? " ready" : "")}
-              src={
-                p.image ||
-                (p.photo
-                  ? "https://m.media-amazon.com/images/I/" + p.photo
-                  : "https://images-na.ssl-images-amazon.com/images/P/" + p.id + ".01.LZZZZZZZ.jpg")
-              }
-              onLoad={(e) => (e.target.naturalWidth < 20 ? setMissing(true) : setLoaded(true))}
-              onError={() => setMissing(true)}
-            />
-          )}
-          {(!loaded || missing) && <Tile index={note} />}
-        </>
-      )}
+      {p.tile >= 0 ? <Tile product index={p.tile} /> : <ProductPhoto key={p.id} p={p} />}
     </span>
+  );
+}
+
+function ProductPhoto({ p }) {
+  const [status, setStatus] = useState(p.id === "B005OTXMWU" ? "missing" : "loading");
+  if (status === "missing") {
+    return (
+      <span
+        className="missing-photo"
+        role="img"
+        aria-label={[p.brand, "No photo"].filter(Boolean).join(" · ")}
+      >
+        <ImageOff aria-hidden="true" />
+        {p.brand && <strong>{p.brand}</strong>}
+        <span>No photo</span>
+      </span>
+    );
+  }
+  return (
+    <img
+      alt=""
+      referrerPolicy="no-referrer"
+      loading="lazy"
+      className={(p.image ? "brand-image" : "listing-image") + (status === "ready" ? " ready" : "")}
+      src={
+        p.image ||
+        (p.photo
+          ? "https://m.media-amazon.com/images/I/" + p.photo
+          : "https://images-na.ssl-images-amazon.com/images/P/" + p.id + ".01.LZZZZZZZ.jpg")
+      }
+      onLoad={({ currentTarget: img }) =>
+        setStatus(Math.min(img.naturalWidth, img.naturalHeight) < 20 ? "missing" : "ready")
+      }
+      onError={() => setStatus("missing")}
+    />
   );
 }

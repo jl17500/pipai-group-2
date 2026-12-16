@@ -3420,3 +3420,76 @@ dialog.log .sheet {
 @keyframes reveal-matches {
   from { opacity: 0; transform: translateY(6px); }
 }
+
+/* Reserve the product geometry while the catalog request is in flight. */
+.loading-grid .art {
+  background: #efedf1;
+}
+.loading-grid span + span {
+  display: block;
+  width: 42%;
+  height: 10px;
+  border-radius: 6px;
+  margin-top: 14px;
+  background: #efedf1;
+}
+.loading-grid span + span:last-child {
+  width: 78%;
+  height: 15px;
+  margin-top: 8px;
+}
+.art:has(.missing-photo) {
+  container-type: inline-size;
+}
+.missing-photo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 0 10%;
+  color: #40384c;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.missing-photo svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 3px;
+}
+.missing-photo strong {
+  font-size: clamp(14px, 8cqw, 20px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@container (max-width: 119px) {
+  .missing-photo {
+    padding: 0 4px;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .missing-photo strong { font-size: 12px; }
+  .missing-photo svg { width: 16px; height: 16px; margin: 0; }
+}
+@container (max-width: 79px) {
+  .missing-photo strong { display: none; }
+}
+@container (max-width: 52px) {
+  .missing-photo span { display: none; }
+}
+.modal .form-error {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  color: #92213f;
+  text-align: left;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.rating .form-error {
+  text-align: center;
+  text-wrap: balance;
+}

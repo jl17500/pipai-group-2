@@ -1,5 +1,5 @@
 import { invite, track, usePilot } from "./pilot";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Bookmark,
   Check,
@@ -16,7 +16,7 @@ import { catalog } from "./catalog";
 import { Store } from "./store";
 import { Empty, Modal } from "./UI";
 import { Detail, Log } from "./Product";
-import { Discover, Matches } from "./Discover";
+import { Discover, Matches, LoadingGrid } from "./Discover";
 import { Lists, Friends, Account, TestProfiles } from "./Library";
 import Quiz from "./Quiz";
 
@@ -76,6 +76,11 @@ export default function App() {
   const sheets = useRef(new Map());
   const nextSheet = useRef(0);
   const afterClose = useRef(undefined);
+  // Only the step and a navigation key go into history. Answers stay in memory
+  // across dismissals, and are discarded on completion or profile changes.
+  const quiz = useRef({ step: 1 });
+  const finishingQuiz = useRef(false);
+  const focusMatches = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -84,6 +89,38 @@ export default function App() {
   const [list, setList] = useState("saved");
   const byId = useMemo(() => Object.fromEntries(products.map((p) => [p.id, p])), [products]);
   const rated = useMemo(() => Object.fromEntries(profile.ratings.map((r) => [r.id, r])), [profile]);
+
+  function showStep(step) {
+    const draft = quiz.current;
+    draft.step = step;
+    history.pushState({ quizKey: draft.key, step }, "");
+    setModal({ type: "quiz", step });
+  }
+  useLayoutEffect(() => {
+    if (modal?.type !== "quiz" || modal.step) return;
+    const draft = quiz.current;
+    if (draft.key && history.state?.quizKey === draft.key) return;
+    draft.key = crypto.getRandomValues(new Uint32Array(2)).join("-");
+    const entry = new URL(location.href);
+    // A direct link also needs an in-app destination below step one.
+    if (isQuizLink(entry) && !history.state?.quizKey) {
+      const base = new URL(entry);
+      base.pathname = "/";
+      base.searchParams.delete("quiz");
+      if (invitation) base.hash = "";
+      history.replaceState(null, "", base);
+    }
+    if (history.state?.quizKey) {
+      // A reload keeps the direct link, but has no in-memory answers.
+      history.replaceState({ quizKey: draft.key, step: 1 }, "");
+    } else {
+      history.pushState({ quizKey: draft.key, step: 1 }, "", entry);
+    }
+    for (let step = 2; step <= draft.step; step++) {
+      history.pushState({ quizKey: draft.key, step }, "");
+    }
+    setModal({ type: "quiz", step: draft.step });
+  }, [modal]);
 
   useEffect(() => {
     initialProfile ??= invitation
@@ -108,6 +145,22 @@ export default function App() {
     initialCatalog ??= api("catalog?offers=4").then(catalog);
     initialCatalog.then(setProducts).catch(() => setFailed(true));
     function restore(event) {
+      if (finishingQuiz.current) {
+        finishingQuiz.current = false;
+        quiz.current = { step: 1 };
+        focusMatches.current = true;
+        setModal(null);
+        setPage("matches");
+        location.hash = "matches";
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (event.state?.quizKey && event.state.quizKey === quiz.current.key) {
+        quiz.current.step = event.state.step;
+        setModal({ type: "quiz", step: event.state.step });
+        setError("");
+        return;
+      }
       const saved = sheets.current.get(event.state?.productSheet);
       const forced = afterClose.current;
       afterClose.current = undefined;
@@ -123,7 +176,7 @@ export default function App() {
     }
     function navigate() {
       setPage(currentPage());
-      if (sheets.current.has(history.state?.productSheet)) return;
+      if (sheets.current.has(history.state?.productSheet) || history.state?.quizKey) return;
       setModal(null);
       window.scrollTo(0, 0);
     }
@@ -178,14 +231,9 @@ export default function App() {
     } else setModal(next);
   }
   function open(type, id, section, size, comparison) {
-    // Keep the entry URL reloadable until the visitor closes or finishes the quiz.
-    if (!type) {
-      const url = new URL(location.href);
-      if (isQuizLink(url)) {
-        url.pathname = "/";
-        url.searchParams.delete("quiz");
-        history.replaceState(history.state, "", url);
-      }
+    if (!type && modal?.type === "quiz") {
+      history.go(-quiz.current.step);
+      return;
     }
     setError("");
     setToast("");
@@ -201,19 +249,22 @@ export default function App() {
     location.hash = key;
     window.scrollTo(0, 0);
   }
-  async function update(action, data, message = "") {
+  async function update(action, data, message = "", onError = setError) {
     if (busy) return false;
     setBusy(true);
     setError("");
     try {
       const next = await api(action, data);
-      if (action === "login" || action === "logout") sheets.current.clear();
+      if (action === "login" || action === "logout") {
+        sheets.current.clear();
+        quiz.current = { step: 1 };
+      }
       setProfile(action === "logout" ? await api("profile") : next);
       setUnavailable(false);
       setToast(message);
       return next;
     } catch (e) {
-      setError(
+      onError(
         e instanceof TypeError || e instanceof SyntaxError ? "Connection failed. Try again." : e.message,
       );
       return false;
@@ -231,6 +282,7 @@ export default function App() {
       activeTest = name;
       setProfile(next);
       sheets.current.clear();
+      quiz.current = { step: 1 };
       setList("saved");
       go(name && next.matches ? "matches" : "lists");
     } catch (e) {
@@ -239,16 +291,25 @@ export default function App() {
       setBusy(false);
     }
   }
-  async function finish(answers) {
-    if (await update("matches", { answers })) {
-      // Switch content in the same render as closing the sheet, including on retakes.
-      setPage("matches");
-      go("matches");
-      requestAnimationFrame(() =>
-        document.querySelector(".profile-banner h1")?.focus({ preventScroll: true }),
-      );
+  async function finish(answers, onError) {
+    const draft = quiz.current;
+    if (!(await update("matches", { answers }, "", onError))) return;
+    if (draft !== quiz.current) return;
+    // Drop the draft only when the sheet unmounts. A final render of the
+    // submitted quiz can otherwise write its answers into the next retake.
+    if (history.state?.quizKey === draft.key) {
+      finishingQuiz.current = true;
+      history.go(-history.state.step);
+    } else {
+      quiz.current = { step: 1 };
     }
   }
+  useEffect(() => {
+    if (focusMatches.current && page === "matches" && products.length && !modal) {
+      focusMatches.current = false;
+      document.querySelector(".profile-banner h1")?.focus({ preventScroll: true });
+    }
+  }, [page, products, modal]);
   // A recommendation opens in the same sheet. Keep each earlier product's
   // controls and scroll position alive until the user backs out or closes it.
   const details = [];
@@ -343,23 +404,25 @@ export default function App() {
         )}
         {failed ? (
           <Empty title="Couldn’t load the catalog" action="Try again" click={() => location.reload()} />
-        ) : !products.length ? (
-          <p role="status">Loading scents…</p>
         ) : (
           <>
             <div hidden={page !== "discover"}>
               <Discover />
             </div>
-            {page.startsWith("brand/") && <Discover key={page} brandPath={page.slice(6)} />}
-            {page === "matches" && <Matches />}
-            {page === "lists" && <Lists />}
-            {page === "friends" && <Friends />}
+            {!products.length && page !== "discover" && <LoadingGrid />}
+            {products.length > 0 && page.startsWith("brand/") && (
+              <Discover key={page} brandPath={page.slice(6)} />
+            )}
+            {products.length > 0 && page === "matches" && <Matches />}
+            {products.length > 0 && page === "lists" && <Lists />}
+            {products.length > 0 && page === "friends" && <Friends />}
           </>
         )}
       </main>
       {!modal && status}
       {modal && (
         <Modal
+          cancel={modal.type === "quiz" ? () => history.back() : undefined}
           close={() => (modal.type === "detail" ? leaveProducts() : open(null))}
           back={
             modal.back
@@ -374,7 +437,15 @@ export default function App() {
           backLabel={modal.back?.type === "log" ? "Back to log" : "Previous product"}
           key={fromLog ? "log" : modal.type}
         >
-          {modal.type === "quiz" && <Quiz finish={finish} busy={busy} />}
+          {modal.type === "quiz" && modal.step && (
+            <Quiz
+              draft={quiz.current}
+              step={modal.step}
+              next={() => showStep(modal.step + 1)}
+              finish={finish}
+              busy={busy}
+            />
+          )}
           {details.map((entry, depth) => (
             <Detail
               key={depth + ":" + entry.id}

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { FormError } from "./UI";
+import { useLayoutEffect, useState } from "react";
 import { Tile } from "./Art";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
@@ -149,17 +150,20 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
   );
 }
 
-export default function Quiz({ finish, busy }) {
-  const [answers, setAnswers] = useState(emptyAnswers);
-  const [step, setStep] = useState(1);
+export default function Quiz({ draft, step, next, finish, busy }) {
+  const [answers, setAnswers] = useState(() => draft.answers ?? emptyAnswers());
+  const [error, setError] = useState("");
+  useLayoutEffect(() => {
+    draft.answers = answers;
+    setError("");
+  }, [draft, answers, step]);
+  useLayoutEffect(() => {
+    document.querySelector("dialog.quiz")?.scrollTo(0, 0);
+  }, [step]);
   const grid = GRIDS[step - 2];
   const ready = !grid
     ? ABOUT_YOU.every(([key]) => answers[key])
     : grid[2].filter(([key]) => answers[grid[0] + "_" + key]).length === grid[2].length - 1;
-  function move(delta) {
-    setStep((s) => s + delta);
-    document.querySelector("dialog")?.scrollTo(0, 0);
-  }
   return (
     <div className="quiz">
       <Progress step={step} />
@@ -179,16 +183,24 @@ export default function Quiz({ finish, busy }) {
           Your answers stay private. We use them with ratings of suggested products to improve matches.
         </p>
       )}
+      <FormError message={error} />
       <div className="actions">
         {step > 1 && (
-          <button onClick={() => move(-1)} className="plain">
+          <button onClick={() => history.back()} className="plain">
             <ArrowLeft /> Back
           </button>
         )}
         <button
           className="primary"
           disabled={!ready || busy}
-          onClick={step < STEPS ? () => move(1) : () => finish(completeRanks(answers))}
+          onClick={
+            step < STEPS
+              ? next
+              : () => {
+                  setError("");
+                  finish(completeRanks(answers), setError);
+                }
+          }
         >
           {step < STEPS ? "Next" : busy ? "Finding matches…" : "See my matches"} <ArrowRight />
         </button>
