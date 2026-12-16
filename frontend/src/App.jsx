@@ -168,7 +168,7 @@ export default function App() {
       activeTest = name;
       setProfile(next);
       setList("saved");
-      go("lists");
+      go(name && next.matches ? "matches" : "lists");
     } catch (e) {
       setError(e.message);
     } finally {

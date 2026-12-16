@@ -176,7 +176,7 @@ export function personalPicks(products, profile, category) {
         (category !== "all" || !profile.family || !p.mix) &&
         scoreFor(profile, p) > (profile.family ? 3 : 4),
     )
-    .sort(bestMatch(profile))
+    .sort((a, b) => bestMatch(profile)(a, b) || favoriteCount(profile, b) - favoriteCount(profile, a))
     .filter((p) => {
       if (seen.has(line(p)) || (category === "all" && used.has(p.category))) return false;
       seen.add(line(p));
@@ -201,6 +201,12 @@ const exactChoices = {
   cedar_sandalwood: ["cedar", "sandalwood"],
   vanilla_tonka: ["vanilla", "tonka", "tonka bean"],
 };
+
+function favoriteCount(profile, p) {
+  return (profile.firstChoices || []).filter((key) =>
+    exactChoices[key]?.some((note) => p.notes?.includes(note)),
+  ).length;
+}
 
 export function matchReason(profile, product) {
   for (const option of profile.firstChoices || []) {

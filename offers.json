@@ -3707,5 +3707,755 @@
       "price": 9.49,
       "date": "2026-12-13"
     }
+  ],
+  "B017UZJRSS": [
+    {
+      "store": "Demeter",
+      "icon": "demeter.png",
+      "size": "1 fl oz",
+      "url": "https://demeterfragrance.com/products/baby-powder-cologne-spray?variant=44411827847443",
+      "price": 27.0,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Demeter",
+      "icon": "demeter.png",
+      "size": "3.4 fl oz",
+      "url": "https://demeterfragrance.com/products/baby-powder-cologne-spray?variant=44411827880211",
+      "price": 49.0,
+      "date": "2026-12-15"
+    }
+  ],
+  "B07L3LKXBK": [
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "125 ml",
+      "url": "https://fragrance-nevaeh.com/products/jean-paul-gaultier-le-male-edt?variant=67832377114931",
+      "price": 82.0,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "125 ml",
+      "url": "https://www.aurafragrance.com/products/le-male-for-men-by-jean-paul-gaultier-edt-2-5-oz?variant=31851380929",
+      "price": 64.98,
+      "date": "2026-12-15",
+      "listPrice": 94.0
+    }
+  ],
+  "B088HYFHZ8": [
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/paco-rabanne-1-million?variant=67832525324595",
+      "price": 73.0,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/1-million-for-men-by-paco-rabanne-edt-3-4-oz?variant=41348500717631",
+      "price": 67.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "50 ml",
+      "url": "https://www.aurafragrance.com/products/1-million-for-men-by-paco-rabanne-edt-3-4-oz?variant=41348500848703",
+      "price": 48.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "200 ml",
+      "url": "https://www.aurafragrance.com/products/1-million-for-men-by-paco-rabanne-edt-3-4-oz?variant=41348500881471",
+      "price": 84.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0B76HT81X": [
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "200 ml",
+      "url": "https://fragrance-nevaeh.com/products/paco-rabanne-invictus?variant=67832528372019",
+      "price": 89.99,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/paco-rabanne-invictus?variant=67832528404787",
+      "price": 73.0,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/invictus-for-men-by-paco-rabanne-edt-3-4-oz?variant=31851368769",
+      "price": 59.98,
+      "date": "2026-12-15",
+      "listPrice": 82.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "200 ml",
+      "url": "https://www.aurafragrance.com/products/invictus-for-men-by-paco-rabanne-edt-3-4-oz?variant=40295890288703",
+      "price": 79.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0C32B8MDP": [
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/rasasi-hawas-for-him?variant=67801865158963",
+      "price": 29.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B09K4CLXPS": [
+    {
+      "store": "Fragrance Nevaeh",
+      "icon": "nevaeh.png",
+      "size": "100 ml",
+      "url": "https://fragrance-nevaeh.com/products/tom-ford-grey-vetiver?variant=67801856213299",
+      "price": 157.99,
+      "date": "2026-12-15"
+    }
+  ],
+  "B07BMVLXJX": [
+    {
+      "store": "Fragrance Lord",
+      "icon": "fragrancelord.jpg",
+      "size": "100 ml",
+      "url": "https://fragrancelord.com/products/carolina-herrera-212-vip-men-eau-de-toilette-spray?variant=49292902957354",
+      "price": 58.0,
+      "date": "2026-12-15",
+      "listPrice": 110.0
+    }
+  ],
+  "B01KYQFSSS": [
+    {
+      "store": "Maison d’Orient",
+      "icon": "maison-orient.png",
+      "size": "100 ml",
+      "url": "https://shop.sa-usa.com/products/rouat-al-oud-edp-100ml-by-lattafa?variant=40325105647714",
+      "price": 34.99,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BNMBCSTR": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/1-million-lucky-for-men-edt-1?variant=15448024940607",
+      "price": 79.98,
+      "date": "2026-12-15",
+      "listPrice": 88.0
+    }
+  ],
+  "B0020MMFZY": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/212-for-women-by-carolina-herrera-edt-3-4-oz?variant=31782774785",
+      "price": 62.98,
+      "date": "2026-12-15",
+      "listPrice": 96.0
+    }
+  ],
+  "B0BSGHQKD5": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/ariana-grande-rem-for-women-edp?variant=39837178527807",
+      "price": 35.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B08PC9M5HF": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/arianagrandecloudforwomenedp?variant=31373733658687",
+      "price": 46.98,
+      "date": "2026-12-15",
+      "listPrice": 64.0
+    },
+    {
+      "store": "LaBelle Perfumes",
+      "icon": "labelle.png",
+      "size": "100 ml",
+      "url": "https://labelleperfumes.com/products/ariana-grande-cloud-3-4-oz-edp-for-women?variant=29514518855768",
+      "price": 55.0,
+      "date": "2026-12-15",
+      "listPrice": 70.0
+    },
+    {
+      "store": "Perfumania",
+      "icon": "perfumania.png",
+      "size": "100 ml",
+      "url": "https://perfumania.com/products/ariana-grande-cloud-perfume-eau-de-parfum-for-women?variant=34639720513669",
+      "price": 59.95,
+      "date": "2026-12-15",
+      "listPrice": 72.0
+    }
+  ],
+  "B0B79X8GZL": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/arianathankunextforwomen?variant=33040678387775",
+      "price": 39.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "LaBelle Perfumes",
+      "icon": "labelle.png",
+      "size": "100 ml",
+      "url": "https://labelleperfumes.com/products/ariana-grande-thank-u-next-eau-de-parfum-3-4oz-for-women?variant=37572903272641",
+      "price": 48.0,
+      "date": "2026-12-15",
+      "listPrice": 64.0
+    },
+    {
+      "store": "Perfumania",
+      "icon": "perfumania.png",
+      "size": "50 ml",
+      "url": "https://perfumania.com/products/ariana-grande-thank-u-next-for-women-edp?variant=41378746826885",
+      "price": 51.95,
+      "date": "2026-12-15",
+      "listPrice": 62.0
+    },
+    {
+      "store": "Perfumania",
+      "icon": "perfumania.png",
+      "size": "100 ml",
+      "url": "https://perfumania.com/products/ariana-grande-thank-u-next-for-women-edp?variant=34659756474501",
+      "price": 59.95,
+      "date": "2026-12-15",
+      "listPrice": 72.0
+    }
+  ],
+  "B08HB84SHX": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/boss-bottled-night-for-men-by-hugo-boss-edt-3-4-oz?variant=31782416641",
+      "price": 36.98,
+      "date": "2026-12-15",
+      "listPrice": 70.0
+    }
+  ],
+  "B0046X6CNG": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/can-can-for-women-by-paris-hilton-edp-3-4-oz?variant=31851873345",
+      "price": 22.89,
+      "date": "2026-12-15",
+      "listPrice": 58.0
+    }
+  ],
+  "B09L648L4L": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.3 fl oz",
+      "url": "https://www.aurafragrance.com/products/charlie-red-for-women-by-revlon-edt-3-3-oz?variant=31782814849",
+      "price": 6.89,
+      "date": "2026-12-15",
+      "listPrice": 25.0
+    }
+  ],
+  "B0BZT8YKMB": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "6.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/ck-one-for-men-and-women-by-calvin-klein-edt-6-7-oz?variant=41014818832447",
+      "price": 26.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BV1T44X4": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.6 fl oz",
+      "url": "https://www.aurafragrance.com/products/clubdenuitsillageformenedp?variant=39362676850751",
+      "price": 29.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B07BYXSWZL": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4.2 fl oz",
+      "url": "https://www.aurafragrance.com/products/cool-water-for-men-by-davidoff-edt-6-7-oz?variant=32628962305",
+      "price": 21.98,
+      "date": "2026-12-15",
+      "listPrice": 70.0
+    }
+  ],
+  "B0CB1TRP6N": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4.2 fl oz",
+      "url": "https://www.aurafragrance.com/products/cool-water-intense-for-men-edp?variant=39647991463999",
+      "price": 28.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0B6Z1ZFYX": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/daisy-dream-for-women-by-marc-jacobs-edt-3-4-oz?variant=31782260289",
+      "price": 44.98,
+      "date": "2026-12-15",
+      "listPrice": 94.0
+    }
+  ],
+  "B0BZ95HSF6": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.3 fl oz",
+      "url": "https://www.aurafragrance.com/products/diamonds-and-emeralds-for-women-by-elizabeth-taylor-edt-3-3-oz?variant=31782656321",
+      "price": 9.98,
+      "date": "2026-12-15",
+      "listPrice": 68.0
+    }
+  ],
+  "B0C4G4D6NJ": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/drakkar-noir-for-men-by-guy-laroche-edt-6-7-oz?variant=31851307457",
+      "price": 18.98,
+      "date": "2026-12-15",
+      "listPrice": 55.0
+    }
+  ],
+  "B001FORJXQ": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.3 fl oz",
+      "url": "https://www.aurafragrance.com/products/encrenoirelaliqueformenedt?variant=32375386210367",
+      "price": 23.49,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BSRCQL82": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "2.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/good-girl-for-women-by-carolina-herrara-edp?variant=31890579841",
+      "price": 92.98,
+      "date": "2026-12-15",
+      "listPrice": 115.0
+    }
+  ],
+  "B0BVYBXM62": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/juliettehasagunnotaperfumeeaudeparfum?variant=32683551686719",
+      "price": 64.98,
+      "date": "2026-12-15",
+      "listPrice": 135.0
+    },
+    {
+      "store": "Olfactory Factory",
+      "icon": "olfactory.svg",
+      "size": "100 ml",
+      "url": "https://www.olfactoryfactoryllc.com/products/juliette-has-a-gun-not-a-perfume?variant=40703938658363",
+      "price": 59.0,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BZL8BN99": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "2.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/lady-million-for-women-by-paco-rabanne-edp-1-7-oz?variant=32026041345",
+      "price": 63.98,
+      "date": "2026-12-15",
+      "listPrice": 104.0
+    }
+  ],
+  "B08N7RWG4P": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "100 ml",
+      "url": "https://www.aurafragrance.com/products/legend-spirit-for-men-by-mont-blanc-edt?variant=37116533185",
+      "price": 36.98,
+      "date": "2026-12-15",
+      "listPrice": 85.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "200 ml",
+      "url": "https://www.aurafragrance.com/products/legend-spirit-for-men-by-mont-blanc-edt?variant=15061437055039",
+      "price": 52.98,
+      "date": "2026-12-15",
+      "listPrice": 85.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "50 ml",
+      "url": "https://www.aurafragrance.com/products/legend-spirit-for-men-by-mont-blanc-edt?variant=39986419630143",
+      "price": 28.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "LaBelle Perfumes",
+      "icon": "labelle.png",
+      "size": "100 ml",
+      "url": "https://labelleperfumes.com/products/legend-spirit-3-4-oz-edt-for-men?variant=17583982337",
+      "price": 48.0,
+      "date": "2026-12-15",
+      "listPrice": 115.0
+    },
+    {
+      "store": "Perfumania",
+      "icon": "perfumania.png",
+      "size": "100 ml",
+      "url": "https://perfumania.com/products/legend-spirit-eau-de-toilette-spray-for-men-by-montblanc?variant=31839381258373",
+      "price": 78.95,
+      "date": "2026-12-15",
+      "listPrice": 112.0
+    },
+    {
+      "store": "Perfumania",
+      "icon": "perfumania.png",
+      "size": "200 ml",
+      "url": "https://perfumania.com/products/legend-spirit-eau-de-toilette-spray-for-men-by-montblanc?variant=31839383486597",
+      "price": 98.95,
+      "date": "2026-12-15",
+      "listPrice": 134.0
+    }
+  ],
+  "B0BSL94Q5M": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.0 fl oz",
+      "url": "https://www.aurafragrance.com/products/libreyvessaintlaurentforwomenedp?variant=32105836740671",
+      "price": 114.89,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "1.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/libreyvessaintlaurentforwomenedp?variant=39472174137407",
+      "price": 85.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "1.0 fl oz",
+      "url": "https://www.aurafragrance.com/products/libreyvessaintlaurentforwomenedp?variant=39940347396159",
+      "price": 67.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BPKYN9JJ": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/live-for-women-by-jennifer-lopez-edp?variant=32442678657",
+      "price": 17.98,
+      "date": "2026-12-15",
+      "listPrice": 52.0
+    }
+  ],
+  "B00LPHKRFK": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "1.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/modern-muse-for-women-by-estee-lauder-edp-3-4-oz?variant=40246163308607",
+      "price": 35.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BXRPH8LK": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/moschino-gold-fresh-couture-for-women-edp?variant=42001069080639",
+      "price": 34.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0C6FN1LTK": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4 fl oz",
+      "url": "https://www.aurafragrance.com/products/obsession-for-men-by-calvin-klein-edt-4-0-oz?variant=31851246529",
+      "price": 21.98,
+      "date": "2026-12-15",
+      "listPrice": 76.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "6.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/obsession-for-men-by-calvin-klein-edt-4-0-oz?variant=32707900289",
+      "price": 27.98,
+      "date": "2026-12-15",
+      "listPrice": 76.0
+    }
+  ],
+  "B00CTUFRUW": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/pink-sugar-for-women-by-aquolina-edt-3-4-oz?variant=31782683201",
+      "price": 19.98,
+      "date": "2026-12-15",
+      "listPrice": 60.0
+    }
+  ],
+  "B0037QG7BU": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/pleasures-for-women-by-estee-lauder-edp-3-4-oz?variant=31782733249",
+      "price": 39.98,
+      "date": "2026-12-15",
+      "listPrice": 95.0
+    }
+  ],
+  "B0C955QS1Z": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4.2 fl oz",
+      "url": "https://www.aurafragrance.com/products/polo-black-for-men-by-ralph-lauren-edt?variant=32818103937",
+      "price": 44.98,
+      "date": "2026-12-15",
+      "listPrice": 80.0
+    }
+  ],
+  "B0CC9X4SYB": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4.2 fl oz",
+      "url": "https://www.aurafragrance.com/products/polo-blue-for-men-by-ralph-lauren-edt-6-7-oz?variant=32818023617",
+      "price": 46.98,
+      "date": "2026-12-15",
+      "listPrice": 84.0
+    }
+  ],
+  "B0BXQP6JXY": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "4.2 fl oz",
+      "url": "https://www.aurafragrance.com/products/polo-red-for-men-by-ralph-lauren-edt-6-7-oz?variant=31851375105",
+      "price": 43.98,
+      "date": "2026-12-15",
+      "listPrice": 80.0
+    }
+  ],
+  "B08FV15SWR": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "6.8 fl oz",
+      "url": "https://www.aurafragrance.com/products/sauvageparfumformenparfum?variant=41950670815295",
+      "price": 194.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B00VVNDMMI": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "90 ml",
+      "url": "https://www.aurafragrance.com/products/spicebomb-for-men-by-viktor-rolf-edt-3-04-oz?variant=31782215041",
+      "price": 49.69,
+      "date": "2026-12-15",
+      "listPrice": 105.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "50 ml",
+      "url": "https://www.aurafragrance.com/products/spicebomb-for-men-by-viktor-rolf-edt-3-04-oz?variant=40129738473535",
+      "price": 37.98,
+      "date": "2026-12-15"
+    },
+    {
+      "store": "Perfume Empire",
+      "icon": "empire.png",
+      "size": "90 ml",
+      "url": "https://www.perfume-empire.com/products/spicebomb-by-viktor-rolf-for-men-cologne-edt-3-0-oz-new-in-box?variant=32946251071585",
+      "price": 59.98,
+      "date": "2026-12-15",
+      "listPrice": 179.99
+    }
+  ],
+  "B0823VZWKG": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.3 fl oz",
+      "url": "https://www.aurafragrance.com/products/thallium-for-men-by-yves-de-sistelle-edt-3-3-oz?variant=31782651073",
+      "price": 19.98,
+      "date": "2026-12-15",
+      "listPrice": 45.0
+    }
+  ],
+  "B09DRWHSM3": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.3 fl oz",
+      "url": "https://www.aurafragrance.com/products/the-one-for-men-by-dolce-gabbana-edp?variant=3743472877608",
+      "price": 46.98,
+      "date": "2026-12-15",
+      "listPrice": 84.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "5.0 fl oz",
+      "url": "https://www.aurafragrance.com/products/the-one-for-men-by-dolce-gabbana-edp?variant=32610317041727",
+      "price": 59.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B000273HTW": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/tommy-for-men-by-tommy-hilfiger-edt-6-7-oz?variant=31782233985",
+      "price": 23.98,
+      "date": "2026-12-15",
+      "listPrice": 57.0
+    }
+  ],
+  "B000C1ZEY4": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/tommy-girl-by-tommy-hilfiger-edt-1-7-oz?variant=31782571905",
+      "price": 23.98,
+      "date": "2026-12-15",
+      "listPrice": 42.0
+    },
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "1.7 fl oz",
+      "url": "https://www.aurafragrance.com/products/tommy-girl-by-tommy-hilfiger-edt-1-7-oz?variant=39918535606335",
+      "price": 18.98,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0C3WPXLM4": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/viva-la-juicy-for-women-by-juicy-couture-edp-3-4-oz?variant=31782615425",
+      "price": 46.98,
+      "date": "2026-12-15",
+      "listPrice": 94.0
+    }
+  ],
+  "B0BRYPCJJ3": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "3.4 fl oz",
+      "url": "https://www.aurafragrance.com/products/yara-lattafa-for-women-edp?variant=42753221034047",
+      "price": 22.89,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0C67BHLZR": [
+    {
+      "store": "Aura Fragrance",
+      "icon": "aura.png",
+      "size": "2.25 fl oz",
+      "url": "https://www.aurafragrance.com/products/youth-dew-for-women-by-estee-lauder-edp?variant=32938533421119",
+      "price": 21.89,
+      "date": "2026-12-15",
+      "listPrice": 61.0
+    }
+  ],
+  "B075FMDCYH": [
+    {
+      "store": "Pacifica",
+      "icon": "pacifica.jpg",
+      "size": "Spray",
+      "url": "https://www.pacificabeauty.com/products/hawaiian-ruby-guava-spray-perfume?variant=1134262583300",
+      "price": 22.0,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0048842N6": [
+    {
+      "store": "Pacifica",
+      "icon": "pacifica.jpg",
+      "size": "Spray",
+      "url": "https://www.pacificabeauty.com/products/indian-coconut-nectar-spray-perfume-1?variant=1134262976516",
+      "price": 22.0,
+      "date": "2026-12-15"
+    }
+  ],
+  "B0BKB76G8D": [
+    {
+      "store": "Venba Fragrance",
+      "icon": "venba.png",
+      "size": "100 ml",
+      "url": "https://www.venbafragrance.com/products/azzaro-wanted-by-night-edp?variant=47950947123422",
+      "price": 59.99,
+      "date": "2026-12-15"
+    }
   ]
 }

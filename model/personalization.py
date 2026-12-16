@@ -115,7 +115,7 @@ class Matcher:
         return base, personal
 
     def rank(self, scores, family, gender, exclude, *, count=5, category=None, wildcard=True,
-             note_ties=None, favorites=None):
+             note_ties=None, favorites=None, lead_evidence=None):
         """Select a diverse batch. Keep an exploration slot when possible."""
         taken = {self.lines[pid] for pid in exclude if pid in self.lines}
         skip = SKIP_GENDER.get(gender)
@@ -153,6 +153,9 @@ class Matcher:
                 take(remaining[0], False)
         if favorites and count == 5 and wildcard and not category and len(picks) == 5:
             self._refine_fourth(picks, candidates, scores, ties, favorites, taken)
+        if lead_evidence and count == 5 and wildcard and not category and len(picks) == 5:
+            from .selection import refine_matches
+            refine_matches(self, picks, scores, candidates, ties, lead_evidence)
         return picks
 
     def _refine_fourth(self, picks, candidates, scores, ties, favorites, taken):

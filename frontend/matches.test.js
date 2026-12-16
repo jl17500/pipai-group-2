@@ -119,3 +119,27 @@ test("a quiz link is specific only when the catalog supports it", () => {
   assert.equal(matchReason(profile, { family: "fresh", notes: ["mint"] }), "");
   assert.equal(scoreFor({ estimates: { "fresh:1": 3, d: 4 } }, products[3]), 4);
 });
+
+test("routine favors exact quiz choices across categories when predictions tie", () => {
+  const pool = [
+    { id: "a", category: "wash", notes: ["woody"] },
+    { id: "b", category: "wash", notes: ["cedar"] },
+    { id: "c", category: "oil", notes: ["vanilla"] },
+    { id: "d", category: "oil", notes: ["sandalwood"] },
+  ];
+  const user = {
+    family: "woody",
+    firstChoices: ["cedar_sandalwood"],
+    ratings: [],
+    personal: { a: 4, b: 4, c: 4, d: 4 },
+  };
+  assert.deepEqual(
+    personalPicks(pool, user, "all").map((p) => p.id),
+    ["b", "d"],
+  );
+  user.personal.a = 4.1;
+  assert.deepEqual(
+    personalPicks(pool, user, "all").map((p) => p.id),
+    ["a", "d"],
+  );
+});

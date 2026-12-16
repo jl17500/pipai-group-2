@@ -17,7 +17,7 @@ import { notePhoto } from "./scents";
 import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
 import { SearchBox } from "./UI";
-import { money } from "./pricing";
+import { money, shopLabel } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
 
@@ -490,7 +490,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
               aria-controls="price-panel"
               onClick={() => toggle("shop")}
             >
-              <ShoppingBag /> Compare prices
+              <ShoppingBag /> {shopLabel(variant)}
             </button>
             <button
               aria-pressed={panel === "rate"}

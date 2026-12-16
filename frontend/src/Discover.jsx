@@ -8,7 +8,6 @@ import {
   Flame,
   LayoutGrid,
   PerfumeBottle,
-  RotateCw,
   Shirt,
   SlidersHorizontal,
   SoapDispenserDroplet,
@@ -17,6 +16,7 @@ import {
   Wind,
 } from "lucide-react";
 import { Tile } from "./Art";
+import { notePhoto } from "./scents";
 import { bestMatch, categories, personalPicks, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, invalidBudget, noBudget, priced } from "./pricing";
@@ -357,6 +357,43 @@ export function Discover({ brandPath }) {
   );
 }
 
+const signature = {
+  clean_linen: ["Clean linen", "linen"],
+  fresh_flowers: ["Fresh flowers", "floral"],
+  leather: ["Leather", "leather"],
+  coconut: ["Coconut", "coconut"],
+  air_after_rain: ["Rain", "rain"],
+  spring_garden: ["Spring garden", "green"],
+  cabin_wood_fire: ["Wood fire", "smoky"],
+  bakery: ["Bakery", "caramel"],
+  bergamot_lemon: ["Lemon & bergamot", "bergamot"],
+  rose_peony: ["Rose & peony", "rose"],
+  cedar_sandalwood: ["Cedar & sandalwood", "sandalwood"],
+  vanilla_tonka: ["Vanilla & tonka", "vanilla"],
+};
+
+function ScentProfile({ profile }) {
+  const picks = (profile.firstChoices || []).map((key) => signature[key]).filter(Boolean);
+  return (
+    <div className="profile-banner">
+      <div className="signature-copy">
+        <small>
+          <Sparkles aria-hidden="true" /> Your scent profile
+        </small>
+        <h1 tabIndex={-1} className="capitalize">
+          {(profile.families || [profile.family]).join(" & ")}
+        </h1>
+        {picks.length > 0 && <p>{picks.map(([name]) => name).join(" · ")}</p>}
+      </div>
+      <div className="signature-notes" aria-hidden="true">
+        {picks.map(([, note]) => (
+          <img key={note} alt="" src={notePhoto(note)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Matches() {
   const { profile, products, byId, open, update, busy } = useApp();
   const [routine, setRoutine] = useState("all");
@@ -368,20 +405,8 @@ export function Matches() {
         <Hero personal />
       ) : (
         <>
-          <div className="profile-banner">
-            <Tile index={{ fresh: 8, sweet: 11, floral: 9, woody: 10 }[profile.family]} />
-            <div>
-              <small>Your scent family</small>
-              <h1 tabIndex={-1} className="capitalize" aria-label={`Your scent family is ${profile.family}`}>
-                {profile.family}
-              </h1>
-            </div>
-            <button className="chip" onClick={() => open("quiz")}>
-              <RotateCw /> Retake quiz
-            </button>
-          </div>
+          <ScentProfile profile={profile} />
           <h2>Your matches</h2>
-          <p>Rate a scent you know or swap it for another.</p>
           <Grid items={matches.map((m) => byId[m.id])} matches={matches} />
           <button className="chip more" disabled={busy} onClick={() => update("matches", {})}>
             Show 5 more <ArrowRight />
@@ -408,7 +433,6 @@ export function Matches() {
               ))}
             </select>
           </div>
-          <p>These picks use shared notes and scent families. They change as you rate.</p>
           {picks.length ? <Grid items={picks} showMatch /> : <p>Try another category or rate a favorite.</p>}
         </>
       )}

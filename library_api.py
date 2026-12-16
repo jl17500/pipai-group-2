@@ -60,7 +60,7 @@ else:
 # historical suggestions or changing the underlying prediction model.
 RANKING_POLICY = POLICY + "+distinct-lines-1"
 NOTE_LINKS = None
-if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES"):
+if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "catalog"):
     NOTE_LINKS = load_links(note_source, CATALOG)
     RANKING_POLICY += "+cue-1-" + sha256(json.dumps(NOTE_LINKS, sort_keys=True).encode()).hexdigest()[:10]
 PROMOTION_LINKS = promotion_links(NOTE_LINKS, CATALOG) if NOTE_LINKS else {}
@@ -113,6 +113,7 @@ def state(db, uid):
         result["personal"] = scores[1]
     if rid:
         result["family"] = top_family(answers)
+        result["families"] = profile_families(answers)
         result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
                                   if answers[f"{grid}_{o}"] == 1]
         result["estimates"] = scores[0]
@@ -130,6 +131,15 @@ def state(db, uid):
     if username:
         result["friends"] = friends(db, uid)
     return result
+
+
+def profile_families(answers):
+    """Show a runner-up only if it ranked in the top two on at least two grids."""
+    ranks = {family: [answers[f"{grid}_{options[i]}"] for grid, options in GRIDS.items()]
+             for i, family in enumerate(FAMILIES)}
+    primary = top_family(answers)
+    rest = [f for f in FAMILIES if f != primary and sum(v <= 2 for v in ranks[f]) >= 2]
+    return [primary] + sorted(rest, key=lambda f: sum(ranks[f]))[:1]
 
 
 def answers_for(db, rid):
@@ -384,13 +394,17 @@ def create_matches(db, uid, rid, data):
     note_ties = tie_scores(NOTE_LINKS, answers) if NOTE_LINKS is not None else None
     favorites = None
     ranking_policy = RANKING_POLICY
-    if current_app.config.get("FAVORITE_FOURTH") and PROMOTION_LINKS and not swap:
-        favorites = favorite_evidence(PROMOTION_LINKS, answers)
+    evidence = favorite_evidence(PROMOTION_LINKS, answers) if PROMOTION_LINKS and not swap else None
+    lead = evidence if os.getenv("SCENTBOOK_LEAD", "1") == "1" else None
+    if lead:
+        ranking_policy += "+lead-1"
+    if current_app.config.get("FAVORITE_FOURTH") and evidence:
+        favorites = evidence
         ranking_policy += "+favorite-fourth-1"
     picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
                          count=1 if swap else 5, wildcard=swap[1] if swap else True,
                          category=CATEGORIES[pid] if swap and not swap[1] else None,
-                         note_ties=note_ties, favorites=favorites)
+                         note_ties=note_ties, favorites=favorites, lead_evidence=lead)
     if swap and not picks:
         # Small categories can run out. Refill the slot without repeating a product.
         picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,

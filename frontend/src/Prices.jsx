@@ -65,6 +65,11 @@ export default function Prices({ p, variant, setSize }) {
           USD · {shortDate(rows[0].date)}, {rows[0].date.slice(0, 4)} · Before tax and shipping
         </p>
       )}
+      {!rows.length && p.url && (
+        <a className="shop-search plain" href={p.url} target="_blank" rel="noopener noreferrer">
+          {p.brand || "Brand"} website <ExternalLink />
+        </a>
+      )}
       {rows.length < 2 && (
         <a
           className="shop-search plain"
@@ -73,7 +78,7 @@ export default function Prices({ p, variant, setSize }) {
           href={"https://www.google.com/search?tbm=shop&q=" + q}
         >
           <Search />
-          Compare on Google Shopping <ExternalLink />
+          {rows.length ? "Compare on Google Shopping" : "Search Google Shopping"} <ExternalLink />
         </a>
       )}
       <PriceHistory size={size} offers={rows} />

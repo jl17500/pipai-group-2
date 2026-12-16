@@ -76,7 +76,7 @@ python -m unittest test_cold_start test_fourth_pick
 
 The second command is optional. It writes to data/cold-start by default. Each run produces fingerprints.json, example.json, audit.json and aligned.json. The last two files contain aggregate results. No external calls or database are required.
 
-Set SCENTBOOK_QUIZ_NOTES to catalog for the self-contained experiment, or to data/cold-start/fingerprints.json for the enriched run. Restart the server and submit a new quiz in a fresh guest session. The server checks catalog identity and records the selection version with new suggestions. Unset the flag and restart to restore the previous ranking. Keep generated data out of Git.
+The default value of SCENTBOOK_QUIZ_NOTES is catalog. Set it to data/cold-start/fingerprints.json for the enriched run. Restart the server and submit a new quiz in a fresh guest session. The server checks catalog identity and records the selection version with new suggestions. Set the variable to an empty string and restart to disable both quiz cue ordering and promotions. To keep quiz cues but disable lead changes, set SCENTBOOK_LEAD=0. Keep generated data out of Git.
 
 For the private preview only, use the preview entry point with both environment settings after preparing a local development database. The catalog option works with the packaged source alone.
 

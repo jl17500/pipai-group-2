@@ -6,6 +6,7 @@ import {
   UsersRound,
   UserPlus,
   Settings2,
+  RotateCw,
   Bookmark,
   ChevronRight,
   Heart,
@@ -302,6 +303,11 @@ export function TestProfiles({ selectProfile }) {
 export function Account({ selectProfile }) {
   const { profile, update, open, busy, go } = useApp();
   const [register, setRegister] = useState(true);
+  const retake = profile.family && (
+    <button className="switch-test" onClick={() => open("quiz")}>
+      <RotateCw /> Retake scent quiz <ChevronRight />
+    </button>
+  );
   const switcher = profile.testProfiles && (
     <button className="switch-test" onClick={() => open("profiles")}>
       <UsersRound />
@@ -319,6 +325,7 @@ export function Account({ selectProfile }) {
         <button className="chip" onClick={() => go("lists")}>
           My lists <ChevronRight />
         </button>
+        {retake}
         {switcher}
         <h3>Privacy</h3>
         <label className="toggle">
@@ -355,6 +362,7 @@ export function Account({ selectProfile }) {
   const activity = profile.saved.length || profile.ratings.length || profile.family;
   return (
     <>
+      {retake}
       {switcher}
       <img className="account-mark" alt="" src="/scentbook.svg" />
       <h2>{register ? "Create account" : "Sign in"}</h2>
