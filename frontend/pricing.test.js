@@ -180,7 +180,7 @@ test("Savings use the next cheapest observed store that day, to the cent", () =>
 });
 
 test("shopping actions reflect distinct stores for the selected size", () => {
-  assert.equal(shopLabel(undefined), "Find in stores");
+  assert.equal(shopLabel(undefined), "Where to buy");
   assert.equal(shopLabel(product.variants.find((v) => v.size === "50 ml")), "View price");
   assert.equal(shopLabel(product.variants.find((v) => v.size === "100 ml")), "Compare prices");
   const row = { size: "50 ml", store: "A", price: 30 };

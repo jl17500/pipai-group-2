@@ -71,20 +71,6 @@
       ]
     },
     {
-      "store": "Sephora",
-      "icon": "sephora.ico",
-      "size": "16 fl oz",
-      "url": "https://www.sephora.com/product/ouai-haircare-detox-shampoo-P457223?skuId=2831345",
-      "price": 46.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          46.0
-        ]
-      ]
-    },
-    {
       "store": "Ulta Beauty",
       "icon": "ulta.png",
       "size": "10 fl oz",
@@ -1248,20 +1234,6 @@
     {
       "store": "Sephora",
       "icon": "sephora.ico",
-      "size": "240 ml",
-      "url": "https://www.sephora.com/product/brazilian-crush-body-fragrance-mist-P417312?skuId=1930759",
-      "price": 39.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          39.0
-        ]
-      ]
-    },
-    {
-      "store": "Sephora",
-      "icon": "sephora.ico",
       "size": "90 ml",
       "url": "https://www.sephora.com/product/brazilian-crush-body-fragrance-mist-P417312?skuId=1985118",
       "price": 26.0,
@@ -2188,21 +2160,6 @@
     {
       "store": "Aura Fragrance",
       "icon": "aura.png",
-      "size": "90 ml",
-      "url": "https://www.aurafragrance.com/products/versace-bright-crystal-for-women-by-versace-edt-3-0-oz?variant=31851278081",
-      "price": 59.98,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          59.98
-        ]
-      ],
-      "listPrice": 94.0
-    },
-    {
-      "store": "Aura Fragrance",
-      "icon": "aura.png",
       "size": "50 ml",
       "url": "https://www.aurafragrance.com/products/versace-bright-crystal-for-women-by-versace-edt-3-0-oz?variant=31727878242367",
       "price": 46.98,
@@ -2231,20 +2188,6 @@
     }
   ],
   "B0B8V1FD2D": [
-    {
-      "store": "Sephora",
-      "icon": "sephora.ico",
-      "size": "50 ml",
-      "url": "https://www.sephora.com/product/coco-mademoiselle-P12495?skuId=513168",
-      "price": 154.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          154.0
-        ]
-      ]
-    },
     {
       "store": "Sephora",
       "icon": "sephora.ico",
@@ -2389,50 +2332,6 @@
         ]
       ],
       "listPrice": 395.0
-    }
-  ],
-  "B00NX64AF4": [
-    {
-      "store": "Sephora",
-      "icon": "sephora.ico",
-      "size": "100 ml",
-      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2678001",
-      "price": 175.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          175.0
-        ]
-      ]
-    },
-    {
-      "store": "Sephora",
-      "icon": "sephora.ico",
-      "size": "30 ml",
-      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2678019",
-      "price": 95.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          95.0
-        ]
-      ]
-    },
-    {
-      "store": "Sephora",
-      "icon": "sephora.ico",
-      "size": "50 ml",
-      "url": "https://www.sephora.com/product/wood-sage-sea-salt-cologne-P417179?skuId=2771889",
-      "price": 125.0,
-      "date": "2026-12-13",
-      "history": [
-        [
-          "2026-12-12",
-          125.0
-        ]
-      ]
     }
   ],
   "B0BSKQJ9WC": [
@@ -3099,51 +2998,6 @@
       "size": "3 fl oz",
       "url": "https://www.attitudeliving.com/products/nourishing-hair-oil?variant=51952834511161",
       "price": 26.95,
-      "date": "2026-12-13"
-    }
-  ],
-  "care-v45219534373043": [
-    {
-      "store": "The Earthling Co.",
-      "size": "Standard",
-      "url": "https://www.theearthlingco.com/products/shampoo-for-moisture-strength?variant=45219534373043",
-      "price": 15.99,
-      "date": "2026-12-13"
-    }
-  ],
-  "care-v37923754770611": [
-    {
-      "store": "The Earthling Co.",
-      "size": "Standard",
-      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754770611",
-      "price": 15.99,
-      "date": "2026-12-13"
-    }
-  ],
-  "care-v37923754410163": [
-    {
-      "store": "The Earthling Co.",
-      "size": "Standard",
-      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754410163",
-      "price": 15.99,
-      "date": "2026-12-13"
-    }
-  ],
-  "care-v37923754475699": [
-    {
-      "store": "The Earthling Co.",
-      "size": "Standard",
-      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754475699",
-      "price": 15.99,
-      "date": "2026-12-13"
-    }
-  ],
-  "care-v37923754606771": [
-    {
-      "store": "The Earthling Co.",
-      "size": "Standard",
-      "url": "https://www.theearthlingco.com/products/shampoo-bars?variant=37923754606771",
-      "price": 15.99,
       "date": "2026-12-13"
     }
   ],

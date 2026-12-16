@@ -1,3 +1,4 @@
+import { track } from "./pilot";
 import { ExternalLink, Search } from "lucide-react";
 import { categories } from "./catalog";
 import { money, sizeOptions } from "./pricing";
@@ -12,7 +13,12 @@ export default function Prices({ p, variant, setSize }) {
   const q = encodeURIComponent([p.brand, p.name, categories[p.category], size].filter(Boolean).join(" "));
   return (
     <>
-      <h3 className="compare-title">
+      <h3
+        className="compare-title"
+        data-watch={variant?.stores > 1 ? "compare" : undefined}
+        data-product={p.id}
+        data-variant={size}
+      >
         {variant?.stores > 1 ? "Compare prices" : "Where to buy"}{" "}
         {variant?.stores > 1 && <span>{variant.stores} stores</span>}
       </h3>
@@ -25,7 +31,12 @@ export default function Prices({ p, variant, setSize }) {
           ))}
         </div>
       )}
-      <div className="stores">
+      <div
+        className="stores"
+        onClick={(e) => {
+          if (e.target.closest("a")) track("retailer", p.id);
+        }}
+      >
         {rows.map((o, i) => (
           <a className="store-line" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
             <span className="store-logo">
@@ -66,13 +77,20 @@ export default function Prices({ p, variant, setSize }) {
         </p>
       )}
       {!rows.length && p.url && (
-        <a className="shop-search plain" href={p.url} target="_blank" rel="noopener noreferrer">
+        <a
+          className="shop-search plain"
+          onClick={() => track("retailer", p.id)}
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {p.brand || "Brand"} website <ExternalLink />
         </a>
       )}
       {rows.length < 2 && (
         <a
           className="shop-search plain"
+          onClick={() => track("shopping_search", p.id)}
           target="_blank"
           rel="noopener noreferrer"
           href={"https://www.google.com/search?tbm=shop&q=" + q}

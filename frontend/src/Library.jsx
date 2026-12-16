@@ -42,7 +42,7 @@ function ListItem({ p, showMatch, position }) {
         <span className="list-art">
           <Art p={p} />
           {estimate ? (
-            <span className="score-badge" aria-label="Your match">
+            <span className="score-badge" data-watch="score_seen" data-product={p.id} aria-label="Your match">
               {Math.round(estimate * 20)}%
             </span>
           ) : stars ? (

@@ -1,3 +1,4 @@
+import { invite, track, usePilot } from "./pilot";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bookmark,
@@ -34,6 +35,8 @@ const currentPage = () =>
     : nav.find(([key]) => location.hash === "#" + key)?.[0] || "discover";
 
 const previewKey = "scentbook.testProfile";
+const invitation = invite();
+if (invitation) sessionStorage.removeItem(previewKey);
 let activeTest = sessionStorage.getItem(previewKey);
 
 async function api(path, body, testName = activeTest) {
@@ -54,6 +57,7 @@ async function api(path, body, testName = activeTest) {
 let initialProfile, initialCatalog;
 export default function App() {
   const [profile, setProfile] = useState(empty);
+  usePilot(profile.pilotTag);
   const header = useRef(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,6 +71,11 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(currentPage);
   const [modal, setModal] = useState(() => (isQuizLink(new URL(location.href)) ? { type: "quiz" } : null));
+  // Browser entries contain only a key. Keep the live product stack (including
+  // its underlying log sheet) in this tab, never in the URL or local storage.
+  const sheets = useRef(new Map());
+  const nextSheet = useRef(0);
+  const afterClose = useRef(undefined);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -77,22 +86,53 @@ export default function App() {
   const rated = useMemo(() => Object.fromEntries(profile.ratings.map((r) => [r.id, r])), [profile]);
 
   useEffect(() => {
-    initialProfile ??= api("profile").catch((error) => {
-      if (!activeTest) throw error;
-      activeTest = null;
-      sessionStorage.removeItem(previewKey);
-      return api("profile");
-    });
+    initialProfile ??= invitation
+      ? api("pilot/join", { code: invitation })
+          .then((result) => {
+            const url = new URL(location.href);
+            url.hash = "";
+            history.replaceState(history.state, "", url);
+            return result;
+          })
+          .catch((err) => {
+            setError(err.message);
+            return api("profile");
+          })
+      : api("profile").catch((error) => {
+          if (!activeTest) throw error;
+          activeTest = null;
+          sessionStorage.removeItem(previewKey);
+          return api("profile");
+        });
     initialProfile.then(setProfile).catch(() => setUnavailable(true));
-    initialCatalog ??= api("catalog?offers=3").then(catalog);
+    initialCatalog ??= api("catalog?offers=4").then(catalog);
     initialCatalog.then(setProducts).catch(() => setFailed(true));
+    function restore(event) {
+      const saved = sheets.current.get(event.state?.productSheet);
+      const forced = afterClose.current;
+      afterClose.current = undefined;
+      setModal((current) => {
+        if (forced !== undefined) return forced;
+        if (saved) return saved;
+        if (current?.type !== "detail") return null;
+        while (current?.type === "detail") current = current.back;
+        return current;
+      });
+      setError("");
+      setToast("");
+    }
     function navigate() {
       setPage(currentPage());
-      open(null);
+      if (sheets.current.has(history.state?.productSheet)) return;
+      setModal(null);
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
+    window.addEventListener("popstate", restore);
+    return () => {
+      window.removeEventListener("hashchange", navigate);
+      window.removeEventListener("popstate", restore);
+    };
   }, []);
   useEffect(() => {
     const url = new URL(location.href);
@@ -107,10 +147,15 @@ export default function App() {
     const product = url.searchParams.get("product");
     if (!product || !byId[product]) return;
     const section = url.searchParams.get("view");
-    setModal({ type: "detail", id: product, section: ["shop", "rate"].includes(section) ? section : null });
     url.searchParams.delete("product");
     url.searchParams.delete("view");
-    history.replaceState(history.state, "", url);
+    history.replaceState(null, "", url);
+    showProduct({
+      type: "detail",
+      id: product,
+      section: ["shop", "rate"].includes(section) ? section : null,
+      back: null,
+    });
   }, [byId]);
   useEffect(() => {
     if (!toast) return;
@@ -118,6 +163,20 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  function showProduct(sheet) {
+    const key = ++nextSheet.current;
+    const depth = sheet.back?.type === "detail" ? sheet.back.depth + 1 : 1;
+    const current = { ...sheet, depth };
+    sheets.current.set(key, current);
+    history.pushState({ productSheet: key }, "");
+    setModal(current);
+  }
+  function leaveProducts(next = null) {
+    if (modal?.type === "detail" && sheets.current.has(history.state?.productSheet)) {
+      afterClose.current = next;
+      history.go(-modal.depth);
+    } else setModal(next);
+  }
   function open(type, id, section, size, comparison) {
     // Keep the entry URL reloadable until the visitor closes or finishes the quiz.
     if (!type) {
@@ -130,9 +189,12 @@ export default function App() {
     }
     setError("");
     setToast("");
-    setModal((previous) =>
-      type ? { type, id, section, size, comparison, back: type === "detail" ? previous : null } : null,
-    );
+    if (type === "detail") {
+      track("open", id);
+      showProduct({ type, id, section, size, comparison, back: modal });
+    } else if (type && modal?.type === "detail") {
+      leaveProducts({ type, id, section, size, comparison });
+    } else setModal(type ? { type, id, section, size, comparison } : null);
   }
   function go(key) {
     open(null);
@@ -145,6 +207,7 @@ export default function App() {
     setError("");
     try {
       const next = await api(action, data);
+      if (action === "login" || action === "logout") sheets.current.clear();
       setProfile(action === "logout" ? await api("profile") : next);
       setUnavailable(false);
       setToast(message);
@@ -167,6 +230,7 @@ export default function App() {
       else sessionStorage.removeItem(previewKey);
       activeTest = name;
       setProfile(next);
+      sheets.current.clear();
       setList("saved");
       go(name && next.matches ? "matches" : "lists");
     } catch (e) {
@@ -296,11 +360,11 @@ export default function App() {
       {!modal && status}
       {modal && (
         <Modal
-          close={() => open(null)}
+          close={() => (modal.type === "detail" ? leaveProducts() : open(null))}
           back={
             modal.back
               ? () => {
-                  setModal(modal.back);
+                  history.back();
                   setError("");
                   setToast("");
                 }

@@ -51,7 +51,7 @@ function emptyAnswers() {
 
 function Progress({ step }) {
   return (
-    <div className="progress" aria-label={`Step ${step} of ${STEPS}`}>
+    <div data-watch="quiz_open" className="progress" aria-label={`Step ${step} of ${STEPS}`}>
       <div className="progress-bar" style={{ "--done": `${(step / STEPS) * 100}%` }} />
       <span>
         Step {step} of {STEPS}
@@ -121,7 +121,9 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
     <>
       <h2>{title}</h2>
       <p className="hint" aria-live="polite">
-        {done ? "Last place filled in. Tap a pick to change it." : "Pick your top three in order, favorite first."}
+        {done
+          ? "Last place filled in. Tap a pick to change it."
+          : "Pick your top three in order, favorite first."}
       </p>
       <div className="rank-list">
         {options.map(([option, label], i) => {

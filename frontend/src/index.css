@@ -1979,6 +1979,20 @@ dialog.log .sheet {
 .product-heading + .hint {
   font-size: 14px;
 }
+.product-heading + .hint:has(+ .detail-price) {
+  margin-bottom: 0;
+}
+.detail-price {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  color: var(--plum);
+  text-align: left;
+  font-size: 15px;
+}
+.detail-price strong { font-size: 19px; }
+.detail-price svg { width: 16px; height: 16px; }
 .score-line {
   display: flex;
   text-align: left;

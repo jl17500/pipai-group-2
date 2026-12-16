@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEmptySearch } from "./pilot";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -102,6 +103,16 @@ export function Discover({ brandPath }) {
   const [filtering, setFiltering] = useState(false);
   const [limit, setLimit] = useState(batchSize);
   const nextBatch = useRef(null);
+  const searching = Boolean(query.trim());
+  useLayoutEffect(() => {
+    // A phone keyboard may already have scrolled the search box into view.
+    if (searching && !brandPath) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [searching, brandPath]);
+  useEmptySearch(
+    query,
+    category,
+    query.trim().length >= 2 && products.length > 0 && !search(products, query, category).length,
+  );
   const visible = useMemo(() => {
     const results = priced(
       search(products, query, category, family).filter((p) => !hideTried || !rated[p.id]),
@@ -155,9 +166,9 @@ export function Discover({ brandPath }) {
           </a>
           <h1>{products[0]?.brand || "Brand unavailable"}</h1>
         </div>
-      ) : (
+      ) : !searching ? (
         <Hero />
-      )}
+      ) : null}
       <section className="explore" aria-label="Explore scents">
         <div className="toolbar">
           <h2>

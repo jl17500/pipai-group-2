@@ -89,3 +89,5 @@ python docs/check_prediction_flow.py --test-url http://127.0.0.1:3083
 ```
 
 The [quiz model experiment](docs/quiz-candidate.md) covers the optional candidate, scoring safeguards, validation results and rollback. It is disabled by default.
+
+See the [natural usage pilot guide](docs/pilot.md) for private invitations, rehearsal and evaluation.

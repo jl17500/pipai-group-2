@@ -1,3 +1,4 @@
+import { track, ratingContext, useEmptySearch } from "./pilot";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -68,10 +69,16 @@ export function Grid({ items, matches, showMatch = false }) {
         const prediction = match?.predicted ?? (showMatch ? scoreFor(profile, p) : null);
         return (
           <article className="card" key={p.id}>
-            <button className="view" onClick={() => open("detail", p.id, null, p.deal?.size)}>
+            <button
+              className="view"
+              onClick={() => {
+                if (match) track("recommendation_open", p.id);
+                open("detail", p.id, null, p.deal?.size);
+              }}
+            >
               <Art p={p} />
               {prediction != null && (
-                <span className="match">
+                <span className="match" data-watch={match ? "impression" : "score_seen"} data-product={p.id}>
                   <Sparkles />
                   {percent(prediction)}
                 </span>
@@ -126,7 +133,7 @@ function Rating({ p, onRated }) {
   async function rate(value) {
     const saved = await update(
       "rate",
-      { id: p.id, stars: value },
+      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail") },
       !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
     );
     if (!saved) return;
@@ -284,6 +291,8 @@ function Scores({ p }) {
     <div className="scores">
       <button
         className="score-line"
+        data-watch={prediction ? "score_seen" : undefined}
+        data-product={p.id}
         aria-expanded={prediction ? info === "quiz" : undefined}
         onClick={() => (prediction ? toggle("quiz") : open("quiz"))}
       >
@@ -482,6 +491,20 @@ export function Detail({ p, section, initialSize, comparison, active }) {
             </>
           )}
         </p>
+        {variant && (
+          <button
+            className="detail-price"
+            aria-controls="price-panel"
+            onClick={() => {
+              if (panel === "shop") actions.current?.scrollIntoView({ block: "start" });
+              else setPanel("shop");
+            }}
+          >
+            <strong>{money(variant.price)}</strong>
+            {variant.size !== "Standard" && <span>· {variant.size}</span>}
+            <ChevronRight aria-hidden="true" />
+          </button>
+        )}
         <Scores p={p} />
         <div ref={actions} className="product-actions">
           <Report p={p} expanded={panel === "report"} onExpand={(value) => setPanel(value ? "report" : null)}>
@@ -642,6 +665,7 @@ export function Log({ active, onRated, failed }) {
     logScroll.current = null;
   }, [active]);
   const results = search(products, query, category);
+  useEmptySearch(query, category, active && !selected && products.length > 0 && !results.length);
 
   function backToResults() {
     setSelected(null);

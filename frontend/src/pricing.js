@@ -152,6 +152,6 @@ export function priceComparison(lines, index) {
 }
 
 export function shopLabel(variant) {
-  if (!variant?.rows?.length) return "Find in stores";
+  if (!variant?.rows?.length) return "Where to buy";
   return variant.stores > 1 ? "Compare prices" : "View price";
 }
