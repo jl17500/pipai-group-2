@@ -6,6 +6,33 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_cutouts(browser, url):
+    """Simulate both layers failing without depending on external image hosts."""
+    photo = Path(__file__).resolve().parents[1] / 'frontend/src/cutouts/care-4439539646534.webp'
+    for failure in ('none', 'local', 'both'):
+        page = browser.new_page(viewport=dict(width=390, height=844))
+        def intercept(route):
+            request = route.request
+            if request.resource_type != 'image':
+                return route.continue_()
+            if urlsplit(request.url).hostname == 'cdn.shopify.com' and failure == 'local':
+                return route.fulfill(path=photo)
+            if (urlsplit(request.url).hostname != urlsplit(url).hostname or
+                    (failure != 'none' and 'care-4439539646534' in request.url)):
+                return route.abort()
+            return route.continue_()
+
+        page.route('**/*', intercept)
+        page.goto(url, wait_until='domcontentloaded')
+        card = page.locator('.card').filter(has_text='Detox Shampoo').first
+        if failure == 'both':
+            expect(card.locator('.missing-photo')).to_have_text('OUAINo photo')
+        else:
+            kind = 'cutout' if failure == 'none' else 'brand-image'
+            expect(card.locator(f'img.{kind}.ready')).to_be_visible()
+        page.close()
+
+
 def check(browser, url, width, height, output):
     page = browser.new_page(viewport=dict(width=width, height=height),
                             is_mobile=width < 600, has_touch=width < 600)
@@ -145,6 +172,7 @@ if __name__ == "__main__":
         parser.error("Use a local test server with disposable data.")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium)
+        check_cutouts(browser, args.test_url)
         for case in [(390, 844), (320, 568), (1280, 840)]:
             check(browser, args.test_url, *case, args.screenshots)
         browser.close()

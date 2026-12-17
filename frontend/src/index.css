@@ -488,6 +488,14 @@ input::-webkit-search-cancel-button {
   object-fit: cover;
   transform: scale(1.08);
 }
+.art img.cutout {
+  width: 78%;
+  height: 82%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  transform: none;
+  filter: drop-shadow(0 5px 4px #371a3726);
+}
 .card .save,
 .close {
   position: absolute;
@@ -1956,6 +1964,10 @@ dialog.log .sheet {
     linear-gradient(to right, transparent, black 15%, black 85%, transparent),
     linear-gradient(transparent, black 10%, black 90%, transparent);
   mask-composite: intersect;
+}
+.product-view > .art img.cutout {
+  width: 80%;
+  height: 80%;
 }
 .product-heading {
   display: flex;
