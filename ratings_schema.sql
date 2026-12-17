@@ -163,3 +163,11 @@ create table if not exists pilot_outcomes (
     candidate_version text,
     primary key(member,product)
 );
+
+-- Scent-first surveys leave unused personal questions unanswered.
+alter table survey_responses add column if not exists preferences jsonb;
+alter table survey_responses
+  alter column gender drop not null,
+  alter column age_range drop not null,
+  alter column employment drop not null,
+  alter column wear_frequency drop not null;

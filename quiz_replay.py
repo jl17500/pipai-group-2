@@ -9,6 +9,7 @@ from statistics import mean
 
 from library_api import CATALOG, KEYS, MIXES
 from model.feedback import HISTORY_LIMIT
+from model.quiz_preferences import REFERENCE
 from model.personalization import Matcher, clipped, score_for
 from model.profile_matcher import ProfileMatcher
 from model.survey_model import FAMILIES, GRIDS, person_features, predict_rating
@@ -52,6 +53,9 @@ def replay(rows):
             earlier=[dict(id=p,stars=s) for t,p,s in sorted(log[uid],reverse=True) if t<first and p!=pid]
             earlier=earlier[:HISTORY_LIMIT]
             answers=dict(zip(KEYS,values))
+            # Scent-first responses leave all four legacy fields null.
+            if all(answers[k] is None for k in REFERENCE):
+                answers.update(REFERENCE)
             e=errors[uid]
             for omit in [None,*GRIDS]:
                 key='quiz_only' if omit is None else 'neutral_'+omit

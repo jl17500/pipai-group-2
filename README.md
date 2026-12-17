@@ -4,6 +4,8 @@ A mobile-first library for scented products from PiPAI Fall 2026, Group 2. Searc
 
 <img src="docs/screens/discover.jpg" alt="Discover on mobile" width="23%"> <img src="docs/screens/quiz.jpg" alt="Rank familiar smells" width="23%"> <img src="docs/screens/detail.jpg" alt="Rate a product" width="23%"> <img src="docs/screens/lists.jpg" alt="Personal lists" width="23%">
 
+See the [quiz comparison](docs/quiz-options.md) for the shorter default, pairwise experiment, original quiz and compatibility notes.
+
 ## Local development
 
 See the [cold-start audit and optional quiz ranking test](docs/cold-start.md) for the catalog fingerprints, the existing quiz's note signals and the limits of the match percentages.

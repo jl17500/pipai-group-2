@@ -19,7 +19,9 @@ from load_schema import database_url
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
-from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS, check_answers
+from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
+from model.quiz_preferences import Preferences, from_storage, version as quiz_version
+from psycopg.types.json import Jsonb
 
 api = Blueprint("library", __name__, url_prefix="/api")
 KEYS = list(ABOUT_YOU) + [f"{g}_{o}" for g, opts in GRIDS.items() for o in opts]
@@ -46,6 +48,7 @@ for item in CATALOG:
         item["store"], item["photo"], average, count = LISTINGS[item["id"]]
         if average and count:
             item.update(average=average, reviewCount=count)
+PREFERENCES = Preferences(CATALOG)
 CATEGORIES = {p["id"]: p["category"] for p in CATALOG}
 if os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1":
     from model.quiz_candidate import QuizCandidate
@@ -113,7 +116,11 @@ def state(db, uid):
     if scores[1]:
         result["personal"] = scores[1]
     if rid:
-        result["family"] = top_family(answers)
+        prefs = answers.get("preferences", {})
+        if prefs:
+            result["preferences"] = prefs
+            result["excludedIds"] = sorted(PREFERENCES.excluded(prefs))
+        result["family"] = prefs.get("lean") or top_family(answers)
         result["families"] = profile_families(answers)
         result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
                                   if answers[f"{grid}_{o}"] == 1]
@@ -138,14 +145,14 @@ def profile_families(answers):
     """Show a runner-up only if it ranked in the top two on at least two grids."""
     ranks = {family: [answers[f"{grid}_{options[i]}"] for grid, options in GRIDS.items()]
              for i, family in enumerate(FAMILIES)}
-    primary = top_family(answers)
+    primary = answers.get("preferences", {}).get("lean") or top_family(answers)
     rest = [f for f in FAMILIES if f != primary and sum(v <= 2 for v in ranks[f]) >= 2]
     return [primary] + sorted(rest, key=lambda f: sum(ranks[f]))[:1]
 
 
 def answers_for(db, rid):
-    row = db.execute(f"select {', '.join(KEYS)} from survey_responses where id=%s", (rid,)).fetchone()
-    return dict(zip(KEYS, row))
+    row = db.execute(f"select {', '.join(KEYS)}, preferences from survey_responses where id=%s", (rid,)).fetchone()
+    return from_storage(row)
 
 
 _ready = False
@@ -360,11 +367,11 @@ def rate(db, uid, username, rid, data):
         answers = answers_for(db, rid) if rid else None
         history = recent_ratings(db, uid)
         scores = MATCHER.scores(answers, history)
+        version = POLICY + quiz_version(answers)
         if pilot.member():
-            is_first = pilot.first_rating(db, MATCHER.items[pid], answers, history, rid, scores, POLICY, stars, data)
+            is_first = pilot.first_rating(db, MATCHER.items[pid], answers, history, rid, scores, version, stars, data)
             pilot.event(db, "rate" if is_first else "rerate", rid, pid, CATEGORIES[pid])
         prediction = score_for(MATCHER.items[pid], scores)
-        version = POLICY
         context = rid
         if rid and not db.execute("select 1 from suggestions where response_id=%s and product_id=%s",
                                   (rid, pid)).fetchone():
@@ -401,15 +408,13 @@ def matches(db, uid, username, rid, data):
 def create_matches(db, uid, rid, data):
     swap = None
     if "answers" in data:
-        answers = data["answers"]
-        if not isinstance(answers, dict) or set(answers) != set(KEYS) or any(
-                type(answers[k]) is not (str if k in ABOUT_YOU else int) for k in KEYS):
-            raise ValueError("Please complete the quiz.")
-        check_answers(answers)
-        cols = ["visitor_id", *KEYS]
+        raw = data["answers"]
+        answers = PREFERENCES.parse(raw)
+        cols = ["visitor_id", *KEYS, "preferences"]
+        prefs = answers.get("preferences")
         rid = db.execute(f"insert into survey_responses ({', '.join(cols)}) values "
                          f"({', '.join(['%s']*len(cols))}) returning id",
-                         [uid, *(answers[k] for k in KEYS)]).fetchone()[0]
+                         [uid, *(raw.get(k) for k in KEYS), Jsonb(prefs) if prefs else None]).fetchone()[0]
         db.execute("update profiles set current_response=%s where id=%s", (rid, uid))
         pilot.event(db, "quiz_complete", rid)
     elif rid:
@@ -430,7 +435,11 @@ def create_matches(db, uid, rid, data):
     scores = MATCHER.scores(answers, ratings)
     note_ties = tie_scores(NOTE_LINKS, answers) if NOTE_LINKS is not None else None
     favorites = None
-    ranking_policy = RANKING_POLICY
+    prefs = answers.get("preferences", {})
+    constraints = dict(blocked=PREFERENCES.excluded(prefs),
+                       priority=PREFERENCES.priority(prefs))
+    family = prefs.get("lean") or top_family(answers)
+    ranking_policy = RANKING_POLICY + quiz_version(answers)
     evidence = favorite_evidence(PROMOTION_LINKS, answers) if PROMOTION_LINKS and not swap else None
     lead = evidence if os.getenv("SCENTBOOK_LEAD", "1") == "1" else None
     if lead:
@@ -438,13 +447,13 @@ def create_matches(db, uid, rid, data):
     if current_app.config.get("FAVORITE_FOURTH") and evidence:
         favorites = evidence
         ranking_policy += "+favorite-fourth-1"
-    picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+    picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                          count=1 if swap else 5, wildcard=swap[1] if swap else True,
                          category=CATEGORIES[pid] if swap and not swap[1] else None,
                          note_ties=note_ties, favorites=favorites, lead_evidence=lead)
     if swap and not picks:
         # Small categories can run out. Refill the slot without repeating a product.
-        picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+        picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                              count=1, wildcard=swap[1], note_ties=note_ties)
     if not picks:
         raise ValueError("No more matches to show. Try exploring the catalog.")

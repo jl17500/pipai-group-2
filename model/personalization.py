@@ -115,19 +115,21 @@ class Matcher:
         return base, personal
 
     def rank(self, scores, family, gender, exclude, *, count=5, category=None, wildcard=True,
-             note_ties=None, favorites=None, lead_evidence=None):
+             note_ties=None, favorites=None, lead_evidence=None, blocked=(), priority=None):
         """Select a diverse batch. Keep an exploration slot when possible."""
         taken = {self.lines[pid] for pid in exclude if pid in self.lines}
         skip = SKIP_GENDER.get(gender)
         candidates = [
             p for pid, p in self.items.items()
-            if self.lines[pid] not in taken and (not category or category == p["category"])
+            if pid not in blocked and self.lines[pid] not in taken and (not category or category == p["category"])
             and (not skip or LABELS.get(pid) != skip)
         ]
         # Experimental quiz evidence only resolves equal two-decimal star estimates.
         # Preserve the existing rating-based fallback when note evidence also ties.
         ties = note_ties or {}
-        candidates.sort(key=lambda p: (score_for(p, scores), ties.get(p["id"], 0),
+        priority = priority or {}
+        candidates.sort(key=lambda p: (score_for(p, scores), priority.get(p["id"], 0),
+                                       ties.get(p["id"], 0),
                                        TIE_BREAK.get(p["id"], 0)), reverse=True)
         categories, picks = set(), []
 

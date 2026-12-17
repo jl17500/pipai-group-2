@@ -46,13 +46,12 @@ def run(browser, url, width, height, stars):
     expect(dialog).to_have_count(0)
     expect(page).to_have_url(url)
     page.goto(url + entry, wait_until="domcontentloaded")
-    for index, choice in enumerate([2, 3, 1, 0]):
-        dialog.locator(".question").nth(index).locator("button").nth(choice).click()
-    dialog.locator(".actions .primary").click()
     for _ in range(3):
         for index in [0, 2, 1]:
             dialog.locator(".rank-option").nth(index).click()
         dialog.locator(".actions .primary").click()
+    expect(dialog.locator(".quiz-prefs")).to_be_visible()
+    dialog.locator(".actions .primary").click()
     page.locator(".profile-banner").wait_for()
     expect(page).to_have_url(url + "#matches")
 

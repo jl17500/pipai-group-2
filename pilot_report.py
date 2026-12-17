@@ -79,6 +79,13 @@ def summarize(people, events, outcomes):
                   after_feedback=comparison(later,'quiz_only'),
                   candidate=comparison(rated,'candidate'), popularity=comparison(rated,'popularity'),
                   versions=sorted({r[k] for r in rated for k in ('live_version','candidate_version') if r[k]}))
+    # Group by the model recorded before the first rating. A later retake
+    # must not relabel a participant's earlier predictions.
+    formats = defaultdict(list)
+    for r in rated:
+        marker = (r['live_version'] or '').partition('+scent-first-1-')[2]
+        formats[marker or 'classic'].append(r)
+    models['quiz_formats'] = {key: metrics(rows, 'live') for key, rows in formats.items()}
     from library_api import CATALOG
     coverage = {}
     for c in sorted({p['category'] for p in CATALOG} | {'all'}):
@@ -128,6 +135,8 @@ def brief(data):
         lines.append(f"| {name} | {stats['first_ratings']} | {val(stats['mae_stars'])} | {val(stats['within_half'],True)} | {val(stats['pair_accuracy'],True)} |")
     for name,key in [('First use','cold'),('Score observed','observed_exposure'),('No exposure recorded','no_recorded_exposure')]:
         row(name,m[key])
+    for key, stats in sorted(m['quiz_formats'].items()):
+        row('Quiz format · '+key, stats)
     for section,other in [('candidate','candidate'),('popularity','popularity'),('after_feedback','quiz_only')]:
         for method in ('live',other):
             row(section.replace('_',' ')+' · '+method.replace('_',' '),m[section][method])

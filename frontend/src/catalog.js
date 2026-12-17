@@ -135,7 +135,8 @@ function seenLines(products, profile, includeMatches) {
 export function recommendations(products, item, variant, profile) {
   const used = seenLines(products, profile, false);
   used.add(line(item));
-  const pool = products.filter((p) => !used.has(line(p)) && p.name !== item.name);
+  const excluded = new Set(profile.excludedIds);
+  const pool = products.filter((p) => !excluded.has(p.id) && !used.has(line(p)) && p.name !== item.name);
   const cheaper = forLess(pool, item, variant);
   for (const { p } of cheaper) used.add(line(p));
 
@@ -167,10 +168,12 @@ export function bestMatch(profile) {
 
 export function personalPicks(products, profile, category) {
   const seen = seenLines(products, profile, true);
+  const excluded = new Set(profile.excludedIds);
   const used = new Set();
   return products
     .filter(
       (p) =>
+        !excluded.has(p.id) &&
         !seen.has(line(p)) &&
         (category === "all" || category === p.category) &&
         (category !== "all" || !profile.family || !p.mix) &&

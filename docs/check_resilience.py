@@ -36,8 +36,8 @@ def check(browser, url, width, height, output):
     step(1)
     pending.pop().continue_()
     page.unroute("**/api/catalog*")
-    for answer in ["Female", "21-24", "Student", "Everyday", "Next",
-                   "Clean linen", "Leather", "Coconut", "Next", "Bakery"]:
+    for answer in ["Clean linen", "Leather", "Coconut", "Next",
+                   "Bakery", "Spring garden", "Wood fire", "Next", "Cedar & sandalwood"]:
         button(answer).click()
     step(3)
     for kind in ("outside", "close"):
@@ -48,20 +48,20 @@ def check(browser, url, width, height, output):
         expect(page.locator("dialog")).to_have_count(0)
         page.locator(".hero button").click()
         step(3)
-        expect(button("Bakery, rank 1")).to_have_attribute("aria-pressed", "true")
+        expect(button("Cedar & sandalwood, rank 1")).to_have_attribute("aria-pressed", "true")
     snap("resumed-quiz")
     page.go_back()
     step(2)
-    expect(button("Coconut, rank 3")).to_be_visible()
+    expect(button("Bakery, rank 1")).to_be_visible()
     button("Back").click()
     step(1)
-    for answer in ["Female", "21-24", "Student", "Everyday"]:
+    for answer in ["Clean linen, rank 1", "Leather, rank 2", "Coconut, rank 3"]:
         expect(button(answer)).to_have_attribute("aria-pressed", "true")
     page.go_forward()
     step(2)
     button("Next").click()
     step(3)
-    expect(button("Bakery, rank 1")).to_be_visible()
+    expect(button("Cedar & sandalwood, rank 1")).to_be_visible()
     page.keyboard.press("Escape")
     step(2)
     page.go_back()
@@ -117,8 +117,7 @@ def check(browser, url, width, height, output):
     step(2)
     button("Next").click()
     step(3)
-    for answer in ["Spring garden", "Wood fire", "Next", "Cedar & sandalwood",
-                   "Rose & peony", "Vanilla & tonka bean"]:
+    for answer in ["Rose & peony", "Vanilla & tonka bean", "Next"]:
         button(answer).click()
     page.context.set_offline(True)
     dialog.locator(".actions .primary").click()

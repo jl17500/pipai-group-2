@@ -1,5 +1,8 @@
 import { FormError } from "./UI";
 import { useLayoutEffect, useState } from "react";
+import { compareFour, tiedFamilies } from "./quizChoices";
+import { categories } from "./catalog";
+import { useApp } from "./store";
 import { Tile } from "./Art";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
@@ -44,7 +47,9 @@ const GRIDS = [
   ],
 ];
 
-const STEPS = 1 + GRIDS.length; // about you, then one step per grid
+const STEPS = 1 + GRIDS.length;
+const modeParam = new URLSearchParams(location.search).get("mode");
+const mode = ["pairs", "classic"].includes(modeParam) ? modeParam : "rank";
 
 function emptyAnswers() {
   return Object.fromEntries(ABOUT_YOU.map(([key]) => [key, ""]));
@@ -150,25 +155,209 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
   );
 }
 
+function PairGrid({ grid, picks, change }) {
+  const [name, , options] = grid;
+  const { pair, ranked } = compareFour(picks);
+  const label = (i) => options[i][1];
+  return (
+    <>
+      <h2>{ranked ? "Your order" : "Which do you prefer?"}</h2>
+      <p className="hint" aria-live="polite">
+        {ranked ? "Favorite first" : "Pick the one you’d rather smell."}
+      </p>
+      {pair ? (
+        <div className="pair-options" key={picks.length}>
+          {pair.map((i) => (
+            <button key={i} onClick={() => change([...picks, i])}>
+              <Tile index={GRIDS.findIndex((g) => g[0] === name) * 4 + i} />
+              {label(i)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <ol className="pair-results">
+          {ranked.map((i) => (
+            <li key={i}>
+              <Tile index={GRIDS.findIndex((g) => g[0] === name) * 4 + i} />
+              {label(i)}
+            </li>
+          ))}
+        </ol>
+      )}
+      {picks.length > 0 && (
+        <button className="link undo-pair" onClick={() => change(picks.slice(0, -1))}>
+          Undo last choice
+        </button>
+      )}
+    </>
+  );
+}
+
+const skipNotes = [
+  "vanilla",
+  "coconut",
+  "rose",
+  "citrus",
+  "lavender",
+  "musk",
+  "smoke",
+  "patchouli",
+  "mint",
+  "sandalwood",
+  "leather",
+  "coffee",
+];
+
+function Preferences({ prefs, change, ties, scope, setScope }) {
+  const selected = prefs.avoid[scope] || [];
+  const toggle = (note) => {
+    const avoid = { ...prefs.avoid };
+    const next = selected.includes(note) ? selected.filter((n) => n !== note) : [...selected, note];
+    if (next.length) avoid[scope] = next;
+    else delete avoid[scope];
+    change({ avoid });
+  };
+  return (
+    <div className="quiz-prefs">
+      <h2>Fine-tune your picks</h2>
+      <p className="hint">Optional. We’ll skip products tagged with these notes.</p>
+      {ties.length > 1 && (
+        <div className="question">
+          <p>It’s a tie. Which would you reach for?</p>
+          <div className="choices">
+            {ties.map((f) => (
+              <button
+                key={f}
+                className="chip capitalize"
+                aria-pressed={prefs.lean === f}
+                onClick={() => change({ lean: prefs.lean === f ? null : f })}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="question">
+        <label className="scope-label">
+          Notes to skip
+          <select aria-label="Skip notes in" value={scope} onChange={(e) => setScope(e.target.value)}>
+            {Object.entries(categories).map(([key, label]) => (
+              <option value={key} key={key}>
+                {key === "all" ? "All products" : label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="choices skip-notes">
+          {skipNotes.map((note) => (
+            <button
+              key={note}
+              className="chip capitalize"
+              aria-pressed={selected.includes(note)}
+              onClick={() => toggle(note)}
+            >
+              {note}
+            </button>
+          ))}
+        </div>
+        {Object.entries(prefs.avoid)
+          .filter(([key]) => key !== scope)
+          .map(([key, notes]) => (
+            <button className="link rule-summary" key={key} onClick={() => setScope(key)}>
+              {key === "all" ? "All products" : categories[key]} · {notes.join(", ")}
+            </button>
+          ))}
+      </div>
+      <details className="quiz-strength" open={prefs.strength !== "any" || undefined}>
+        <summary>
+          Candle strength · {prefs.strength === "any" ? "Any" : prefs.strength === "bold" ? "Bold" : "Subtle"}
+        </summary>
+        <p className="hint">
+          Subtle skips candles advertised as strong. Bold favors them on a tie. Unmarked candles stay
+          eligible.
+        </p>
+        <div className="choices">
+          {["subtle", "any", "bold"].map((value) => (
+            <button
+              key={value}
+              className="chip capitalize"
+              aria-pressed={prefs.strength === value}
+              onClick={() => change({ strength: value })}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+}
+
 export default function Quiz({ draft, step, next, finish, busy }) {
-  const [answers, setAnswers] = useState(() => draft.answers ?? emptyAnswers());
+  const { profile } = useApp();
+  const classic = mode === "classic";
+  const [answers, setAnswers] = useState(() => draft.answers ?? (classic ? emptyAnswers() : {}));
+  const [pairs, setPairs] = useState(() => draft.pairs ?? {});
+  const [prefs, setPrefs] = useState(
+    () =>
+      draft.prefs ?? {
+        mode,
+        lean: null,
+        avoid: profile.preferences?.avoid ?? {},
+        strength: profile.preferences?.strength ?? "any",
+      },
+  );
+  const [scope, setScope] = useState(() => draft.scope ?? "all");
   const [error, setError] = useState("");
   useLayoutEffect(() => {
-    draft.answers = answers;
+    Object.assign(draft, { answers, pairs, prefs, scope });
     setError("");
-  }, [draft, answers, step]);
+  }, [draft, answers, step, pairs, prefs, scope]);
   useLayoutEffect(() => {
     document.querySelector("dialog.quiz")?.scrollTo(0, 0);
   }, [step]);
-  const grid = GRIDS[step - 2];
+  const grid = GRIDS[step - (classic ? 2 : 1)];
+  const completed = completeRanks(answers);
+  const ties = tiedFamilies(GRIDS, completed);
   const ready = !grid
-    ? ABOUT_YOU.every(([key]) => answers[key])
+    ? !classic || ABOUT_YOU.every(([key]) => answers[key])
     : grid[2].filter(([key]) => answers[grid[0] + "_" + key]).length === grid[2].length - 1;
+  function changePairs(picks) {
+    const [key, , options] = grid;
+    setPairs({ ...pairs, [key]: picks });
+    const { ranked } = compareFour(picks);
+    const updated = { ...answers };
+    options.forEach(([option]) => delete updated[key + "_" + option]);
+    ranked?.slice(0, 3).forEach((i, pos) => (updated[key + "_" + options[i][0]] = pos + 1));
+    setAnswers(updated);
+  }
+  function submit() {
+    setError("");
+    if (!classic)
+      completed.preferences = {
+        ...prefs,
+        lean: ties.length > 1 && ties.includes(prefs.lean) ? prefs.lean : null,
+      };
+    finish(completed, setError);
+  }
   return (
     <div className="quiz">
       <Progress step={step} />
       {!grid ? (
-        <AboutYou answers={answers} setAnswer={(key, value) => setAnswers({ ...answers, [key]: value })} />
+        classic ? (
+          <AboutYou answers={answers} setAnswer={(key, value) => setAnswers({ ...answers, [key]: value })} />
+        ) : (
+          <Preferences
+            prefs={prefs}
+            ties={ties}
+            scope={scope}
+            setScope={setScope}
+            change={(values) => setPrefs({ ...prefs, ...values })}
+          />
+        )
+      ) : mode === "pairs" ? (
+        <PairGrid grid={grid} picks={pairs[grid[0]] || []} change={changePairs} />
       ) : (
         <RankGrid
           grid={grid[0]}
@@ -190,18 +379,7 @@ export default function Quiz({ draft, step, next, finish, busy }) {
             <ArrowLeft /> Back
           </button>
         )}
-        <button
-          className="primary"
-          disabled={!ready || busy}
-          onClick={
-            step < STEPS
-              ? next
-              : () => {
-                  setError("");
-                  finish(completeRanks(answers), setError);
-                }
-          }
-        >
+        <button className="primary" disabled={!ready || busy} onClick={step < STEPS ? next : submit}>
           {step < STEPS ? "Next" : busy ? "Finding matches…" : "See my matches"} <ArrowRight />
         </button>
       </div>

@@ -280,6 +280,7 @@ function FriendRatings({ friends }) {
 function Scores({ p }) {
   const { profile, open } = useApp();
   const prediction = scoreFor(profile, p);
+  const skipped = profile.excludedIds?.includes(p.id);
   const adjusted = profile.personal?.[p.id] != null;
   const basis = adjusted
     ? profile.estimates
@@ -308,7 +309,7 @@ function Scores({ p }) {
         <b>{prediction ? Math.round(20 * prediction) + "%" : <Sparkles />}</b>
         <span>
           <strong>Your match</strong>
-          {prediction ? basis : "Take the quiz"}
+          {skipped ? "Excluded from your picks" : prediction ? basis : "Take the quiz"}
         </span>
         <ChevronRight />
       </button>
