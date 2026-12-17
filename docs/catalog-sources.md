@@ -1,3 +1,5 @@
+See the [December 16 catalog expansion](../research/INTAKE.md) for the current 859 care and laundry products. The figures below describe the original intake.
+
 # Scentbook product intake · December 13, 2026
 
 The catalog includes 254 items across eight categories outside perfume and candles. The original 67 IDs still identify the same products and variants. The 187 additions include 14 Tide products. Brands were selected for familiarity and gaps in coverage. Product order is editorial and does not imply a sales ranking.

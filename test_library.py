@@ -258,7 +258,7 @@ class LibraryTest(unittest.TestCase):
     def test_private_fourth_pick_keeps_snapshots_and_swap_behavior(self):
         from cold_start_audit import scenarios
         from model.cold_start import load_links, promotion_links
-        answers = list(scenarios())[3]
+        answers = list(scenarios())[133]
         links = load_links("catalog", CATALOG)
         with patch.multiple("library_api", NOTE_LINKS=links, PROMOTION_LINKS=promotion_links(links, CATALOG)):
             baseline = self.post("matches", answers=answers)["matches"]
@@ -266,8 +266,8 @@ class LibraryTest(unittest.TestCase):
                 picks = self.post("matches", answers=answers)["matches"]
                 self.assertNotEqual(picks[3], baseline[3])
                 # The same fourth-slot rule acts on two different star rankings.
-                expected = ("care-8947834486958", 4.16, "wash") if os.getenv(
-                    "SCENTBOOK_QUIZ_CANDIDATE") == "1" else ("B000MGVQ4Q", 4.35, "candle")
+                expected = ("care-fe48117663006894", 4.1, "lotion") if os.getenv(
+                    "SCENTBOOK_QUIZ_CANDIDATE") == "1" else ("B00LIOGDXU", 4.41, "candle")
                 self.assertEqual(picks[3]["id"], expected[0])
                 self.assertEqual(picks[3]["predicted"], expected[1])
                 self.assertEqual(picks[:3] + picks[4:], baseline[:3] + baseline[4:])

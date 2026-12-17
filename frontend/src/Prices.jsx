@@ -64,8 +64,8 @@ export default function Prices({ p, variant, setSize }) {
             rel="noopener noreferrer"
             href={p.url || "https://www.amazon.com/dp/" + p.id}
           >
-            <span className="store-logo">{p.url ? p.brand[0] : <img src="/stores/amazon.ico" alt="" />}</span>
-            <span className="store-name">{p.url ? p.brand : "Amazon"}</span>
+            <span className="store-logo">{p.url && !p.amazonParent ? p.brand[0] : <img src="/stores/amazon.ico" alt="" />}</span>
+            <span className="store-name">{p.url && !p.amazonParent ? p.brand : "Amazon"}</span>
             <span className="hint">View listing</span>
             <ExternalLink />
           </a>
@@ -76,7 +76,7 @@ export default function Prices({ p, variant, setSize }) {
           USD · {shortDate(rows[0].date)}, {rows[0].date.slice(0, 4)} · Before tax and shipping
         </p>
       )}
-      {!rows.length && p.url && (
+      {!rows.length && p.url && !p.amazonParent && (
         <a
           className="shop-search plain"
           onClick={() => track("retailer", p.id)}

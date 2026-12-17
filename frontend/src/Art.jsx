@@ -80,7 +80,7 @@ function ProductPhoto({ p }) {
       alt=""
       referrerPolicy="no-referrer"
       loading="lazy"
-      className={(cutout ? "cutout" : p.image ? "brand-image" : "listing-image") + (status === "ready" ? " ready" : "")}
+      className={(cutout ? "cutout" : p.amazonParent ? "listing-image" : p.image ? "brand-image" : "listing-image") + (status === "ready" ? " ready" : "")}
       src={
         cutout ||
         p.image ||

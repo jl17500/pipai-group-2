@@ -471,10 +471,6 @@ input::-webkit-search-cancel-button {
 .art img.ready {
   opacity: 1;
 }
-.art img.listing-image {
-  width: 76%;
-  height: 76%;
-}
 .art.shampoo img,
 .art.conditioner img,
 .art.wash img,
@@ -487,6 +483,12 @@ input::-webkit-search-cancel-button {
 .art.oil img {
   object-fit: cover;
   transform: scale(1.08);
+}
+.art img.listing-image {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  transform: none;
 }
 .art img.cutout {
   width: 78%;

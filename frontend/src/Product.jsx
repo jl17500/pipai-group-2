@@ -494,9 +494,9 @@ export function Detail({ p, section, initialSize, comparison, active }) {
                 href={p.url || "https://www.amazon.com/dp/" + p.id}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
+                title={p.amazonParent ? "Amazon Reviews 2023 · all listing variants" : p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
               >
-                {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")})
+                {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")}){p.amazonParent && " · All variants"}
               </a>
             </>
           )}
