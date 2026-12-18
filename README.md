@@ -35,11 +35,17 @@ The eight profiles share synthetic activity. Anyone with preview access can edit
 
 ## Interface and data
 
-- The React app lives in frontend/src. The Scentbook mark is a custom SVG in frontend/public. The hero, 16 featured product illustrations and ingredient images are generated artwork. Other products use remote images with ingredient fallbacks.
+- The React app lives in frontend/src. The Scentbook mark is a custom SVG in frontend/public. The hero, 16 featured product illustrations and ingredient images are generated artwork. The app also includes 120 locally served cutouts. When a product photo fails to load, the card shows the brand and “No photo”.
 - The original model contains 3,274 perfume and candle listings. listings.json matches ASINs to store names, image filenames, published star ratings and rating counts from [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) product metadata. The product page and review sort use the published average_rating and rating_number for each parent ASIN. The ranking model’s internal statistic stays separate. The catalog reflects that snapshot. Availability, images and packaging may change.
-- care.json adds 254 products from [brand catalogs](docs/catalog-sources.md), including hair care, lotions, oils and laundry. Each record includes a source link. The source ledger is care_sources.csv. Scent tags and family assignments are editorial approximations. Check product identities, image usage rights and brand claims before a public launch.
+- care.json adds 859 products from [brand catalogs and Amazon listings](research/INTAKE.md) for a total of 4,133, including hair care, lotions, oils and laundry. Each record includes a source link. The source ledger is care_sources.csv. Scent tags and family assignments are editorial approximations. Check product identities, image usage rights and brand claims before a public launch.
 - library_api.py serves the catalog and manages server-side libraries. Guest cookies and signed-in sessions expire after 30 days. Registration preserves the guest library. Signing into an existing account switches libraries without merging. Accounts use hashed passwords and random HTTP-only session cookies. Public sharing exposes only the username and latest 50 product ratings with dates to signed-in followers. Before a public launch, plan account recovery, authentication rate limiting, data retention and deletion.
 - For design testing, use disposable credentials. Never commit user data or database URLs.
+
+## Recommendation defaults
+
+Production (`app:app`) and the private preview (`preview:app`) use the same ranking defaults. Only the preview enables fictional profiles. The [packaged perfume weights](model/perfume_cues.json) and fourth-pick rule work from a clean checkout. No additional download, database migration or quiz retake is needed. Previous lists stay in place. New batches use the updated ranking.
+
+See [release checks and rollback](docs/cold-start.md#production-defaults) before deployment. Existing environment overrides still take precedence.
 
 ## Recommendation scope
 

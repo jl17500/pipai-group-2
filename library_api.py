@@ -64,7 +64,7 @@ else:
 # historical suggestions or changing the underlying prediction model.
 RANKING_POLICY = POLICY + "+distinct-lines-1"
 NOTE_LINKS = None
-if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "catalog"):
+if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "bundled"):
     NOTE_LINKS = load_links(note_source, CATALOG)
     RANKING_POLICY += "+cue-1-" + sha256(json.dumps(NOTE_LINKS, sort_keys=True).encode()).hexdigest()[:10]
 PROMOTION_LINKS = promotion_links(NOTE_LINKS, CATALOG) if NOTE_LINKS else {}

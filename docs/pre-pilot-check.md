@@ -1,37 +1,36 @@
-# Scentbook pilot check · December 16, 2026
+# Scentbook pilot check · December 18, 2026
 
 **Decision** · Rehearse on a real iPhone and Android, then invite a first group of five. Keep the nine required scent choices, the live model and the experimental predictor fixed for the first cohort. No additional quiz or feedback screens are needed.
 
 ## What we verified locally
 
-- The app serves 120 transparent product photos from its own build. If a cutout fails, it tries the brand image. If both fail, the card shows the brand and “No photo”. See [57 photo decisions still open](photo-review.csv). The 77 other care photos were left alone.
+- The app serves 120 transparent product photos from its own build. If a cutout fails, it tries the brand image. If both fail, the card shows the brand and “No photo”. See [57 photo decisions still open](photo-review.csv). The [catalog expansion](../research/INTAKE.md) added 605 remotely hosted images.
 - Chromium simulated widths of 320, 390 and 1280 pixels. The checks covered interrupted quizzes, Back, slow loading, missing images, form errors and offline retries. They do not test Safari, a real phone keyboard or a cellular connection.
 - A team-only invitation on a disposable database reached five results, recorded visible impressions, saved an initial rating and accepted an edit. After reload the shelf showed the edit. The study retained the first rating and both forecasts. These were scripted actions, excluded from user evaluation.
-- The frontend and Python test suites passed. Run the app from the production entry point for the study. The preview can include additional perfume notes and an experimental fourth pick.
+- The frontend and Python test suites passed. Run the app from the production entry point for the study. Both entry points now use the same packaged perfume weights and fourth-pick rule. Only the private preview enables the test profiles.
 
 ## What to measure
 
 1. Count unique invitees, starters, completions, and people with at least one eligible rating. Check that the first few people can complete the quiz and log scents without help. If almost nobody rates, fix that friction before increasing enrollment.
 2. Compare the live and experimental forecasts on the same first ratings. Report the number of people, mean absolute star error per person, and how often the model gets the order right for pairs of products the person rated differently. Keep first-use and after-feedback results separate.
-3. Only 13 of 254 products outside perfume and candles have a catalog review average. All 13 are laundry products. Report the coverage of any popularity comparison. For the other care products, compare both predictors on the same ratings and report uncertainty. Keep sparse categories exploratory.
+3. Of 859 products outside perfume and candles, 344 have a catalog review average. These include 331 Amazon parent averages across variants and 13 laundry ratings from Tide. Report the coverage of any popularity comparison. For the other care products, compare both predictors on the same ratings and report uncertainty. Keep sparse categories exploratory.
 4. A displayed 90% represents a predicted 4.5 out of 5. Natural use is self-selected and people may already have seen the score. Treat observed agreement as pilot evidence. It cannot establish an individual probability of liking the scent.
 
 Before sending a link, set a study contact and deletion date, obtain permission, and follow [the invitation instructions](pilot.md). Use one private invitation per participant. The general preview link does not enroll participants.
 
-## First recommendations in the bundled app
+## Release check for 4,133 products
 
-Run `python quiz_coverage.py` with default settings and no private notes. The three four-item ranking grids have 24 × 24 × 24 orders. We tested every combination once with optional choices blank and no rating history. This weights combinations equally, which is unlikely to match actual users.
+We compared the production API and the new private preview with the December 16 private preview on isolated PostgreSQL databases. Across the same 288 synthetic profiles, the initial five picks matched exactly, including order, predicted stars and wildcard flags. The 72 follow-up actions also matched. Run [the parity check](cold-start.md#production-defaults) to repeat this comparison.
 
-All 13,824 combinations produced five different product IDs, with the detail forecast matching the selected forecast. The model produced 1,374 different ordered lists, 147 different first choices and 295 products overall. Rasasi Rose led 2,619 times (18.9%). No candles appeared in those 69,120 slots.
+Run `python quiz_fourth_check.py` to isolate the fourth-pick rule. This compares the two ranking settings on 288 fixed profiles, holding the enriched cue weights and lead rule constant.
 
-## Which version to pilot
-
-Run `python quiz_fourth_check.py` with the same defaults. With the current lead rule and bundled catalog, we compared the existing fourth-pick experiment on the same 288 fixed quiz profiles.
-
-| Measure | Standard | Fourth-pick experiment |
+| Measure | Fourth-pick rule off | Current default |
 | --- | ---: | ---: |
-| Distinct products in the first five | 153 | 183 |
-| Profiles shown a candle | 0 | 75 |
-| Average predicted stars across five slots | 4.3771 | 4.3643 |
+| Distinct first picks | 63 | 63 |
+| Distinct products in the first five | 183 | 212 |
+| Profiles shown a candle | 0 | 39 |
+| Average predicted stars across five slots | 4.3772 | 4.3682 |
 
-The experiment changed 141 lists. All first picks stayed the same. The experiment selects a close alternative with stronger evidence from the person's favorite options, with no increase to any product's forecast. It cannot resolve concentration at the top. Test it in rehearsal for broader coverage. Keep the version fixed and recorded during the study. The standard server currently does not enable the experiment. No new predictor was trained in this pass.
+The rule changed 116 lists. All first picks stayed the same. It can select an alternative up to 0.20 stars below the original fourth pick if the scent evidence is stronger. Every product keeps its own forecast. These figures measure variety and consistency. Actual accuracy still requires real first ratings.
+
+To test all 13,824 possible three-grid orderings with optional choices blank, run `python quiz_coverage.py`. The earlier exhaustive results used a different catalog and ranking policy.

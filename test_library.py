@@ -255,7 +255,8 @@ class LibraryTest(unittest.TestCase):
         self.assertAlmostEqual(row["prior_prediction"], first["estimates"][pid], places=5)
         self.assertEqual(row["rating"], 2)
 
-    def test_private_fourth_pick_keeps_snapshots_and_swap_behavior(self):
+    @patch.dict(app.config, FAVORITE_FOURTH=False)
+    def test_fourth_pick_keeps_snapshots_and_swap_behavior(self):
         from cold_start_audit import scenarios
         from model.cold_start import load_links, promotion_links
         answers = list(scenarios())[133]

@@ -1,13 +1,14 @@
 """Exercise every first-session ranking with optional preferences left blank.
 
 Run with python quiz_coverage.py in the default pilot environment. No writes,
-accounts, invented ratings, preview-only fourth-slot rule, or remote services.
+accounts, invented ratings or remote services.
 """
 from collections import Counter
 from itertools import permutations, product
 import json
 import os
 
+from app import app
 from library_api import CATEGORIES, MATCHER, NOTE_LINKS, PREFERENCES, PROMOTION_LINKS, RANKING_POLICY
 from model.cold_start import favorite_evidence, tie_scores
 from model.personalization import score_for
@@ -20,15 +21,17 @@ def audit():
     first, slots, lists = Counter(), Counter(), set()
     high = perfect = 0
     use_lead = os.getenv("SCENTBOOK_LEAD", "1") == "1"
+    use_fourth = app.config["FAVORITE_FOURTH"]
     for grids in product(orders, repeat=3):
         payload = dict(zip(RANKS, sum(grids, ()), strict=True))
         payload['preferences'] = dict(mode='rank', lean=None, avoid={}, strength='any')
         answers = PREFERENCES.parse(payload)
         scores = MATCHER.scores(answers, [])
         ties = tie_scores(NOTE_LINKS, answers) if NOTE_LINKS is not None else None
-        lead = favorite_evidence(PROMOTION_LINKS, answers) if use_lead and PROMOTION_LINKS else None
+        evidence = favorite_evidence(PROMOTION_LINKS, answers) if PROMOTION_LINKS else None
         picks = MATCHER.rank(scores, top_family(answers), answers['gender'], (),
-                             note_ties=ties, lead_evidence=lead)
+                             note_ties=ties, lead_evidence=evidence if use_lead else None,
+                             favorites=evidence if use_fourth else None)
         ids = tuple(p['product_id'] for p in picks)
         if len(ids) != 5 or len(set(ids)) != 5:
             raise ValueError(f"Invalid first batch for {grids}: {ids}")
@@ -41,7 +44,7 @@ def audit():
         first[ids[0]] += 1
         slots.update(ids)
         lists.add(ids)
-    return dict(policy=RANKING_POLICY, lead=use_lead, complete_rankings=first.total(),
+    return dict(policy=RANKING_POLICY, lead=use_lead, fourth=use_fourth, complete_rankings=first.total(),
                 distinct_lists=len(lists), distinct_first=len(first), distinct_picks=len(slots),
                 most_common_first=first.most_common(5), total_slots=slots.total(),
                 displayed_90_plus=high, displayed_100=perfect,

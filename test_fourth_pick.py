@@ -1,4 +1,4 @@
-"""Focused checks for the opt-in preview ranking policy."""
+"""Focused checks for the fourth-pick ranking policy."""
 import unittest
 
 from cold_start_audit import scenarios
