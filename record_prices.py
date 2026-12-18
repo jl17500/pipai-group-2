@@ -4,9 +4,21 @@ import csv
 from datetime import date
 from decimal import Decimal
 import json
+import re
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+
+
+def validate_identity(category, offer):
+    """Reject obvious cross-format imports before publishing any observations."""
+    path = unquote(urlsplit(offer["url"]).path).lower()
+    if category == "candle" and (
+        re.search(r"(?:ml|fl\.?\s*oz)\b", offer["size"], re.I)
+        or re.search(r"\b(?:cologne|parfum|toilette|perfume|body-mist|p417179)\b", path)
+    ):
+        raise ValueError(f"Candle cannot use a liquid fragrance offer: {path}")
 
 
 def amount(value):
@@ -44,6 +56,10 @@ if __name__ == "__main__":
     path = ROOT / "offers.json"
     with args.csv_file.open(encoding="utf-8-sig", newline="") as f:
         data = merge(json.loads(path.read_text()), csv.DictReader(f), args.date)
+    from library_api import CATEGORIES
+    for pid, offers in data.items():
+        for offer in offers:
+            validate_identity(CATEGORIES[pid], offer)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     tmp.replace(path)

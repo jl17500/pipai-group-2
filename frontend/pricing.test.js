@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   variantsFor,
+  shopLabel,
   sizeOptions,
   priceHistory,
   priceTimeline,
@@ -176,4 +177,12 @@ test("Savings use the next cheapest observed store that day, to the cent", () =>
   );
   assert.equal(priceComparison(lines, 0).store, "B");
   assert.deepEqual(priceComparison(lines, 1), { store: "A", price: 229.99, next: "C", gap: 8.12, count: 3 });
+});
+
+test("shopping actions reflect distinct stores for the selected size", () => {
+  assert.equal(shopLabel(undefined), "Where to buy");
+  assert.equal(shopLabel(product.variants.find((v) => v.size === "50 ml")), "View price");
+  assert.equal(shopLabel(product.variants.find((v) => v.size === "100 ml")), "Compare prices");
+  const row = { size: "50 ml", store: "A", price: 30 };
+  assert.equal(shopLabel(variantsFor([row, row])[0]), "View price");
 });

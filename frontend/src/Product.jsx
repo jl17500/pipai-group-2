@@ -1,3 +1,4 @@
+import { track, ratingContext, useEmptySearch } from "./pilot";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -14,10 +15,10 @@ import {
 } from "lucide-react";
 import { Art } from "./Art";
 import { notePhoto } from "./scents";
-import { recommendations, categories, scoreFor, search } from "./catalog";
+import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
-import { SearchBox } from "./UI";
-import { money } from "./pricing";
+import { FormError, SearchBox } from "./UI";
+import { money, shopLabel } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
 
@@ -68,10 +69,16 @@ export function Grid({ items, matches, showMatch = false }) {
         const prediction = match?.predicted ?? (showMatch ? scoreFor(profile, p) : null);
         return (
           <article className="card" key={p.id}>
-            <button className="view" onClick={() => open("detail", p.id, null, p.deal?.size)}>
+            <button
+              className="view"
+              onClick={() => {
+                if (match) track("recommendation_open", p.id);
+                open("detail", p.id, null, p.deal?.size);
+              }}
+            >
               <Art p={p} />
               {prediction != null && (
-                <span className="match">
+                <span className="match" data-watch={match ? "impression" : "score_seen"} data-product={p.id}>
                   <Sparkles />
                   {percent(prediction)}
                 </span>
@@ -123,11 +130,15 @@ function Rating({ p, onRated }) {
   const reveal = forecast != null;
   const [stars, setStars] = useState(rated[p.id]?.stars || 0);
   const [hover, setHover] = useState(0);
+  const [ratingError, setRatingError] = useState("");
   async function rate(value) {
+    setRatingError("");
     const saved = await update(
       "rate",
-      { id: p.id, stars: value },
+      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail") },
       !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
+      (message) =>
+        setRatingError((value ? "Couldn’t save your rating. " : "Couldn’t remove your rating. ") + message),
     );
     if (!saved) return;
     setStars(value || 0);
@@ -153,6 +164,7 @@ function Rating({ p, onRated }) {
               }}
               onClick={() => {
                 setHover(0);
+                setRatingError("");
                 setStars(n);
               }}
             >
@@ -162,7 +174,11 @@ function Rating({ p, onRated }) {
         </div>
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
-      <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
+      {ratingError ? (
+        <FormError message={ratingError} />
+      ) : (
+        <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
+      )}
       <div className="actions">
         <button
           className="primary"
@@ -264,6 +280,7 @@ function FriendRatings({ friends }) {
 function Scores({ p }) {
   const { profile, open } = useApp();
   const prediction = scoreFor(profile, p);
+  const skipped = profile.excludedIds?.includes(p.id);
   const adjusted = profile.personal?.[p.id] != null;
   const basis = adjusted
     ? profile.estimates
@@ -284,23 +301,31 @@ function Scores({ p }) {
     <div className="scores">
       <button
         className="score-line"
+        data-watch={prediction ? "score_seen" : undefined}
+        data-product={p.id}
         aria-expanded={prediction ? info === "quiz" : undefined}
         onClick={() => (prediction ? toggle("quiz") : open("quiz"))}
       >
         <b>{prediction ? Math.round(20 * prediction) + "%" : <Sparkles />}</b>
         <span>
           <strong>Your match</strong>
-          {prediction ? basis : "Take the quiz"}
+          {skipped ? "Excluded from your picks" : prediction ? basis : "Take the quiz"}
         </span>
         <ChevronRight />
       </button>
       {info === "quiz" && prediction && (
-        <p>
-          Estimated {prediction.toFixed(1)} out of 5.{" "}
-          {profile.estimates && "The quiz model uses simulated ratings. "}
-          {adjusted && "Your ratings for related scents help refine this estimate. "}
-          {!p.mix && "Experimental estimate based on patterns learned from perfumes and candles."}
-        </p>
+        <div className="match-explanation">
+          <p>
+            {matchReason(profile, p) ||
+              (adjusted ? "Your ratings help shape this estimate." : "Based on your quiz rankings.")}
+            <span>
+              Estimated {prediction.toFixed(1)} / 5
+              {profile.estimates && " · Quiz model trained on simulated ratings"}
+              {!p.mix && " · Experimental"}
+            </span>
+          </p>
+          {adjusted && <SharedNotes p={p} />}
+        </div>
       )}
       {count > 0 && (
         <button
@@ -469,13 +494,27 @@ export function Detail({ p, section, initialSize, comparison, active }) {
                 href={p.url || "https://www.amazon.com/dp/" + p.id}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
+                title={p.amazonParent ? "Amazon Reviews 2023 · all listing variants" : p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
               >
-                {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")})
+                {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")}){p.amazonParent && " · All variants"}
               </a>
             </>
           )}
         </p>
+        {variant && (
+          <button
+            className="detail-price"
+            aria-controls="price-panel"
+            onClick={() => {
+              if (panel === "shop") actions.current?.scrollIntoView({ block: "start" });
+              else setPanel("shop");
+            }}
+          >
+            <strong>{money(variant.price)}</strong>
+            {variant.size !== "Standard" && <span>· {variant.size}</span>}
+            <ChevronRight aria-hidden="true" />
+          </button>
+        )}
         <Scores p={p} />
         <div ref={actions} className="product-actions">
           <Report p={p} expanded={panel === "report"} onExpand={(value) => setPanel(value ? "report" : null)}>
@@ -484,7 +523,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
               aria-controls="price-panel"
               onClick={() => toggle("shop")}
             >
-              <ShoppingBag /> Compare prices
+              <ShoppingBag /> {shopLabel(variant)}
             </button>
             <button
               aria-pressed={panel === "rate"}
@@ -516,7 +555,6 @@ export function Detail({ p, section, initialSize, comparison, active }) {
                   Shares {new Intl.ListFormat("en").format(shared.slice(0, 3))} with {comparison.source.name}.
                 </p>
               )}
-              <SharedNotes p={p} />
             </section>
           )}
           <div id={active ? "price-panel" : undefined} hidden={panel === "rate" || panel === "report"}>
@@ -637,6 +675,7 @@ export function Log({ active, onRated, failed }) {
     logScroll.current = null;
   }, [active]);
   const results = search(products, query, category);
+  useEmptySearch(query, category, active && !selected && products.length > 0 && !results.length);
 
   function backToResults() {
     setSelected(null);

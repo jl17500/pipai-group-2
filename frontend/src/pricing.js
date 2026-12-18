@@ -150,3 +150,8 @@ export function priceComparison(lines, index) {
   const gap = next ? (Math.round(next.price * 100) - Math.round(best.price * 100)) / 100 : null;
   return { ...best, gap, next: next?.store, count: rows.length };
 }
+
+export function shopLabel(variant) {
+  if (!variant?.rows?.length) return "Where to buy";
+  return variant.stores > 1 ? "Compare prices" : "View price";
+}

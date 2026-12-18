@@ -62,9 +62,12 @@ class FourthPick(unittest.TestCase):
 
     def test_real_coconut_vanilla_example_and_paging(self):
         answers = list(scenarios())[3]
-        matcher = Matcher(CATALOG, MIXES)
-        links = load_links("catalog", CATALOG)
-        favorites = favorite_evidence(promotion_links(links, CATALOG), answers)
+        # Preserve the original regression fixture. The expanded catalog has
+        # closer coconut/vanilla matches, so this exact swap no longer triggers.
+        prior = [p for p in CATALOG if not p['id'].startswith(('care-fe', 'care-amz-'))]
+        matcher = Matcher(prior, MIXES)
+        links = load_links("catalog", prior)
+        favorites = favorite_evidence(promotion_links(links, prior), answers)
         ties = tie_scores(links, answers)
         seen = set()
         for batch in range(3):

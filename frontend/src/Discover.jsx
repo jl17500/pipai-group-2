@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEmptySearch } from "./pilot";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -8,7 +9,6 @@ import {
   Flame,
   LayoutGrid,
   PerfumeBottle,
-  RotateCw,
   Shirt,
   SlidersHorizontal,
   SoapDispenserDroplet,
@@ -17,6 +17,7 @@ import {
   Wind,
 } from "lucide-react";
 import { Tile } from "./Art";
+import { notePhoto } from "./scents";
 import { bestMatch, categories, personalPicks, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, invalidBudget, noBudget, priced } from "./pricing";
@@ -77,6 +78,20 @@ function Hero({ personal = false }) {
   );
 }
 
+export function LoadingGrid() {
+  return (
+    <div className="grid loading-grid" role="status" aria-label="Loading scents">
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} aria-hidden="true">
+          <span className="art" />
+          <span />
+          <span />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const batchSize = 20;
 
 export function Discover({ brandPath }) {
@@ -102,6 +117,16 @@ export function Discover({ brandPath }) {
   const [filtering, setFiltering] = useState(false);
   const [limit, setLimit] = useState(batchSize);
   const nextBatch = useRef(null);
+  const searching = Boolean(query.trim());
+  useLayoutEffect(() => {
+    // A phone keyboard may already have scrolled the search box into view.
+    if (searching && !brandPath) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [searching, brandPath]);
+  useEmptySearch(
+    query,
+    category,
+    query.trim().length >= 2 && products.length > 0 && !search(products, query, category).length,
+  );
   const visible = useMemo(() => {
     const results = priced(
       search(products, query, category, family).filter((p) => !hideTried || !rated[p.id]),
@@ -155,9 +180,9 @@ export function Discover({ brandPath }) {
           </a>
           <h1>{products[0]?.brand || "Brand unavailable"}</h1>
         </div>
-      ) : (
+      ) : !searching ? (
         <Hero />
-      )}
+      ) : null}
       <section className="explore" aria-label="Explore scents">
         <div className="toolbar">
           <h2>
@@ -227,7 +252,7 @@ export function Discover({ brandPath }) {
             </div>
           </Modal>
         )}
-        {(query || count > 0) && (
+        {catalog.length > 0 && (query || count > 0) && (
           <div className="result-count">
             {visible.length.toLocaleString()} results
             {family && " · " + family}
@@ -238,13 +263,17 @@ export function Discover({ brandPath }) {
             </button>
           </div>
         )}
-        <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
+        {catalog.length ? (
+          <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
+        ) : (
+          <LoadingGrid />
+        )}
         {brandPath && !visible.length && (
           <button className="link" onClick={clear}>
             No matches · Reset filters
           </button>
         )}
-        {!brandPath && !visible.length && (
+        {catalog.length > 0 && !brandPath && !visible.length && (
           <Empty
             title="No scents found"
             text="Try another brand, note or category."
@@ -357,29 +386,56 @@ export function Discover({ brandPath }) {
   );
 }
 
+const signature = {
+  clean_linen: ["Clean linen", "linen"],
+  fresh_flowers: ["Fresh flowers", "floral"],
+  leather: ["Leather", "leather"],
+  coconut: ["Coconut", "coconut"],
+  air_after_rain: ["Rain", "rain"],
+  spring_garden: ["Spring garden", "green"],
+  cabin_wood_fire: ["Wood fire", "smoky"],
+  bakery: ["Bakery", "caramel"],
+  bergamot_lemon: ["Lemon & bergamot", "bergamot"],
+  rose_peony: ["Rose & peony", "rose"],
+  cedar_sandalwood: ["Cedar & sandalwood", "sandalwood"],
+  vanilla_tonka: ["Vanilla & tonka", "vanilla"],
+};
+
+function ScentProfile({ profile }) {
+  const picks = (profile.firstChoices || []).map((key) => signature[key]).filter(Boolean);
+  return (
+    <div className="profile-banner">
+      <div className="signature-copy">
+        <small>
+          <Sparkles aria-hidden="true" /> Your scent profile
+        </small>
+        <h1 tabIndex={-1} className="capitalize">
+          {(profile.families || [profile.family]).join(" & ")}
+        </h1>
+        {picks.length > 0 && <p>{picks.map(([name]) => name).join(" · ")}</p>}
+      </div>
+      <div className="signature-notes" aria-hidden="true">
+        {picks.map(([, note]) => (
+          <img key={note} alt="" src={notePhoto(note)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Matches() {
   const { profile, products, byId, open, update, busy } = useApp();
   const [routine, setRoutine] = useState("all");
   const picks = personalPicks(products, profile, routine);
   const matches = profile.matches?.filter((m) => byId[m.id]);
   return (
-    <section className="page">
+    <section className="page match-page">
       {!matches ? (
         <Hero personal />
       ) : (
         <>
-          <div className="profile-banner">
-            <Tile index={{ fresh: 8, sweet: 11, floral: 9, woody: 10 }[profile.family]} />
-            <div>
-              <small>Your scent family</small>
-              <h1 className="capitalize">{profile.family}</h1>
-            </div>
-            <button className="chip" onClick={() => open("quiz")}>
-              <RotateCw /> Retake quiz
-            </button>
-          </div>
+          <ScentProfile profile={profile} />
           <h2>Your matches</h2>
-          <p>Swap a scent you haven’t tried or rate one you know.</p>
           <Grid items={matches.map((m) => byId[m.id])} matches={matches} />
           <button className="chip more" disabled={busy} onClick={() => update("matches", {})}>
             Show 5 more <ArrowRight />
@@ -406,7 +462,6 @@ export function Matches() {
               ))}
             </select>
           </div>
-          <p>These picks use shared notes and scent families. They change as you rate.</p>
           {picks.length ? <Grid items={picks} showMatch /> : <p>Try another category or rate a favorite.</p>}
         </>
       )}

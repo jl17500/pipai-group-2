@@ -6,6 +6,7 @@ import {
   UsersRound,
   UserPlus,
   Settings2,
+  RotateCw,
   Bookmark,
   ChevronRight,
   Heart,
@@ -20,7 +21,7 @@ import {
 import { bestMatch, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, noBudget, priced, money } from "./pricing";
-import { Empty, SearchBox, PriceRange } from "./UI";
+import { Empty, FormError, SearchBox, PriceRange } from "./UI";
 import { Row, Grid } from "./Product";
 
 const dateText = (value) =>
@@ -41,7 +42,7 @@ function ListItem({ p, showMatch, position }) {
         <span className="list-art">
           <Art p={p} />
           {estimate ? (
-            <span className="score-badge" aria-label="Your match">
+            <span className="score-badge" data-watch="score_seen" data-product={p.id} aria-label="Your match">
               {Math.round(estimate * 20)}%
             </span>
           ) : stars ? (
@@ -302,6 +303,12 @@ export function TestProfiles({ selectProfile }) {
 export function Account({ selectProfile }) {
   const { profile, update, open, busy, go } = useApp();
   const [register, setRegister] = useState(true);
+  const [authError, setAuthError] = useState("");
+  const retake = profile.family && (
+    <button className="switch-test" onClick={() => open("quiz")}>
+      <RotateCw /> Retake scent quiz <ChevronRight />
+    </button>
+  );
   const switcher = profile.testProfiles && (
     <button className="switch-test" onClick={() => open("profiles")}>
       <UsersRound />
@@ -319,6 +326,7 @@ export function Account({ selectProfile }) {
         <button className="chip" onClick={() => go("lists")}>
           My lists <ChevronRight />
         </button>
+        {retake}
         {switcher}
         <h3>Privacy</h3>
         <label className="toggle">
@@ -355,6 +363,7 @@ export function Account({ selectProfile }) {
   const activity = profile.saved.length || profile.ratings.length || profile.family;
   return (
     <>
+      {retake}
       {switcher}
       <img className="account-mark" alt="" src="/scentbook.svg" />
       <h2>{register ? "Create account" : "Sign in"}</h2>
@@ -366,10 +375,12 @@ export function Account({ selectProfile }) {
             : "Welcome back to your scent library."}
       </p>
       <form
+        onInput={() => setAuthError("")}
         onSubmit={async (e) => {
           e.preventDefault();
-          if (await update(register ? "register" : "login", Object.fromEntries(new FormData(e.target))))
-            open(null);
+          setAuthError("");
+          const fields = Object.fromEntries(new FormData(e.currentTarget));
+          if (await update(register ? "register" : "login", fields, "", setAuthError)) open(null);
         }}
       >
         <label>
@@ -395,13 +406,21 @@ export function Account({ selectProfile }) {
             placeholder="At least 10 characters"
           />
         </label>
+        <FormError message={authError} />
         <button className="primary" disabled={busy}>
           {register ? "Create account" : "Sign in"}
         </button>
       </form>
       <p>
         {register ? "Have an account?" : "New here?"}{" "}
-        <button className="link" onClick={() => setRegister(!register)}>
+        <button
+          className="link"
+          disabled={busy}
+          onClick={() => {
+            setAuthError("");
+            setRegister(!register);
+          }}
+        >
           {register ? "Sign in" : "Create account"}
         </button>
       </p>

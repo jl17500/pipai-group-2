@@ -10,15 +10,18 @@ import json
 import secrets
 import uuid
 
+import pilot
 import psycopg
-from flask import current_app, Blueprint, Response, jsonify, request
+from flask import g, current_app, Blueprint, Response, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from load_schema import database_url
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
-from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS, check_answers
+from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
+from model.quiz_preferences import Preferences, from_storage, version as quiz_version
+from psycopg.types.json import Jsonb
 
 api = Blueprint("library", __name__, url_prefix="/api")
 KEYS = list(ABOUT_YOU) + [f"{g}_{o}" for g, opts in GRIDS.items() for o in opts]
@@ -45,8 +48,13 @@ for item in CATALOG:
         item["store"], item["photo"], average, count = LISTINGS[item["id"]]
         if average and count:
             item.update(average=average, reviewCount=count)
+PREFERENCES = Preferences(CATALOG)
 CATEGORIES = {p["id"]: p["category"] for p in CATALOG}
-if os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
+if os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1":
+    from model.quiz_candidate import QuizCandidate
+    MATCHER = QuizCandidate(CATALOG, MIXES)
+    POLICY = "synthetic-quiz-1-" + sha256(json.dumps(MATCHER.weights, sort_keys=True).encode()).hexdigest()[:10]
+elif os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
     from model.profile_matcher import ProfileMatcher
     MATCHER = ProfileMatcher(CATALOG, MIXES)
     POLICY = "v2+profile-pooling-experimental-1"
@@ -56,7 +64,7 @@ else:
 # historical suggestions or changing the underlying prediction model.
 RANKING_POLICY = POLICY + "+distinct-lines-1"
 NOTE_LINKS = None
-if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES"):
+if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "catalog"):
     NOTE_LINKS = load_links(note_source, CATALOG)
     RANKING_POLICY += "+cue-1-" + sha256(json.dumps(NOTE_LINKS, sort_keys=True).encode()).hexdigest()[:10]
 PROMOTION_LINKS = promotion_links(NOTE_LINKS, CATALOG) if NOTE_LINKS else {}
@@ -108,7 +116,14 @@ def state(db, uid):
     if scores[1]:
         result["personal"] = scores[1]
     if rid:
-        result["family"] = top_family(answers)
+        prefs = answers.get("preferences", {})
+        if prefs:
+            result["preferences"] = prefs
+            result["excludedIds"] = sorted(PREFERENCES.excluded(prefs))
+        result["family"] = prefs.get("lean") or top_family(answers)
+        result["families"] = profile_families(answers)
+        result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
+                                  if answers[f"{grid}_{o}"] == 1]
         result["estimates"] = scores[0]
         rows = db.execute("""select product_id, wildcard, state from suggestions
                              where response_id=%s order by shown_rank""", (rid,)).fetchall()
@@ -126,9 +141,18 @@ def state(db, uid):
     return result
 
 
+def profile_families(answers):
+    """Show a runner-up only if it ranked in the top two on at least two grids."""
+    ranks = {family: [answers[f"{grid}_{options[i]}"] for grid, options in GRIDS.items()]
+             for i, family in enumerate(FAMILIES)}
+    primary = answers.get("preferences", {}).get("lean") or top_family(answers)
+    rest = [f for f in FAMILIES if f != primary and sum(v <= 2 for v in ranks[f]) >= 2]
+    return [primary] + sorted(rest, key=lambda f: sum(ranks[f]))[:1]
+
+
 def answers_for(db, rid):
-    row = db.execute(f"select {', '.join(KEYS)} from survey_responses where id=%s", (rid,)).fetchone()
-    return dict(zip(KEYS, row))
+    row = db.execute(f"select {', '.join(KEYS)}, preferences from survey_responses where id=%s", (rid,)).fetchone()
+    return from_storage(row)
 
 
 _ready = False
@@ -163,14 +187,22 @@ def with_library(fn):
                 found = db.execute("""select p.id, p.username, p.current_response from profiles p
                     join profile_sessions s on p.id=s.profile_id where s.token_hash=%s
                     and s.expires>now() for update of p""", (old,)).fetchone()
-                if not found and fn.__name__ not in ("profile", "login", "logout"):
+                if not found and fn.__name__ not in ("profile", "enroll", "login", "logout"):
                     return jsonify(error="Session expired. Reload the page to continue."), 401
                 uid, username, rid = found or (None, None, None)
-                if not found and fn.__name__ == "profile":
+                if not found and fn.__name__ in ("profile", "enroll"):
                     uid = uuid.uuid4().hex
                     db.execute("insert into profiles (id) values (%s)", (uid,))
+                g.pilot_member, g.pilot_tag = pilot.active(db, uid) if uid else (None, None)
                 current = fn(db, uid, username, rid, data)
-                result = jsonify(state(db, current) if current else {})
+                if isinstance(current, Response):
+                    return current
+                payload = state(db, current) if current else {}
+                if current and (current != uid or fn.__name__ == "enroll"):
+                    g.pilot_member, g.pilot_tag = pilot.active(db, current)
+                if current and g.pilot_tag:
+                    payload["pilotTag"] = g.pilot_tag
+                result = jsonify(payload)
                 result.headers["Cache-Control"] = "no-store"
                 if not found or fn.__name__ in ("register", "login", "logout"):
                     db.execute("delete from profile_sessions where token_hash=%s or expires<=now()", (old,))
@@ -196,6 +228,20 @@ def with_library(fn):
 @with_library
 def profile(db, uid, username, rid, data):
     return uid
+
+
+@api.post("/pilot/join")
+@with_library
+def enroll(db, uid, username, rid, data):
+    pilot.join(db, uid, data.get("code"))
+    return uid
+
+
+@api.post("/pilot/events")
+@with_library
+def record_events(db, uid, username, rid, data):
+    pilot.ingest(db, data, rid, CATEGORIES)
+    return Response(status=204)
 
 
 def credentials(data):
@@ -286,6 +332,11 @@ def bookmark(db, uid, username, rid, data):
     pid = product(data)
     if type(data.get("saved")) is not bool:
         raise ValueError("Specify whether to save this product.")
+    if pilot.member():
+        was_saved = db.execute("select 1 from shelf where profile_id=%s and product_id=%s and saved_at is not null",
+                               (uid, pid)).fetchone()
+        if bool(was_saved) != data["saved"]:
+            pilot.event(db, "save" if data["saved"] else "unsave", rid, pid, CATEGORIES[pid])
     db.execute("""insert into shelf (profile_id,product_id,saved_at)
                   values (%s,%s,case when %s then now() end)
                   on conflict (profile_id,product_id) do update set saved_at=excluded.saved_at""",
@@ -301,19 +352,26 @@ def rate(db, uid, username, rid, data):
     if "stars" not in data or (stars is not None and not valid_stars(stars)):
         raise ValueError("Choose a rating from 0.5 to 5 stars in half-star steps.")
     # An edit stays tied to the original exposure, even after taking another quiz.
-    previous = db.execute("""select response_id, first_rated_at, prior_prediction, prediction_version, prediction_response_id
+    previous = db.execute("""select response_id, first_rated_at, prior_prediction, prediction_version, prediction_response_id, stars
                              from shelf where profile_id=%s and product_id=%s and stars is not null""",
                           (uid, pid)).fetchone()
     first = prediction = version = context = None
     if previous:
-        rid, first, prediction, version, context = previous
+        if previous[-1] != stars:
+            pilot.event(db, "remove" if stars is None else "edit", rid, pid, CATEGORIES[pid])
+        rid, first, prediction, version, context, _ = previous
     elif stars is not None:
         # Snapshot the server estimate before accepting the label. This is
         # distinct from the original quiz suggestion and does not imply a view.
         first = datetime.now(timezone.utc)
-        scores = MATCHER.scores(answers_for(db, rid) if rid else None, recent_ratings(db, uid))
+        answers = answers_for(db, rid) if rid else None
+        history = recent_ratings(db, uid)
+        scores = MATCHER.scores(answers, history)
+        version = POLICY + quiz_version(answers)
+        if pilot.member():
+            is_first = pilot.first_rating(db, MATCHER.items[pid], answers, history, rid, scores, version, stars, data)
+            pilot.event(db, "rate" if is_first else "rerate", rid, pid, CATEGORIES[pid])
         prediction = score_for(MATCHER.items[pid], scores)
-        version = POLICY
         context = rid
         if rid and not db.execute("select 1 from suggestions where response_id=%s and product_id=%s",
                                   (rid, pid)).fetchone():
@@ -350,16 +408,15 @@ def matches(db, uid, username, rid, data):
 def create_matches(db, uid, rid, data):
     swap = None
     if "answers" in data:
-        answers = data["answers"]
-        if not isinstance(answers, dict) or set(answers) != set(KEYS) or any(
-                type(answers[k]) is not (str if k in ABOUT_YOU else int) for k in KEYS):
-            raise ValueError("Please complete the quiz.")
-        check_answers(answers)
-        cols = ["visitor_id", *KEYS]
+        raw = data["answers"]
+        answers = PREFERENCES.parse(raw)
+        cols = ["visitor_id", *KEYS, "preferences"]
+        prefs = answers.get("preferences")
         rid = db.execute(f"insert into survey_responses ({', '.join(cols)}) values "
                          f"({', '.join(['%s']*len(cols))}) returning id",
-                         [uid, *(answers[k] for k in KEYS)]).fetchone()[0]
+                         [uid, *(raw.get(k) for k in KEYS), Jsonb(prefs) if prefs else None]).fetchone()[0]
         db.execute("update profiles set current_response=%s where id=%s", (rid, uid))
+        pilot.event(db, "quiz_complete", rid)
     elif rid:
         answers = answers_for(db, rid)
         if "swap" in data:
@@ -369,6 +426,7 @@ def create_matches(db, uid, rid, data):
                               (rid, pid)).fetchone()
             if not swap:
                 raise ValueError("Refresh your matches and try again.")
+            pilot.event(db, "swap", rid, pid, CATEGORIES[pid])
     else:
         raise ValueError("Take the quiz first.")
     ratings = recent_ratings(db, uid)
@@ -377,17 +435,25 @@ def create_matches(db, uid, rid, data):
     scores = MATCHER.scores(answers, ratings)
     note_ties = tie_scores(NOTE_LINKS, answers) if NOTE_LINKS is not None else None
     favorites = None
-    ranking_policy = RANKING_POLICY
-    if current_app.config.get("FAVORITE_FOURTH") and PROMOTION_LINKS and not swap:
-        favorites = favorite_evidence(PROMOTION_LINKS, answers)
+    prefs = answers.get("preferences", {})
+    constraints = dict(blocked=PREFERENCES.excluded(prefs),
+                       priority=PREFERENCES.priority(prefs))
+    family = prefs.get("lean") or top_family(answers)
+    ranking_policy = RANKING_POLICY + quiz_version(answers)
+    evidence = favorite_evidence(PROMOTION_LINKS, answers) if PROMOTION_LINKS and not swap else None
+    lead = evidence if os.getenv("SCENTBOOK_LEAD", "1") == "1" else None
+    if lead:
+        ranking_policy += "+lead-1"
+    if current_app.config.get("FAVORITE_FOURTH") and evidence:
+        favorites = evidence
         ranking_policy += "+favorite-fourth-1"
-    picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+    picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                          count=1 if swap else 5, wildcard=swap[1] if swap else True,
                          category=CATEGORIES[pid] if swap and not swap[1] else None,
-                         note_ties=note_ties, favorites=favorites)
+                         note_ties=note_ties, favorites=favorites, lead_evidence=lead)
     if swap and not picks:
         # Small categories can run out. Refill the slot without repeating a product.
-        picks = MATCHER.rank(scores, top_family(answers), answers["gender"], seen,
+        picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                              count=1, wildcard=swap[1], note_ties=note_ties)
     if not picks:
         raise ValueError("No more matches to show. Try exploring the catalog.")

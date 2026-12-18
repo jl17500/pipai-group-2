@@ -122,3 +122,52 @@ create table if not exists purchase_feedback (
   answered_at timestamptz,
   primary key (profile_id, product_id)
 );
+
+-- Opt-in pilot only. No invitations are created by schema setup.
+create table if not exists pilot_members (
+    id bigserial primary key,
+    token_hash text unique not null,
+    profile_id text unique references profiles(id) on delete cascade,
+    team boolean not null default false,
+    joined_at timestamptz,
+    expires timestamptz not null
+);
+create table if not exists pilot_events (
+    id bigserial primary key,
+    member bigint not null references pilot_members on delete cascade,
+    happened_at timestamptz not null default clock_timestamp(),
+    kind text not null,
+    product text,
+    category text,
+    response_id bigint,
+    event_key text,
+    unique(member,event_key)
+);
+create index if not exists pilot_by_product on pilot_events(member, product, kind);
+-- A shelf edit or removal must not turn into a new first rating.
+create table if not exists pilot_outcomes (
+    member bigint not null references pilot_members on delete cascade,
+    product text not null,
+    category text not null,
+    response_id bigint,
+    recorded_at timestamptz not null default clock_timestamp(),
+    stars real not null check(stars between 0.5 and 5),
+    prior_count integer not null,
+    exposed boolean not null,
+    source text not null,
+    live real,
+    quiz_only real,
+    candidate real,
+    popularity real,
+    live_version text not null,
+    candidate_version text,
+    primary key(member,product)
+);
+
+-- Scent-first surveys leave unused personal questions unanswered.
+alter table survey_responses add column if not exists preferences jsonb;
+alter table survey_responses
+  alter column gender drop not null,
+  alter column age_range drop not null,
+  alter column employment drop not null,
+  alter column wear_frequency drop not null;

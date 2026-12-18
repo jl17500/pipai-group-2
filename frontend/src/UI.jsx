@@ -4,7 +4,7 @@ import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
 import { useApp } from "./store";
 
-export function Modal({ close, back, backLabel, title, children }) {
+export function Modal({ close, cancel, back, backLabel, title, children }) {
   const ref = useRef();
   useEffect(() => {
     const dialog = ref.current;
@@ -58,7 +58,7 @@ export function Modal({ close, back, backLabel, title, children }) {
       onCancel={(event) => {
         // Escape and the native dialog Back gesture should unwind one product.
         event.preventDefault();
-        (back || close)();
+        (cancel || back || close)();
       }}
       onClick={(e) => {
         if (e.target === ref.current) close();
@@ -79,6 +79,22 @@ export function Modal({ close, back, backLabel, title, children }) {
       </div>
     </dialog>
   );
+}
+
+export function FormError({ message }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (message && ref.current) {
+      const button = ref.current.nextElementSibling;
+      (button || ref.current).scrollIntoView({ block: "nearest" });
+      ref.current.scrollIntoView({ block: "nearest" });
+    }
+  }, [message]);
+  return message ? (
+    <p ref={ref} className="form-error" role="alert">
+      {message}
+    </p>
+  ) : null;
 }
 
 export function SearchBox({ value, onChange, placeholder = "Search products, brands, notes…", focus }) {

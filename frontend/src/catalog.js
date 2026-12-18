@@ -135,7 +135,8 @@ function seenLines(products, profile, includeMatches) {
 export function recommendations(products, item, variant, profile) {
   const used = seenLines(products, profile, false);
   used.add(line(item));
-  const pool = products.filter((p) => !used.has(line(p)) && p.name !== item.name);
+  const excluded = new Set(profile.excludedIds);
+  const pool = products.filter((p) => !excluded.has(p.id) && !used.has(line(p)) && p.name !== item.name);
   const cheaper = forLess(pool, item, variant);
   for (const { p } of cheaper) used.add(line(p));
 
@@ -158,7 +159,7 @@ export function recommendations(products, item, variant, profile) {
 }
 
 export function scoreFor(profile, p) {
-  return profile.personal?.[p.id] ?? profile.estimates?.[p.mix ?? p.id];
+  return profile.personal?.[p.id] ?? profile.estimates?.[p.id] ?? profile.estimates?.[p.mix];
 }
 
 export function bestMatch(profile) {
@@ -167,16 +168,18 @@ export function bestMatch(profile) {
 
 export function personalPicks(products, profile, category) {
   const seen = seenLines(products, profile, true);
+  const excluded = new Set(profile.excludedIds);
   const used = new Set();
   return products
     .filter(
       (p) =>
+        !excluded.has(p.id) &&
         !seen.has(line(p)) &&
         (category === "all" || category === p.category) &&
         (category !== "all" || !profile.family || !p.mix) &&
         scoreFor(profile, p) > (profile.family ? 3 : 4),
     )
-    .sort(bestMatch(profile))
+    .sort((a, b) => bestMatch(profile)(a, b) || favoriteCount(profile, b) - favoriteCount(profile, a))
     .filter((p) => {
       if (seen.has(line(p)) || (category === "all" && used.has(p.category))) return false;
       seen.add(line(p));
@@ -184,4 +187,37 @@ export function personalPicks(products, profile, category) {
       return true;
     })
     .slice(0, 5);
+}
+
+// Use literal overlap only. A shared family is not evidence of a specific note.
+const exactChoices = {
+  clean_linen: ["linen", "clean linen"],
+  fresh_flowers: ["floral"],
+  leather: ["leather"],
+  coconut: ["coconut"],
+  air_after_rain: ["rain"],
+  spring_garden: ["spring garden"],
+  cabin_wood_fire: ["wood fire"],
+  bakery: ["bakery"],
+  bergamot_lemon: ["bergamot", "lemon"],
+  rose_peony: ["rose", "peony"],
+  cedar_sandalwood: ["cedar", "sandalwood"],
+  vanilla_tonka: ["vanilla", "tonka", "tonka bean"],
+};
+
+function favoriteCount(profile, p) {
+  return (profile.firstChoices || []).filter((key) =>
+    exactChoices[key]?.some((note) => p.notes?.includes(note)),
+  ).length;
+}
+
+export function matchReason(profile, product) {
+  for (const option of profile.firstChoices || []) {
+    const note = exactChoices[option]?.find((n) => product.notes.includes(n));
+    if (note === "floral") return "You picked fresh flowers first. This scent has floral notes.";
+    if (note) return "One of your top picks included " + note + ".";
+  }
+  if (profile.family && profile.family === product.family)
+    return "This scent fits your " + product.family + " scent family.";
+  return "";
 }

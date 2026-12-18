@@ -183,7 +183,7 @@ def tie_scores(links, answers):
 def promotion_links(links, catalog):
     """Bundles may mix scents, and an odor to be removed isn't a scent note.
 
-    This gate applies only to the fourth-pick experiment, never to browsing
+    This gate applies only to the lead and fourth picks, never to browsing
     or to the previous quiz tie-breaker.
     """
     result = {}
