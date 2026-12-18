@@ -369,7 +369,11 @@ export default function Quiz({ draft, step, next, finish, busy }) {
       )}
       {step === 1 && (
         <p className="hint privacy">
-          Your answers stay private. We use them with ratings of suggested products to improve matches.
+          {profile.needsQuiz
+            ? "Finish the quiz to complete your account."
+            : !profile.username
+              ? "Take the quiz, then create a free account with your email to see your matches."
+              : "Your answers stay private."}
         </p>
       )}
       <FormError message={error} />
@@ -380,7 +384,7 @@ export default function Quiz({ draft, step, next, finish, busy }) {
           </button>
         )}
         <button className="primary" disabled={!ready || busy} onClick={step < STEPS ? next : submit}>
-          {step < STEPS ? "Next" : busy ? "Finding matches…" : "See my matches"} <ArrowRight />
+          {step < STEPS ? "Next" : busy ? "Saving…" : !profile.username || profile.needsEmail ? "Continue" : "See my matches"} <ArrowRight />
         </button>
       </div>
     </div>

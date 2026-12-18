@@ -1,5 +1,6 @@
 """Local browser checks of both scent-first quizzes and the legacy control."""
 import argparse
+from check_signup import sign_up
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
@@ -64,7 +65,7 @@ def quiz(browser, url, mode, width, height, folder):
             expect(scope).to_have_value('shampoo')
             expect(d.locator('.skip-notes button').first).to_have_attribute('aria-pressed','true')
         forward()
-    expect(page.locator('.profile-banner')).to_be_visible()
+    sign_up(page)
     state=page.request.get(url.rstrip('/')+'/api/profile').json()
     assert len(state['matches'])==5
     if mode!='classic':

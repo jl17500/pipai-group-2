@@ -316,6 +316,44 @@ export function Account({ selectProfile }) {
       <ChevronRight />
     </button>
   );
+  const signOut = (
+    <button className="link" disabled={busy} onClick={async () => {
+      if (await update("logout", {})) go("discover");
+    }}>Sign out</button>
+  );
+  const emailInput = (
+    <label>
+      Email
+      <input name="email" type="email" required maxLength={254} autoComplete="email"
+        autoCapitalize="none" placeholder="you@example.com" />
+    </label>
+  );
+  function continueSetup(next) {
+    if (!next) return;
+    if (next.needsQuiz) open("quiz");
+    else if (!next.needsEmail) go("matches");
+  }
+  if (profile.needsEmail || profile.needsQuiz)
+    return (
+      <>
+        <h2>Finish your account</h2>
+        {profile.needsEmail ? (
+          <form onInput={() => setAuthError("")} onSubmit={async (event) => {
+            event.preventDefault();
+            const fields = Object.fromEntries(new FormData(event.currentTarget));
+            continueSetup(await update("email", fields, "", setAuthError));
+          }}>
+            <p>Add a private email to keep using @{profile.username}.</p>
+            {emailInput}
+            <FormError message={authError} />
+            <button className="primary" disabled={busy}>Continue</button>
+          </form>
+        ) : (
+          <button className="primary" onClick={() => open("quiz")}>Finish the scent quiz</button>
+        )}
+        <p>{signOut}</p>
+      </>
+    );
   if (profile.username)
     return (
       <>
@@ -360,19 +398,22 @@ export function Account({ selectProfile }) {
         )}
       </>
     );
-  const activity = profile.saved.length || profile.ratings.length || profile.family;
+  const activity = profile.saved.length || profile.ratings.length;
   return (
     <>
       {retake}
       {switcher}
       <img className="account-mark" alt="" src="/scentbook.svg" />
-      <h2>{register ? "Create account" : "Sign in"}</h2>
+      <h2>{!register ? "Sign in" : profile.resultsLocked ? "Your matches are ready" : "Create a free account"}</h2>
       <p>
         {register
-          ? "Keep your lists, ratings and quiz results across devices. Your profile starts private."
-          : activity
-            ? "Signing in replaces this guest library with your account’s lists. Create a new account to keep this guest activity."
-            : "Welcome back to your scent library."}
+          ? profile.resultsLocked
+            ? "Sign up free to see your results. Your email stays private."
+            : "Next, take the scent quiz to finish your account."
+          : profile.resultsLocked
+            ? "This quiz will update your account’s matches. Your saved lists stay the same."
+            : activity ? "Signing in opens your account’s library instead of this guest library."
+              : "Welcome back to your scent library."}
       </p>
       <form
         onInput={() => setAuthError("")}
@@ -380,18 +421,22 @@ export function Account({ selectProfile }) {
           e.preventDefault();
           setAuthError("");
           const fields = Object.fromEntries(new FormData(e.currentTarget));
-          if (await update(register ? "register" : "login", fields, "", setAuthError)) open(null);
+          if (!register && profile.resultsLocked) fields.useQuiz = true;
+          continueSetup(await update(register ? "register" : "login", fields, "", setAuthError));
         }}
       >
+        {register && emailInput}
         <label>
-          Username
+          {register ? "Username" : "Email or username"}
           <input
+            key={register ? "signup" : "signin"}
             name="username"
             minLength={3}
-            maxLength={32}
+            maxLength={register ? 32 : 254}
             autoComplete="username"
+            autoCapitalize="none"
             required
-            placeholder="Your username"
+            placeholder={register ? "Your username" : "Email or username"}
           />
         </label>
         <label>
@@ -408,7 +453,7 @@ export function Account({ selectProfile }) {
         </label>
         <FormError message={authError} />
         <button className="primary" disabled={busy}>
-          {register ? "Create account" : "Sign in"}
+          {!register ? "Sign in" : profile.resultsLocked ? "Sign up free & see matches" : "Continue to quiz"}
         </button>
       </form>
       <p>
@@ -447,6 +492,9 @@ export function Friends() {
     setOptions(false);
     setLimit(10);
   }
+  if (profile.needsEmail || profile.needsQuiz)
+    return <Empty title="Friends" text="Finish your account to follow friends."
+      action="Continue" click={() => open("account")} />;
   if (!profile.username)
     return (
       <Empty

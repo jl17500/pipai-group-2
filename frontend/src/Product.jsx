@@ -304,12 +304,12 @@ function Scores({ p }) {
         data-watch={prediction ? "score_seen" : undefined}
         data-product={p.id}
         aria-expanded={prediction ? info === "quiz" : undefined}
-        onClick={() => (prediction ? toggle("quiz") : open("quiz"))}
+        onClick={() => prediction ? toggle("quiz") : open(profile.resultsLocked || profile.needsEmail ? "account" : "quiz")}
       >
         <b>{prediction ? Math.round(20 * prediction) + "%" : <Sparkles />}</b>
         <span>
           <strong>Your match</strong>
-          {skipped ? "Excluded from your picks" : prediction ? basis : "Take the quiz"}
+          {skipped ? "Excluded from your picks" : prediction ? basis : profile.resultsLocked ? "See my matches" : "Take the quiz"}
         </span>
         <ChevronRight />
       </button>

@@ -60,7 +60,9 @@ class SavedQuizTest(unittest.TestCase):
             self.skipTest("Set TEST_DATABASE_URL to a disposable database")
         with patch.dict(os.environ, DATABASE_URL=os.environ["TEST_DATABASE_URL"]):
             client = app.test_client()
+            from test_library import create_user
             client.get("/api/profile")
+            create_user(client)
             q = answers([1, 2, 3, 4], "Prefer not to say")
             with patch("library_api.MATCHER", Matcher(CATALOG, MIXES)):
                 before = client.post("/api/matches", json={"answers": q}).get_json()

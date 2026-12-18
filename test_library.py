@@ -15,6 +15,14 @@ from library_api import CATALOG, MATCHER, POLICY, valid_stars
 from model.survey_model import ABOUT_YOU, GRIDS
 
 
+def create_user(client):
+    name = uuid4().hex
+    user = dict(username=name, email=name + "@example.invalid", password=uuid4().hex)
+    result = client.post("/api/register", json=user)
+    assert result.status_code == 200, result.data
+    return user
+
+
 class CatalogTest(unittest.TestCase):
     def test_ids(self):
         self.assertEqual(len(CATALOG), len({p["id"] for p in CATALOG}))
@@ -132,15 +140,73 @@ class LibraryTest(unittest.TestCase):
                 self.client.post("/api/rate", headers=headers, json=dict(id=pid, stars=original))
         self.assertEqual(self.client.get("/api/profile").json, personal)
 
+    def test_guest_results_require_email_even_after_refresh(self):
+        from cold_start_audit import scenarios
+        answers = next(scenarios())
+        locked = self.post("matches", answers=answers)
+        for state in [locked, self.client.get("/api/profile").json,
+                      self.post("rate", id=CATALOG[0]["id"], stars=4)]:
+            self.assertTrue(state["resultsLocked"])
+            self.assertFalse({"estimates", "personal", "family", "matches", "firstChoices"} & state.keys())
+            self.assertTrue(all(r["firstPrediction"] is None for r in state["ratings"]))
+        self.assertEqual(self.client.post("/api/matches", json={}).status_code, 403)
+        self.assertEqual(self.client.get("/api/recommend", query_string=answers).status_code, 403)
+        name = uuid4().hex
+        fields = dict(username=name, password=uuid4().hex)
+        for email in [None, "", "invalid", "broken@.com"]:
+            self.assertEqual(self.client.post("/api/register", json=dict(fields,email=email)).status_code, 400)
+        email = name + "@example.invalid"
+        unlocked = self.post("register", email=email.upper(), **fields)
+        self.assertNotIn(email, str(unlocked))
+        self.assertEqual(len(unlocked["matches"]), 5)
+        self.assertEqual(self.client.get("/api/recommend", query_string=answers).status_code, 200)
+        self.assertEqual(self.client.get("/api/recommend").status_code, 400)
+        self.post("logout")
+        self.client.get("/api/profile")
+        other = dict(fields, email=email, username=uuid4().hex)
+        self.assertEqual(self.client.post("/api/register", json=other).status_code, 409)
+        self.assertEqual(self.post("login", username=email, password=fields["password"])["matches"],
+                         unlocked["matches"])
+
+    def test_signup_first_and_old_account(self):
+        from cold_start_audit import scenarios
+        user = create_user(self.client)
+        pending = self.client.get("/api/profile").json
+        self.assertTrue(pending["needsQuiz"])
+        self.assertEqual(self.client.post("/api/sharing", json={"public": True}).status_code, 403)
+        self.assertNotIn("personal", self.post("rate", id=CATALOG[0]["id"], stars=5))
+        self.post("logout")
+        self.assertTrue(self.post("login", username=user["username"], password=user["password"])["needsQuiz"])
+        ready = self.post("matches", answers=next(scenarios()))
+        with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
+            db.execute("update profiles set email=null where username=%s", (user["username"],))
+        legacy = self.client.get("/api/profile").json
+        self.assertTrue(legacy["needsEmail"])
+        self.assertNotIn("matches", legacy)
+        self.assertEqual(self.post("email", email=user["email"])["matches"], ready["matches"])
+        self.assertEqual(self.client.post("/api/email",json={"email":user["email"]}).status_code,400)
+
+    def test_sign_in_with_finished_guest_quiz(self):
+        from test_quiz_options import payload
+        user = create_user(self.client)
+        self.post("logout")
+        self.client.get("/api/profile")
+        self.post("matches", answers=payload(avoid={"all":["vanilla"]}))
+        after = self.post("login", username=user["email"], password=user["password"], useQuiz=True)
+        self.assertEqual(after["preferences"]["avoid"], {"all":["vanilla"]})
+        self.assertEqual(len(after["matches"]), 5)
+
     def test_guest_upgrade_and_sharing(self):
         pid = CATALOG[-1]["id"]
         self.post("bookmark", id=pid, saved=True)
         self.post("rate", id=pid, stars=2.5)
-        user = {"username": uuid4().hex, "password": uuid4().hex}
-        self.assertEqual(self.post("register", **user)["saved"], [pid])
+        from cold_start_audit import scenarios
+        user = create_user(self.client)
+        self.assertEqual(self.post("matches", answers=next(scenarios()))["saved"], [pid])
         peer = app.test_client()
         peer.get("/api/profile")
-        peer.post("/api/register", json={"username": uuid4().hex, "password": uuid4().hex})
+        create_user(peer)
+        peer.post("/api/matches", json={"answers": next(scenarios())})
         follow = {"username": user["username"], "follow": True}
         self.assertEqual(peer.post("/api/follow", json=follow).status_code, 400)
         self.post("sharing", public=True)
@@ -201,6 +267,9 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(rows, [(pid, "photo", note)])
 
     def test_rating_adjustment(self):
+        from cold_start_audit import scenarios
+        create_user(self.client)
+        self.post("matches", answers=next(scenarios()))
         source, shampoo, mist = "care-4439539646534", "care-4406035939398", "care-7934503125062"
         self.assertNotIn("personal", self.post("bookmark", id=source, saved=True))
         high = self.post("rate", id=source, stars=5)["personal"]
@@ -211,6 +280,7 @@ class LibraryTest(unittest.TestCase):
         self.assertNotIn("personal", self.post("rate", id=source, stars=None))
 
     def test_prediction_reveal_uses_pre_rating_snapshot(self):
+        create_user(self.client)
         pid = "care-4439539646534"
         first = self.post("rate", id=pid, stars=3)
         self.assertIsNone(first["ratings"][0]["firstPrediction"])
@@ -232,6 +302,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(edited["ratings"][0]["stars"], 5)
 
     def test_independent_rating_keeps_quiz_context(self):
+        create_user(self.client)
         answers = {k: v[0] for k, v in ABOUT_YOU.items()}
         answers.update({g + "_" + opt: i for g, options in GRIDS.items()
                         for i, opt in enumerate(options, 1)})
@@ -257,6 +328,7 @@ class LibraryTest(unittest.TestCase):
 
     @patch.dict(app.config, FAVORITE_FOURTH=False)
     def test_fourth_pick_keeps_snapshots_and_swap_behavior(self):
+        create_user(self.client)
         from cold_start_audit import scenarios
         from model.cold_start import load_links, promotion_links
         answers = list(scenarios())[133]
@@ -281,6 +353,7 @@ class LibraryTest(unittest.TestCase):
             self.assertEqual(self.post("matches", answers=answers)["matches"], baseline)
 
     def test_edit_after_swap_and_retake(self):
+        create_user(self.client)
         answers = {k: v[0] for k, v in ABOUT_YOU.items()}
         answers.update({g + "_" + opt: i for g, options in GRIDS.items()
                         for i, opt in enumerate(options, 1)})

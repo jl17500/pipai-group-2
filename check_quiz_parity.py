@@ -14,6 +14,7 @@ def check():
         raise SystemExit("Set TEST_DATABASE_URL to a separate disposable PostgreSQL database.")
     os.environ["DATABASE_URL"] = test_db
     from app import app
+    from test_library import create_user
     from cold_start_audit import scenarios
     from model.quiz_preferences import RANKS
 
@@ -33,6 +34,7 @@ def check():
     for i, quiz in enumerate(scenarios()):
         client = app.test_client()
         client.get("/api/profile")
+        create_user(client)
         answers = {k: quiz[k] for k in RANKS}
         answers["preferences"] = dict(mode="rank", lean=None, avoid={}, strength="any")
         picks = post("matches", answers=answers)

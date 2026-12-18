@@ -14,7 +14,7 @@ import psycopg
 from flask import Flask, jsonify, request, send_from_directory
 
 from load_schema import database_url
-from library_api import api, ensure_tables, valid_stars
+from library_api import api, ensure_tables, valid_stars, with_library
 from model.recommender import PRODUCTS, recommend
 from model.survey_model import ABOUT_YOU, GRIDS, VERSION as MODEL_VERSION, check_answers
 
@@ -37,7 +37,8 @@ def index():
 
 
 @app.get("/api/recommend")
-def recommendation():
+@with_library
+def recommendation(db, uid, username, rid, data):
     unknown = sorted(set(request.args).difference(SURVEY_KEYS, {"limit", "category", "exclude", "wildcard"}))
     missing = sorted(set(SURVEY_KEYS) - set(request.args))
     if unknown or missing:
@@ -63,7 +64,9 @@ def recommendation():
                            wildcard=wildcard == "1")
     except ValueError as exc:  # an about-you answer not on the form, or a grid with a repeated rank
         return jsonify({"error": str(exc)}), 400
-    return jsonify({"data": "synthetic", "top_family": result["top_family"], "products": result["products"]})
+    response = jsonify({"data": "synthetic", "top_family": result["top_family"], "products": result["products"]})
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.post("/api/ratings")
