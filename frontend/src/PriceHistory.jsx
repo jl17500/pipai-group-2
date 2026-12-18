@@ -17,7 +17,7 @@ export const shortDate = (value) =>
   });
 
 const windows = [7, 30, 90, 0];
-const colors = ["#7140b3", "#117d76", "#bd661f"];
+const colors = ["var(--sage)", "#33678b", "#ad5b1b"];
 
 export default function PriceHistory({ offers, size }) {
   const [days, setDays] = useState(0);
