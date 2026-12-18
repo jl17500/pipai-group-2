@@ -2,7 +2,19 @@
 
 **Use the new ordering in a pilot. Keep the existing star model as the baseline.** The existing quiz can distinguish preferences that used to collapse into one family. We have evidence that this affects selection. We still need blind ratings from people who completed the quiz to measure accuracy.
 
-## What the audit found
+## Production defaults
+
+Both entry points now use `SCENTBOOK_QUIZ_NOTES=bundled`, `SCENTBOOK_LEAD=1` and `SCENTBOOK_FOURTH_PICK=1` when unset. Leave `SCENTBOOK_QUIZ_CANDIDATE` and `SCENTBOOK_PROFILE_MODEL` unset for the standard predictor. Use `app:app` in production. The app still requires its usual PostgreSQL configuration.
+
+The packaged file stores numeric increases to cue strength for 951 perfumes. The remaining products use the same signals as the reference preview without overrides. The file excludes raw note lists, private review samples and account data. It is checked against perfume identities, audience labels, exclusions and quiz cue definitions at startup. An incompatible file stops startup with a rebuild instruction. Adding care products alone does not require rebuilding the perfume weights.
+
+For a reproducible release check, set `TEST_DATABASE_URL` to a fresh disposable PostgreSQL database separate from the application. Run `python check_quiz_parity.py` with the default settings. This writes synthetic guest sessions to the test database. The check compares ordered product IDs, forecasts, wildcard flags and the full estimates from 288 quizzes and 72 follow-up actions against a digest captured on commit `2dfe8f4` with the private perfume file and fourth-pick rule enabled. The extra actions cover pagination, swapping, rating, editing and retaking. An intentional change to the catalog or ranking requires review of the reference outputs before updating the digest. This is a reproducibility test. It cannot measure how much people like the results.
+
+To roll back the selection policy, set `SCENTBOOK_QUIZ_NOTES=catalog` and `SCENTBOOK_FOURTH_PICK=0`, then restart. Keep `SCENTBOOK_LEAD=1`. Past matches retain their IDs and recorded policy. The change applies to new selections. Test profiles remain private regardless of ranking settings.
+
+## Historical audit before catalog expansion
+
+The figures below describe the earlier 3,528-product snapshot. See [the updated pilot check](pre-pilot-check.md) for the current selection test.
 
 The audit uses 288 empty profiles with fixed background answers (Prefer not to say, 21–24, Student, Everyday). Each of the 24 rankings occurs 12 times on each grid. Grids are shuffled separately with seed 1729. This is a controlled diagnostic, not a population sample.
 
@@ -47,14 +59,14 @@ The most matched first choices win. Ties retain the established order by predict
 
 Only 141 profiles changed. The separate stress test changed 12 of 24. These counts measure selection behavior and use the same editorial cue definitions as the rule. They cannot establish higher user satisfaction or predictive accuracy.
 
-**Reproduce the example** in a fresh guest session. Select Prefer not to say, 21–24, Student, Everyday. Rank Coconut, Fresh flowers, Leather on the first grid. Then choose Spring garden, Bakery, Air after rain. Finally choose Vanilla & tonka bean, Cedar & sandalwood, Rose & peony. The fourth pick changes from Dove Replenish Body Wash (90%, coconut) to K. Hall Designs Milk (87%, coconut and vanilla).
+**Historical example from the classic quiz.** Select Prefer not to say, 21–24, Student, Everyday. Rank Coconut, Fresh flowers, Leather on the first grid. Then choose Spring garden, Bakery, Air after rain. Finally choose Vanilla & tonka bean, Cedar & sandalwood, Rose & peony. The fourth pick changes from Dove Replenish Body Wash (90%, coconut) to K. Hall Designs Milk (87%, coconut and vanilla).
 
 ## Where the evidence comes from
 
-- The catalog has 3,528 entries. Care tags retain their source type from care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
+- The current catalog has 4,133 entries. Care tags retain their source type from care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
 - Candle titles supply lower-weight clues for 1,016 entries after screening materials, sets and other non-candle products. The title must be consistent with an existing tag. Both can originate from the same listing. These clues are not independent verification.
 - The optional [teammate perfume file](https://github.com/pgue25/scent-models/blob/3faa862fbeaa18576347d6f45a83452b52dfe2fe/data/kaggle_products.csv) adds recognized top, middle or base notes to 1,075 perfumes. Matching requires a unique normalized full brand and name including numbers, audience and ordered accord list. An existing incorrect Amazon-to-perfume link can still survive this check. Ten potentially mixed parent ASINs from the earlier review audit are excluded from the note signal. They stay in the baseline catalog.
-- With local enrichment, 2,636 products have individual note terms and 2,958 have at least one quiz association, including accord-only evidence. Remaining products can still receive the original score. Raw source rows and locally generated fingerprints stay under ignored storage. Confirm data rights before redistributing derived data.
+- With local enrichment, 3,181 products have individual note terms and 3,491 have at least one quiz association, including accord-only evidence. Remaining products can still receive the original score. Raw source rows and locally generated fingerprints stay under ignored storage. Confirm data rights before redistributing derived data.
 
 ## What changes in the app
 
@@ -66,7 +78,7 @@ A regression test holds the four family averages fixed while swapping the relati
 
 ## Reproduce locally
 
-Run from the project root with the app dependencies installed. Leave SCENTBOOK_QUIZ_NOTES unset while building artifacts.
+Run from the project root with the app dependencies installed. To rebuild the bundled weights after changing perfume identities, use `python build_perfume_cues.py ../scent-models/data/kaggle_products.csv` with the source linked above. The generator works even if the previous weights file is missing. The separate offline audit commands below use the original catalog and optional local layers.
 
 ```sh
 python cold_start_audit.py --out data/cold-basic
@@ -76,15 +88,7 @@ python -m unittest test_cold_start test_fourth_pick
 
 The second command is optional. It writes to data/cold-start by default. Each run produces fingerprints.json, example.json, audit.json and aligned.json. The last two files contain aggregate results. No external calls or database are required.
 
-The default value of SCENTBOOK_QUIZ_NOTES is catalog. Set it to data/cold-start/fingerprints.json for the enriched run. Restart the server and submit a new quiz in a fresh guest session. The server checks catalog identity and records the selection version with new suggestions. Set the variable to an empty string and restart to disable both quiz cue ordering and promotions. To keep quiz cues but disable lead changes, set SCENTBOOK_LEAD=0. Keep generated data out of Git.
-
-For the private preview only, use the preview entry point with both environment settings after preparing a local development database. The catalog option works with the packaged source alone.
-
-```sh
-SCENTBOOK_QUIZ_NOTES=catalog SCENTBOOK_FOURTH_PICK=1 gunicorn --bind 127.0.0.1:3000 preview:app
-```
-
-Remove SCENTBOOK_FOURTH_PICK and restart to restore the previous fourth pick for new batches. The production app entry point ignores this preview setting. New experimental batches have the selection version suffix `+favorite-fourth-1`. No migration is needed. The audit files compare the three policies under `original`, `quiz_notes` and `favorite_fourth`.
+For research, set `SCENTBOOK_QUIZ_NOTES` to the local fingerprint path to use the full artifact. Set it to an empty string to disable cue ordering and both promotions. Use `SCENTBOOK_LEAD=0` to disable lead changes only. Restart after environment changes. Keep raw data and full fingerprints out of Git. The recorded version for a batch includes a hash of the effective links and the active `+lead-1` and `+favorite-fourth-1` rules when applicable.
 
 ## Decision before launch
 

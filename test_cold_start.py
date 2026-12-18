@@ -111,3 +111,24 @@ class ColdStart(unittest.TestCase):
             counts = Counter(tuple(a[f"{grid}_{o}"] for o in options) for a in samples)
             self.assertEqual(len(counts), 24)
             self.assertEqual(set(counts.values()), {12})
+
+    def test_bundled_links_match_reference_and_preserve_exclusions(self):
+        import hashlib
+        links = load_links("bundled", CATALOG)
+        # Independently recorded from the private preview before packaging.
+        self.assertEqual(hashlib.sha256(json.dumps(links, sort_keys=True).encode()).hexdigest(),
+                         "c5d299760c78587c4cf9ba0970f150c95e076b0da962ac6758cd746a67a611db")
+        changed = [p for p in CATALOG if links[p["id"]] != self.links[p["id"]]]
+        self.assertEqual(len(changed), 951)
+        self.assertTrue(all(p["category"] == "perfume" and p["id"] not in MIXED for p in changed))
+
+    def test_bundle_invalid_inputs(self):
+        from model.cold_start import apply_bundle, perfume_signature
+        p = next(p for p in CATALOG if p["category"] == "perfume" and p["id"] not in MIXED)
+        bundle = dict(version=1, signature=perfume_signature([p]), updates={})
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            apply_bundle({}, [dict(p, name="Other perfume")], bundle)
+        for pid, row in [("unknown", {"leather": 1}), (p["id"], {"invalid": .8}),
+                         (p["id"], {"leather": 1.5}), (p["id"], {"leather": True})]:
+            with self.assertRaisesRegex(ValueError, "Invalid"):
+                apply_bundle({p["id"]: {}}, [p], dict(bundle, updates={pid: row}))

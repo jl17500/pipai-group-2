@@ -218,9 +218,50 @@ def catalog_hash(catalog):
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
+BUNDLE = Path(__file__).with_name("perfume_cues.json")
+
+
+def perfume_signature(catalog):
+    # Changes to prices, photos and unrelated care products need no rebuild.
+    perfumes = sorted((p for p in catalog if p["category"] == "perfume"), key=lambda p: p["id"])
+    inputs = [catalog_hash(perfumes), [LABELS[p["id"]] for p in perfumes], CUES, sorted(MIXED)]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
+def perfume_bundle(catalog, enriched):
+    """Keep just the additional numeric signals, without any raw note records."""
+    updates = {}
+    for item in catalog:
+        pid = item["id"]
+        if item["category"] != "perfume" or pid in MIXED or item.get("is_unscented"):
+            continue
+        base = cue_links(fingerprint(item, {}, {}))
+        changes = {k: v for k, v in cue_links(enriched[pid]).items() if v > base.get(k, 0)}
+        if changes:
+            updates[pid] = changes
+    if not updates:
+        raise ValueError("No additional perfume cues found. Check the perfume source file.")
+    return dict(version=1, signature=perfume_signature(catalog), updates=updates)
+
+
+def apply_bundle(links, catalog, bundle):
+    if bundle.get("version") != 1 or bundle.get("signature") != perfume_signature(catalog):
+        raise ValueError("Stale perfume cues. Run build_perfume_cues.py or set SCENTBOOK_QUIZ_NOTES=catalog.")
+    allowed = {p["id"] for p in catalog if p["category"] == "perfume"
+               and p["id"] not in MIXED and not p.get("is_unscented")}
+    for pid, row in bundle["updates"].items():
+        if pid not in allowed or not row or any(
+                k not in CUES or type(v) not in (int, float) or not links[pid].get(k, 0) < v <= 1
+                for k, v in row.items()):
+            raise ValueError(f"Invalid perfume cues for {pid}")
+        combined = {**links[pid], **row}
+        # Match cue_links summation order even when the JSON keys are sorted.
+        links[pid] = {k: combined[k] for k in CUES if k in combined}
+
+
 def load_links(source, catalog):
-    """Use catalog-only features or a locally built, versioned artifact."""
-    if source == "catalog":
+    """Load packaged, catalog-only or private research cues."""
+    if source in ("catalog", "bundled"):
         fps = build(catalog)
     else:
         artifact = json.loads(Path(source).read_text(encoding="utf8"))
@@ -228,4 +269,7 @@ def load_links(source, catalog):
                 or set(artifact["products"]) != {p["id"] for p in catalog}):
             raise ValueError("Rebuild the quiz fingerprints for this catalog with cold_start_audit.py")
         fps = artifact["products"]
-    return {pid: cue_links(fp) for pid, fp in fps.items()}
+    links = {pid: cue_links(fp) for pid, fp in fps.items()}
+    if source == "bundled":
+        apply_bundle(links, catalog, json.loads(BUNDLE.read_text(encoding="utf8")))
+    return links

@@ -26,6 +26,7 @@ SURVEY_KEYS = list(ABOUT_YOU) + RANK_KEYS
 PRODUCT_CATEGORY = {p[0]: p[2] for p in PRODUCTS}
 app = Flask(__name__, static_folder=DIST, static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+app.config["FAVORITE_FOURTH"] = os.getenv("SCENTBOOK_FOURTH_PICK", "1") == "1"
 app.register_blueprint(api)
 
 
