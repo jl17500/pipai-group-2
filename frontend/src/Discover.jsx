@@ -39,6 +39,10 @@ const icons = {
 };
 function Hero({ personal = false }) {
   const { profile, open, go } = useApp();
+  const showAccount = profile.resultsLocked || profile.needsEmail;
+  const action = profile.needsEmail ? "Add email"
+    : profile.family || profile.resultsLocked ? "See my matches"
+    : profile.needsQuiz ? "Finish the quiz" : "Take the scent quiz";
   return (
     <section className={personal ? "hero personal" : "hero"}>
       {personal ? (
@@ -51,7 +55,12 @@ function Hero({ personal = false }) {
         <div className="hero-image" />
       )}
       <div className="intro">
-        {personal ? (
+        {profile.resultsLocked ? (
+          <>
+            <h1>Your matches <em>are ready.</em></h1>
+            <p>{profile.needsEmail ? "Add your email to see your results." : "Sign up free or sign in to see your results."}</p>
+          </>
+        ) : personal ? (
           <>
             <h1>
               Build your <br />
@@ -68,9 +77,9 @@ function Hero({ personal = false }) {
             <p>Discover scents you’ll love, from everyday essentials to fine fragrance.</p>
           </>
         )}
-        <button className="primary" onClick={() => (profile.family ? go("matches") : open("quiz"))}>
+        <button className="primary" onClick={() => profile.family ? go("matches") : open(showAccount ? "account" : "quiz")}>
           <Sparkles />
-          {profile.family ? "See my matches" : "Take the scent quiz"}
+          {action}
           <ArrowRight />
         </button>
       </div>
@@ -450,7 +459,7 @@ export function Matches() {
           </details>
         </>
       )}
-      {(matches || profile.ratings.length > 0) && (
+      {matches && (
         <>
           <div className="title routine">
             <h2>{profile.family ? "Across your routine" : "Inspired by your ratings"}</h2>
@@ -465,7 +474,7 @@ export function Matches() {
           {picks.length ? <Grid items={picks} showMatch /> : <p>Try another category or rate a favorite.</p>}
         </>
       )}
-      {!profile.ratings.length && !matches && (
+      {!profile.ratings.length && !matches && !profile.resultsLocked && (
         <Empty
           title="Start with a scent you know"
           text="Rate a few favorites to see related picks here."

@@ -1,5 +1,6 @@
 """Exercise the first-rating reveal on an isolated local Scentbook test server."""
 import argparse
+from check_signup import sign_up
 from urllib.parse import urlparse
 
 from playwright.sync_api import expect, sync_playwright
@@ -52,7 +53,7 @@ def run(browser, url, width, height, stars):
         dialog.locator(".actions .primary").click()
     expect(dialog.locator(".quiz-prefs")).to_be_visible()
     dialog.locator(".actions .primary").click()
-    page.locator(".profile-banner").wait_for()
+    sign_up(page)
     expect(page).to_have_url(url + "#matches")
 
     def profile():

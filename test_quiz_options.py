@@ -76,7 +76,9 @@ class Storage(unittest.TestCase):
     def test_retake_and_history(self):
         url=os.environ['TEST_DATABASE_URL']
         with patch.dict(os.environ, DATABASE_URL=url), app.test_client() as user:
+            from test_library import create_user
             user.get('/api/profile')
+            create_user(user)
             def post(**body):
                 response=user.post('/api/matches',json=body)
                 self.assertEqual(response.status_code,200,response.data)

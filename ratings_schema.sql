@@ -57,6 +57,10 @@ create table if not exists profiles (
   current_response bigint references survey_responses(id)
 );
 
+-- Existing username-only profiles can attach an email without losing their quiz.
+alter table profiles add column if not exists email text;
+create unique index if not exists profiles_email_unique on profiles (lower(email));
+
 create table if not exists profile_sessions (
   token_hash text primary key,
   profile_id text not null references profiles(id),

@@ -27,6 +27,12 @@ TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unit
 
 The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATABASE_URL configured. The first database request applies ratings_schema.sql, including a migration from whole stars to half-star increments. Back up existing data before deploying. The historical scent_ratings table and load_schema.py are unrelated to this library.
 
+## Free email signup
+
+Visitors can browse the catalog, save products, log ratings and complete the quiz. Seeing recommendations and using social features requires an account with an email and a completed quiz. A visitor who signs up first goes directly to the quiz. A visitor who finishes first can register to keep that guest library or sign in to apply the new quiz to an existing account. Signing in does not merge guest lists.
+
+The existing schema initializer adds an optional email column and a case-insensitive unique index. Existing accounts can sign in by username and add an email once. Email stays out of the public profile, friend feed and study exports. The server validates email format and uniqueness. It does not verify mailbox ownership or send email. Use a separate test database for browser checks.
+
 ## Test profiles in a private preview
 
 After building the frontend and setting a development DATABASE_URL, run `.venv/bin/gunicorn --bind 0.0.0.0:3000 preview:app`. Open `/?profiles=1` or choose **Try a test profile** in Account. Maya and Zoe prefer fresh scents, Iris and Nina floral, Theo and Kai woody, Luna and Remy sweet. Each starts with ratings and saves across ten categories. Compare Bal d’Afrique or Tide Original across all eight. Select a profile to open its lists. Use the account button to switch or exit. The app keeps your original session.
@@ -43,7 +49,7 @@ The eight profiles share synthetic activity. Anyone with preview access can edit
 
 ## Recommendation defaults
 
-Production (`app:app`) and the private preview (`preview:app`) use the same ranking defaults. Only the preview enables fictional profiles. The [packaged perfume weights](model/perfume_cues.json) and fourth-pick rule work from a clean checkout. No additional download, database migration or quiz retake is needed. Previous lists stay in place. New batches use the updated ranking.
+Production (`app:app`) and the private preview (`preview:app`) use the same ranking defaults. Only the preview enables fictional profiles. The [packaged perfume weights](model/perfume_cues.json) and fourth-pick rule work from a clean checkout. The ranking update requires no additional downloads or quiz retakes. Previous lists stay in place. New batches use the updated ranking.
 
 See [release checks and rollback](docs/cold-start.md#production-defaults) before deployment. Existing environment overrides still take precedence.
 
@@ -85,7 +91,7 @@ The export covers the current non-deleted shelf ratings from all categories. A q
 
 ## Check a prediction before the first rating
 
-In a fresh guest session, take the quiz. Use + to search for a familiar scent and rate it. When a prediction exists, the log flow hides it until the first save. The comparison uses the server’s pre-rating snapshot and requires a match with the estimate the browser held before submission. Rating edits preserve that snapshot. Removing a rating clears it. The owner receives the snapshot in firstPrediction. The friends feed excludes it.
+In a fresh session, take the quiz and create a free test account. Use + to search for a familiar scent and rate it. When a prediction exists, the log flow hides it until the first save. The comparison uses the server’s pre-rating snapshot and requires a match with the estimate the browser held before submission. Rating edits preserve that snapshot. Removing a rating clears it. The owner receives the snapshot in firstPrediction. The friends feed excludes it.
 
 This interaction demonstrates inference. A user could already have seen a score in another view, and an app demo does not measure population accuracy. For a live demo, have the participant choose the product and write down the rating before opening the app.
 

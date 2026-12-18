@@ -103,7 +103,9 @@ def recent_ratings(db, uid):
 
 
 def state(db, uid):
-    username, rid, sharing = db.execute("select username, current_response, sharing from profiles where id=%s", (uid,)).fetchone()
+    username, rid, sharing, has_email = db.execute(
+        "select username, current_response, sharing, email is not null from profiles where id=%s",
+        (uid,)).fetchone()
     saved = db.execute("select product_id from shelf where profile_id=%s and saved_at is not null "
                        "order by saved_at desc", (uid,)).fetchall()
     ratings = recent_ratings(db, uid)
@@ -111,33 +113,41 @@ def state(db, uid):
     result["purchases"] = dict(db.execute(
         "select product_id, verdict from purchase_feedback where profile_id=%s order by marked_at desc",
         (uid,)).fetchall())
-    answers = answers_for(db, rid) if rid else None
+    if current_app.config.get("PREVIEW_PROFILES"):
+        result["testProfiles"] = current_app.config["PREVIEW_PROFILES"]
+    # Every library response passes through here, including ratings and reloads.
+    # Return only the next onboarding step, never the email or hidden forecasts.
+    if not (username and has_email and rid):
+        for rating in ratings:
+            rating["firstPrediction"] = None
+        result["resultsLocked"] = bool(rid)
+        result["needsEmail"] = bool(username and not has_email)
+        result["needsQuiz"] = bool(username and has_email and not rid)
+        return result
+
+    answers = answers_for(db, rid)
     scores = MATCHER.scores(answers, ratings)
     if scores[1]:
         result["personal"] = scores[1]
-    if rid:
-        prefs = answers.get("preferences", {})
-        if prefs:
-            result["preferences"] = prefs
-            result["excludedIds"] = sorted(PREFERENCES.excluded(prefs))
-        result["family"] = prefs.get("lean") or top_family(answers)
-        result["families"] = profile_families(answers)
-        result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
-                                  if answers[f"{grid}_{o}"] == 1]
-        result["estimates"] = scores[0]
-        rows = db.execute("""select product_id, wildcard, state from suggestions
-                             where response_id=%s order by shown_rank""", (rid,)).fetchall()
-        result["swapped"] = [p for p, _, status in rows if status == "swapped"]
-        # Keep the issued prediction immutable in SQL. Cards always show the
-        # same current estimate as the product sheet, even after a rating edit.
-        result["matches"] = [
-            dict(id=p, wildcard=w, predicted=score_for(MATCHER.items[p], scores))
-            for p, w, status in rows if status == "current" and p in MATCHER.items
-        ]
-    if current_app.config.get("PREVIEW_PROFILES"):
-        result["testProfiles"] = current_app.config["PREVIEW_PROFILES"]
-    if username:
-        result["friends"] = friends(db, uid)
+    prefs = answers.get("preferences", {})
+    if prefs:
+        result["preferences"] = prefs
+        result["excludedIds"] = sorted(PREFERENCES.excluded(prefs))
+    result["family"] = prefs.get("lean") or top_family(answers)
+    result["families"] = profile_families(answers)
+    result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
+                              if answers[f"{grid}_{o}"] == 1]
+    result["estimates"] = scores[0]
+    rows = db.execute("""select product_id, wildcard, state from suggestions
+                         where response_id=%s order by shown_rank""", (rid,)).fetchall()
+    result["swapped"] = [p for p, _, status in rows if status == "swapped"]
+    # Keep the issued prediction immutable in SQL. Cards always show the
+    # same current estimate as the product sheet, even after a rating edit.
+    result["matches"] = [
+        dict(id=p, wildcard=w, predicted=score_for(MATCHER.items[p], scores))
+        for p, w, status in rows if status == "current" and p in MATCHER.items
+    ]
+    result["friends"] = friends(db, uid)
     return result
 
 
@@ -184,18 +194,22 @@ def with_library(fn):
                 return handler(fn, request.headers["X-Test-Profile"], data)
             with psycopg.connect(database_url(), connect_timeout=5) as db:
                 ensure_tables(db)
-                found = db.execute("""select p.id, p.username, p.current_response from profiles p
+                found = db.execute("""select p.id, p.username, p.current_response, p.email is not null from profiles p
                     join profile_sessions s on p.id=s.profile_id where s.token_hash=%s
                     and s.expires>now() for update of p""", (old,)).fetchone()
                 if not found and fn.__name__ not in ("profile", "enroll", "login", "logout"):
                     return jsonify(error="Session expired. Reload the page to continue."), 401
-                uid, username, rid = found or (None, None, None)
+                uid, username, rid, has_email = found or (None, None, None, False)
+                needs_account = fn.__name__ in ("recommendation", "follow", "sharing") or (
+                    fn.__name__ == "matches" and "answers" not in data)
+                if needs_account and not (username and has_email and rid):
+                    return jsonify(error="Sign in with email and finish the quiz first."), 403
                 if not found and fn.__name__ in ("profile", "enroll"):
                     uid = uuid.uuid4().hex
                     db.execute("insert into profiles (id) values (%s)", (uid,))
                 g.pilot_member, g.pilot_tag = pilot.active(db, uid) if uid else (None, None)
                 current = fn(db, uid, username, rid, data)
-                if isinstance(current, Response):
+                if isinstance(current, (Response, tuple)):
                     return current
                 payload = state(db, current) if current else {}
                 if current and (current != uid or fn.__name__ == "enroll"):
@@ -218,7 +232,7 @@ def with_library(fn):
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
         except psycopg.errors.UniqueViolation:
-            return jsonify(error="That username is taken. Try another."), 409
+            return jsonify(error="That email or username is taken. Sign in or try another."), 409
         except (psycopg.Error, SystemExit):
             return jsonify(error="Your library is unavailable. Please try again."), 503
     return wrapped
@@ -244,6 +258,13 @@ def record_events(db, uid, username, rid, data):
     return Response(status=204)
 
 
+def email_address(value):
+    email = value.strip().lower() if isinstance(value, str) else ""
+    if len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+", email):
+        raise ValueError("Enter a valid email address.")
+    return email
+
+
 def credentials(data):
     name, password = data.get("username"), data.get("password")
     if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{3,32}", name):
@@ -259,19 +280,43 @@ def register(db, uid, username, rid, data):
     if username:
         raise ValueError("Sign out before creating another account.")
     name, password = credentials(data)
-    db.execute("update profiles set username=%s, password_hash=%s where id=%s",
-               (name, generate_password_hash(password), uid))
+    email = email_address(data.get("email"))
+    db.execute("update profiles set username=%s, email=%s, password_hash=%s where id=%s",
+               (name, email, generate_password_hash(password), uid))
     return uid
 
 
 @api.post("/login")
 @with_library
 def login(db, uid, username, rid, data):
-    name, password = credentials(data)
-    user = db.execute("select id, password_hash from profiles where username=%s", (name,)).fetchone()
-    if not user or not check_password_hash(user[1], password):
-        raise ValueError("Incorrect username or password.")
+    identifier = data.get("email") or data.get("username")
+    if isinstance(identifier, str) and "@" in identifier:
+        key, value = "email", email_address(identifier)
+    else:
+        key, value = "username", credentials(data)[0]
+    user = db.execute(f"select id, password_hash from profiles where {key}=%s for update", (value,)).fetchone()
+    password = data.get("password")
+    if not user or not isinstance(password, str) or len(password) > 128 or not check_password_hash(user[1], password):
+        raise ValueError("Incorrect email, username or password.")
+    # Apply a guest quiz only when explicitly requested from the results screen.
+    if data.get("useQuiz") is True and not username and rid:
+        answers = answers_for(db, rid)
+        if "preferences" in answers:
+            for k in ABOUT_YOU:
+                answers.pop(k)
+        g.pilot_member, g.pilot_tag = pilot.active(db, user[0])
+        create_matches(db, user[0], None, {"answers": answers})
     return user[0]
+
+
+@api.post("/email")
+@with_library
+def add_email(db, uid, username, rid, data):
+    email = email_address(data.get("email"))
+    if not username or not db.execute(
+            "update profiles set email=%s where id=%s and email is null returning id", (email, uid)).fetchone():
+        raise ValueError("Sign in to an account that needs an email.")
+    return uid
 
 
 @api.post("/logout")

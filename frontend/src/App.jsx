@@ -141,17 +141,23 @@ export default function App() {
           sessionStorage.removeItem(previewKey);
           return api("profile");
         });
-    initialProfile.then(setProfile).catch(() => setUnavailable(true));
+    initialProfile.then((next) => {
+      setProfile(next);
+      if (next.needsQuiz || next.needsEmail) {
+        setModal((current) => current ?? { type: next.needsQuiz ? "quiz" : "account" });
+      }
+    }).catch(() => setUnavailable(true));
     initialCatalog ??= api("catalog?offers=4").then(catalog);
     initialCatalog.then(setProducts).catch(() => setFailed(true));
     function restore(event) {
       if (finishingQuiz.current) {
+        const locked = finishingQuiz.current === "account";
         finishingQuiz.current = false;
         quiz.current = { step: 1 };
-        focusMatches.current = true;
-        setModal(null);
+        focusMatches.current = !locked;
+        setModal(locked ? { type: "account" } : null);
         setPage("matches");
-        location.hash = "matches";
+        history.replaceState(null, "", "#matches");
         window.scrollTo(0, 0);
         return;
       }
@@ -259,6 +265,7 @@ export default function App() {
         sheets.current.clear();
         quiz.current = { step: 1 };
       }
+      if (next.matches && ["register", "login", "email"].includes(action)) focusMatches.current = true;
       setProfile(action === "logout" ? await api("profile") : next);
       setUnavailable(false);
       setToast(message);
@@ -293,12 +300,13 @@ export default function App() {
   }
   async function finish(answers, onError) {
     const draft = quiz.current;
-    if (!(await update("matches", { answers }, "", onError))) return;
+    const next = await update("matches", { answers }, "", onError);
+    if (!next) return;
     if (draft !== quiz.current) return;
     // Drop the draft only when the sheet unmounts. A final render of the
     // submitted quiz can otherwise write its answers into the next retake.
     if (history.state?.quizKey === draft.key) {
-      finishingQuiz.current = true;
+      finishingQuiz.current = next.resultsLocked ? "account" : "matches";
       history.go(-history.state.step);
     } else {
       quiz.current = { step: 1 };

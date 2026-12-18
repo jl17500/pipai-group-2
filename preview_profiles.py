@@ -92,6 +92,8 @@ def seed(db):
     for i, (name, (_, _, ranks)) in enumerate(PROFILES.items()):
         created = db.execute("""insert into profiles (id,username,sharing) values (%s,%s,true)
                                 on conflict (id) do nothing returning id""", (name, name)).fetchone()
+        db.execute("update profiles set email=%s where id=%s and email is null",
+                   (name + "@example.invalid", name))
         if not created:
             expand_library(db, name, i, ranks)
             continue  # Keep edits, follow choices and quiz retakes through restarts.

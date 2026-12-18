@@ -1,5 +1,6 @@
 """Exercise interrupted quizzes, blocked images, slow catalogs and failed form submissions."""
 import argparse
+from check_signup import sign_up
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -127,7 +128,7 @@ def check(browser, url, width, height, output):
     dialog.locator("[name=password]").fill("deliberately-wrong")
     dialog.locator("form button").click()
     err = dialog.locator("form [role=alert]")
-    expect(err).to_contain_text("Incorrect username or password")
+    expect(err).to_contain_text("Incorrect email, username or password")
     expect(err).to_be_in_viewport()
     expect(dialog.locator("form button")).to_be_in_viewport()
     snap("password")
@@ -152,7 +153,7 @@ def check(browser, url, width, height, output):
     step(4)
     page.context.set_offline(False)
     dialog.locator(".actions .primary").click()
-    expect(page.locator(".profile-banner")).to_be_visible()
+    sign_up(page)
     page.locator("header .account").click()
     dialog.locator(".switch-test").filter(has_text="Retake").click()
     step(1)
