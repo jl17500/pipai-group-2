@@ -175,3 +175,7 @@ alter table survey_responses
   alter column age_range drop not null,
   alter column employment drop not null,
   alter column wear_frequency drop not null;
+
+-- The first unlocked result for a quiz. Later feedback changes live scores only.
+-- Older results remain unknown. No new identifiers, contact data or view tracking.
+alter table survey_responses add column if not exists initial_result jsonb;

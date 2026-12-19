@@ -168,6 +168,62 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.post("login", username=email, password=fields["password"])["matches"],
                          unlocked["matches"])
 
+    def test_normal_result_is_saved_without_study(self):
+        from test_quiz_options import payload
+        first = payload(avoid={"shampoo": ["vanilla"]})
+        self.assertTrue(self.post("matches", answers=first)["resultsLocked"])
+        name = uuid4().hex
+        user = dict(username=name, password=uuid4().hex, email=name+"@example.invalid")
+        ready = self.post("register", **user)
+        self.assertNotIn("pilotTag", ready)
+        pid = ready["matches"][0]["id"]
+        self.post("rate", id=pid, stars=1)
+        self.post("rate", id=pid, stars=4.5)
+        self.post("matches", swap=ready["matches"][1]["id"])
+        self.post("matches")
+        again = self.post("matches", answers=payload())
+        with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
+            rows = db.execute("""select q.preferences,q.initial_result,r.stars from profiles p
+                join survey_responses q on q.visitor_id=p.id
+                left join product_ratings r on r.response_id=q.id and r.product_id=%s
+                where p.username=%s order by q.id""", (pid, name)).fetchall()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0][0]["avoid"], first["preferences"]["avoid"])
+            self.assertEqual(rows[0][2], 4.5)
+            self.assertIsNone(rows[1][2])
+            for (_, result, _), response in zip(rows, [ready, again]):
+                self.assertEqual(result["families"], response["families"])
+                self.assertEqual(result["matches"], [
+                    dict(m, percent=int(m["predicted"]*20+.5)) for m in response["matches"]])
+            self.assertIsNone(db.execute("""select 1 from pilot_members m join profiles p on p.id=m.profile_id
+                                          where p.username=%s""", (name,)).fetchone())
+
+    def test_personal_scores_survive_signin_and_stay_private(self):
+        from test_quiz_options import payload
+        user = create_user(self.client)
+        answers = payload()
+        original = self.post("matches", answers=answers)
+        source = "care-8947981680814"  # Native Citrus & Herbal Musk
+        related = "care-v46393468420409"  # ATTITUDE Herbal Musk Shampoo Bar
+        low = self.post("rate", id=source, stars=1)
+        high = self.post("rate", id=source, stars=5)
+        self.assertLess(low["personal"][related], original["estimates"][related])
+        self.assertGreater(high["personal"][related], original["estimates"][related])
+        self.assertEqual(len(high["ratings"]), 1)
+        self.post("logout")
+        self.client.get("/api/profile")
+        create_user(self.client)
+        other = self.post("matches", answers=answers)
+        self.assertEqual(other["matches"], original["matches"])
+        self.assertNotIn("personal", other)
+        self.post("logout")
+        restored = self.post("login", email=user["email"], password=user["password"])
+        self.assertEqual(restored["personal"], high["personal"])
+        self.assertEqual(restored["ratings"], high["ratings"])
+        reset = self.post("rate", id=source, stars=None)
+        self.assertNotIn("personal", reset)
+        self.assertEqual(reset["matches"], original["matches"])
+
     def test_signup_first_and_old_account(self):
         from cold_start_audit import scenarios
         user = create_user(self.client)
@@ -195,6 +251,11 @@ class LibraryTest(unittest.TestCase):
         after = self.post("login", username=user["email"], password=user["password"], useQuiz=True)
         self.assertEqual(after["preferences"]["avoid"], {"all":["vanilla"]})
         self.assertEqual(len(after["matches"]), 5)
+        with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
+            saved, = db.execute("""select initial_result from survey_responses q
+                join profiles p on p.current_response=q.id where p.username=%s""",
+                (user["username"],)).fetchone()
+            self.assertEqual([m["id"] for m in saved["matches"]], [m["id"] for m in after["matches"]])
 
     def test_guest_upgrade_and_sharing(self):
         pid = CATALOG[-1]["id"]

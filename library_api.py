@@ -151,6 +151,19 @@ def state(db, uid):
     return result
 
 
+def save_quiz_result(db, uid, payload):
+    """Freeze the initial unlocked API response, without claiming the user saw it."""
+    matches = []
+    for match in payload["matches"]:
+        score = match["predicted"]
+        # Same rounding as Math.round(score * 20) on the result cards.
+        matches.append(dict(match, percent=int(score * 20 + .5) if score is not None else None))
+    result = dict(families=payload["families"], matches=matches)
+    db.execute("""update survey_responses q set initial_result=%s
+                  from profiles p where p.id=%s and q.id=p.current_response
+                  and q.visitor_id=p.id and q.initial_result is null""", (Jsonb(result), uid))
+
+
 def profile_families(answers):
     """Show a runner-up only if it ranked in the top two on at least two grids."""
     ranks = {family: [answers[f"{grid}_{options[i]}"] for grid, options in GRIDS.items()]
@@ -212,6 +225,14 @@ def with_library(fn):
                 if isinstance(current, (Response, tuple)):
                     return current
                 payload = state(db, current) if current else {}
+                # Quiz-first guests unlock on registration or explicit import.
+                # Never reconstruct historical scores on reload or ordinary login.
+                unlocked = (fn.__name__ in ("register", "add_email")
+                            or (fn.__name__ == "matches" and "answers" in data)
+                            or (fn.__name__ == "login" and data.get("useQuiz") is True
+                                and not username and rid))
+                if unlocked and "matches" in payload:
+                    save_quiz_result(db, current, payload)
                 if current and (current != uid or fn.__name__ == "enroll"):
                     g.pilot_member, g.pilot_tag = pilot.active(db, current)
                 if current and g.pilot_tag:
