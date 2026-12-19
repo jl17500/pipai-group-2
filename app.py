@@ -13,7 +13,7 @@ import os
 import psycopg
 from flask import Flask, jsonify, request, send_from_directory
 
-from load_schema import database_url
+from backend.database import database_url
 from library_api import api, ensure_tables, valid_stars, with_library
 from model.recommender import PRODUCTS, recommend
 from model.survey_model import ABOUT_YOU, GRIDS, VERSION as MODEL_VERSION, check_answers

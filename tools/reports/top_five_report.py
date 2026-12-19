@@ -41,7 +41,7 @@ def report(db):
 
 if __name__=='__main__':
     import psycopg
-    from load_schema import database_url
+    from backend.database import database_url
     with psycopg.connect(database_url()) as db:
         db.read_only=True
         print(json.dumps(report(db),indent=2))

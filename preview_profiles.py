@@ -7,7 +7,7 @@ import psycopg
 from flask import jsonify
 
 from library_api import CATALOG, CATEGORIES, create_matches, state, valid_stars
-from load_schema import database_url
+from backend.database import database_url
 from model.survey_model import GRIDS
 
 # The original sample columns follow the first four profiles. None means the scent has not been rated.

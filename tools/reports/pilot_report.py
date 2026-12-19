@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import psycopg
 from psycopg.rows import dict_row
 
-from load_schema import database_url
+from backend.database import database_url
 from pilot import digest
 
 

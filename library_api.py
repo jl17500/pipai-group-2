@@ -15,7 +15,7 @@ import psycopg
 from flask import g, current_app, Blueprint, Response, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from load_schema import database_url
+from backend.database import database_url
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores

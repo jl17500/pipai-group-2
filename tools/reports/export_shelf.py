@@ -9,7 +9,7 @@ from pathlib import Path
 import psycopg
 
 from library_api import CATALOG, GRIDS
-from load_schema import database_url
+from backend.database import database_url
 
 BY_ID = {p["id"]: p for p in CATALOG}
 RANKS = tuple(f"{g}_{o}" for g, opts in GRIDS.items() for o in opts)
