@@ -2,6 +2,8 @@
 
 A mobile-first library for scented products from PiPAI Fall 2026, Group 2. Search by brand, product, or note. Bookmark scents, log half-star ratings, browse alternatives, or take the four-step quiz. Guest libraries can be upgraded to accounts. Sharing is off by default.
 
+See the [team guide](docs/README.md) for local setup, pilot rehearsals and the difference between quiz and pilot reports.
+
 <img src="docs/screens/discover.jpg" alt="Discover on mobile" width="23%"> <img src="docs/screens/quiz.jpg" alt="Rank familiar smells" width="23%"> <img src="docs/screens/detail.jpg" alt="Rate a product" width="23%"> <img src="docs/screens/lists.jpg" alt="Personal lists" width="23%">
 
 See the [quiz comparison](docs/quiz-options.md) for the shorter default, pairwise experiment, original quiz and compatibility notes.
