@@ -2,6 +2,8 @@
 
 **Decision** · Rehearse on a real iPhone and Android, then invite a first group of five. Keep the nine required scent choices, the live model and the experimental predictor fixed for the first cohort. No additional quiz or feedback screens are needed.
 
+For people who want to keep using Scentbook, see [regular signup](pilot.md#regular-use). The private invitations below apply only to the optional study.
+
 ## What we verified locally
 
 - The app serves 120 transparent product photos from its own build. If a cutout fails, it tries the brand image. If both fail, the card shows the brand and “No photo”. See [57 photo decisions still open](photo-review.csv). The [catalog expansion](../research/INTAKE.md) added 605 remotely hosted images.

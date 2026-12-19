@@ -10,7 +10,12 @@ Read the [quiz comparison](quiz-options.md) for the nine required choices.
 The [recommendation rules](recommendation-selection.md) explain swaps and repeated scents.
 Check the [release settings](cold-start.md#production-defaults) before comparing results.
 
-## Run the pilot
+## Welcome early users
+
+Share the [live site](https://myscentbook.up.railway.app/) with people who want to keep using their accounts.
+See [regular use and study enrollment](pilot.md) before asking for feedback.
+
+## Run the optional study
 
 Start with the [phone checklist](pre-pilot-check.md).
 Follow the [invitation guide](pilot.md) for consent, team rehearsals and withdrawal.
