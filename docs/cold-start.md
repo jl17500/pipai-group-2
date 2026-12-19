@@ -78,7 +78,7 @@ A regression test holds the four family averages fixed while swapping the relati
 
 ## Reproduce locally
 
-Run from the project root with the app dependencies installed. To rebuild the bundled weights after changing perfume identities, use `python build_perfume_cues.py ../scent-models/data/kaggle_products.csv` with the source linked above. The generator works even if the previous weights file is missing. The separate offline audit commands below use the original catalog and optional local layers.
+Run from the project root with the app dependencies installed. To rebuild the bundled weights after changing perfume identities, use `python -m tools.catalog.build_perfume_cues ../scent-models/data/kaggle_products.csv` with the source linked above. The generator works even if the previous weights file is missing. The separate offline audit commands below use the original catalog and optional local layers.
 
 ```sh
 python -m tools.evaluation.cold_start_audit --out data/cold-basic

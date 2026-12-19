@@ -1,7 +1,7 @@
 """Regression coverage for scent names sold in several different formats."""
 import unittest
 from library_api import CATALOG
-import record_prices
+from tools.catalog import record_prices
 
 
 class OfferIdentityTest(unittest.TestCase):

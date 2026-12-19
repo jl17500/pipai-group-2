@@ -8,7 +8,7 @@ import re
 from urllib.parse import unquote, urlsplit
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def validate_identity(category, offer):

@@ -1,6 +1,6 @@
 """Index the local web thumbnails and their dominant packaging colors.
 
-From the project root, run python docs/photo_palette.py after adding a
+From the project root, run python -m tools.catalog.photo_palette after adding a
 frontend/public/photos/<catalog id>.webp. Only maintenance needs Pillow.
 No source image is modified. The hand-picked tints in packaging.json take
 precedence, including the sprites and transparent cutouts.
@@ -12,7 +12,7 @@ import json
 
 from PIL import Image
 
-FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
+FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
 
 def packaging_tint(path):

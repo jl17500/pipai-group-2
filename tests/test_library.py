@@ -9,7 +9,7 @@ import psycopg
 
 from app import app
 from tools.reports.export_shelf import shelf_rows
-from record_prices import merge
+from tools.catalog.record_prices import merge
 from pathlib import Path
 from library_api import CATALOG, MATCHER, POLICY, valid_stars
 from model.survey_model import ABOUT_YOU, GRIDS

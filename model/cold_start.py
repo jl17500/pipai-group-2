@@ -246,7 +246,7 @@ def perfume_bundle(catalog, enriched):
 
 def apply_bundle(links, catalog, bundle):
     if bundle.get("version") != 1 or bundle.get("signature") != perfume_signature(catalog):
-        raise ValueError("Stale perfume cues. Run build_perfume_cues.py or set SCENTBOOK_QUIZ_NOTES=catalog.")
+        raise ValueError("Stale perfume cues. Run python -m tools.catalog.build_perfume_cues or set SCENTBOOK_QUIZ_NOTES=catalog.")
     allowed = {p["id"] for p in catalog if p["category"] == "perfume"
                and p["id"] not in MIXED and not p.get("is_unscented")}
     for pid, row in bundle["updates"].items():
