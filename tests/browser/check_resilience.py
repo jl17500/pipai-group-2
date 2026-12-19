@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 def check_cutouts(browser, url):
     """Simulate both layers failing without depending on external image hosts."""
-    photo = Path(__file__).resolve().parents[1] / 'frontend/src/cutouts/care-4439539646534.webp'
+    photo = Path(__file__).resolve().parents[2] / 'frontend/src/cutouts/care-4439539646534.webp'
     for failure in ('none', 'local', 'both'):
         page = browser.new_page(viewport=dict(width=390, height=844))
         def intercept(route):

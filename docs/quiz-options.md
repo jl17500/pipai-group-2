@@ -44,7 +44,7 @@ Run the commands below in the application environment with a disposable test dat
 python quiz_choice_audit.py
 python -m unittest discover
 (cd frontend && node --test && npm run build)
-python docs/check_quiz_options.py --test-url http://127.0.0.1:3084/ --chromium /usr/bin/chromium
+python tests/browser/check_quiz_options.py --test-url http://127.0.0.1:3084/ --chromium /usr/bin/chromium
 ```
 
 The first database request applies the schema migration. Use a database backup before a production upgrade. Any external importer requiring non-null demographics must handle the four nullable fields before consuming these responses.

@@ -110,7 +110,7 @@ For a repeatable browser check, build the frontend and start app:app on loopback
 
 ```sh
 python -m playwright install chromium
-python docs/check_prediction_flow.py --test-url http://127.0.0.1:3083
+python tests/browser/check_prediction_flow.py --test-url http://127.0.0.1:3083
 ```
 
 The [quiz model experiment](docs/quiz-candidate.md) covers the optional candidate, scoring safeguards, validation results and rollback. It is disabled by default.
