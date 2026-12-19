@@ -105,4 +105,8 @@ python docs/check_prediction_flow.py --test-url http://127.0.0.1:3083
 
 The [quiz model experiment](docs/quiz-candidate.md) covers the optional candidate, scoring safeguards, validation results and rollback. It is disabled by default.
 
+For regular accounts, run [quiz_results.sql](docs/quiz_results.sql) in Postgres. Each newly unlocked quiz stores its initial scent families, ordered recommendations and percentages in survey_responses.initial_result. Retakes create separate rows. Older results stay unknown. The report counts accounts separately from retakes and compares initial scores with current star ratings linked to those suggestions. Unrated matches are excluded from error calculations. A returned result does not establish which cards were seen.
+
+Ratings immediately personalize related scores and future picks for that account. They do not automatically retrain the shared coefficients. Use the private export above to evaluate later model changes.
+
 See the [natural usage pilot guide](docs/pilot.md) for private invitations, rehearsal and evaluation.
