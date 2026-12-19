@@ -100,7 +100,7 @@ The model was built from CSV files in `scent-models/data/`: `synthetic_amazon_ma
 The product list inside `recommender.py` comes from real Amazon reviews (`amazon_clean.csv`,
 `amazon_candles.csv`).
 
-The app's database (`schema.sql`, loaded by `load_schema.py`) has one table, `scent_ratings`:
+The app's database (`db/legacy/schema.sql`, loaded by `db/legacy/load_schema.py`) has one table, `scent_ratings`:
 one row per (person, category, item_number) with a 1-4 rating (Hate..Love) of an unnamed item
 ("Perfume 1"). **None of the model's inputs are in the database:**
 
@@ -114,7 +114,7 @@ one row per (person, category, item_number) with a 1-4 rating (Hate..Love) of an
 So `/api/recommend` reads nothing from the database and writes nothing to it.
 
 **Ratings for retraining.** The app saves what people tell it in two tables of its own
-(`ratings_schema.sql`, created by the app on first save): `survey_responses` (one row per survey
+(`db/ratings_schema.sql`, created by the app on first save): `survey_responses` (one row per survey
 taken: an anonymous visitor id, the 16 answers, when) and `product_ratings` (one row per product
 rated: response id, product id, 1-5 stars, "I've smelled this", position shown, wildcard, the
 predicted rating, `survey_model.VERSION`). `data/build_app_ratings.py` pulls them into

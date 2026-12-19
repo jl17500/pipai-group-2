@@ -3,7 +3,7 @@
 Reads DATABASE_URL from the environment, or from a .env file in the
 repository root. Running it again is safe. Existing rows are left in place.
 
-    python load_schema.py
+    python -m db.legacy.load_schema
 """
 
 from pathlib import Path

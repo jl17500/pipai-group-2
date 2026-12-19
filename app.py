@@ -6,7 +6,7 @@ GET /             the one page (the built React app in frontend/dist)
 GET  /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked
                   products (optional limit=1|3|5, category=perfume|candle, exclude=ASIN,ASIN,
                   wildcard=1); see model/INTEGRATION.md
-POST /api/ratings  save a person's survey answers and star ratings (ratings_schema.sql)
+POST /api/ratings  save a person's survey answers and star ratings (db/ratings_schema.sql)
 """
 import os
 
