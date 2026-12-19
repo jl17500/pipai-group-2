@@ -8,7 +8,7 @@ from pathlib import Path
 
 import psycopg
 
-from library_api import CATALOG, GRIDS
+from backend.library_api import CATALOG, GRIDS
 from backend.database import database_url
 
 BY_ID = {p["id"]: p for p in CATALOG}

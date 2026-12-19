@@ -2,7 +2,7 @@ from itertools import permutations
 from statistics import mean
 import unittest
 
-from library_api import CATALOG, MIXES, KEYS
+from backend.library_api import CATALOG, MIXES, KEYS
 from model.scent_profile import adapt, app_vector, similarity
 from model.profile_matcher import ProfileMatcher
 from model.personalization import Matcher, clipped

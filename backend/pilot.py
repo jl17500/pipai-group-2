@@ -79,7 +79,7 @@ def ingest(db, data, rid, categories):
 
 @lru_cache(maxsize=1)
 def experiment():
-    from library_api import CATALOG, MIXES
+    from backend.library_api import CATALOG, MIXES
     candidate = QuizCandidate(CATALOG, MIXES)
     version = digest(json.dumps(candidate.weights, sort_keys=True))[:10]
     return candidate, 'synthetic-quiz-1-' + version

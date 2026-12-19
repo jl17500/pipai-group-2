@@ -13,7 +13,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from backend.database import database_url
-from pilot import digest
+from backend.pilot import digest
 
 
 def interval(values):
@@ -86,7 +86,7 @@ def summarize(people, events, outcomes):
         marker = (r['live_version'] or '').partition('+scent-first-1-')[2]
         formats[marker or 'classic'].append(r)
     models['quiz_formats'] = {key: metrics(rows, 'live') for key, rows in formats.items()}
-    from library_api import CATALOG
+    from backend.library_api import CATALOG
     coverage = {}
     for c in sorted({p['category'] for p in CATALOG} | {'all'}):
         items = [p for p in CATALOG if c=='all' or p['category']==c]
@@ -179,7 +179,7 @@ if __name__=='__main__':
             url=urlsplit(args.base or '')
             if not url.hostname or (url.scheme!='https' and url.hostname not in ('localhost','127.0.0.1')) or not 1<=args.count<=100:
                 parser.error('Specify --base https://host and --count 1–100.')
-            from library_api import ensure_tables
+            from backend.library_api import ensure_tables
             ensure_tables(db)
             path=stem.with_suffix('.txt')
             with path.open('x',encoding='utf8') as f:

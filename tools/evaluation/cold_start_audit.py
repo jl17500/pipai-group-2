@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 from statistics import mean
 
-from library_api import CATALOG, MIXES
+from backend.library_api import CATALOG, MIXES
 from model.cold_start import (build, catalog_hash, cue_links, favorite_evidence, preferences,
                               promotion_links, tie_scores)
 from model.personalization import Matcher, score_for

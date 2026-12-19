@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from library_api import CATALOG
+from backend.library_api import CATALOG
 
 OUT = ROOT / "frontend/dist/studio"
 OUT.mkdir(exist_ok=True)

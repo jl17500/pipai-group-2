@@ -10,11 +10,11 @@ import json
 import secrets
 import uuid
 
-import pilot
 import psycopg
 from flask import g, current_app, Blueprint, Response, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from backend import pilot
 from backend.database import database_url
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
@@ -33,7 +33,7 @@ def mix_key(category, shares):
 
 MIXES = {mix_key(cat, shares): (cat, dict(zip(FAMILIES, shares)))
          for _, _, cat, _, _, *shares, _ in PRODUCTS}
-CATALOG_DIR = Path(__file__).resolve().parent / "catalog"
+CATALOG_DIR = Path(__file__).resolve().parents[1] / "catalog"
 CATALOG = [
     dict(id=pid, name=name, category=cat, notes=tags.split(";"), mix=mix_key(cat, shares),
          family=FAMILIES[shares.index(max(shares))])
@@ -188,7 +188,7 @@ def ensure_tables(db):
         # Serialize idempotent migrations across gunicorn workers before any user transaction.
         with db.transaction():
             db.execute("select pg_advisory_xact_lock(181026)")
-            db.execute((Path(__file__).resolve().parent / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
+            db.execute((Path(__file__).resolve().parents[1] / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
         _ready = True
 
 

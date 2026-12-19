@@ -4,7 +4,7 @@ import json
 from statistics import mean
 
 from tools.evaluation.cold_start_audit import scenarios
-from library_api import CATALOG, MATCHER, NOTE_LINKS, PREFERENCES, PROMOTION_LINKS
+from backend.library_api import CATALOG, MATCHER, NOTE_LINKS, PREFERENCES, PROMOTION_LINKS
 from model.cold_start import favorite_evidence, tie_scores
 from model.quiz_preferences import RANKS, tied_families
 from model.recommender import top_family

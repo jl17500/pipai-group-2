@@ -1,6 +1,6 @@
 """Safety properties for the optional quiz predictor and historical compatibility."""
 import unittest
-from library_api import CATALOG, MIXES
+from backend.library_api import CATALOG, MIXES
 from model.quiz_candidate import QuizCandidate, dot, signals
 from model.personalization import score_for
 from tests.test_recommendations import answers
@@ -64,10 +64,10 @@ class SavedQuizTest(unittest.TestCase):
             client.get("/api/profile")
             create_user(client)
             q = answers([1, 2, 3, 4], "Prefer not to say")
-            with patch("library_api.MATCHER", Matcher(CATALOG, MIXES)):
+            with patch("backend.library_api.MATCHER", Matcher(CATALOG, MIXES)):
                 before = client.post("/api/matches", json={"answers": q}).get_json()
                 first = client.post("/api/rate", json={"id": "care-tide-original", "stars": 3}).get_json()
-            with patch("library_api.MATCHER", QuizCandidate(CATALOG, MIXES)):
+            with patch("backend.library_api.MATCHER", QuizCandidate(CATALOG, MIXES)):
                 after = client.get("/api/profile").get_json()
             self.assertEqual(before["firstChoices"], after["firstChoices"])
             self.assertEqual(before["family"], after["family"])

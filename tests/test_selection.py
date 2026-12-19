@@ -2,7 +2,7 @@
 from types import SimpleNamespace
 from unittest import TestCase
 
-from library_api import profile_families
+from backend.library_api import profile_families
 from model.selection import refine_matches
 from model.survey_model import GRIDS
 

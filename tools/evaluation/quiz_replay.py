@@ -7,7 +7,7 @@ from collections import defaultdict
 import json
 from statistics import mean
 
-from library_api import CATALOG, KEYS, MIXES
+from backend.library_api import CATALOG, KEYS, MIXES
 from model.feedback import HISTORY_LIMIT
 from model.quiz_preferences import REFERENCE
 from model.personalization import Matcher, clipped, score_for

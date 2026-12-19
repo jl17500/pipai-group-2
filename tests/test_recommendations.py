@@ -3,7 +3,7 @@ from collections import defaultdict
 from itertools import permutations
 import unittest
 
-from library_api import MATCHER
+from backend.library_api import MATCHER
 from model.personalization import score_for
 from model.recommender import top_family
 from model.survey_model import ABOUT_YOU, GRIDS

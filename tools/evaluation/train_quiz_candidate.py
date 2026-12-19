@@ -8,7 +8,7 @@ from statistics import mean
 import numpy as np
 
 from tools.evaluation.evaluate_ranking import pair_accuracy, read
-from library_api import CATALOG, MIXES
+from backend.library_api import CATALOG, MIXES
 from model.feedback import shrink
 from model.personalization import Matcher, score_for, clipped
 from model.quiz_candidate import QuizCandidate, WEIGHTS, signals, dot

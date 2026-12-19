@@ -1,6 +1,6 @@
 """Regression coverage for scent names sold in several different formats."""
 import unittest
-from library_api import CATALOG
+from backend.library_api import CATALOG
 from tools.catalog import record_prices
 
 

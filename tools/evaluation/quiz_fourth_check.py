@@ -2,7 +2,7 @@
 import json
 
 from tools.evaluation.cold_start_audit import scenarios, exposure
-from library_api import MATCHER, NOTE_LINKS, PROMOTION_LINKS
+from backend.library_api import MATCHER, NOTE_LINKS, PROMOTION_LINKS
 from model.cold_start import favorite_evidence, tie_scores
 from model.recommender import top_family
 from model.personalization import score_for

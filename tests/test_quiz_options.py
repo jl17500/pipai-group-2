@@ -4,7 +4,7 @@ from unittest.mock import patch
 import psycopg
 from app import app
 from tools.evaluation.cold_start_audit import scenarios
-from library_api import MATCHER, PREFERENCES, ensure_tables, answers_for
+from backend.library_api import MATCHER, PREFERENCES, ensure_tables, answers_for
 from model.quiz_preferences import RANKS, REFERENCE, tied_families
 
 
@@ -95,7 +95,7 @@ class Storage(unittest.TestCase):
                 self.assertFalse(blocked.intersection(p['id'] for p in result['matches']))
             pid=result['matches'][0]['id']
             self.assertEqual(user.post('/api/rate',json={'id':pid,'stars':3.5}).status_code,200)
-            from library_api import digest, COOKIE
+            from backend.library_api import digest, COOKIE
             with psycopg.connect(url) as db:
                 ensure_tables(db)
                 rid, = db.execute('select current_response from profiles p join profile_sessions s on s.profile_id=p.id where token_hash=%s',

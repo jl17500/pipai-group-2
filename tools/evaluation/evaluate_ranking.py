@@ -11,7 +11,7 @@ from itertools import combinations
 from random import Random
 from statistics import mean
 
-from library_api import CATALOG, MATCHER, MIXES
+from backend.library_api import CATALOG, MATCHER, MIXES
 from model.personalization import Matcher
 from model.feedback import HISTORY_LIMIT, affinity, estimate, features, shrink
 

@@ -11,7 +11,7 @@ from app import app
 from tools.reports.export_shelf import shelf_rows
 from tools.catalog.record_prices import merge
 from pathlib import Path
-from library_api import CATALOG, MATCHER, POLICY, valid_stars
+from backend.library_api import CATALOG, MATCHER, POLICY, valid_stars
 from model.survey_model import ABOUT_YOU, GRIDS
 
 
@@ -104,7 +104,7 @@ class LibraryTest(unittest.TestCase):
         return result.json
 
     def test_preview_profiles_isolated(self):
-        from preview_profiles import PROFILES, enable
+        from backend.preview_profiles import PROFILES, enable
         headers = {"X-Test-Profile": "maya"}
         personal = self.client.get("/api/profile").json
         self.assertNotIn("testProfiles", personal)
@@ -394,7 +394,7 @@ class LibraryTest(unittest.TestCase):
         from model.cold_start import load_links, promotion_links
         answers = list(scenarios())[133]
         links = load_links("catalog", CATALOG)
-        with patch.multiple("library_api", NOTE_LINKS=links, PROMOTION_LINKS=promotion_links(links, CATALOG)):
+        with patch.multiple("backend.library_api", NOTE_LINKS=links, PROMOTION_LINKS=promotion_links(links, CATALOG)):
             baseline = self.post("matches", answers=answers)["matches"]
             with patch.dict(app.config, FAVORITE_FOURTH=True):
                 picks = self.post("matches", answers=answers)["matches"]

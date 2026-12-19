@@ -6,7 +6,7 @@ from random import Random
 import psycopg
 from flask import jsonify
 
-from library_api import CATALOG, CATEGORIES, create_matches, state, valid_stars
+from backend.library_api import CATALOG, CATEGORIES, create_matches, state, valid_stars
 from backend.database import database_url
 from model.survey_model import GRIDS
 
@@ -86,7 +86,7 @@ def seed(db):
     db.execute("select pg_advisory_xact_lock(181027)")
     db.execute("create schema if not exists scentbook_demo")
     db.execute("set local search_path to scentbook_demo")
-    db.execute((Path(__file__).resolve().parent / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
+    db.execute((Path(__file__).resolve().parents[1] / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
     db.execute("""create table if not exists fixture_updates
                   (profile_id text, version integer, primary key(profile_id,version))""")
     for i, (name, (_, _, ranks)) in enumerate(PROFILES.items()):

@@ -7,8 +7,8 @@ from unittest.mock import patch
 import psycopg
 from app import app
 from tools.evaluation.cold_start_audit import scenarios
-from library_api import ensure_tables
-from pilot import digest
+from backend.library_api import ensure_tables
+from backend.pilot import digest
 from tools.reports.pilot_report import issue, metrics, report
 
 

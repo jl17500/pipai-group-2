@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
     # Rebuilding must also work when the current bundle is absent or stale.
     os.environ["SCENTBOOK_QUIZ_NOTES"] = "catalog"
-    from library_api import CATALOG
+    from backend.library_api import CATALOG
     bundle = perfume_bundle(CATALOG, build(CATALOG, args.perfumes))
     args.out.write_text(json.dumps(bundle, sort_keys=True, indent=2) + "\n", encoding="utf8")
     print(f"Updated cues for {len(bundle['updates'])} perfumes in {args.out}")

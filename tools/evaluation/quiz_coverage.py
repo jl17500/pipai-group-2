@@ -9,7 +9,7 @@ import json
 import os
 
 from app import app
-from library_api import CATEGORIES, MATCHER, NOTE_LINKS, PREFERENCES, PROMOTION_LINKS, RANKING_POLICY
+from backend.library_api import CATEGORIES, MATCHER, NOTE_LINKS, PREFERENCES, PROMOTION_LINKS, RANKING_POLICY
 from model.cold_start import favorite_evidence, tie_scores
 from model.personalization import score_for
 from model.quiz_preferences import RANKS
