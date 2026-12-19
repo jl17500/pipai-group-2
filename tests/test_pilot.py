@@ -9,7 +9,7 @@ from app import app
 from tools.evaluation.cold_start_audit import scenarios
 from library_api import ensure_tables
 from pilot import digest
-from pilot_report import issue, metrics, report
+from tools.reports.pilot_report import issue, metrics, report
 
 
 class MetricsTest(unittest.TestCase):

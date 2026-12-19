@@ -171,7 +171,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     if not args.name.replace('-','').isalnum():
         parser.error('Use letters, digits or hyphens in the filename.')
-    folder=Path('private_exports')
+    folder=Path(__file__).resolve().parents[2] / 'private_exports'
     folder.mkdir(exist_ok=True,mode=0o700)
     stem=folder/(args.name+('-team' if args.team else ''))
     with psycopg.connect(database_url()) as db:

@@ -2,7 +2,7 @@
 import os
 import unittest
 import psycopg
-from top_five_report import report
+from tools.reports.top_five_report import report
 
 
 @unittest.skipUnless(os.getenv('TEST_DATABASE_URL'),'set a test database')

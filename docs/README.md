@@ -18,10 +18,10 @@ Keep invitation links and exports private.
 
 ## Choose the right report
 
-The [quiz query](quiz_results.sql) compares original picks with current linked ratings.
+The [quiz query](../db/reports/quiz_results.sql) compares original picks with current linked ratings.
 It counts matches returned by the server. A person may have seen fewer cards.
 
-The [pilot report](../pilot_report.py) keeps the first rating per person and product.
+The [pilot report](../tools/reports/pilot_report.py) keeps the first rating per person and product.
 If someone changes 2 stars to 4, the pilot uses 2 and the quiz query uses 4
 when that rating belongs to an original suggestion.
 

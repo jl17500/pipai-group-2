@@ -45,7 +45,7 @@ class Options(unittest.TestCase):
 
     def test_replay_and_pilot_breakdown(self):
         from tools.evaluation.quiz_replay import replay
-        from pilot_report import summarize, brief
+        from tools.reports.pilot_report import summarize, brief
         row = payload()
         fields = [None]*4 + [row[k] for k in RANKS]
         item = next(iter(MATCHER.items))

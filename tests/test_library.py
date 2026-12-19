@@ -8,7 +8,7 @@ from unittest.mock import patch
 import psycopg
 
 from app import app
-from export_shelf import shelf_rows
+from tools.reports.export_shelf import shelf_rows
 from record_prices import merge
 from pathlib import Path
 from library_api import CATALOG, MATCHER, POLICY, valid_stars

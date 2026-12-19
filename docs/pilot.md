@@ -8,11 +8,11 @@ Before sharing a link, explain what is collected and get permission. Suggested i
 
 Set a deletion date and contact for participants before distributing invitations. Keep the links and reports private. The commands below use an example host. Replace it with the actual HTTPS origin. Use a fresh file name for each invitation batch.
 
-    python pilot_report.py invite --base https://your.host --count 2 --name rehearsal --team
-    python pilot_report.py report --team
-    python pilot_report.py invite --base https://your.host --count 50 --name cohort
-    python pilot_report.py report
-    python pilot_report.py withdraw
+    python -m tools.reports.pilot_report invite --base https://your.host --count 2 --name rehearsal --team
+    python -m tools.reports.pilot_report report --team
+    python -m tools.reports.pilot_report invite --base https://your.host --count 50 --name cohort
+    python -m tools.reports.pilot_report report
+    python -m tools.reports.pilot_report withdraw
 
 Files go to private_exports. Share one link per consenting person. Withdrawal prompts privately for the invitation, deletes that member and associated study data, and leaves regular account data alone. Regenerate reports and dispose of outdated exports separately.
 

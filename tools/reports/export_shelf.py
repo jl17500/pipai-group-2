@@ -49,7 +49,7 @@ def main():
     key = os.environ.get("RESEARCH_EXPORT_KEY", "").encode()
     if len(key) < 32:
         raise SystemExit("Set RESEARCH_EXPORT_KEY to a private random key of 32+ bytes.")
-    root = Path(__file__).resolve().parent / "private_exports"
+    root = Path(__file__).resolve().parents[2] / "private_exports"
     root.mkdir(mode=0o700, exist_ok=True)
     target = root / "shelf.csv"
     # Validate before writing. This file contains sensitive pseudonymous data.

@@ -96,7 +96,7 @@ Store links do not record purchases. Rate a scent after trying it, whether it wa
 
 ## Cross-category research
 
-Run `python export_shelf.py` offline against a research-approved database with DATABASE_URL and a private random RESEARCH_EXPORT_KEY of at least 32 bytes. The script writes private_exports/shelf.csv once. Keep the key stable and separate from exports. Use only authorized participant records. Each profile has one pseudonym across quiz attempts. Multiple accounts on different devices cannot be linked reliably.
+Run `python -m tools.reports.export_shelf` offline against a research-approved database with DATABASE_URL and a private random RESEARCH_EXPORT_KEY of at least 32 bytes. The script writes private_exports/shelf.csv once. Keep the key stable and separate from exports. Use only authorized participant records. Each profile has one pseudonym across quiz attempts. Multiple accounts on different devices cannot be linked reliably.
 
 The export covers the current non-deleted shelf ratings from all categories. A quiz suggestion means the item was offered in that questionnaire. Other rows may be self-selected or come from other surfaces. The legacy quiz-only data remains separate. Purchase markers and verdicts are outcomes, never pre-purchase features. The current quiz model has not been retrained on this file.
 
@@ -115,7 +115,7 @@ python tests/browser/check_prediction_flow.py --test-url http://127.0.0.1:3083
 
 The [quiz model experiment](docs/quiz-candidate.md) covers the optional candidate, scoring safeguards, validation results and rollback. It is disabled by default.
 
-For regular accounts, run [quiz_results.sql](docs/quiz_results.sql) in Postgres. Each newly unlocked quiz stores its initial scent families, ordered recommendations and percentages in survey_responses.initial_result. Retakes create separate rows. Older results stay unknown. The report counts accounts separately from retakes and compares initial scores with current star ratings linked to those suggestions. Unrated matches are excluded from error calculations. A returned result does not establish which cards were seen.
+For regular accounts, run [quiz_results.sql](db/reports/quiz_results.sql) in Postgres. Each newly unlocked quiz stores its initial scent families, ordered recommendations and percentages in survey_responses.initial_result. Retakes create separate rows. Older results stay unknown. The report counts accounts separately from retakes and compares initial scores with current star ratings linked to those suggestions. Unrated matches are excluded from error calculations. A returned result does not establish which cards were seen.
 
 Ratings immediately personalize related scores and future picks for that account. They do not automatically retrain the shared coefficients. Use the private export above to evaluate later model changes.
 
