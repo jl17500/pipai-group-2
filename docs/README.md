@@ -1,6 +1,7 @@
 # Scentbook team guide
 
 Use the [setup instructions](../README.md#local-development) to run Scentbook locally.
+See [operations](operations.md) for deployment, review tools and data exports.
 The [live app](https://myscentbook.up.railway.app/) uses regular accounts.
 Use a separate database for tests and rehearsals.
 
