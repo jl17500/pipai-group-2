@@ -35,7 +35,7 @@ def extract(source, handoff, folder, name):
         with key.open('xb') as f:
             f.write(os.urandom(32))
     secret = key.read_bytes()
-    legacy = {k.encode() for k in json.loads((ROOT / 'listings.json').read_text(encoding='utf8'))}
+    legacy = {k.encode() for k in json.loads((ROOT / 'catalog' / 'listings.json').read_text(encoding='utf8'))}
     with ZipFile(handoff) as z, member(z, 'step1/products_parents.csv') as f:
         enrolled = {p['parent_asin'].encode() for p in csv.DictReader(f)}
     totals = Counter()

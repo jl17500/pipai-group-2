@@ -8,7 +8,7 @@ Both entry points now use `SCENTBOOK_QUIZ_NOTES=bundled`, `SCENTBOOK_LEAD=1` and
 
 The packaged file stores numeric increases to cue strength for 951 perfumes. The remaining products use the same signals as the reference preview without overrides. The file excludes raw note lists, private review samples and account data. It is checked against perfume identities, audience labels, exclusions and quiz cue definitions at startup. An incompatible file stops startup with a rebuild instruction. Adding care products alone does not require rebuilding the perfume weights.
 
-For a reproducible release check, set `TEST_DATABASE_URL` to a fresh disposable PostgreSQL database separate from the application. Run `python check_quiz_parity.py` with the default settings. This writes synthetic guest sessions to the test database. The check compares ordered product IDs, forecasts, wildcard flags and the full estimates from 288 quizzes and 72 follow-up actions against a digest captured on commit `2dfe8f4` with the private perfume file and fourth-pick rule enabled. The extra actions cover pagination, swapping, rating, editing and retaking. An intentional change to the catalog or ranking requires review of the reference outputs before updating the digest. This is a reproducibility test. It cannot measure how much people like the results.
+For a reproducible release check, set `TEST_DATABASE_URL` to a fresh disposable PostgreSQL database separate from the application. Run `python -m tools.evaluation.check_quiz_parity` with the default settings. This writes synthetic guest sessions to the test database. The check compares ordered product IDs, forecasts, wildcard flags and the full estimates from 288 quizzes and 72 follow-up actions against a digest captured on commit `2dfe8f4` with the private perfume file and fourth-pick rule enabled. The extra actions cover pagination, swapping, rating, editing and retaking. An intentional change to the catalog or ranking requires review of the reference outputs before updating the digest. This is a reproducibility test. It cannot measure how much people like the results.
 
 To roll back the selection policy, set `SCENTBOOK_QUIZ_NOTES=catalog` and `SCENTBOOK_FOURTH_PICK=0`, then restart. Keep `SCENTBOOK_LEAD=1`. Past matches retain their IDs and recorded policy. The change applies to new selections. Test profiles remain private regardless of ranking settings.
 
@@ -63,7 +63,7 @@ Only 141 profiles changed. The separate stress test changed 12 of 24. These coun
 
 ## Where the evidence comes from
 
-- The current catalog has 4,133 entries. Care tags retain their source type from care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
+- The current catalog has 4,133 entries. Care tags retain their source type from catalog/care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
 - Candle titles supply lower-weight clues for 1,016 entries after screening materials, sets and other non-candle products. The title must be consistent with an existing tag. Both can originate from the same listing. These clues are not independent verification.
 - The optional [teammate perfume file](https://github.com/pgue25/scent-models/blob/3faa862fbeaa18576347d6f45a83452b52dfe2fe/data/kaggle_products.csv) adds recognized top, middle or base notes to 1,075 perfumes. Matching requires a unique normalized full brand and name including numbers, audience and ordered accord list. An existing incorrect Amazon-to-perfume link can still survive this check. Ten potentially mixed parent ASINs from the earlier review audit are excluded from the note signal. They stay in the baseline catalog.
 - With local enrichment, 3,181 products have individual note terms and 3,491 have at least one quiz association, including accord-only evidence. Remaining products can still receive the original score. Raw source rows and locally generated fingerprints stay under ignored storage. Confirm data rights before redistributing derived data.
@@ -78,12 +78,12 @@ A regression test holds the four family averages fixed while swapping the relati
 
 ## Reproduce locally
 
-Run from the project root with the app dependencies installed. To rebuild the bundled weights after changing perfume identities, use `python build_perfume_cues.py ../scent-models/data/kaggle_products.csv` with the source linked above. The generator works even if the previous weights file is missing. The separate offline audit commands below use the original catalog and optional local layers.
+Run from the project root with the app dependencies installed. To rebuild the bundled weights after changing perfume identities, use `python -m tools.catalog.build_perfume_cues ../scent-models/data/kaggle_products.csv` with the source linked above. The generator works even if the previous weights file is missing. The separate offline audit commands below use the original catalog and optional local layers.
 
 ```sh
-python cold_start_audit.py --out data/cold-basic
-python cold_start_audit.py --perfumes ../scent-models/data/kaggle_products.csv
-python -m unittest test_cold_start test_fourth_pick
+python -m tools.evaluation.cold_start_audit --out data/cold-basic
+python -m tools.evaluation.cold_start_audit --perfumes ../scent-models/data/kaggle_products.csv
+python -m unittest tests.test_cold_start tests.test_fourth_pick
 ```
 
 The second command is optional. It writes to data/cold-start by default. Each run produces fingerprints.json, example.json, audit.json and aligned.json. The last two files contain aggregate results. No external calls or database are required.

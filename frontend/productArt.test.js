@@ -5,7 +5,7 @@ import { catalog } from "./src/catalog.js";
 import { photoSources, productTint } from "./src/productArt.js";
 import thumbnails from "./src/thumbnailTints.json" with { type: "json" };
 
-const load = (name) => JSON.parse(readFileSync(new URL("../" + name, import.meta.url)));
+const load = (name) => JSON.parse(readFileSync(new URL("../catalog/" + name, import.meta.url)));
 const listings = Object.entries(load("listings.json")).map(([id, [store, photo]]) =>
   ({ id, store, photo, name: id, notes: [] }));
 const products = catalog([...listings, ...load("care.json")]);

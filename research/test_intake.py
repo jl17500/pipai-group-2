@@ -48,9 +48,9 @@ class TestIntake(unittest.TestCase):
             self.assertEqual(label(sentence), "")
 
     def test_approved_items(self):
-        with (BASE / "care_sources.csv").open(encoding="utf-8-sig") as stream:
+        with (BASE / "catalog" / "care_sources.csv").open(encoding="utf-8-sig") as stream:
             sources = {p["product_id"]: p for p in csv.DictReader(stream) if p["batch"] == "expansion"}
-        care = json.loads((BASE / "care.json").read_text())
+        care = json.loads((BASE / "catalog" / "care.json").read_text())
         self.assertEqual(len(care), len({p['id'] for p in care}))
         items = {p['id']: p for p in care if p['id'] in sources}
         self.assertEqual(items.keys(), sources.keys())

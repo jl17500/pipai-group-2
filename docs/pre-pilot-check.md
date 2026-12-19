@@ -2,6 +2,8 @@
 
 **Decision** · Rehearse on a real iPhone and Android, then invite a first group of five. Keep the nine required scent choices, the live model and the experimental predictor fixed for the first cohort. No additional quiz or feedback screens are needed.
 
+For people who want to keep using Scentbook, see [regular signup](pilot.md#regular-use). The private invitations below apply only to the optional study.
+
 ## What we verified locally
 
 - The app serves 120 transparent product photos from its own build. If a cutout fails, it tries the brand image. If both fail, the card shows the brand and “No photo”. See [57 photo decisions still open](photo-review.csv). The [catalog expansion](../research/INTAKE.md) added 605 remotely hosted images.
@@ -22,7 +24,7 @@ Before sending a link, set a study contact and deletion date, obtain permission,
 
 We compared the production API and the new private preview with the December 16 private preview on isolated PostgreSQL databases. Across the same 288 synthetic profiles, the initial five picks matched exactly, including order, predicted stars and wildcard flags. The 72 follow-up actions also matched. Run [the parity check](cold-start.md#production-defaults) to repeat this comparison.
 
-Run `python quiz_fourth_check.py` to isolate the fourth-pick rule. This compares the two ranking settings on 288 fixed profiles, holding the enriched cue weights and lead rule constant.
+Run `python -m tools.evaluation.quiz_fourth_check` to isolate the fourth-pick rule. This compares the two ranking settings on 288 fixed profiles, holding the enriched cue weights and lead rule constant.
 
 | Measure | Fourth-pick rule off | Current default |
 | --- | ---: | ---: |
@@ -33,4 +35,4 @@ Run `python quiz_fourth_check.py` to isolate the fourth-pick rule. This compares
 
 The rule changed 116 lists. All first picks stayed the same. It can select an alternative up to 0.20 stars below the original fourth pick if the scent evidence is stronger. Every product keeps its own forecast. These figures measure variety and consistency. Actual accuracy still requires real first ratings.
 
-To test all 13,824 possible three-grid orderings with optional choices blank, run `python quiz_coverage.py`. The earlier exhaustive results used a different catalog and ranking policy.
+To test all 13,824 possible three-grid orderings with optional choices blank, run `python -m tools.evaluation.quiz_coverage`. The earlier exhaustive results used a different catalog and ranking policy.

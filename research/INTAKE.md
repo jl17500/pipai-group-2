@@ -38,7 +38,7 @@ These results measure exposure. We need prospective human ratings to measure acc
 
 ## Reproduce locally
 
-The app reads care.json directly. The source trail is in care_sources.csv and research/intake_decisions.csv. The approved list captures human decisions the script cannot reproduce automatically. Export the approved CSV from a clean checkout using the following command.
+The app reads catalog/care.json directly. The source trail is in catalog/care_sources.csv and research/intake_decisions.csv. The approved list captures human decisions the script cannot reproduce automatically. Export the approved CSV from a clean checkout using the following command.
 
     python research/intake_report.py data/report
 
@@ -55,4 +55,4 @@ Run from the repository root with PYTHONPATH set to the repository root. No paid
     python research/intake_report.py data/report
     python -m unittest discover -s research
 
-The report includes the queue and aggregate signals when the private ranking outputs are present. The optional local perfume note cache is tied to the catalog hash. Regenerate it with cold_start_audit.py --perfumes and the separate kaggle_products.csv file if using that experiment.
+The report includes the queue and aggregate signals when the private ranking outputs are present. The optional local perfume note cache is tied to the catalog hash. Regenerate it with python -m tools.evaluation.cold_start_audit --perfumes and the separate kaggle_products.csv file if using that experiment.

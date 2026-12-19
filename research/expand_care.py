@@ -56,7 +56,7 @@ def shortlist(rows, limit=180):
 
 
 def build():
-    old=json.loads((BASE/'care.json').read_text())
+    old=json.loads((BASE/'catalog'/'care.json').read_text())
     existing={normalize(p['brand']) for p in old if not p.get('amazonParent')}
     catalog=[p for p in map(json.loads,open(BASE/'data/study/catalog.jsonl'))]
     legacy={p['id'] for p in catalog if p['source']=='app_v2_model'}

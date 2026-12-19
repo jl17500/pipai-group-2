@@ -10,7 +10,7 @@ The shopper's question is whether they will enjoy the **smell** of a particular 
 
 ## What the repositories contain
 
-The two generated files in [the app at ee14ed0](https://github.com/jl17500/pipai-group-2/tree/ee14ed0dc362846f0cb429c3ce0afa4720d6a256/model) match [pgue25's rating-loop export](https://github.com/pgue25/scent-models/tree/ef4a29445785bba3bc1f21752cdbc6505a864606/export) byte for byte. The [research branch](https://github.com/pgue25/scent-models/blob/3faa862fbeaa18576347d6f45a83452b52dfe2fe/regression/amazon/output_centered.txt) evaluates real perfume reviews. Its within-person results give limited evidence for adding accords. The app's v2 quiz weights came from 1,000 simulated people and 20,000 ratings. Its 3,274 products reduce to 99 perfume and 44 candle family mixtures. The original quiz ranking ignored ratings and omitted the 67 additional products in care.json.
+The two generated files in [the app at ee14ed0](https://github.com/jl17500/pipai-group-2/tree/ee14ed0dc362846f0cb429c3ce0afa4720d6a256/model) match [pgue25's rating-loop export](https://github.com/pgue25/scent-models/tree/ef4a29445785bba3bc1f21752cdbc6505a864606/export) byte for byte. The [research branch](https://github.com/pgue25/scent-models/blob/3faa862fbeaa18576347d6f45a83452b52dfe2fe/regression/amazon/output_centered.txt) evaluates real perfume reviews. Its within-person results give limited evidence for adding accords. The app's v2 quiz weights came from 1,000 simulated people and 20,000 ratings. Its 3,274 products reduce to 99 perfume and 44 candle family mixtures. The original quiz ranking ignored ratings and omitted the 67 additional products in catalog/care.json.
 
 | Source | Products | Mean tags | Exact-ID training reviews | Median prior reviews per training user |
 |---|---:|---:|---:|---:|
@@ -69,7 +69,7 @@ This shows how coverage depends on the inputs and the overlap threshold. Extra t
 Use the two CSVs from the pinned rating-loop branch above. Install app requirements and NumPy in an offline research environment. Run the following from the app root with the data paths adjusted.
 
 ```sh
-python evaluate_ranking.py ../scent-models/data/amazon_clean.csv ../scent-models/data/amazon_candles.csv --output candidate.json
+python -m tools.evaluation.evaluate_ranking ../scent-models/data/amazon_clean.csv ../scent-models/data/amazon_candles.csv --output candidate.json
 ```
 
 The output must be a new file. Compare it with model/shared.json before considering a new version. The web server does not require NumPy or the training files. Keep exports and raw reviews private. Check source licenses before redistribution.

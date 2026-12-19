@@ -2,7 +2,7 @@
 
 A discovery slot represents one branded scent. A product still has its own ID, prediction, rating, price and listing. The quiz and both scoring models are unchanged.
 
-The optional `scentGroup` field in `care.json` links named lines across formats. For example, Native Citrus & Herbal Musk shampoo and conditioner share one group. The first pass links 107 entries across 44 groups. These are editorial labels for variety, not evidence that two formulations smell identical. When adding products, check brand, line name and notes. Leave the field out for uncertain pairs. Never merge by a shared note alone.
+The optional `scentGroup` field in `catalog/care.json` links named lines across formats. For example, Native Citrus & Herbal Musk shampoo and conditioner share one group. The first pass links 107 entries across 44 groups. These are editorial labels for variety, not evidence that two formulations smell identical. When adding products, check brand, line name and notes. Leave the field out for uncertain pairs. Never merge by a shared note alone.
 
 For new quiz batches, the highest ranked eligible format wins a slot. The first four picks still favor distinct categories and the fifth still explores another family when available. A rating, swap or earlier pick makes the line ineligible for the next batch. This applies to high ratings too. A quiz retake resets the shown and swapped history, but keeps ratings. Discover still lists each format. Previously issued cards stay in place. New batches carry the suffix `+distinct-lines-1` to distinguish their selection policy in reports.
 
@@ -10,7 +10,7 @@ On product pages, both recommendation lists skip rated and swapped lines. Cheape
 
 ## Selection check
 
-Run `python -m unittest test_recommendations` with the app dependencies installed. The test uses the 24 rankings of four families, repeats each ranking across the three quiz grids, and varies the three gender responses. Other fields stay at their first option. All 72 scenarios start with empty shelves. They are regression cases, not participants.
+Run `python -m unittest tests.test_recommendations` with the app dependencies installed. The test uses the 24 rankings of four families, repeats each ranking across the three quiz grids, and varies the three gender responses. Other fields stay at their first option. All 72 scenarios start with empty shelves. They are regression cases, not participants.
 
 | Measure | Prior selector (f5d0fae) | Distinct lines |
 | --- | ---: | ---: |
@@ -29,7 +29,7 @@ Choose Prefer not to say, 21–24, Student and Everyday and rank fresh, floral, 
 
 For a new five-product set, the selector can replace the lead with another product in the same category. It keeps the other four slots, excludes their branded lines and respects prior exclusions. The replacement must score within 0.10 predicted stars of the original lead and at least as high as the second pick. A lower estimate requires stronger first-choice evidence and positive overall quiz fit. Ranking uses the unmodified star estimate plus weighted quiz fit (0.09), first-choice strength (0.027) and a capped review-count term (at most 0.018). Prices and availability do not enter ranking. Individual star estimates are unchanged. New sets using this policy record `+lead-1`. Existing users can keep their answers.
 
-Run `python audit_demo.py` from the project root. This compares ordering with and without the new lead rule, with the preview fourth-pick rule active in both. Use the default scoring model. The first two columns below use the same 288 synthetic quizzes with the same local perfume notes. The last column uses only the bundled catalog. The packaging instructions for local notes are in [cold-start.md](cold-start.md).
+Run `python -m tools.evaluation.audit_demo` from the project root. This compares ordering with and without the new lead rule, with the preview fourth-pick rule active in both. Use the default scoring model. The first two columns below use the same 288 synthetic quizzes with the same local perfume notes. The last column uses only the bundled catalog. The packaging instructions for local notes are in [cold-start.md](cold-start.md).
 
 | Measure | Earlier preview | Current preview | Catalog only, same preview policy |
 | --- | ---: | ---: | ---: |

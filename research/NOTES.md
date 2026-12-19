@@ -56,7 +56,7 @@ Only four people shared any extracted note between earlier history and a hidden 
 
 ## Measure the actual first five
 
-With the app dependencies installed and DATABASE_URL configured for the intended database, run `py -3.12 top_five_report.py` from the app folder. The tool opens a read-only transaction. It returns aggregate counts by model version and original rank, including how often a product was offered, swapped, rated and rated at least four stars. It also compares stored predictions to the latest ratings. The first five suggestions are identified by their shared insert timestamp. Subsequent replacements and extra pages are excluded. An offer does not prove that a user saw the item. Unrated offers count toward coverage and never count as negative opinions.
+With the app dependencies installed and DATABASE_URL configured for the intended database, run `py -3.12 -m tools.reports.top_five_report` from the app folder. The tool opens a read-only transaction. It returns aggregate counts by model version and original rank, including how often a product was offered, swapped, rated and rated at least four stars. It also compares stored predictions to the latest ratings. The first five suggestions are identified by their shared insert timestamp. Subsequent replacements and extra pages are excluded. An offer does not prove that a user saw the item. Unrated offers count toward coverage and never count as negative opinions.
 
 The local database contains testing activity, so no app outcome numbers from that database are presented here. Check coverage alongside error. Voluntary ratings are selective.
 

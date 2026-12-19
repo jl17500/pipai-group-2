@@ -154,7 +154,7 @@ def fingerprint(item, evidence, layers):
 
 
 def build(catalog, perfume_csv=None):
-    with Path(__file__).resolve().parents[1].joinpath("care_sources.csv").open(encoding="utf8") as f:
+    with Path(__file__).resolve().parents[1].joinpath("catalog", "care_sources.csv").open(encoding="utf8") as f:
         evidence = {r["product_id"]: r["evidence_type"] for r in csv.DictReader(f)}
     layers = {}
     if perfume_csv:
@@ -246,7 +246,7 @@ def perfume_bundle(catalog, enriched):
 
 def apply_bundle(links, catalog, bundle):
     if bundle.get("version") != 1 or bundle.get("signature") != perfume_signature(catalog):
-        raise ValueError("Stale perfume cues. Run build_perfume_cues.py or set SCENTBOOK_QUIZ_NOTES=catalog.")
+        raise ValueError("Stale perfume cues. Run python -m tools.catalog.build_perfume_cues or set SCENTBOOK_QUIZ_NOTES=catalog.")
     allowed = {p["id"] for p in catalog if p["category"] == "perfume"
                and p["id"] not in MIXED and not p.get("is_unscented")}
     for pid, row in bundle["updates"].items():
@@ -267,7 +267,7 @@ def load_links(source, catalog):
         artifact = json.loads(Path(source).read_text(encoding="utf8"))
         if (artifact.get("version") != 1 or artifact.get("catalog") != catalog_hash(catalog)
                 or set(artifact["products"]) != {p["id"] for p in catalog}):
-            raise ValueError("Rebuild the quiz fingerprints for this catalog with cold_start_audit.py")
+            raise ValueError("Rebuild the quiz fingerprints for this catalog with python -m tools.evaluation.cold_start_audit")
         fps = artifact["products"]
     links = {pid: cue_links(fp) for pid, fp in fps.items()}
     if source == "bundled":

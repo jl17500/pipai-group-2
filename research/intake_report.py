@@ -31,8 +31,8 @@ def write(path, records):
 
 def report(dest):
     dest.mkdir(exist_ok=True, parents=True)
-    items = {p['id']: p for p in json.loads((BASE / 'care.json').read_text())}
-    sources = {r['product_id']: r for r in read(BASE / 'care_sources.csv')}
+    items = {p['id']: p for p in json.loads((BASE / 'catalog' / 'care.json').read_text())}
+    sources = {r['product_id']: r for r in read(BASE / 'catalog' / 'care_sources.csv')}
     approved, amazon = [], {}
     for row in read(BASE / 'research/intake_decisions.csv'):
         p, source = items[row['id']], sources[row['id']]

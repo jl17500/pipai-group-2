@@ -6,15 +6,15 @@ GET /             the one page (the built React app in frontend/dist)
 GET  /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> top family + ranked
                   products (optional limit=1|3|5, category=perfume|candle, exclude=ASIN,ASIN,
                   wildcard=1); see model/INTEGRATION.md
-POST /api/ratings  save a person's survey answers and star ratings (ratings_schema.sql)
+POST /api/ratings  save a person's survey answers and star ratings (db/ratings_schema.sql)
 """
 import os
 
 import psycopg
 from flask import Flask, jsonify, request, send_from_directory
 
-from load_schema import database_url
-from library_api import api, ensure_tables, valid_stars, with_library
+from backend.database import database_url
+from backend.library_api import api, ensure_tables, valid_stars, with_library
 from model.recommender import PRODUCTS, recommend
 from model.survey_model import ABOUT_YOU, GRIDS, VERSION as MODEL_VERSION, check_answers
 
