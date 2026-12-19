@@ -43,7 +43,7 @@ Metrics weight each person equally. Ordering compares unequal-star pairs and awa
 Install the app dependencies and NumPy 2.3.5 for training. With experiment flags unset, run the following from the project root. Omit the Amazon option to run just the synthetic checks. Use --save only when intentionally replacing the candidate weights.
 
 ```sh
-python train_quiz_candidate.py --amazon /path/to/amazon_clean.csv /path/to/amazon_candles.csv --report data/local-results.json
+python -m tools.evaluation.train_quiz_candidate --amazon /path/to/amazon_clean.csv /path/to/amazon_candles.csv --report data/local-results.json
 python -m unittest tests.test_quiz_candidate
 ```
 

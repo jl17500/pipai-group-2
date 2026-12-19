@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import psycopg
 from app import app
-from cold_start_audit import scenarios
+from tools.evaluation.cold_start_audit import scenarios
 from library_api import ensure_tables
 from pilot import digest
 from pilot_report import issue, metrics, report

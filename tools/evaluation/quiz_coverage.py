@@ -1,6 +1,6 @@
 """Exercise every first-session ranking with optional preferences left blank.
 
-Run with python quiz_coverage.py in the default pilot environment. No writes,
+Run with python -m tools.evaluation.quiz_coverage in the default pilot environment. No writes,
 accounts, invented ratings or remote services.
 """
 from collections import Counter

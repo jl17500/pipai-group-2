@@ -1,7 +1,7 @@
 """Compare the fourth-pick experiment with the current lead rule held fixed."""
 import json
 
-from cold_start_audit import scenarios, exposure
+from tools.evaluation.cold_start_audit import scenarios, exposure
 from library_api import MATCHER, NOTE_LINKS, PROMOTION_LINKS
 from model.cold_start import favorite_evidence, tie_scores
 from model.recommender import top_family

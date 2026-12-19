@@ -267,7 +267,7 @@ def load_links(source, catalog):
         artifact = json.loads(Path(source).read_text(encoding="utf8"))
         if (artifact.get("version") != 1 or artifact.get("catalog") != catalog_hash(catalog)
                 or set(artifact["products"]) != {p["id"] for p in catalog}):
-            raise ValueError("Rebuild the quiz fingerprints for this catalog with cold_start_audit.py")
+            raise ValueError("Rebuild the quiz fingerprints for this catalog with python -m tools.evaluation.cold_start_audit")
         fps = artifact["products"]
     links = {pid: cue_links(fp) for pid, fp in fps.items()}
     if source == "bundled":

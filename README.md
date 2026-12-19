@@ -33,7 +33,7 @@ Run the full checks from the repository root with a separate, disposable `TEST_D
 
 ~~~sh
 python -m unittest discover -v
-python check_quiz_parity.py
+python -m tools.evaluation.check_quiz_parity
 node --test frontend/*.test.js
 ~~~
 

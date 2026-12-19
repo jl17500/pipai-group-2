@@ -55,4 +55,4 @@ Run from the repository root with PYTHONPATH set to the repository root. No paid
     python research/intake_report.py data/report
     python -m unittest discover -s research
 
-The report includes the queue and aggregate signals when the private ranking outputs are present. The optional local perfume note cache is tied to the catalog hash. Regenerate it with cold_start_audit.py --perfumes and the separate kaggle_products.csv file if using that experiment.
+The report includes the queue and aggregate signals when the private ranking outputs are present. The optional local perfume note cache is tied to the catalog hash. Regenerate it with python -m tools.evaluation.cold_start_audit --perfumes and the separate kaggle_products.csv file if using that experiment.

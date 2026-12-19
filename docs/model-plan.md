@@ -69,7 +69,7 @@ This shows how coverage depends on the inputs and the overlap threshold. Extra t
 Use the two CSVs from the pinned rating-loop branch above. Install app requirements and NumPy in an offline research environment. Run the following from the app root with the data paths adjusted.
 
 ```sh
-python evaluate_ranking.py ../scent-models/data/amazon_clean.csv ../scent-models/data/amazon_candles.csv --output candidate.json
+python -m tools.evaluation.evaluate_ranking ../scent-models/data/amazon_clean.csv ../scent-models/data/amazon_candles.csv --output candidate.json
 ```
 
 The output must be a new file. Compare it with model/shared.json before considering a new version. The web server does not require NumPy or the training files. Keep exports and raw reviews private. Check source licenses before redistribution.

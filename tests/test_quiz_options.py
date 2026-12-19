@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 import psycopg
 from app import app
-from cold_start_audit import scenarios
+from tools.evaluation.cold_start_audit import scenarios
 from library_api import MATCHER, PREFERENCES, ensure_tables, answers_for
 from model.quiz_preferences import RANKS, REFERENCE, tied_families
 
@@ -44,7 +44,7 @@ class Options(unittest.TestCase):
             PREFERENCES.parse(dict(payload(),scent_leather=True))
 
     def test_replay_and_pilot_breakdown(self):
-        from quiz_replay import replay
+        from tools.evaluation.quiz_replay import replay
         from pilot_report import summarize, brief
         row = payload()
         fields = [None]*4 + [row[k] for k in RANKS]

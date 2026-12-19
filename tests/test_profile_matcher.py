@@ -7,7 +7,7 @@ from model.scent_profile import adapt, app_vector, similarity
 from model.profile_matcher import ProfileMatcher
 from model.personalization import Matcher, clipped
 from model.survey_model import GRIDS, ABOUT_YOU, person_features, predict_rating
-from quiz_replay import quiz_prior, replay
+from tools.evaluation.quiz_replay import quiz_prior, replay
 
 
 def quiz():

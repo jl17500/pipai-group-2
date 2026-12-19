@@ -141,7 +141,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.client.get("/api/profile").json, personal)
 
     def test_guest_results_require_email_even_after_refresh(self):
-        from cold_start_audit import scenarios
+        from tools.evaluation.cold_start_audit import scenarios
         answers = next(scenarios())
         locked = self.post("matches", answers=answers)
         for state in [locked, self.client.get("/api/profile").json,
@@ -225,7 +225,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(reset["matches"], original["matches"])
 
     def test_signup_first_and_old_account(self):
-        from cold_start_audit import scenarios
+        from tools.evaluation.cold_start_audit import scenarios
         user = create_user(self.client)
         pending = self.client.get("/api/profile").json
         self.assertTrue(pending["needsQuiz"])
@@ -261,7 +261,7 @@ class LibraryTest(unittest.TestCase):
         pid = CATALOG[-1]["id"]
         self.post("bookmark", id=pid, saved=True)
         self.post("rate", id=pid, stars=2.5)
-        from cold_start_audit import scenarios
+        from tools.evaluation.cold_start_audit import scenarios
         user = create_user(self.client)
         self.assertEqual(self.post("matches", answers=next(scenarios()))["saved"], [pid])
         peer = app.test_client()
@@ -328,7 +328,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(rows, [(pid, "photo", note)])
 
     def test_rating_adjustment(self):
-        from cold_start_audit import scenarios
+        from tools.evaluation.cold_start_audit import scenarios
         create_user(self.client)
         self.post("matches", answers=next(scenarios()))
         source, shampoo, mist = "care-4439539646534", "care-4406035939398", "care-7934503125062"
@@ -390,7 +390,7 @@ class LibraryTest(unittest.TestCase):
     @patch.dict(app.config, FAVORITE_FOURTH=False)
     def test_fourth_pick_keeps_snapshots_and_swap_behavior(self):
         create_user(self.client)
-        from cold_start_audit import scenarios
+        from tools.evaluation.cold_start_audit import scenarios
         from model.cold_start import load_links, promotion_links
         answers = list(scenarios())[133]
         links = load_links("catalog", CATALOG)

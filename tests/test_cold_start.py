@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from cold_start_audit import scenarios
+from tools.evaluation.cold_start_audit import scenarios
 from library_api import CATALOG, MIXES
 from model.cold_start import (CUES, MIXED, build, candle_notes, catalog_hash, cue_links,
                               fingerprint, identity, load_links, perfume_notes,

@@ -2,7 +2,7 @@
 from collections import Counter
 from statistics import mean
 import json
-from cold_start_audit import scenarios
+from tools.evaluation.cold_start_audit import scenarios
 from library_api import MATCHER, NOTE_LINKS, PROMOTION_LINKS
 from model.cold_start import favorite_evidence, tie_scores
 from model.recommender import top_family

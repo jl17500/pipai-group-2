@@ -15,7 +15,7 @@ def check():
     os.environ["DATABASE_URL"] = test_db
     from app import app
     from tests.test_library import create_user
-    from cold_start_audit import scenarios
+    from tools.evaluation.cold_start_audit import scenarios
     from model.quiz_preferences import RANKS
 
     if app.config.get("PREVIEW_HANDLER") or app.config.get("PREVIEW_PROFILES"):

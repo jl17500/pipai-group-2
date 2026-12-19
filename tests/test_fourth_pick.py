@@ -1,7 +1,7 @@
 """Focused checks for the fourth-pick ranking policy."""
 import unittest
 
-from cold_start_audit import scenarios
+from tools.evaluation.cold_start_audit import scenarios
 from library_api import CATALOG, MIXES
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.personalization import Matcher
