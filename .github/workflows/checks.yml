@@ -1,6 +1,9 @@
 name: Scentbook checks
 
-on: pull_request
+on:
+  pull_request:
+  schedule:
+    - cron: "17 8 * * 1"
 
 permissions:
   contents: read
@@ -33,6 +36,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install -r requirements.txt
+      - run: MIGRATION_DATABASE_URL="$TEST_DATABASE_URL" python -m backend.maintenance migrate
       - run: python -m unittest discover -v
       - run: python -m tools.evaluation.check_quiz_parity
       - run: npm ci
@@ -40,3 +44,19 @@ jobs:
       - run: node --test frontend/*.test.js
       - run: npm run build
         working-directory: frontend
+
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit
+      - run: python -m pip_audit -r requirements.txt
+      - run: npm audit --audit-level=high
+        working-directory: frontend
+        if: always()

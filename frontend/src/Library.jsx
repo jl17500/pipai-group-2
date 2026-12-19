@@ -328,6 +328,25 @@ export function Account({ selectProfile }) {
         autoCapitalize="none" placeholder="you@example.com" />
     </label>
   );
+  const manageAccount = !profile.isTest && (
+    <details>
+      <summary>Account security and deletion</summary>
+      <button className="link" disabled={busy} onClick={async () => {
+        if (await update("logout-all", {})) go("discover");
+      }}>Sign out on all devices</button>
+      <form onSubmit={async (event) => {
+        event.preventDefault();
+        const fields = Object.fromEntries(new FormData(event.currentTarget));
+        if (window.confirm("Permanently delete your account and its data? This cannot be undone.") &&
+            await update("delete-account", fields, "Account deleted", setAuthError)) go("discover");
+      }}>
+        <p>Deletion removes your profile, quiz answers, ratings, lists and pilot records.</p>
+        <label>Current password<input type="password" name="password" autoComplete="current-password" required /></label>
+        <FormError message={authError} />
+        <button className="link" disabled={busy}>Delete account permanently</button>
+      </form>
+    </details>
+  );
   function continueSetup(next) {
     if (!next) return;
     if (next.needsQuiz) open("quiz");
@@ -351,6 +370,7 @@ export function Account({ selectProfile }) {
         ) : (
           <button className="primary" onClick={() => open("quiz")}>Finish the scent quiz</button>
         )}
+        {manageAccount}
         <p>{signOut}</p>
       </>
     );
@@ -366,6 +386,7 @@ export function Account({ selectProfile }) {
         </button>
         {retake}
         {switcher}
+        {manageAccount}
         <h3>Privacy</h3>
         <label className="toggle">
           <input

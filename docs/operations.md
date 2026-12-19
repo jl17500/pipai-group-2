@@ -12,16 +12,31 @@ Use Node 22.12+ and Python 3.12. Set DATABASE_URL to a development PostgreSQL da
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 export DATABASE_URL=postgresql://localhost/scentbook
+MIGRATION_DATABASE_URL="$DATABASE_URL" .venv/bin/python -m backend.maintenance migrate
 .venv/bin/python app.py
 ```
 
 In a second terminal, run `cd frontend && npm ci && npm run dev`. Open http://localhost:5173. Vite proxies /api to Flask on port 5050. For a single server, run `npm run build` from frontend and open the Flask URL instead.
 
 ```bash
-TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unittest tests.test_library
+export TEST_DATABASE_URL=postgresql://localhost/scentbook_test
+MIGRATION_DATABASE_URL="$TEST_DATABASE_URL" .venv/bin/python -m backend.maintenance migrate
+.venv/bin/python -m unittest tests.test_library
 ```
 
-The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATABASE_URL configured. The first database request applies db/ratings_schema.sql, including a migration from whole stars to half-star increments. Back up existing data before deploying. The historical scent_ratings table and db/legacy/load_schema.py are unrelated to this library.
+## Production deployment
+
+1. Back up the dedicated Scentbook database. As its owner, set `MIGRATION_DATABASE_URL` only in a one-off migration job and run `python -m backend.maintenance migrate`.
+2. Create a separate login with `CREATE ROLE scentbook_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;` once. Set its password through the database provider or psql's `\password scentbook_runtime`. Run `psql "$MIGRATION_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/runtime_grants.sql` as owner after each migration. Use only this restricted login in the web and cleanup services' `DATABASE_URL`. Keep ownership and migration credentials out of those services. Use a private connection or verified TLS.
+3. The Docker image enables `SCENTBOOK_PRODUCTION=1`. Set it explicitly outside Docker. Serve through HTTPS. When exactly one trusted proxy overwrites forwarded client IP and protocol headers, block direct access and set `TRUST_PROXY=1`. Plain HTTP gets 403. Configure HTTP redirects at the edge and health checks over HTTPS. Confirm the public response has HSTS and the session cookie has Secure, HttpOnly and SameSite=Lax.
+4. Create a separate Railway service with the runtime URL and config path `/railway.cleanup.toml`. It runs `python -m backend.maintenance cleanup` hourly at minute 15. Keep the web service on its own configuration. Alert on failed jobs. It removes expired sessions and throttle records and up to 500 guests older than 30 days without an active session or active pilot enrollment per run. Review backlog before increasing frequency.
+5. Start with two Gunicorn workers and set container CPU and memory limits in the host dashboard after measuring model memory. Monitor 429 and 503 responses and database timeouts. Production permits 120 API requests per IP per minute and 10 per sensitive action per IP per 15 minutes. Login also limits attempts by identifier. Check shared-network traffic before changing limits.
+
+### Retention and deletion
+
+Registered profiles stay until deletion. Account → Account security and deletion requires a password and confirmation for permanent removal, including the profile's survey responses, follow relationships, saved items, purchases, reports, pilot records and sessions. Signing out everywhere retains the profile. Separate anonymous survey submissions without a profile are outside account deletion. Review these monthly and retire them once the approved research period ends. Set backup expiration to 30 days in the provider, restrict restores, and reapply deletions before restored data returns to service. Regenerate private reports and destroy outdated exports separately. Follow the [pilot guide](pilot.md) for withdrawal without deleting an account.
+
+### Verification
 
 Run the full checks from the repository root with a separate, disposable `TEST_DATABASE_URL` set in your shell. The quiz replay writes synthetic profiles to that database.
 
@@ -35,7 +50,7 @@ node --test frontend/*.test.js
 
 Visitors can browse the catalog, save products, log ratings and complete the quiz. Seeing recommendations and using social features requires an account with an email and a completed quiz. A visitor who signs up first goes directly to the quiz. A visitor who finishes first can register to keep that guest library or sign in to apply the new quiz to an existing account. Signing in does not merge guest lists.
 
-The existing schema initializer adds an optional email column and a case-insensitive unique index. Existing accounts can sign in by username and add an email once. Email stays out of the public profile, friend feed and study exports. The server validates email format and uniqueness. It does not verify mailbox ownership or send email. Use a separate test database for browser checks.
+The existing schema initializer adds an optional email column and a case-insensitive unique index. Existing accounts can sign in by username and add an email once. Email stays out of the public profile, friend feed and study exports. The server validates email format and uniqueness. It does not verify mailbox ownership or send email. Email-based password recovery is unavailable. Use a separate test database for browser checks.
 
 ## Test profiles in a private preview
 
@@ -49,7 +64,7 @@ The eight profiles share synthetic activity. Anyone with preview access can edit
 - Thumbnails in `frontend/public/photos/` use the catalog ID as the filename. Their sources are the image fields in catalog/care.json and catalog/listings.json, with the Michael Kors correction documented in `frontend/src/productArt.js`. For a new product, add its WebP at up to 384 px on the longest side, then run `python -m tools.catalog.photo_palette` with Pillow installed. Commit the updated thumbnail index with the image. The app uses the packaging tint, with a scent-based fallback for neutral packaging. Manual overrides live in `frontend/src/packaging.json`.
 - The original model contains 3,274 perfume and candle listings. catalog/listings.json matches ASINs to store names, image filenames, published star ratings and rating counts from [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) product metadata. The product page and review sort use the published average_rating and rating_number for each parent ASIN. The ranking model’s internal statistic stays separate. The catalog reflects that snapshot. Availability, images and packaging may change.
 - catalog/care.json adds 859 products from [brand catalogs and Amazon listings](../research/INTAKE.md) for a total of 4,133, including hair care, lotions, oils and laundry. Each record includes a source link. The source ledger is catalog/care_sources.csv. Scent tags and family assignments are editorial approximations. Check product identities, image usage rights and brand claims before a public launch.
-- backend/library_api.py serves the catalog and manages server-side libraries. Guest cookies and signed-in sessions expire after 30 days. Registration preserves the guest library. Signing into an existing account switches libraries without merging. Accounts use hashed passwords and random HTTP-only session cookies. Public sharing exposes only the username and latest 50 product ratings with dates to signed-in followers. Before a public launch, plan account recovery, authentication rate limiting, data retention and deletion.
+- backend/library_api.py serves the catalog and manages server-side libraries. Guest cookies and signed-in sessions expire after 30 days. Registration preserves the guest library. Signing into an existing account switches libraries without merging. Accounts use hashed passwords and random HTTP-only session cookies. Public sharing exposes only the username and latest 50 product ratings with dates to signed-in followers. See the production deployment steps above for rate limits and retention.
 - For design testing, use disposable credentials. Never commit user data or database URLs.
 
 ## Recommendation defaults

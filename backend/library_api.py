@@ -15,7 +15,7 @@ from flask import g, current_app, Blueprint, Response, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from backend import pilot
-from backend.database import database_url
+from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
 from model.personalization import Matcher, POLICY, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
@@ -88,10 +88,6 @@ def catalog():
 
 def valid_stars(value):
     return type(value) in (float, int) and 0.5 <= value <= 5 and value * 2 == int(value * 2)
-
-
-def digest(token):
-    return sha256(token.encode()).hexdigest()
 
 
 def recent_ratings(db, uid):
@@ -179,19 +175,6 @@ def answers_for(db, rid):
     return from_storage(row)
 
 
-_ready = False
-
-
-def ensure_tables(db):
-    global _ready
-    if not _ready:
-        # Serialize idempotent migrations across gunicorn workers before any user transaction.
-        with db.transaction():
-            db.execute("select pg_advisory_xact_lock(181026)")
-            db.execute((Path(__file__).resolve().parents[1] / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
-        _ready = True
-
-
 def with_library(fn):
     """Serialize writes per profile. Only a random, expiring bearer cookie leaves the server."""
     @wraps(fn)
@@ -206,8 +189,7 @@ def with_library(fn):
                 if not handler:
                     return jsonify(error="Test profiles are disabled."), 403
                 return handler(fn, request.headers["X-Test-Profile"], data)
-            with psycopg.connect(database_url(), connect_timeout=5) as db:
-                ensure_tables(db)
+            with connect() as db:
                 found = db.execute("""select p.id, p.username, p.current_response, p.email is not null from profiles p
                     join profile_sessions s on p.id=s.profile_id where s.token_hash=%s
                     and s.expires>now() for update of p""", (old,)).fetchone()
@@ -240,16 +222,16 @@ def with_library(fn):
                     payload["pilotTag"] = g.pilot_tag
                 result = jsonify(payload)
                 result.headers["Cache-Control"] = "no-store"
-                if not found or fn.__name__ in ("register", "login", "logout"):
-                    db.execute("delete from profile_sessions where token_hash=%s or expires<=now()", (old,))
+                if not found or fn.__name__ in ("register", "login", "logout", "logout_all", "delete_account"):
+                    db.execute("delete from profile_sessions where token_hash=%s", (old,))
                     if current:
                         token = secrets.token_urlsafe(32)
                         db.execute("insert into profile_sessions values (%s,%s,now()+interval '30 days')",
                                    (digest(token), current))
                         result.set_cookie(COOKIE, token, max_age=30*86400, httponly=True, samesite="Lax",
-                                          secure=request.is_secure or request.headers.get("X-Forwarded-Proto") == "https")
+                                          secure=request.is_secure or current_app.config["PRODUCTION"])
                     else:
-                        result.delete_cookie(COOKIE)
+                        result.delete_cookie(COOKIE, secure=request.is_secure, httponly=True, samesite="Lax")
                 return result
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
@@ -339,6 +321,22 @@ def add_email(db, uid, username, rid, data):
             "update profiles set email=%s where id=%s and email is null returning id", (email, uid)).fetchone():
         raise ValueError("Sign in to an account that needs an email.")
     return uid
+
+
+@api.post("/logout-all")
+@with_library
+def logout_all(db, uid, username, rid, data):
+    db.execute("delete from profile_sessions where profile_id=%s", (uid,))
+
+
+@api.post("/delete-account")
+@with_library
+def delete_account(db, uid, username, rid, data):
+    password = data.get("password")
+    stored = db.execute("select password_hash from profiles where id=%s", (uid,)).fetchone()[0]
+    if not stored or not isinstance(password, str) or len(password) > 128 or not check_password_hash(stored, password):
+        raise ValueError("Incorrect password.")
+    erase(db, uid)
 
 
 @api.post("/logout")

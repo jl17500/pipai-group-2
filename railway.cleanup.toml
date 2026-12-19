@@ -1,0 +1,9 @@
+# Use only for the separate maintenance service.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "python -m backend.maintenance cleanup"
+cronSchedule = "15 * * * *"
+restartPolicyType = "NEVER"

@@ -261,12 +261,14 @@ export default function App() {
     setError("");
     try {
       const next = await api(action, data);
-      if (action === "login" || action === "logout") {
+      const signedOut = ["logout", "logout-all", "delete-account"].includes(action);
+      if (action === "login" || signedOut) {
         sheets.current.clear();
         quiz.current = { step: 1 };
       }
       if (next.matches && ["register", "login", "email"].includes(action)) focusMatches.current = true;
-      setProfile(action === "logout" ? await api("profile") : next);
+      if (signedOut) setProfile(empty);
+      setProfile(signedOut ? await api("profile") : next);
       setUnavailable(false);
       setToast(message);
       return next;

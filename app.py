@@ -10,11 +10,10 @@ POST /api/ratings  save a person's survey answers and star ratings (db/ratings_s
 """
 import os
 
-import psycopg
 from flask import Flask, jsonify, request, send_from_directory
 
-from backend.database import database_url
-from backend.library_api import api, ensure_tables, valid_stars, with_library
+from backend.security import connect, install
+from backend.library_api import api, valid_stars, with_library
 from model.recommender import PRODUCTS, recommend
 from model.survey_model import ABOUT_YOU, GRIDS, VERSION as MODEL_VERSION, check_answers
 
@@ -28,6 +27,7 @@ app = Flask(__name__, static_folder=DIST, static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 app.config["FAVORITE_FOURTH"] = os.getenv("SCENTBOOK_FOURTH_PICK", "1") == "1"
 app.register_blueprint(api)
+install(app)
 
 
 @app.get("/")
@@ -99,8 +99,7 @@ def save_ratings():
         rows.append((pid, PRODUCT_CATEGORY[pid], stars, bool(r.get("smelled")), int(r.get("shown_rank") or 0),
                      bool(r.get("wildcard")), float(pred) if isinstance(pred, (int, float)) else None))
     try:
-        with psycopg.connect(database_url()) as conn:
-            ensure_tables(conn)
+        with connect() as conn:
             if response_id is None:
                 cols = ["visitor_id"] + SURVEY_KEYS
                 response_id = conn.execute(

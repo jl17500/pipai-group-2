@@ -49,16 +49,22 @@ Push-Location frontend
 npm ci
 npm run build
 Pop-Location
+$env:MIGRATION_DATABASE_URL = $env:DATABASE_URL
+.\.venv\Scripts\python.exe -m backend.maintenance migrate
+Remove-Item Env:MIGRATION_DATABASE_URL
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open [localhost:5050](http://localhost:5050). Flask serves the React build and initializes the schema on first database use. For macOS, Linux, Vite development or Railway deployment, see [operations](docs/operations.md).
+Open [localhost:5050](http://localhost:5050). Flask serves the React build. Apply migrations before starting the server. For macOS, Linux, Vite development or Railway deployment, see [operations](docs/operations.md).
 
 ## Verify a change
 
 Stop the server with Ctrl+C. Use the same PowerShell session and a **disposable test database**. The replay writes synthetic profiles and checks recommendation order and scores against saved results for 288 quizzes and 72 follow-up actions.
 
 ```powershell
+$env:MIGRATION_DATABASE_URL = $env:TEST_DATABASE_URL
+.\.venv\Scripts\python.exe -m backend.maintenance migrate
+Remove-Item Env:MIGRATION_DATABASE_URL
 .\.venv\Scripts\python.exe -m unittest discover -v
 .\.venv\Scripts\python.exe -m tools.evaluation.check_quiz_parity
 .\.venv\Scripts\python.exe -m tools.evaluation.quiz_fourth_check

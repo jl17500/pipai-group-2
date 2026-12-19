@@ -179,8 +179,6 @@ if __name__=='__main__':
             url=urlsplit(args.base or '')
             if not url.hostname or (url.scheme!='https' and url.hostname not in ('localhost','127.0.0.1')) or not 1<=args.count<=100:
                 parser.error('Specify --base https://host and --count 1–100.')
-            from backend.library_api import ensure_tables
-            ensure_tables(db)
             path=stem.with_suffix('.txt')
             with path.open('x',encoding='utf8') as f:
                 path.chmod(0o600)

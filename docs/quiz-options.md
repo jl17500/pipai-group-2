@@ -47,6 +47,6 @@ python -m unittest discover
 python tests/browser/check_quiz_options.py --test-url http://127.0.0.1:3084/ --chromium /usr/bin/chromium
 ```
 
-The first database request applies the schema migration. Use a database backup before a production upgrade. Any external importer requiring non-null demographics must handle the four nullable fields before consuming these responses.
+Apply the [schema migration](operations.md#production-deployment) before starting the app. Use a database backup before a production upgrade. Any external importer requiring non-null demographics must handle the four nullable fields before consuming these responses.
 
 For a human comparison, randomly assign consenting testers to one quiz per person, keep the catalog and model fixed and let people use the app normally. Compare completion and first-rating agreement. The current report splits errors by quiz format. It does not assign participants, record elapsed quiz time or identify the format for abandonments. Keep a separate count of invitations per group. A small pilot can reveal friction and gross errors. Self-selection and visible forecasts limit accuracy claims.

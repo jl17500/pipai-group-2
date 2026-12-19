@@ -7,7 +7,6 @@ from unittest.mock import patch
 import psycopg
 from app import app
 from tools.evaluation.cold_start_audit import scenarios
-from backend.library_api import ensure_tables
 from backend.pilot import digest
 from tools.reports.pilot_report import issue, metrics, report
 
@@ -30,7 +29,6 @@ class PilotTest(unittest.TestCase):
         self.addCleanup(setting.stop)
         self.client = app.test_client()
         with psycopg.connect(self.url) as db:
-            ensure_tables(db)
             self.code, = issue(db,1,True)
             self.mid, = db.execute('select id from pilot_members where token_hash=%s',
                                   (digest(self.code),)).fetchone()

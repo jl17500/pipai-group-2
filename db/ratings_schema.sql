@@ -1,5 +1,5 @@
 -- Survey answers and star ratings from the app (the real data the model is retrained on).
--- Created by app.py the first time someone saves ratings. Re-running is safe.
+-- Applied by python -m backend.maintenance migrate. Re-running is safe.
 
 create table if not exists survey_responses (
   id bigint generated always as identity primary key,
@@ -179,3 +179,14 @@ alter table survey_responses
 -- The first unlocked result for a quiz. Later feedback changes live scores only.
 -- Older results remain unknown. No new identifiers, contact data or view tracking.
 alter table survey_responses add column if not exists initial_result jsonb;
+
+alter table profiles add column if not exists created_at timestamptz not null default now();
+create index if not exists session_expiry on profile_sessions(expires);
+create index if not exists session_owner on profile_sessions(profile_id);
+create index if not exists survey_owner on survey_responses(visitor_id);
+create table if not exists request_limits (
+    bucket text primary key,
+    hits integer not null,
+    expires timestamptz not null
+);
+create index if not exists limit_expiry on request_limits(expires);
