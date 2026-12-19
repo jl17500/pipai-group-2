@@ -99,12 +99,16 @@ def check(browser, url, width, height, output):
     field = page.locator(".explore .search input")
     field.fill("AXE")
     card = page.locator(".card").filter(has_text="Aqua Bergamot Premium Body Wash").first
-    expect(card.locator(".missing-photo")).to_have_text("AXENo photo")
+    # The retailer is blocked. Both surfaces should still have the actual photo.
+    photo = card.locator(".art img.ready")
+    expect(photo).to_be_visible()
+    expect(photo).to_have_attribute("src", "/photos/care-axe-52875cb487.webp")
     expect(card.locator(".art .note")).to_have_count(0)
     snap("photo")
     card.locator(".view").click()
     dialog = page.locator("dialog")
-    expect(dialog.locator(".product-view > .art .missing-photo")).to_be_visible()
+    expect(dialog.locator(".product-view > .art img.ready")).to_have_attribute(
+        "src", "/photos/care-axe-52875cb487.webp")
     snap("photo-detail")
     button("Rate").click()
     button("3.5 stars").click()

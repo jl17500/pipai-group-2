@@ -4,11 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
     <link rel="icon" href="/scentbook.svg">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#e6efe1">
     <meta name="description" content="Discover scented products, take the scent quiz and keep track of what you love.">
     <title>Scentbook</title>
   </head>
   <body>
+    <!-- Tint only the cool shades in the discovery banner. Warm glass and citrus keep their colors. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="sage-hero" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          .23 .57 .20 0 0
+          .28 .32 .40 0 0
+          .19 .58 .18 0 0
+          0  -14   14 0 0" />
+        <feComposite in2="SourceGraphic" operator="over" />
+      </filter>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
