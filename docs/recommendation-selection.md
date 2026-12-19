@@ -10,7 +10,7 @@ On product pages, both recommendation lists skip rated and swapped lines. Cheape
 
 ## Selection check
 
-Run `python -m unittest test_recommendations` with the app dependencies installed. The test uses the 24 rankings of four families, repeats each ranking across the three quiz grids, and varies the three gender responses. Other fields stay at their first option. All 72 scenarios start with empty shelves. They are regression cases, not participants.
+Run `python -m unittest tests.test_recommendations` with the app dependencies installed. The test uses the 24 rankings of four families, repeats each ranking across the three quiz grids, and varies the three gender responses. Other fields stay at their first option. All 72 scenarios start with empty shelves. They are regression cases, not participants.
 
 | Measure | Prior selector (f5d0fae) | Distinct lines |
 | --- | ---: | ---: |

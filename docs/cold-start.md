@@ -83,7 +83,7 @@ Run from the project root with the app dependencies installed. To rebuild the bu
 ```sh
 python cold_start_audit.py --out data/cold-basic
 python cold_start_audit.py --perfumes ../scent-models/data/kaggle_products.csv
-python -m unittest test_cold_start test_fourth_pick
+python -m unittest tests.test_cold_start tests.test_fourth_pick
 ```
 
 The second command is optional. It writes to data/cold-start by default. Each run produces fingerprints.json, example.json, audit.json and aligned.json. The last two files contain aggregate results. No external calls or database are required.

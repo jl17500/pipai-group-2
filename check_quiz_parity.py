@@ -14,7 +14,7 @@ def check():
         raise SystemExit("Set TEST_DATABASE_URL to a separate disposable PostgreSQL database.")
     os.environ["DATABASE_URL"] = test_db
     from app import app
-    from test_library import create_user
+    from tests.test_library import create_user
     from cold_start_audit import scenarios
     from model.quiz_preferences import RANKS
 

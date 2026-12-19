@@ -3,7 +3,7 @@ import unittest
 from library_api import CATALOG, MIXES
 from model.quiz_candidate import QuizCandidate, dot, signals
 from model.personalization import score_for
-from test_recommendations import answers
+from tests.test_recommendations import answers
 
 
 class CandidateTest(unittest.TestCase):
@@ -60,7 +60,7 @@ class SavedQuizTest(unittest.TestCase):
             self.skipTest("Set TEST_DATABASE_URL to a disposable database")
         with patch.dict(os.environ, DATABASE_URL=os.environ["TEST_DATABASE_URL"]):
             client = app.test_client()
-            from test_library import create_user
+            from tests.test_library import create_user
             client.get("/api/profile")
             create_user(client)
             q = answers([1, 2, 3, 4], "Prefer not to say")

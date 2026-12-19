@@ -24,7 +24,7 @@ export DATABASE_URL=postgresql://localhost/scentbook
 In a second terminal, run `cd frontend && npm ci && npm run dev`. Open http://localhost:5173. Vite proxies /api to Flask on port 5050. For a single server, run `npm run build` from frontend and open the Flask URL instead.
 
 ```bash
-TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unittest test_library
+TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unittest tests.test_library
 ```
 
 The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATABASE_URL configured. The first database request applies ratings_schema.sql, including a migration from whole stars to half-star increments. Back up existing data before deploying. The historical scent_ratings table and load_schema.py are unrelated to this library.

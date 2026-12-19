@@ -29,7 +29,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len({p["category"] for p in CATALOG}), 10)
 
     def test_care_catalog_sources(self):
-        with Path(__file__).with_name("care_sources.csv").open(encoding="utf8") as f:
+        with (Path(__file__).resolve().parents[1] / "care_sources.csv").open(encoding="utf8") as f:
             rows = list(csv.DictReader(f))
         care = {p["id"]: p for p in CATALOG if "mix" not in p}
         self.assertEqual(len(rows), len(care))
@@ -62,7 +62,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(o["url"].startswith("https://"))
                 self.assertGreater(o["price"], 0)
                 if "icon" in o:
-                    self.assertTrue((Path(__file__).parent/"frontend"/"public"/"stores"/o["icon"]).is_file())
+                    self.assertTrue((Path(__file__).resolve().parents[1]/"frontend"/"public"/"stores"/o["icon"]).is_file())
                 else:
                     self.assertEqual(o["store"], p["brand"])
                 self.assertNotIn((o["store"], o["size"]), seen)
@@ -169,7 +169,7 @@ class LibraryTest(unittest.TestCase):
                          unlocked["matches"])
 
     def test_normal_result_is_saved_without_study(self):
-        from test_quiz_options import payload
+        from tests.test_quiz_options import payload
         first = payload(avoid={"shampoo": ["vanilla"]})
         self.assertTrue(self.post("matches", answers=first)["resultsLocked"])
         name = uuid4().hex
@@ -199,7 +199,7 @@ class LibraryTest(unittest.TestCase):
                                           where p.username=%s""", (name,)).fetchone())
 
     def test_personal_scores_survive_signin_and_stay_private(self):
-        from test_quiz_options import payload
+        from tests.test_quiz_options import payload
         user = create_user(self.client)
         answers = payload()
         original = self.post("matches", answers=answers)
@@ -243,7 +243,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.client.post("/api/email",json={"email":user["email"]}).status_code,400)
 
     def test_sign_in_with_finished_guest_quiz(self):
-        from test_quiz_options import payload
+        from tests.test_quiz_options import payload
         user = create_user(self.client)
         self.post("logout")
         self.client.get("/api/profile")

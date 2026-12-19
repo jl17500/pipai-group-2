@@ -44,7 +44,7 @@ Install the app dependencies and NumPy 2.3.5 for training. With experiment flags
 
 ```sh
 python train_quiz_candidate.py --amazon /path/to/amazon_clean.csv /path/to/amazon_candles.csv --report data/local-results.json
-python -m unittest test_quiz_candidate
+python -m unittest tests.test_quiz_candidate
 ```
 
 Create the ignored data directory first if necessary. To score with the candidate on a test server set SCENTBOOK_QUIZ_CANDIDATE=1 before starting the app. Leave SCENTBOOK_PROFILE_MODEL unset. Restart without the candidate flag to return to the default. The fitted file is bundled and NumPy is unnecessary for serving. The candidate uses product IDs in estimates. The frontend reads both those and the existing mix keys. The legacy /api/recommend endpoint remains unchanged.

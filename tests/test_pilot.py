@@ -52,7 +52,7 @@ class PilotTest(unittest.TestCase):
         other=app.test_client()
         self.assertEqual(other.post('/api/pilot/join',json={'code':self.code}).status_code,400)
         self.assertEqual(self.post('pilot/join',code=self.code)['pilotTag'],tag)
-        from test_library import create_user
+        from tests.test_library import create_user
         create_user(self.client)
         self.post('matches', answers=next(scenarios()))
         pid='B0C4CG4NCZ'
