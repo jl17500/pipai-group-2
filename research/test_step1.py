@@ -22,7 +22,7 @@ class TestFilter(unittest.TestCase):
     def test_local_streams(self):
         with tempfile.TemporaryDirectory() as path:
             raw = Path(path)
-            old = next(iter(json.loads((pipeline.ROOT / "listings.json").read_text(encoding="utf8"))))
+            old = next(iter(json.loads((pipeline.ROOT / "catalog" / "listings.json").read_text(encoding="utf8"))))
             def write(name, rows):
                 with gzip.open(raw / (name + ".jsonl.gz"), "wt", encoding="utf8") as f:
                     for row in rows:

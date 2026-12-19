@@ -27,7 +27,7 @@ def main():
     if len({p["id"] for p in rows}) != len(rows):
         raise ValueError("Duplicate product IDs in Step 5")
     old = {p["id"]: p for p in rows if p["source"] == "care_json"}
-    care = json.loads((ROOT / "care.json").read_text(encoding="utf8"))
+    care = json.loads((ROOT / "catalog" / "care.json").read_text(encoding="utf8"))
     amazon = [p for p in rows if p["source"] == "amazon_2023_beauty"]
     by_cat = defaultdict(list)
     parents = Counter(p["parent_asin"] for p in amazon)

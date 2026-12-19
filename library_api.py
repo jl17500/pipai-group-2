@@ -33,13 +33,14 @@ def mix_key(category, shares):
 
 MIXES = {mix_key(cat, shares): (cat, dict(zip(FAMILIES, shares)))
          for _, _, cat, _, _, *shares, _ in PRODUCTS}
+CATALOG_DIR = Path(__file__).resolve().parent / "catalog"
 CATALOG = [
     dict(id=pid, name=name, category=cat, notes=tags.split(";"), mix=mix_key(cat, shares),
          family=FAMILIES[shares.index(max(shares))])
     for pid, name, cat, _, tags, *shares, _ in PRODUCTS
-] + json.loads(Path(__file__).with_name("care.json").read_text())
-LISTINGS = json.loads(Path(__file__).with_name("listings.json").read_text())
-OFFERS = json.loads(Path(__file__).with_name("offers.json").read_text())
+] + json.loads((CATALOG_DIR / "care.json").read_text(encoding="utf8"))
+LISTINGS = json.loads((CATALOG_DIR / "listings.json").read_text(encoding="utf8"))
+OFFERS = json.loads((CATALOG_DIR / "offers.json").read_text(encoding="utf8"))
 for item in CATALOG:
     if item["id"] in OFFERS:
         item["offers"] = OFFERS[item["id"]]

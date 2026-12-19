@@ -2,7 +2,7 @@
 
 A discovery slot represents one branded scent. A product still has its own ID, prediction, rating, price and listing. The quiz and both scoring models are unchanged.
 
-The optional `scentGroup` field in `care.json` links named lines across formats. For example, Native Citrus & Herbal Musk shampoo and conditioner share one group. The first pass links 107 entries across 44 groups. These are editorial labels for variety, not evidence that two formulations smell identical. When adding products, check brand, line name and notes. Leave the field out for uncertain pairs. Never merge by a shared note alone.
+The optional `scentGroup` field in `catalog/care.json` links named lines across formats. For example, Native Citrus & Herbal Musk shampoo and conditioner share one group. The first pass links 107 entries across 44 groups. These are editorial labels for variety, not evidence that two formulations smell identical. When adding products, check brand, line name and notes. Leave the field out for uncertain pairs. Never merge by a shared note alone.
 
 For new quiz batches, the highest ranked eligible format wins a slot. The first four picks still favor distinct categories and the fifth still explores another family when available. A rating, swap or earlier pick makes the line ineligible for the next batch. This applies to high ratings too. A quiz retake resets the shown and swapped history, but keeps ratings. Discover still lists each format. Previously issued cards stay in place. New batches carry the suffix `+distinct-lines-1` to distinguish their selection policy in reports.
 

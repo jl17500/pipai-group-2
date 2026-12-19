@@ -154,7 +154,7 @@ def fingerprint(item, evidence, layers):
 
 
 def build(catalog, perfume_csv=None):
-    with Path(__file__).resolve().parents[1].joinpath("care_sources.csv").open(encoding="utf8") as f:
+    with Path(__file__).resolve().parents[1].joinpath("catalog", "care_sources.csv").open(encoding="utf8") as f:
         evidence = {r["product_id"]: r["evidence_type"] for r in csv.DictReader(f)}
     layers = {}
     if perfume_csv:

@@ -29,7 +29,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len({p["category"] for p in CATALOG}), 10)
 
     def test_care_catalog_sources(self):
-        with (Path(__file__).resolve().parents[1] / "care_sources.csv").open(encoding="utf8") as f:
+        with (Path(__file__).resolve().parents[1] / "catalog" / "care_sources.csv").open(encoding="utf8") as f:
             rows = list(csv.DictReader(f))
         care = {p["id"]: p for p in CATALOG if "mix" not in p}
         self.assertEqual(len(rows), len(care))

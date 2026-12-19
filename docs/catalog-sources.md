@@ -9,7 +9,7 @@ The catalog includes 254 items across eight categories outside perfume and candl
 - care-audit.csv covers the 67 original products. Compare previous_tags with the current normalized notes. Check availability at the source before shopping.
 - new-products.csv lists the 187 additions. collection.csv is a 36-row subset covering the original shampoo, body wash, lotion and oil targets. Avoid counting those 36 twice.
 - care-catalog.csv combines both batches. coverage.csv includes perfume and candles as well.
-- In the repository, care.json supplies product data, care_sources.csv records the provenance, and offers.json holds selected store price observations. Run python docs/studio/build.py to regenerate the review kit.
+- In the repository, catalog/care.json supplies product data, catalog/care_sources.csv records the provenance, and catalog/offers.json holds selected store price observations. Run python docs/studio/build.py to regenerate the review kit.
 
 ## What was checked
 

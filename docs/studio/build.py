@@ -66,7 +66,7 @@ assert sum(row[1] for row in targets) == len(CATALOG)
 write_csv("coverage.csv", [["category","total", *families, *("need_"+f for f in families), "need_total"]] + targets)
 # Preserve the original intake cohort so a rebuild never replaces completed
 # research with a new blank template when a coverage goal is reached.
-with (ROOT / "care_sources.csv").open(encoding="utf8") as source:
+with (ROOT / "catalog" / "care_sources.csv").open(encoding="utf8") as source:
     sources = {r["product_id"]: r for r in csv.DictReader(source)}
 care = sorted((p for p in CATALOG if "mix" not in p), key=lambda p: (p["category"], p["brand"], p["name"]))
 assert {p["id"] for p in care} == set(sources)

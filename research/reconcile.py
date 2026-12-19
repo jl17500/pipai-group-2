@@ -111,8 +111,8 @@ def normalized(p):
 def build(handoff, out):
     with ZipFile(handoff) as z, member(z, 'step5/products.jsonl') as f:
         records = [json.loads(line) for line in f]
-    care = json.loads((ROOT / 'care.json').read_text(encoding='utf8'))
-    with (ROOT/'care_sources.csv').open(encoding='utf-8-sig') as f:
+    care = json.loads((ROOT / 'catalog' / 'care.json').read_text(encoding='utf8'))
+    with (ROOT/'catalog'/'care_sources.csv').open(encoding='utf-8-sig') as f:
         sources = {r['product_id']: r for r in csv.DictReader(f)}
     old = {p['id']: p for p in records if p['source'] == 'care_json'}
     app = [p for p in records if p['source'] == 'app_v2_model']

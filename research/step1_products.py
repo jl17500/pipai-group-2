@@ -190,7 +190,7 @@ def run():
         ap.error("--crosscat requires --reviews, and --reviews requires --raw-dir")
     if args.out.exists():
         ap.error("Choose a new --out folder. Existing results are preserved.")
-    legacy = set(json.loads((ROOT / "listings.json").read_text(encoding="utf8")))
+    legacy = set(json.loads((ROOT / "catalog" / "listings.json").read_text(encoding="utf8")))
     if args.handoff:
         selected, inputs = from_handoff(args.handoff, legacy)
     else:

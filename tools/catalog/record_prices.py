@@ -53,7 +53,7 @@ if __name__ == "__main__":
     parser.add_argument("csv_file", type=Path)
     parser.add_argument("date", help="Observation date in YYYY-MM-DD form")
     args = parser.parse_args()
-    path = ROOT / "offers.json"
+    path = ROOT / "catalog" / "offers.json"
     with args.csv_file.open(encoding="utf-8-sig", newline="") as f:
         data = merge(json.loads(path.read_text()), csv.DictReader(f), args.date)
     from library_api import CATEGORIES

@@ -44,7 +44,7 @@ The archive has 7,233 unique IDs. They include 3,274 legacy listings, 67 origina
 - Keep the 532 unscented items available for explicit filtering and out of scent matching. Flag 17 additional scented records with zero family weight. Check unmapped notes such as musk. Renormalize the 101 small rounding differences. Do not guess unknown families.
 - Across 195 parents, 773 records repeat a parent's review count. The 83 Tide rows illustrate coverage, without proving 83 distinct scents. Verify child scent and size before sharing a score or comparing prices. Only merge proven size or pack differences. Existing perfume and candle variant conflicts remain unverified without raw reviews.
 - Of the 17 previous tentative Amazon links, only B09GK1N7KZ overlaps this selection. Its OSEA oil listing is 5 oz versus the preview's 9.6 fl oz. Keep all 17 unconfirmed. Absence from a capped selection does not rule out a match.
-- The app retains the original listings.json layout and model row format. Preview care.json has optional scentLabel, average and reviewCount. The handoff uses separate shares, is_unscented and sentiment fields. Its new rows lack app images. Translate body mist, body wash and oils to mist, wash and oil when importing. Keep overall stars, inferred scent opinion and personal match separate.
+- The app retains the original catalog/listings.json layout and model row format. Preview catalog/care.json has optional scentLabel, average and reviewCount. The handoff uses separate shares, is_unscented and sentiment fields. Its new rows lack app images. Translate body mist, body wash and oils to mist, wash and oil when importing. Keep overall stars, inferred scent opinion and personal match separate.
 
 ## Independent label check
 

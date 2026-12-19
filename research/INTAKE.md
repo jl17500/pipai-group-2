@@ -38,7 +38,7 @@ These results measure exposure. We need prospective human ratings to measure acc
 
 ## Reproduce locally
 
-The app reads care.json directly. The source trail is in care_sources.csv and research/intake_decisions.csv. The approved list captures human decisions the script cannot reproduce automatically. Export the approved CSV from a clean checkout using the following command.
+The app reads catalog/care.json directly. The source trail is in catalog/care_sources.csv and research/intake_decisions.csv. The approved list captures human decisions the script cannot reproduce automatically. Export the approved CSV from a clean checkout using the following command.
 
     python research/intake_report.py data/report
 
