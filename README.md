@@ -29,6 +29,14 @@ TEST_DATABASE_URL=postgresql://localhost/scentbook_test .venv/bin/python -m unit
 
 The Railway Dockerfile builds the frontend and runs gunicorn on PORT. Keep DATABASE_URL configured. The first database request applies ratings_schema.sql, including a migration from whole stars to half-star increments. Back up existing data before deploying. The historical scent_ratings table and load_schema.py are unrelated to this library.
 
+Run the full checks from the repository root with a separate, disposable `TEST_DATABASE_URL` set in your shell. The quiz replay writes synthetic profiles to that database.
+
+~~~sh
+python -m unittest discover -v
+python check_quiz_parity.py
+node --test frontend/*.test.js
+~~~
+
 ## Free email signup
 
 Visitors can browse the catalog, save products, log ratings and complete the quiz. Seeing recommendations and using social features requires an account with an email and a completed quiz. A visitor who signs up first goes directly to the quiz. A visitor who finishes first can register to keep that guest library or sign in to apply the new quiz to an existing account. Signing in does not merge guest lists.
