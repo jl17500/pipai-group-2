@@ -54,7 +54,7 @@ export function Modal({ close, cancel, back, backLabel, title, children }) {
     };
   }, []);
   useEffect(() => {
-    if (title !== "detail") return;
+    if (title !== "detail" && title !== "account") return;
     const dialog = ref.current;
     const tools = dialog.querySelector(".modal-tools");
     function syncIndicator() {

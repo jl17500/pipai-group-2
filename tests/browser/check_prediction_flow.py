@@ -128,6 +128,23 @@ def run(browser, url, width, height, stars):
     page.locator("header .account").click()
     expect(comparison).to_be_checked()
     expect(dialog.get_by_role("checkbox", name="Share my ratings")).not_to_be_checked()
+    security = dialog.locator(".account-security")
+    security.locator("summary").click()
+    expect(security.get_by_label("Current password")).to_be_visible()
+    assert security.evaluate("""el => {
+        const [logout, remove] = el.querySelectorAll("button");
+        const title = el.querySelector("summary").getBoundingClientRect();
+        return logout.getBoundingClientRect().top - title.bottom >= 8 &&
+               Math.abs(logout.getBoundingClientRect().left - remove.getBoundingClientRect().left) < 1;
+    }""")
+    assert dialog.evaluate("el => el.scrollHeight > el.clientHeight && el.scrollWidth <= el.clientWidth")
+    if not page.evaluate("matchMedia('(forced-colors: active)').matches"):
+        expect(dialog).to_have_css("scrollbar-width", "none")
+        page.wait_for_function("""() => {
+            const tools = document.querySelector("dialog.account .modal-tools");
+            return parseFloat(getComputedStyle(tools, "::after").height) > 0;
+        }""", timeout=3000)
+    security.locator("summary").click()
     comparison.click()
     expect(comparison).not_to_be_checked()
     page.keyboard.press("Escape")

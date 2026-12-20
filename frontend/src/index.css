@@ -819,13 +819,13 @@ dialog.detail {
   overscroll-behavior-y: none;
 }
 @media not (forced-colors: active) {
-  dialog.detail {
+  dialog:is(.detail, .account) {
     scrollbar-width: none;
   }
-  dialog.detail::-webkit-scrollbar {
+  dialog:is(.detail, .account)::-webkit-scrollbar {
     display: none;
   }
-  .detail .modal-tools::after {
+  dialog:is(.detail, .account) .modal-tools::after {
     content: "";
     position: absolute;
     top: 22px;
@@ -1452,6 +1452,39 @@ dialog .toast {
 }
 dialog.account {
   height: fit-content;
+}
+/* Align the indicator with the dialog edge, outside the padded account content. */
+dialog.account .modal-tools {
+  top: 0;
+  margin: -34px -34px 34px;
+}
+dialog.account .modal-tools .close {
+  top: 12px;
+  right: 12px;
+}
+@media (max-width: 560px) {
+  dialog.account .modal-tools {
+    margin: -26px -20px 26px;
+  }
+}
+.account-security[open] summary {
+  margin-bottom: 10px;
+}
+.account-security .link {
+  justify-content: flex-start;
+  min-height: 40px;
+}
+.account-security form {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.account-security form > p:first-child {
+  margin: 0;
+  font-size: 14px;
+}
+.account-security form label {
+  margin: 14px 0 8px;
 }
 .account-name {
   padding-right: 36px;

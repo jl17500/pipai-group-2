@@ -329,7 +329,7 @@ export function Account({ selectProfile }) {
     </label>
   );
   const manageAccount = !profile.isTest && (
-    <details>
+    <details className="account-security">
       <summary>Account security and deletion</summary>
       <button className="link" disabled={busy} onClick={async () => {
         if (await update("logout-all", {})) go("discover");
