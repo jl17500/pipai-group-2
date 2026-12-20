@@ -4,11 +4,14 @@ from pathlib import Path
 from random import Random
 
 import psycopg
+from psycopg import sql
 from flask import jsonify
 
 from backend.library_api import CATALOG, CATEGORIES, create_matches, state, valid_stars
 from backend.database import database_url
 from model.survey_model import GRIDS
+
+PREVIEW_SCHEMA = sql.Identifier("scentbook_demo")
 
 # The original sample columns follow the first four profiles. None means the scent has not been rated.
 PROFILES = {
@@ -88,8 +91,8 @@ def expand_library(db, name, i, ranks):
 
 def seed(db):
     db.execute("select pg_advisory_xact_lock(181027)")
-    db.execute("create schema if not exists scentbook_demo")
-    db.execute("set local search_path to scentbook_demo")
+    db.execute(sql.SQL("create schema if not exists {}").format(PREVIEW_SCHEMA))
+    db.execute(sql.SQL("set local search_path to {}").format(PREVIEW_SCHEMA))
     db.execute((Path(__file__).resolve().parents[1] / "db" / "ratings_schema.sql").read_text(encoding="utf8"))
     db.execute("""create table if not exists fixture_updates
                   (profile_id text, version integer, primary key(profile_id,version))""")
@@ -130,7 +133,7 @@ def dispatch(fn, name, data):
     }:
         raise ValueError("Choose a test profile.")
     with psycopg.connect(database_url(), connect_timeout=5) as db:
-        db.execute("set local search_path to scentbook_demo")
+        db.execute(sql.SQL("set local search_path to {}").format(PREVIEW_SCHEMA))
         row = db.execute("select username,current_response from profiles where id=%s for update", (name,)).fetchone()
         if not row:
             raise ValueError("Test profile unavailable.")
