@@ -5,10 +5,25 @@ import re
 from .survey_model import ABOUT_YOU, GRIDS, FAMILIES, check_answers
 
 RANKS = [f'{g}_{o}' for g, options in GRIDS.items() for o in options]
-# The generated regressor requires reference levels. These give zero for every
-# age, work and frequency dummy. Nothing inferred is written to the database.
+# Keep optional self-reports separate from the generated regressor's reference levels.
+# Do not infer a perfume preference from gender or store defaults as answers.
+PROFILE_CHOICES = {
+    'gender': ('Woman', 'Man', 'Nonbinary', 'Another gender'),
+    'age_range': ('Under 18', '18-20', '21-24', '25-35', 'Over 35'),
+    'wear_frequency': ('Every day', 'A few times a week', 'Occasionally', 'Never'),
+    'employment': ('Student', 'Working', 'Studying and working', 'Other'),
+}
 REFERENCE = dict(age_range='21-24', employment='Student', wear_frequency='Everyday',
                  gender='Prefer not to say')
+# These are marketing labels on perfume listings. They never set a survey demographic.
+PERFUME_STYLES = {
+    'any': None,
+    'feminine': {'for women', 'for women and men'},
+    'masculine': {'for men', 'for women and men'},
+    'feminine-only': {'for women'},
+    'masculine-only': {'for men'},
+    'unisex': {'for women and men'},
+}
 NOTES = {
     'vanilla': {'vanilla'}, 'coconut': {'coconut'}, 'rose': {'rose', 'rose water'},
     'lavender': {'lavender'}, 'musk': {'musk', 'musky'}, 'smoke': {'smoky', 'smoke'},
@@ -30,6 +45,9 @@ def from_storage(row):
     if answers['preferences'] is None:
         del answers['preferences']
     else:
+        profile = {k: answers[k] for k in PROFILE_CHOICES if answers[k] is not None}
+        if profile:
+            answers['demographics'] = profile
         answers.update(REFERENCE)
     return answers
 
@@ -39,9 +57,19 @@ def version(answers):
     return '+scent-first-1-' + prefs['mode'] if prefs else ''
 
 
+def check_style(style):
+    if not isinstance(style, str) or style not in PERFUME_STYLES:
+        raise ValueError('Choose a perfume style.')
+    return style
+
+
 class Preferences:
-    def __init__(self, catalog):
+    def __init__(self, catalog, labels):
         self.categories = {p['category'] for p in catalog}
+        self.style_exclusions = {
+            style: {p['id'] for p in catalog if p['category'] == 'perfume' and labels.get(p['id']) not in allowed}
+            for style, allowed in PERFUME_STYLES.items() if allowed
+        }
         self.tags = defaultdict(set)
         self.strong = set()
         self.family = {}
@@ -61,17 +89,25 @@ class Preferences:
             raise ValueError('Please complete the quiz.')
         raw = data.get('preferences')
         required = [*RANKS, 'preferences'] if raw is not None else [*RANKS, *ABOUT_YOU]
+        if raw is not None and 'demographics' in data:
+            required.append('demographics')
+            profile = data['demographics']
+            if not isinstance(profile, dict) or any(
+                    key not in PROFILE_CHOICES or value not in PROFILE_CHOICES[key]
+                    for key, value in profile.items()):
+                raise ValueError('Check your optional answers.')
         if set(data) != set(required) or any(type(data[k]) is not int for k in RANKS):
             raise ValueError('Please complete the quiz.')
         answers = {**REFERENCE, **data}
         check_answers(answers)
         if raw is None:
             return answers
-        if (not isinstance(raw, dict) or set(raw) != {'mode', 'avoid', 'lean', 'strength'}
+        if (not isinstance(raw, dict) or set(raw) - {'perfumeStyle'} != {'mode', 'avoid', 'lean', 'strength'}
                 or raw['mode'] not in ('rank', 'pairs')
                 or raw['strength'] not in ('any', 'subtle', 'bold')
                 or not isinstance(raw['avoid'], dict)):
             raise ValueError('Check your scent preferences.')
+        check_style(raw.get('perfumeStyle', 'any'))
         ties = tied_families(answers)
         if raw['lean'] is not None and (len(ties) < 2 or raw['lean'] not in ties):
             raise ValueError('Check your favorite scent family.')
@@ -84,7 +120,7 @@ class Preferences:
         return answers
 
     def excluded(self, prefs):
-        blocked = set()
+        blocked = set(self.style_exclusions.get(prefs.get('perfumeStyle'), ()))
         for scope, choices in prefs.get('avoid', {}).items():
             for note in choices:
                 blocked.update(self.tags.get((scope, note), ()))

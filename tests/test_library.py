@@ -26,7 +26,10 @@ def create_user(client):
 class CatalogTest(unittest.TestCase):
     def test_ids(self):
         self.assertEqual(len(CATALOG), len({p["id"] for p in CATALOG}))
-        self.assertEqual(len({p["category"] for p in CATALOG}), 10)
+        self.assertEqual({p["category"] for p in CATALOG}, {
+            "perfume", "candle", "shampoo", "conditioner", "oil", "lotion", "wash",
+            "mist", "laundry", "deodorant", "aftershave", "soap", "styling",
+        })
 
     def test_care_catalog_sources(self):
         with (Path(__file__).resolve().parents[1] / "catalog" / "care_sources.csv").open(encoding="utf8") as f:
@@ -120,8 +123,11 @@ class LibraryTest(unittest.TestCase):
                 categories = {p["id"]: p["category"] for p in CATALOG}
                 self.assertGreaterEqual(len(profile["saved"]), 10)
                 self.assertGreaterEqual(len(profile["ratings"]), 25)
-                self.assertEqual(len({categories[r["id"]] for r in profile["ratings"]}), 10)
-                self.assertEqual(len({categories[pid] for pid in profile["saved"]}), 10)
+                # The preview saves one item per category before picking other products to rate.
+                # The only aftershave belongs to the saved set.
+                self.assertEqual({categories[r["id"]] for r in profile["ratings"]},
+                                 set(categories.values()) - {"aftershave"})
+                self.assertEqual({categories[pid] for pid in profile["saved"]}, set(categories.values()))
                 self.assertTrue(all(any(r["id"] == "B0C4CG4NCZ" for r in rows)
                                     for rows in profile["friends"].values()))
             self.assertEqual(self.client.get("/api/profile", headers={"X-Test-Profile":"someone"}).status_code, 400)
@@ -167,6 +173,20 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.client.post("/api/register", json=other).status_code, 409)
         self.assertEqual(self.post("login", username=email, password=fields["password"])["matches"],
                          unlocked["matches"])
+
+    def test_rate_new_products_and_reload(self):
+        from tests.test_quiz_options import payload
+        create_user(self.client)
+        self.post("matches", answers=payload())
+        ratings = {}
+        for name, category, stars in [("Fiji", "deodorant", 4), ("Fiji", "wash", 3),
+                                      ("Pure Peace", "wash", 4.5), ("Pacific Chill", "perfume", 5)]:
+            pid = next(p["id"] for p in CATALOG if p["name"] == name and p["category"] == category
+                       and p.get("brand") in {"Old Spice", "method", "Louis Vuitton"})
+            self.post("rate", id=pid, stars=stars)
+            ratings[pid] = stars
+        profile = self.client.get("/api/profile").json
+        self.assertEqual({r["id"]: r["stars"] for r in profile["ratings"]}, ratings)
 
     def test_normal_result_is_saved_without_study(self):
         from tests.test_quiz_options import payload
@@ -297,7 +317,7 @@ class LibraryTest(unittest.TestCase):
             key = os.urandom(32)
             person = hmac.new(key, uid.encode(), hashlib.sha256).hexdigest()
             rows = [r for r in shelf_rows(db, key) if r["user_id"] == person]
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), len(by_category) - 1)
         self.assertEqual({r["category"] for r in rows}, set(by_category) - {"oil"})
         self.assertEqual([r["rating"] for r in rows if r["category"] == "shampoo"], [4.5])
         self.assertTrue(all(r["source"] == "other_or_unknown" for r in rows))

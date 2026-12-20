@@ -47,11 +47,15 @@ SAVED = {
 
 def expand_library(db, name, i, ranks):
     """Add a repeatable selection once, preserving earlier edits, removals and saves."""
-    added = db.execute("""insert into fixture_updates (profile_id, version) values (%s, 2)
+    # Profiles seeded before the catalog update need only the three new categories.
+    previous = db.execute("select 1 from fixture_updates where profile_id=%s and version=2",
+                          (name,)).fetchone()
+    added = db.execute("""insert into fixture_updates (profile_id, version) values (%s, 3)
                           on conflict do nothing returning version""", (name,)).fetchone()
     if not added:
         return
-    rng = Random(f"library-2-{name}")
+    categories = {"aftershave", "soap", "styling"} if previous else set(CATEGORIES.values())
+    rng = Random(f"library-3-{name}")
     prefs = dict(zip(("fresh", "floral", "woody", "sweet"), ranks))
     excluded = {row[0] for row in db.execute(
         "select product_id from shelf where profile_id=%s", (name,))}
@@ -59,11 +63,11 @@ def expand_library(db, name, i, ranks):
     if name in SAVED:
         excluded.update(row[0] for row in SAMPLES)
     products = {p["id"]: p for p in CATALOG}
-    shared = [row[0] for row in SAMPLES[:8]] + ["care-tide-original"]
+    shared = [] if previous else [row[0] for row in SAMPLES[:8]] + ["care-tide-original"]
     to_rate = [products[pid] for pid in shared if pid not in excluded]
     excluded.update(shared)
     to_save = []
-    for category in sorted(set(CATEGORIES.values())):
+    for category in sorted(categories):
         pool = [p for p in CATALOG if p["category"] == category and p["id"] not in excluded]
         rng.shuffle(pool)
         # Keep a priced example in the wishlist wherever possible.

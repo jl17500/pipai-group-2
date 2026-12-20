@@ -13,6 +13,7 @@ import {
   SlidersHorizontal,
   SoapDispenserDroplet,
   Sparkles,
+  Star,
   SprayCan,
   Wind,
 } from "lucide-react";
@@ -23,6 +24,7 @@ import { useApp } from "./store";
 import { hasBudget, invalidBudget, noBudget, priced } from "./pricing";
 import { Empty, Modal, SearchBox, PriceRange } from "./UI";
 import { Grid } from "./Product";
+import { EditPerfumeStyle } from "./PerfumeStyle";
 
 const icons = {
   all: LayoutGrid,
@@ -36,6 +38,9 @@ const icons = {
   conditioner: Bubbles,
   deodorant: SprayCan,
   laundry: Shirt,
+  soap: Bubbles,
+  aftershave: Droplet,
+  styling: Sparkles,
 };
 function Hero({ personal = false }) {
   const { profile, open, go } = useApp();
@@ -66,7 +71,7 @@ function Hero({ personal = false }) {
               Build your <br />
               <em>scent profile.</em>
             </h1>
-            <p>Rank familiar smells in four quick steps to get picks based on your taste.</p>
+            <p>Rank familiar scents, then fine-tune your matches in six quick steps.</p>
           </>
         ) : (
           <>
@@ -422,6 +427,7 @@ function ScentProfile({ profile }) {
           {(profile.families || [profile.family]).join(" & ")}
         </h1>
         {picks.length > 0 && <p>{picks.map(([name]) => name).join(" · ")}</p>}
+        {profile.preferences && <EditPerfumeStyle value={profile.preferences.perfumeStyle} />}
       </div>
       <div className="signature-notes" aria-hidden="true">
         {picks.map(([, note]) => (
@@ -444,7 +450,14 @@ export function Matches() {
       ) : (
         <>
           <ScentProfile profile={profile} />
-          <h2>Your matches</h2>
+          <div className="title match-heading">
+            <h2>Your matches</h2>
+            {!profile.ratings.length && (
+              <button className="link" onClick={() => open("log")}>
+                <Star aria-hidden="true" /> Rate a scent you know
+              </button>
+            )}
+          </div>
           <Grid items={matches.map((m) => byId[m.id])} matches={matches} />
           <button className="chip more" disabled={busy} onClick={() => update("matches", {})}>
             Show 5 more <ArrowRight />

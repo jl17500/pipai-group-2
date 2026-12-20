@@ -1,19 +1,31 @@
 # Scentbook quiz comparison
 
-The preview starts with scent choices. Each of the three ranking screens uses the same four familiar options as before. Tap three in order, then review optional preferences on screen four. Existing profiles keep their scores, answers, saved lists and ratings. Retakes on the new quiz can carry forward note exclusions and candle strength. A retake replaces the current set of suggestions.
+The default quiz and the pairwise comparison both have six screens. Only the first three require answers.
+
+1. Rank familiar scents.
+2. Rank everyday smells.
+3. Rank pairs of fragrance notes.
+4. Choose a perfume style. If families tie for first place, you can pick a favorite here.
+5. Choose notes to avoid and a candle strength.
+6. Optionally share gender and age range, then choose **Reveal my matches**. Guests sign up or sign in to see the results.
+
+**Finish now** on screen four or five saves your scent preferences without submitting any demographic answers. Tap a selected demographic answer to clear it. The default quiz no longer asks about work or fragrance use. The classic comparison keeps its original four screens.
+
+On **For you**, the perfume button edits the current filter without a retake. The original answers and first five matches stay in the database. A retake carries forward the current style, note exclusions and candle strength, then creates a new set of matches. **Rate a scent you know** opens the existing log until the user has a rating.
 
 | Entry path | Required choices | Navigation taps | Use |
 | --- | ---: | ---: | --- |
-| /?quiz=1 | 9 | 4 | Default vertical ranking |
-| /?quiz=1&mode=pairs | 12–15 | 4 | Two options at a time |
+| /?quiz=1 | 9 | 4–6 | Default vertical ranking |
+| /?quiz=1&mode=pairs | 12–15 | 4–6 | Two options at a time |
 | /?quiz=1&mode=classic | 13 | 4 | Previous quiz for comparison |
 
 Counts start with the open quiz and include the final submit. They exclude edits and optional answers. Choose the default for the demo. Each pairwise grid needs four comparisons in 8 of the 24 possible orders and five in the other 16. Across all strict orders it recovers the same information as direct ranking. That assumes consistent choices. Participants may find individual comparisons easier, but this requires observation.
 
 ## Which answers change what
 
-* **Age, occupation and wear frequency.** Their maximum effects in the current fitted model are 0.08286, 0.01935 and 0.03094 stars respectively. Each shifts every score before rounding and clipping. These questions are omitted in the new quiz. The server stores nulls and uses the model's reference levels for these terms during scoring. Reference categories are never asserted as personal facts.
-* **Gender.** This can change both predictions and which perfumes are eligible. The new quiz uses the existing undisclosed setting, allowing all perfume audiences. This is a product choice. The experiment does not establish that gender has zero predictive value.
+* **About you.** Optional answers go into the existing survey columns. Skipped questions stay null. The team can compare outcomes across groups. The app never returns these answers in a profile or friend feed. New quizzes use the same reference levels for scoring and replay regardless of answers. The classic comparison quiz still uses its original demographic inputs.
+* **Perfume style.** All styles keeps the full selection. Feminine and Masculine include unisex by default. Clear the checkbox for a single style or select Unisex only. These filters use catalog marketing labels and leave predicted stars unchanged. People can still find and rate any product in Discover.
+* **Style edits.** Changing the filter replaces only incompatible perfumes with unseen eligible lines. There can be fewer cards if those lines run out. Broadening a filter keeps the current matches. Use **Show 5 more** to explore the wider selection. An edit writes the nullable field `survey_responses.perfume_style_override` and marks retired suggestions as `previous`. It leaves the submitted preferences, original predictions, saved products and ratings intact. Existing rank and pairs responses without a style default to All styles. Classic keeps its original behavior.
 * **Adaptive question.** Sum the three ranks for each family. Only ask a follow-up when multiple families share the lowest sum. A choice anchors the profile, affects the exploration pick and gives the chosen family priority on equal predicted scores. Leaving it blank keeps the existing tie order. The trigger measures ambiguity in answers, not statistical confidence.
 * **Dislikes.** A fourth-place rank is not a veto. Explicitly skipping a note excludes items carrying that tag or a listed alias, either across products or only within a selected category. Users can add rules for multiple categories. An all-products rule applies everywhere. Swaps, new batches, routine suggestions and alternatives respect the exclusions. Search remains complete, and a product outside the picks still has its original score. Missing or inaccurate tags limit coverage. These are shopping preferences and cannot establish ingredient safety.
 * **Strength.** Only candles have usable strength wording in the current catalog. The 85 matches are seller claims in product titles. Subtle excludes those listings. Bold prioritizes them among equal scores. Unknown items remain eligible. We do not infer strength from perfume concentration or assign weak labels to unmarked products.

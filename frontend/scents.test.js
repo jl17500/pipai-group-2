@@ -4,7 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { notePhoto } from "./src/scents.js";
 
 test("care product galleries have complete, nonrepeating illustrations", () => {
-  const products = JSON.parse(readFileSync(new URL("../catalog/care.json", import.meta.url)));
+  const products = ["care", "additions"].flatMap((source) =>
+    JSON.parse(readFileSync(new URL(`../catalog/${source}.json`, import.meta.url))),
+  );
   for (const { id, notes } of products) {
     const photos = notes.map(notePhoto);
     assert.equal(new Set(photos).size, photos.length, id);

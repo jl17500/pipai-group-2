@@ -261,6 +261,9 @@ export default function App() {
     setError("");
     try {
       const next = await api(action, data);
+      // A paused retake should pick up the style just saved on the matches page.
+      if (action === "matches" && data.perfumeStyle && quiz.current.prefs)
+        quiz.current.prefs = { ...quiz.current.prefs, perfumeStyle: data.perfumeStyle };
       const signedOut = ["logout", "logout-all", "delete-account"].includes(action);
       if (action === "login" || signedOut) {
         sheets.current.clear();

@@ -16,7 +16,7 @@ from model.survey_model import FAMILIES, GRIDS, person_features, predict_rating
 
 QUERY = f"""
 select s.profile_id,s.product_id,s.stars,s.rated_at,s.first_rated_at,
-       q.id,{','.join('q.'+k for k in KEYS)}
+       q.id,{','.join('case when q.preferences is null then q.' + k + ' end' if k in REFERENCE else 'q.' + k for k in KEYS)}
 from shelf s left join survey_responses q
   on q.id=s.prediction_response_id and q.visitor_id=s.profile_id
      and q.created_at<=s.first_rated_at
@@ -53,7 +53,7 @@ def replay(rows):
             earlier=[dict(id=p,stars=s) for t,p,s in sorted(log[uid],reverse=True) if t<first and p!=pid]
             earlier=earlier[:HISTORY_LIMIT]
             answers=dict(zip(KEYS,values))
-            # Scent-first responses leave all four legacy fields null.
+            # Replay the same reference levels used for scent-first scores.
             if all(answers[k] is None for k in REFERENCE):
                 answers.update(REFERENCE)
             e=errors[uid]

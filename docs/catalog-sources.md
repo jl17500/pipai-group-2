@@ -1,6 +1,16 @@
-See the [December 16 catalog expansion](../research/INTAKE.md) for the current 859 care and laundry products. The figures below describe the original intake.
+# Catalog sources
 
-# Scentbook product intake · December 13, 2026
+The app lists 4,359 products. The December 19 additions bring body washes from 103 to 166, deodorants and antiperspirants from 103 to 177, and perfumes from 1,311 to 1,354.
+
+[Public product records](../catalog/additions.json) cover 170 Old Spice products, 14 method body washes and 42 fragrances from other brands. The [Old Spice directory](https://oldspice.com/old-spice/) listed 186 products. We included aftershave, bar soaps and hair styling products and left out five bundles and eleven repeats or alternate sizes. Seasonal products may no longer be for sale. People can still rate a scent they remember.
+
+Each record has a stable ID and a brand page. The image field points to the product photo. Where it differs, imageSource identifies the page that provided it. The new photos rely on external hosts. Check image permissions and packaging before publishing. The [care ledger](../catalog/care_sources.csv) records the care products under the brand-review batch. We assigned broad scent families and search tags from product names and descriptions. A general tag such as fresh means the available description was limited. These tags cannot establish ingredients, availability or price.
+
+A person can give Fiji body wash and Fiji deodorant different ratings. They share a scent group so a recommendation batch can show only one. Perfume audience labels describe how products are marketed and can be used to filter results. The new perfumes use their published notes to estimate a family mix. They have no private research notes, store prices or imported review scores.
+
+See the [December 16 catalog expansion](../research/INTAKE.md) for the previous 859 care and laundry products. The figures below describe the original intake.
+
+## Scentbook product intake · December 13, 2026
 
 The catalog includes 254 items across eight categories outside perfume and candles. The original 67 IDs still identify the same products and variants. The 187 additions include 14 Tide products. Brands were selected for familiarity and gaps in coverage. Product order is editorial and does not imply a sales ranking.
 

@@ -7,9 +7,13 @@ from pathlib import Path
 import re
 import unicodedata
 
-from .personalization import LABELS
+from .personalization import ADDITIONS, LABELS
 from .scent_profile import ACCORDS, ALIASES, PARENT, extract, normalize
 from .survey_model import GRIDS, check_answers
+
+# The private research export covers only the original perfume cohort.
+# New fragrances always use their public catalog notes.
+CATALOG_ONLY = {p["id"] for p in ADDITIONS if p["category"] == "perfume"}
 
 # Possible mixed parent ASINs from research/resample.py. Keep the product in the
 # catalog, but use no extra note evidence until the actual variant is resolved.
@@ -70,7 +74,7 @@ def perfume_notes(rows, catalog):
     """Join only a unique full brand/name, target audience and ordered accord list."""
     wanted = defaultdict(list)
     for p in catalog:
-        if p["category"] == "perfume" and p["id"] not in MIXED:
+        if p["category"] == "perfume" and p["id"] not in MIXED and p["id"] not in CATALOG_ONLY:
             wanted[identity(p["name"]), LABELS[p["id"]], tuple(p["notes"])].append(p["id"])
     matches = defaultdict(list)
     for row in rows:
@@ -223,7 +227,8 @@ BUNDLE = Path(__file__).with_name("perfume_cues.json")
 
 def perfume_signature(catalog):
     # Changes to prices, photos and unrelated care products need no rebuild.
-    perfumes = sorted((p for p in catalog if p["category"] == "perfume"), key=lambda p: p["id"])
+    perfumes = sorted((p for p in catalog if p["category"] == "perfume" and p["id"] not in CATALOG_ONLY),
+                      key=lambda p: p["id"])
     inputs = [catalog_hash(perfumes), [LABELS[p["id"]] for p in perfumes], CUES, sorted(MIXED)]
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
@@ -233,7 +238,7 @@ def perfume_bundle(catalog, enriched):
     updates = {}
     for item in catalog:
         pid = item["id"]
-        if item["category"] != "perfume" or pid in MIXED or item.get("is_unscented"):
+        if item["category"] != "perfume" or pid in MIXED or pid in CATALOG_ONLY or item.get("is_unscented"):
             continue
         base = cue_links(fingerprint(item, {}, {}))
         changes = {k: v for k, v in cue_links(enriched[pid]).items() if v > base.get(k, 0)}
@@ -248,7 +253,7 @@ def apply_bundle(links, catalog, bundle):
     if bundle.get("version") != 1 or bundle.get("signature") != perfume_signature(catalog):
         raise ValueError("Stale perfume cues. Run python -m tools.catalog.build_perfume_cues or set SCENTBOOK_QUIZ_NOTES=catalog.")
     allowed = {p["id"] for p in catalog if p["category"] == "perfume"
-               and p["id"] not in MIXED and not p.get("is_unscented")}
+               and p["id"] not in MIXED and p["id"] not in CATALOG_ONLY and not p.get("is_unscented")}
     for pid, row in bundle["updates"].items():
         if pid not in allowed or not row or any(
                 k not in CUES or type(v) not in (int, float) or not links[pid].get(k, 0) < v <= 1

@@ -52,7 +52,7 @@ def run(browser, url, width, height, stars):
             dialog.locator(".rank-option").nth(index).click()
         dialog.locator(".actions .primary").click()
     expect(dialog.locator(".quiz-prefs")).to_be_visible()
-    dialog.locator(".actions .primary").click()
+    dialog.get_by_role("button", name="Finish now").click()
     sign_up(page)
     expect(page).to_have_url(url + "#matches")
 
@@ -71,8 +71,10 @@ def run(browser, url, width, height, stars):
     page.keyboard.press("Escape")
     check_discovery(page, url, profile)
 
-    def select_shampoo():
-        page.locator("button.log:visible").first.click()
+    prompt = page.get_by_role("button", name="Rate a scent you know")
+
+    def select_shampoo(first_rating=False):
+        (prompt if first_rating else page.locator("button.log:visible").first).click()
         dialog.locator(".search input").fill("detox shampoo")
         # Clicking a result while the input has focus must not collapse the sheet.
         row = dialog.locator(".log-results .row").filter(has_text="OUAI").first
@@ -83,7 +85,7 @@ def run(browser, url, width, height, stars):
 
     pid = "care-4439539646534"
     predicted = profile()["estimates"][pid]
-    select_shampoo()
+    select_shampoo(first_rating=True)
     expect(dialog.locator(".prediction-result")).to_have_count(0)
     dialog.get_by_role("button", name=f"{stars} stars", exact=True).click()
     summary = dialog.locator(".log-summary")
@@ -103,6 +105,7 @@ def run(browser, url, width, height, stars):
     row = profile()["ratings"][0]
     assert row["id"] == pid and row["firstPrediction"] == predicted and row["stars"] == stars
     dialog.get_by_text("Done", exact=True).click()
+    expect(prompt).to_have_count(0)
     select_shampoo()
     dialog.get_by_role("button", name="2 stars", exact=True).click()
     dialog.get_by_text("Update rating", exact=True).click()

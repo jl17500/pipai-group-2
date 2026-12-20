@@ -30,7 +30,9 @@ NOTE_FAMILY.update({
     "evergreen cypress": "woody", "balsam fir": "woody", "palo santo": "woody",
     "dragon fruit": "sweet", "cocoa butter": "sweet", "sweet rice milk": "sweet",
 })
+ADDITIONS = json.loads((Path(__file__).resolve().parents[1] / "catalog" / "additions.json").read_text(encoding="utf8"))
 LABELS = {row[0]: row[3] for row in PRODUCTS}
+LABELS.update({p["id"]: p["audience"] for p in ADDITIONS if p["category"] == "perfume"})
 TIE_BREAK = {row[0]: row[-1] for row in PRODUCTS}
 
 
