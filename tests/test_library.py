@@ -2,10 +2,12 @@
 import csv
 import os
 import unittest
+from contextlib import contextmanager
 from uuid import uuid4
 from unittest.mock import patch
 
 import psycopg
+from psycopg import sql
 
 from app import app
 from tools.reports.export_shelf import shelf_rows
@@ -13,6 +15,18 @@ from tools.catalog.record_prices import merge
 from pathlib import Path
 from backend.library_api import CATALOG, MATCHER, POLICY, valid_stars
 from model.survey_model import ABOUT_YOU, GRIDS
+
+
+@contextmanager
+def fresh_preview_schema():
+    # A previous run may have seeded its preview against an older catalog.
+    schema = sql.Identifier("test_preview_" + uuid4().hex)
+    with patch("backend.preview_profiles.PREVIEW_SCHEMA", schema):
+        try:
+            yield
+        finally:
+            with psycopg.connect(os.environ["TEST_DATABASE_URL"]) as db:
+                db.execute(sql.SQL("drop schema if exists {} cascade").format(schema))
 
 
 def create_user(client):
@@ -112,7 +126,8 @@ class LibraryTest(unittest.TestCase):
         personal = self.client.get("/api/profile").json
         self.assertNotIn("testProfiles", personal)
         self.assertEqual(self.client.get("/api/profile", headers=headers).status_code, 403)
-        with patch.dict(app.config):
+        categories = {p["id"]: p["category"] for p in CATALOG}
+        with patch.dict(app.config), fresh_preview_schema():
             enable(app)
             for name, (family, _, _) in PROFILES.items():
                 profile = self.client.get("/api/profile", headers={"X-Test-Profile": name}).json
@@ -120,14 +135,15 @@ class LibraryTest(unittest.TestCase):
                 self.assertEqual(profile["family"], family.lower())
                 self.assertEqual(set(profile["friends"]), PROFILES.keys() - {name})
                 self.assertEqual(len(profile["matches"]), 5)
-                categories = {p["id"]: p["category"] for p in CATALOG}
                 self.assertGreaterEqual(len(profile["saved"]), 10)
                 self.assertGreaterEqual(len(profile["ratings"]), 25)
-                # The preview saves one item per category before picking other products to rate.
-                # The only aftershave belongs to the saved set.
-                self.assertEqual({categories[r["id"]] for r in profile["ratings"]},
-                                 set(categories.values()) - {"aftershave"})
-                self.assertEqual({categories[pid] for pid in profile["saved"]}, set(categories.values()))
+                # Each category gets a saved item. Only the remaining products can be rated.
+                saved = set(profile["saved"])
+                rated = {r["id"] for r in profile["ratings"]}
+                self.assertTrue(saved.isdisjoint(rated))
+                self.assertEqual({categories[pid] for pid in saved}, set(categories.values()))
+                self.assertEqual({categories[pid] for pid in rated},
+                                 {categories[pid] for pid in categories.keys() - saved})
                 self.assertTrue(all(any(r["id"] == "B0C4CG4NCZ" for r in rows)
                                     for rows in profile["friends"].values()))
             self.assertEqual(self.client.get("/api/profile", headers={"X-Test-Profile":"someone"}).status_code, 400)
