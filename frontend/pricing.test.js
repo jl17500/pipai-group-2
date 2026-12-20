@@ -65,6 +65,12 @@ test("Size buttons run small to large without changing the preferred comparison"
   ]);
   assert.deepEqual(sizeOptions(variants), ["50 ml", "100 ml", "250 ml"]);
   assert.equal(variants[0].size, "100 ml");
+  const refill = variantsFor([
+    { size: "240 ml Refill", price: 34, store: "A" },
+    { size: "240 ml", price: 39, store: "A" },
+  ]);
+  assert.deepEqual(sizeOptions(refill), ["240 ml", "240 ml Refill"]);
+  assert.equal(refill[0].price, 34);
   const sizes = ["1 Liter", "385 ml", "90 ml", "1 Liter Refill"];
   assert.deepEqual(sizeOptions(sizes.map((size) => ({ size }))), [
     "90 ml",

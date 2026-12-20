@@ -59,7 +59,61 @@ function Name({ p }) {
   );
 }
 
-export function Grid({ items, matches, showMatch = false }) {
+function reviewLabel({ average, reviewCount }) {
+  if (!Number.isFinite(average) || average <= 0 || average > 5) return null;
+  if (!Number.isInteger(reviewCount) || reviewCount < 1) return null;
+  return `${average.toFixed(1)} ★ (${reviewCount.toLocaleString("en-US")})`;
+}
+
+function ReviewLink({ p }) {
+  const label = reviewLabel(p);
+  if (!label) return null;
+  const host = URL.canParse(p.url) ? new URL(p.url).hostname.replace(/^www\./, "") : "";
+  const amazon = p.amazonParent || !p.url || host === "amazon.com";
+  const domain = host === p.brand?.toLowerCase() + ".com" ? p.brand + ".com" : host;
+  const source = amazon ? "Amazon" : domain || p.brand;
+  const title = amazon ? "Amazon Reviews 2023" : p.brand + " product reviews";
+  return (
+    <>
+      {" · "}
+      <a
+        className="review-link"
+        href={p.url || "https://www.amazon.com/dp/" + p.id}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={title + (p.amazonParent ? " · all listing variants" : "")}
+      >
+        <span>{label}</span> <small>· {source}{p.amazonParent && " · All variants"}</small>
+      </a>
+    </>
+  );
+}
+
+function CardFooter({ p, discover }) {
+  const { open } = useApp();
+  const { deal } = p;
+  if (deal) {
+    const detail = deal.stores > 1 && !deal.rows[0].format ? deal.stores + " stores" : deal.size;
+    return (
+      <button className="card-footer price-jump" onClick={() => open("detail", p.id, "shop", deal.size)}>
+        <b>{money(deal.price)}</b>{detail && " · " + detail} <ChevronRight />
+      </button>
+    );
+  }
+  if (!discover) return null;
+  const label = reviewLabel(p);
+  return label ? (
+    <button className="card-footer card-review" onClick={() => open("detail", p.id)}>
+      {label}
+    </button>
+  ) : (
+    <button className="card-footer" onClick={() => open("detail", p.id, "shop")}>
+      See where to buy <ChevronRight />
+    </button>
+  );
+}
+
+export function Grid({ items, matches, showMatch = false, discover = false }) {
   const { open, rated, update, busy, profile } = useApp();
   return (
     <div className="grid">
@@ -68,7 +122,7 @@ export function Grid({ items, matches, showMatch = false }) {
           rating = rated[p.id];
         const prediction = match?.predicted ?? (showMatch ? scoreFor(profile, p) : null);
         return (
-          <article className="card" key={p.id}>
+          <article className="card" data-product={p.id} key={p.id}>
             <button
               className="view"
               onClick={() => {
@@ -92,12 +146,7 @@ export function Grid({ items, matches, showMatch = false }) {
               )}
             </button>
             <Save p={p} />
-            {p.deal && (
-              <button className="price-jump" onClick={() => open("detail", p.id, "shop", p.deal.size)}>
-                <b>{money(p.deal.price)}</b> · {p.deal.stores > 1 ? p.deal.stores + " stores" : p.deal.size}{" "}
-                <ChevronRight />
-              </button>
-            )}
+            <CardFooter p={p} discover={discover} />
             {match && (
               <>
                 {match.wildcard && <small className="wild">Something different</small>}
@@ -485,21 +534,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
         </div>
         <p className="hint">
           {categories[p.category]} · <span className="capitalize">{p.family}</span>
-          {p.average && (
-            <>
-              {" "}
-              ·{" "}
-              <a
-                className="review-link"
-                href={p.url || "https://www.amazon.com/dp/" + p.id}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={p.amazonParent ? "Amazon Reviews 2023 · all listing variants" : p.url ? p.brand + " product reviews" : "Amazon Reviews 2023"}
-              >
-                {p.average.toFixed(1)} ★ ({p.reviewCount.toLocaleString("en-US")}){p.amazonParent && " · All variants"}
-              </a>
-            </>
-          )}
+          <ReviewLink p={p} />
         </p>
         {variant && (
           <button
@@ -511,7 +546,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
             }}
           >
             <strong>{money(variant.price)}</strong>
-            {variant.size !== "Standard" && <span>· {variant.size}</span>}
+            {variant.size && <span>· {variant.size}</span>}
             <ChevronRight aria-hidden="true" />
           </button>
         )}

@@ -60,7 +60,7 @@ function ListItem({ p, showMatch, position }) {
           <span className="list-meta">{[p.brand, categories[p.category]].filter(Boolean).join(" · ")}</span>
           <span className="descriptor">
             {showMatch
-              ? [p.family, p.deal && money(p.deal.price) + " · " + p.deal.size].filter(Boolean).join(" · ")
+              ? [p.family, p.deal && money(p.deal.price), p.deal?.size].filter(Boolean).join(" · ")
               : dateText(rated[p.id].date)}
           </span>
         </span>
@@ -377,7 +377,7 @@ export function Account({ selectProfile }) {
   if (profile.username)
     return (
       <>
-        <h2>@{profile.username}</h2>
+        <h2 className="account-name">@{profile.username}</h2>
         <p>
           {profile.ratings.length} tried · {profile.saved.length} saved
         </p>

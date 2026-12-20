@@ -1,6 +1,7 @@
 {
   "care-4439539646534": [
     {
+      "rawSize": "10 fl oz",
       "store": "OUAI",
       "icon": "theouai.png",
       "size": "10 fl oz",
@@ -15,6 +16,7 @@
       ]
     },
     {
+      "rawSize": "3 fl oz",
       "store": "OUAI",
       "icon": "theouai.png",
       "size": "3 fl oz",
@@ -29,6 +31,7 @@
       ]
     },
     {
+      "rawSize": "10 fl oz",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "10 fl oz",
@@ -43,6 +46,7 @@
       ]
     },
     {
+      "rawSize": "32 fl oz",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "32 fl oz",
@@ -57,6 +61,7 @@
       ]
     },
     {
+      "rawSize": "3 fl oz",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "3 fl oz",
@@ -71,6 +76,7 @@
       ]
     },
     {
+      "rawSize": "10 fl oz",
       "store": "Ulta Beauty",
       "icon": "ulta.png",
       "size": "10 fl oz",
@@ -87,9 +93,10 @@
   ],
   "care-7677398155361": [
     {
+      "rawSize": "8 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "8 fl.oz.",
+      "size": "8 fl oz",
       "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176229985",
       "price": 28.0,
       "date": "2026-12-13",
@@ -101,9 +108,10 @@
       ]
     },
     {
+      "rawSize": "16 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "16 fl.oz.",
+      "size": "16 fl oz",
       "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176164449",
       "price": 45.0,
       "date": "2026-12-13",
@@ -115,9 +123,10 @@
       ]
     },
     {
+      "rawSize": "gallon",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "gallon",
+      "size": "1 gallon",
       "url": "https://www.malinandgoetz.com/products/peppermint-shampoo?variant=46533176262753",
       "price": 224.0,
       "date": "2026-12-13",
@@ -131,9 +140,10 @@
   ],
   "care-8947981680814": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/shampoo-daily-clean?variant=47268971544750",
       "price": 11.0,
       "date": "2026-12-13",
@@ -147,9 +157,10 @@
   ],
   "care-8948014743726": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/shampoo-moisturizing?variant=47269039243438",
       "price": 11.0,
       "date": "2026-12-13",
@@ -163,9 +174,10 @@
   ],
   "care-8948051837102": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/shampoo-scalp-detox?variant=47269133484206",
       "price": 13.0,
       "date": "2026-12-13",
@@ -179,9 +191,10 @@
   ],
   "care-8948142440622": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/shampoo-volumizing?variant=47269418729646",
       "price": 11.0,
       "date": "2026-12-13",
@@ -195,6 +208,7 @@
   ],
   "care-4400320905318": [
     {
+      "rawSize": "295 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "295 ml",
@@ -209,6 +223,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -225,9 +240,10 @@
   ],
   "care-4406035939398": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/fine-hair-shampoo?variant=42200946573382",
       "price": 32.0,
       "date": "2026-12-13",
@@ -241,6 +257,7 @@
   ],
   "care-538465337388": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -255,6 +272,7 @@
       ]
     },
     {
+      "rawSize": "150 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "150 ml",
@@ -269,6 +287,7 @@
       ]
     },
     {
+      "rawSize": "75 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "75 ml",
@@ -283,6 +302,7 @@
       ]
     },
     {
+      "rawSize": "25 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "25 ml",
@@ -297,9 +317,10 @@
       ]
     },
     {
+      "rawSize": "240ml Refill",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "240ml Refill",
+      "size": "240 ml Refill",
       "url": "https://soldejaneiro.com/products/brazilian-bum-bum-cream?variant=40129485832294",
       "price": 44.0,
       "date": "2026-12-13",
@@ -313,9 +334,10 @@
   ],
   "care-7971249717498": [
     {
+      "rawSize": "450 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "450 ML",
+      "size": "450 ml",
       "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636295418",
       "price": 49.0,
       "date": "2026-12-13",
@@ -327,9 +349,10 @@
       ]
     },
     {
+      "rawSize": "100 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "100 ML",
+      "size": "100 ml",
       "url": "https://www.saltandstone.com/products/body-lotion?variant=47268636328186",
       "price": 20.0,
       "date": "2026-12-13",
@@ -343,9 +366,10 @@
   ],
   "care-7671431364705": [
     {
+      "rawSize": "8.5 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "8.5 fl.oz.",
+      "size": "8.5 fl oz",
       "url": "https://www.malinandgoetz.com/products/rum-body-lotion?variant=46504737177697",
       "price": 44.0,
       "date": "2026-12-13",
@@ -359,6 +383,7 @@
   ],
   "care-7306028351671": [
     {
+      "rawSize": "5 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "5 fl oz",
@@ -373,6 +398,7 @@
       ]
     },
     {
+      "rawSize": "1 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "1 fl oz",
@@ -389,6 +415,7 @@
   ],
   "care-6694127632486": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -403,6 +430,7 @@
       ]
     },
     {
+      "rawSize": "150 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "150 ml",
@@ -417,6 +445,7 @@
       ]
     },
     {
+      "rawSize": "75 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "75 ml",
@@ -433,6 +462,7 @@
   ],
   "care-6543712551014": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -447,6 +477,7 @@
       ]
     },
     {
+      "rawSize": "75 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "75 ml",
@@ -463,6 +494,7 @@
   ],
   "care-7634052218982": [
     {
+      "rawSize": "400 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "400 ml",
@@ -477,6 +509,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "100 ml",
@@ -493,9 +526,10 @@
   ],
   "care-8895355945210": [
     {
+      "rawSize": "200 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "200 ML",
+      "size": "200 ml",
       "url": "https://www.saltandstone.com/products/body-cream?variant=47637116485882",
       "price": 42.0,
       "date": "2026-12-13",
@@ -509,9 +543,10 @@
   ],
   "care-8828519350501": [
     {
+      "rawSize": "8.5 OZ",
       "store": "DedCool",
       "icon": "dedcool.png",
-      "size": "8.5 OZ",
+      "size": "8.5 oz",
       "url": "https://dedcool.com/products/body-lotion-01-taunt?variant=45791647564005",
       "price": 32.0,
       "date": "2026-12-13",
@@ -525,9 +560,10 @@
   ],
   "care-8947845333166": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/body-lotion?variant=47268090151086",
       "price": 14.0,
       "date": "2026-12-13",
@@ -541,6 +577,7 @@
   ],
   "care-10186803052874": [
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -555,6 +592,7 @@
       ]
     },
     {
+      "rawSize": "20 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "20 ml",
@@ -571,6 +609,7 @@
   ],
   "care-9843285508": [
     {
+      "rawSize": "Dab-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Dab-On",
@@ -582,9 +621,11 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Dab-On"
     },
     {
+      "rawSize": "Roll-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Roll-On",
@@ -596,14 +637,16 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Roll-On"
     }
   ],
   "care-9072936747258": [
     {
+      "rawSize": "112 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "112 ML",
+      "size": "112 ml",
       "url": "https://www.saltandstone.com/products/body-oil?variant=48289981563130",
       "price": 42.0,
       "date": "2026-12-13",
@@ -617,6 +660,7 @@
   ],
   "care-8092623623": [
     {
+      "rawSize": "9.6 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "9.6 fl oz",
@@ -632,6 +676,7 @@
       "listPrice": 100.0
     },
     {
+      "rawSize": "5 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "5 fl oz",
@@ -646,6 +691,7 @@
       ]
     },
     {
+      "rawSize": "1 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "1 fl oz",
@@ -663,6 +709,7 @@
   ],
   "care-4070460164": [
     {
+      "rawSize": "1.5 fl oz",
       "store": "OUAI",
       "icon": "theouai.png",
       "size": "1.5 fl oz",
@@ -677,9 +724,10 @@
       ]
     },
     {
+      "rawSize": ".45 fl oz",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": ".45 fl oz",
+      "size": "0.45 fl oz",
       "url": "https://theouai.com/products/hair-oil?variant=31736266817606",
       "price": 18.0,
       "date": "2026-12-13",
@@ -693,9 +741,10 @@
   ],
   "care-7677397991521": [
     {
+      "rawSize": "0.2 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "0.2 fl.oz.",
+      "size": "0.2 fl oz",
       "url": "https://www.malinandgoetz.com/products/dark-rum-fragrance-oil?variant=46533175935073",
       "price": 40.0,
       "date": "2026-12-13",
@@ -709,9 +758,10 @@
   ],
   "care-7671431430241": [
     {
+      "rawSize": "0.2 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "0.2 fl.oz.",
+      "size": "0.2 fl oz",
       "url": "https://www.malinandgoetz.com/products/strawberry-fragrance-oil?variant=46504737276001",
       "price": 40.0,
       "date": "2026-12-13",
@@ -725,6 +775,7 @@
   ],
   "care-7488445546598": [
     {
+      "rawSize": "100 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "100 ml",
@@ -741,6 +792,7 @@
   ],
   "care-9843283844": [
     {
+      "rawSize": "Dab-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Dab-On",
@@ -752,9 +804,11 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Dab-On"
     },
     {
+      "rawSize": "Roll-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Roll-On",
@@ -766,11 +820,13 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Roll-On"
     }
   ],
   "care-9843283588": [
     {
+      "rawSize": "Dab-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Dab-On",
@@ -782,9 +838,11 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Dab-On"
     },
     {
+      "rawSize": "Roll-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Roll-On",
@@ -796,11 +854,13 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Roll-On"
     }
   ],
   "care-9843280260": [
     {
+      "rawSize": "Dab-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Dab-On",
@@ -812,9 +872,11 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Dab-On"
     },
     {
+      "rawSize": "Roll-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Roll-On",
@@ -826,11 +888,13 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Roll-On"
     }
   ],
   "care-9843279556": [
     {
+      "rawSize": "Dab-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Dab-On",
@@ -842,9 +906,11 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Dab-On"
     },
     {
+      "rawSize": "Roll-On",
       "store": "Nemat",
       "icon": "nematperfumes.png",
       "size": "Roll-On",
@@ -856,14 +922,16 @@
           "2026-12-12",
           20.99
         ]
-      ]
+      ],
+      "format": "Roll-On"
     }
   ],
   "care-6630346915889": [
     {
+      "rawSize": "450 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "450 ML",
+      "size": "450 ml",
       "url": "https://www.saltandstone.com/products/body-wash?variant=39446676111409",
       "price": 36.0,
       "date": "2026-12-13",
@@ -877,9 +945,10 @@
   ],
   "care-7091182731334": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/body-cleanser-st-barts-1?variant=40505840468038",
       "price": 28.0,
       "date": "2026-12-13",
@@ -893,9 +962,10 @@
   ],
   "care-6709437694022": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/melrose-place-body-cleanser?variant=39557659230278",
       "price": 28.0,
       "date": "2026-12-13",
@@ -909,9 +979,10 @@
   ],
   "care-7671432839265": [
     {
+      "rawSize": "8.5 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "8.5 fl.oz.",
+      "size": "8.5 fl oz",
       "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504738979937",
       "price": 30.0,
       "date": "2026-12-13",
@@ -923,9 +994,10 @@
       ]
     },
     {
+      "rawSize": "16 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "16 fl.oz.",
+      "size": "16 fl oz",
       "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504739045473",
       "price": 45.0,
       "date": "2026-12-13",
@@ -937,9 +1009,10 @@
       ]
     },
     {
+      "rawSize": "gallon",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "gallon",
+      "size": "1 gallon",
       "url": "https://www.malinandgoetz.com/products/eucalyptus-hand-body-wash?variant=46504739012705",
       "price": 226.0,
       "date": "2026-12-13",
@@ -953,9 +1026,10 @@
   ],
   "care-7671431528545": [
     {
+      "rawSize": "8.5 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "8.5 fl.oz.",
+      "size": "8.5 fl oz",
       "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737407073",
       "price": 30.0,
       "date": "2026-12-13",
@@ -967,9 +1041,10 @@
       ]
     },
     {
+      "rawSize": "16 fl.oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "16 fl.oz.",
+      "size": "16 fl oz",
       "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737439841",
       "price": 45.0,
       "date": "2026-12-13",
@@ -981,9 +1056,10 @@
       ]
     },
     {
+      "rawSize": "gallon",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "gallon",
+      "size": "1 gallon",
       "url": "https://www.malinandgoetz.com/products/bergamot-hand-body-wash?variant=46504737374305",
       "price": 226.0,
       "date": "2026-12-13",
@@ -997,6 +1073,7 @@
   ],
   "care-7759970500791": [
     {
+      "rawSize": "8 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "8 fl oz",
@@ -1011,6 +1088,7 @@
       ]
     },
     {
+      "rawSize": "8 fl oz Duo",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "8 fl oz Duo",
@@ -1026,6 +1104,7 @@
       "listPrice": 64.0
     },
     {
+      "rawSize": "1.5 fl oz",
       "store": "OSEA",
       "icon": "oseamalibu.png",
       "size": "1.5 fl oz",
@@ -1042,6 +1121,7 @@
   ],
   "care-6866560057446": [
     {
+      "rawSize": "385 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "385 ml",
@@ -1056,6 +1136,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1070,9 +1151,10 @@
       ]
     },
     {
+      "rawSize": "1 Liter",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "1 Liter",
+      "size": "1 liter",
       "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=44820279853158",
       "price": 58.0,
       "date": "2026-12-13",
@@ -1084,9 +1166,10 @@
       ]
     },
     {
+      "rawSize": "1 Liter Refill",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "1 Liter Refill",
+      "size": "1 liter Refill",
       "url": "https://soldejaneiro.com/products/beija-flor-renewing-body-wash?variant=44820279885926",
       "price": 50.0,
       "date": "2026-12-13",
@@ -1100,6 +1183,7 @@
   ],
   "care-6763438964838": [
     {
+      "rawSize": "385 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "385 ml",
@@ -1114,6 +1198,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1128,9 +1213,10 @@
       ]
     },
     {
+      "rawSize": "1 Liter",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "1 Liter",
+      "size": "1 liter",
       "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=44820261109862",
       "price": 58.0,
       "date": "2026-12-13",
@@ -1142,9 +1228,10 @@
       ]
     },
     {
+      "rawSize": "1 Liter Refill",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "1 Liter Refill",
+      "size": "1 liter Refill",
       "url": "https://soldejaneiro.com/products/bom-dia-bright-body-wash?variant=44820261142630",
       "price": 50.0,
       "date": "2026-12-13",
@@ -1158,9 +1245,10 @@
   ],
   "care-8828537700581": [
     {
+      "rawSize": "8.5 OZ",
       "store": "DedCool",
       "icon": "dedcool.png",
-      "size": "8.5 OZ",
+      "size": "8.5 oz",
       "url": "https://dedcool.com/products/body-wash-xtra-milk?variant=45791765790949",
       "price": 28.0,
       "date": "2026-12-13",
@@ -1174,9 +1262,10 @@
   ],
   "care-8947834486958": [
     {
+      "rawSize": "18oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "18oz",
+      "size": "18 oz",
       "url": "https://www.nativecos.com/products/body-wash?variant=47268046110894",
       "price": 11.0,
       "date": "2026-12-13",
@@ -1190,6 +1279,7 @@
   ],
   "care-6562357117030": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -1204,6 +1294,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1218,9 +1309,10 @@
       ]
     },
     {
+      "rawSize": "Refill (240ml)",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "Refill (240ml)",
+      "size": "240 ml Refill",
       "url": "https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist?variant=39540165935206",
       "price": 34.0,
       "date": "2026-12-13",
@@ -1232,6 +1324,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "90 ml",
@@ -1248,9 +1341,10 @@
   ],
   "care-7934503125062": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/hair-and-body-fragrance-mist-melrose-place?variant=43739753119814",
       "price": 28.0,
       "date": "2026-12-13",
@@ -1264,9 +1358,10 @@
   ],
   "care-7722263543878": [
     {
+      "rawSize": "8 FL OZ",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "8 FL OZ",
+      "size": "8 fl oz",
       "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636907078",
       "price": 38.0,
       "date": "2026-12-13",
@@ -1278,9 +1373,10 @@
       ]
     },
     {
+      "rawSize": "3.3 FL OZ",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "3.3 FL OZ",
+      "size": "3.3 fl oz",
       "url": "https://theouai.com/products/hair-and-body-mist-st-barts-scent?variant=42261636939846",
       "price": 28.0,
       "date": "2026-12-13",
@@ -1294,6 +1390,7 @@
   ],
   "care-6715103903846": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -1308,6 +1405,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1322,6 +1420,7 @@
       ]
     },
     {
+      "rawSize": "240 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "240 ml",
@@ -1336,6 +1435,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "90 ml",
@@ -1352,6 +1452,7 @@
   ],
   "care-6568925692006": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -1366,6 +1467,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1382,6 +1484,7 @@
   ],
   "care-6942033313894": [
     {
+      "rawSize": "240 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "240 ml",
@@ -1396,6 +1499,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1410,9 +1514,10 @@
       ]
     },
     {
+      "rawSize": "Refill (240ml)",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
-      "size": "Refill (240ml)",
+      "size": "240 ml Refill",
       "url": "https://soldejaneiro.com/products/cheirosa-59-perfume-mist?variant=40457570418790",
       "price": 34.0,
       "date": "2026-12-13",
@@ -1426,9 +1531,10 @@
   ],
   "care-8139772100858": [
     {
+      "rawSize": "100 ML",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "100 ML",
+      "size": "100 ml",
       "url": "https://www.saltandstone.com/products/body-mist?variant=47074988196090",
       "price": 45.0,
       "date": "2026-12-13",
@@ -1442,9 +1548,10 @@
   ],
   "care-8947984400558": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/conditioner-full-thick?variant=48017169383598",
       "price": 11.0,
       "date": "2026-12-13",
@@ -1458,9 +1565,10 @@
   ],
   "care-8947980927150": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/conditioner-daily-clean?variant=47268968923310",
       "price": 11.0,
       "date": "2026-12-13",
@@ -1474,9 +1582,10 @@
   ],
   "care-8948005437614": [
     {
+      "rawSize": "16.5oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "16.5oz",
+      "size": "16.5 oz",
       "url": "https://www.nativecos.com/products/conditioner-moisturizing?variant=47269027578030",
       "price": 11.0,
       "date": "2026-12-13",
@@ -1490,9 +1599,10 @@
   ],
   "care-8403624525894": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/leave-in-conditioner-melrose-place?variant=45064991408198",
       "price": 32.0,
       "date": "2026-12-13",
@@ -1506,6 +1616,7 @@
   ],
   "care-4400331817062": [
     {
+      "rawSize": "295 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "295 ml",
@@ -1520,6 +1631,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Sol de Janeiro",
       "icon": "soldejaneiro.png",
       "size": "90 ml",
@@ -1536,9 +1648,10 @@
   ],
   "care-7841586282566": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/deodorant-cape-town?variant=42932533657670",
       "price": 22.0,
       "date": "2026-12-13",
@@ -1552,9 +1665,10 @@
   ],
   "care-7841586905158": [
     {
+      "rawSize": "Standard",
       "store": "OUAI",
       "icon": "theouai.png",
-      "size": "Standard",
+      "size": "",
       "url": "https://theouai.com/products/deodorant-melrose-place?variant=42932534509638",
       "price": 22.0,
       "date": "2026-12-13",
@@ -1568,9 +1682,10 @@
   ],
   "care-7671434018913": [
     {
+      "rawSize": "1 oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "1 oz.",
+      "size": "1 oz",
       "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740257889",
       "price": 15.0,
       "date": "2026-12-13",
@@ -1582,9 +1697,10 @@
       ]
     },
     {
+      "rawSize": "2.6 oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "2.6 oz.",
+      "size": "2.6 oz",
       "url": "https://www.malinandgoetz.com/products/eucalyptus-deodorant?variant=46504740290657",
       "price": 25.0,
       "date": "2026-12-13",
@@ -1598,9 +1714,10 @@
   ],
   "care-7671433363553": [
     {
+      "rawSize": "1 oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "1 oz.",
+      "size": "1 oz",
       "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739536993",
       "price": 15.0,
       "date": "2026-12-13",
@@ -1612,9 +1729,10 @@
       ]
     },
     {
+      "rawSize": "2.6 oz.",
       "store": "Malin+Goetz",
       "icon": "malinandgoetz.png",
-      "size": "2.6 oz.",
+      "size": "2.6 oz",
       "url": "https://www.malinandgoetz.com/products/bergamot-deodorant?variant=46504739569761",
       "price": 25.0,
       "date": "2026-12-13",
@@ -1628,9 +1746,10 @@
   ],
   "care-7607065608442": [
     {
+      "rawSize": "75 G",
       "store": "Salt & Stone",
       "icon": "saltandstone.png",
-      "size": "75 G",
+      "size": "75 g",
       "url": "https://www.saltandstone.com/products/natural-deodorant-gel?variant=42738051023098",
       "price": 20.0,
       "date": "2026-12-13",
@@ -1644,9 +1763,10 @@
   ],
   "care-8947119161518": [
     {
+      "rawSize": "2.65oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "2.65oz",
+      "size": "2.65 oz",
       "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695301806",
       "price": 14.0,
       "date": "2026-12-13",
@@ -1658,9 +1778,10 @@
       ]
     },
     {
+      "rawSize": "3.1oz",
       "store": "Native",
       "icon": "nativecos.png",
-      "size": "3.1oz",
+      "size": "3.1 oz",
       "url": "https://www.nativecos.com/products/deodorant-stick?variant=47282173968558",
       "price": 15.0,
       "date": "2026-12-13",
@@ -1674,6 +1795,7 @@
   ],
   "care-9252660740325": [
     {
+      "rawSize": "32 oz",
       "store": "DedCool",
       "icon": "dedcool.png",
       "size": "32 oz",
@@ -1690,6 +1812,7 @@
   ],
   "care-8733286007013": [
     {
+      "rawSize": "32 oz",
       "store": "DedCool",
       "icon": "dedcool.png",
       "size": "32 oz",
@@ -1706,9 +1829,10 @@
   ],
   "care-4969962537004": [
     {
+      "rawSize": "32 OZ",
       "store": "DedCool",
       "icon": "dedcool.png",
-      "size": "32 OZ",
+      "size": "32 oz",
       "url": "https://dedcool.com/products/dedtergent-05-spring-1?variant=33493066809388",
       "price": 35.0,
       "date": "2026-12-13",
@@ -1722,6 +1846,7 @@
   ],
   "care-4652429606956": [
     {
+      "rawSize": "32 oz",
       "store": "DedCool",
       "icon": "dedcool.png",
       "size": "32 oz",
@@ -1738,6 +1863,7 @@
   ],
   "B0C4CG4NCZ": [
     {
+      "rawSize": "100 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "100 ml",
@@ -1752,6 +1878,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "50 ml",
@@ -1766,6 +1893,7 @@
       ]
     },
     {
+      "rawSize": "250 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "250 ml",
@@ -1780,6 +1908,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -1796,6 +1925,7 @@
   ],
   "B00APOPOKC": [
     {
+      "rawSize": "100 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "100 ml",
@@ -1810,6 +1940,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "50 ml",
@@ -1824,6 +1955,7 @@
       ]
     },
     {
+      "rawSize": "250 ml",
       "store": "Byredo",
       "icon": "byredo.png",
       "size": "250 ml",
@@ -1838,6 +1970,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -1852,6 +1985,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -1868,6 +2002,7 @@
   ],
   "B00XYM5Q2I": [
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -1882,6 +2017,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -1896,6 +2032,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -1910,6 +2047,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -1927,6 +2065,7 @@
   ],
   "B01AXR1MLK": [
     {
+      "rawSize": "90 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "90 ml",
@@ -1941,6 +2080,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -1955,6 +2095,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -1969,6 +2110,7 @@
       ]
     },
     {
+      "rawSize": "90 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "90 ml",
@@ -1984,6 +2126,7 @@
       "listPrice": 115.0
     },
     {
+      "rawSize": "50 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "50 ml",
@@ -2000,6 +2143,7 @@
   ],
   "B08RP96KFQ": [
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -2014,6 +2158,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -2028,6 +2173,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -2042,6 +2188,7 @@
       ]
     },
     {
+      "rawSize": "148 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "148 ml",
@@ -2058,6 +2205,7 @@
   ],
   "B000VWP3GS": [
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -2072,6 +2220,7 @@
       ]
     },
     {
+      "rawSize": "201 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "201 ml",
@@ -2086,6 +2235,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -2102,6 +2252,7 @@
   ],
   "B07FJCK63T": [
     {
+      "rawSize": "90 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "90 ml",
@@ -2116,6 +2267,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -2130,6 +2282,7 @@
       ]
     },
     {
+      "rawSize": "198 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "198 ml",
@@ -2144,6 +2297,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -2158,6 +2312,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "50 ml",
@@ -2172,6 +2327,7 @@
       ]
     },
     {
+      "rawSize": "200 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "200 ml",
@@ -2189,6 +2345,7 @@
   ],
   "B0B8V1FD2D": [
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -2203,6 +2360,7 @@
       ]
     },
     {
+      "rawSize": "35 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "35 ml",
@@ -2219,6 +2377,7 @@
   ],
   "B083GNLFD9": [
     {
+      "rawSize": "60 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "60 ml",
@@ -2233,6 +2392,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -2247,6 +2407,7 @@
       ]
     },
     {
+      "rawSize": "200 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "200 ml",
@@ -2261,6 +2422,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -2277,6 +2439,7 @@
   ],
   "B086H7JC8V": [
     {
+      "rawSize": "50 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "50 ml",
@@ -2291,6 +2454,7 @@
       ]
     },
     {
+      "rawSize": "100 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "100 ml",
@@ -2305,6 +2469,7 @@
       ]
     },
     {
+      "rawSize": "30 ml",
       "store": "Sephora",
       "icon": "sephora.ico",
       "size": "30 ml",
@@ -2319,6 +2484,7 @@
       ]
     },
     {
+      "rawSize": "50 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "50 ml",
@@ -2336,6 +2502,7 @@
   ],
   "B0BSKQJ9WC": [
     {
+      "rawSize": "200 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "200 ml",
@@ -2352,6 +2519,7 @@
   ],
   "care-v42292791083123": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/purple-shampoo-bar?variant=42292791083123",
@@ -2361,8 +2529,9 @@
   ],
   "care-v42936831213681": [
     {
+      "rawSize": "Standard",
       "store": "Mielle",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-moisturizing-shampoo?variant=42936831213681",
       "price": 13.99,
       "date": "2026-12-13"
@@ -2370,6 +2539,7 @@
   ],
   "care-v42276466491507": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/volumizing-shampoo-bar?variant=42276466491507",
@@ -2379,6 +2549,7 @@
   ],
   "care-v42276635705459": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/clarifying-shampoo-bar?variant=42276635705459",
@@ -2388,8 +2559,9 @@
   ],
   "care-v42165454602353": [
     {
+      "rawSize": "Standard",
       "store": "Mielle",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.mielleorganics.com/products/ts-babassu-mint-damage-repair-shampoo?variant=42165454602353",
       "price": 13.99,
       "date": "2026-12-13"
@@ -2397,8 +2569,9 @@
   ],
   "care-v52408861360499": [
     {
+      "rawSize": "Standard",
       "store": "PATTERN",
-      "size": "Standard",
+      "size": "",
       "url": "https://patternbeauty.com/products/palo-santo-hydration-shampoo?variant=52408861360499",
       "price": 20.0,
       "date": "2026-12-13"
@@ -2406,6 +2579,7 @@
   ],
   "care-v41974298771569": [
     {
+      "rawSize": "12 oz",
       "store": "Mielle",
       "size": "12 oz",
       "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-shampoo?variant=41974298771569",
@@ -2415,8 +2589,9 @@
   ],
   "care-v42501718933617": [
     {
+      "rawSize": "Standard",
       "store": "HASK",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-shampoo?variant=42501718933617",
       "price": 8.99,
       "date": "2026-12-13"
@@ -2424,6 +2599,7 @@
   ],
   "care-v52524081152371": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/shampoo-bar-for-dry-scalp?variant=52524081152371",
@@ -2433,6 +2609,7 @@
   ],
   "care-v42276273029235": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/repairing-shampoo-bar-with-rice-protein?variant=42276273029235",
@@ -2442,6 +2619,7 @@
   ],
   "care-v42276697669747": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/hydrating-shampoo-bar?variant=42276697669747",
@@ -2451,6 +2629,7 @@
   ],
   "care-v42292836302963": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/smoothing-shampoo-bar-for-frizzy-hair?variant=42292836302963",
@@ -2460,6 +2639,7 @@
   ],
   "care-v40260436983921": [
     {
+      "rawSize": "12 oz",
       "store": "Mielle",
       "size": "12 oz",
       "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-shampoo?variant=40260436983921",
@@ -2469,6 +2649,7 @@
   ],
   "care-v42292814446707": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/purple-conditioner-bar?variant=42292814446707",
@@ -2478,8 +2659,9 @@
   ],
   "care-v42936825380977": [
     {
+      "rawSize": "Standard",
       "store": "Mielle",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.mielleorganics.com/products/mielle-lavender-lychee-scalp-soothing-conditioner?variant=42936825380977",
       "price": 13.99,
       "date": "2026-12-13"
@@ -2487,6 +2669,7 @@
   ],
   "care-v42276275585139": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/repairing-conditioner-bar-with-rice-protein?variant=42276275585139",
@@ -2496,6 +2679,7 @@
   ],
   "care-v42276699406451": [
     {
+      "rawSize": "1 bar",
       "store": "Ethique",
       "size": "1 bar",
       "url": "https://ethique.com/products/hydrating-conditioner-bar?variant=42276699406451",
@@ -2505,8 +2689,9 @@
   ],
   "care-v42175335432305": [
     {
+      "rawSize": "Standard",
       "store": "Mielle",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.mielleorganics.com/products/babassu-mint-deep-conditioner?variant=42175335432305",
       "price": 13.99,
       "date": "2026-12-13"
@@ -2514,6 +2699,7 @@
   ],
   "care-v41975280664689": [
     {
+      "rawSize": "20 oz",
       "store": "Mielle",
       "size": "20 oz",
       "url": "https://www.mielleorganics.com/products/rosemary-mint-strengthening-conditioner?variant=41975280664689",
@@ -2523,8 +2709,9 @@
   ],
   "care-v42501725749361": [
     {
+      "rawSize": "Standard",
       "store": "HASK",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.haskbeauty.com/products/soothe-teatreeoil-rosemary-conditioner?variant=42501725749361",
       "price": 8.99,
       "date": "2026-12-13"
@@ -2532,6 +2719,7 @@
   ],
   "care-v44416572686500": [
     {
+      "rawSize": "8.45 fl oz",
       "store": "Ceremonia",
       "size": "8.45 fl oz",
       "url": "https://www.ceremonia.com/products/guava-conditioner?variant=44416572686500",
@@ -2541,6 +2729,7 @@
   ],
   "care-v41837381124209": [
     {
+      "rawSize": "32 oz",
       "store": "Mielle",
       "size": "32 oz",
       "url": "https://www.mielleorganics.com/products/pomegranate-honey-moisturizing-and-detangling-conditioner?variant=41837381124209",
@@ -2550,8 +2739,9 @@
   ],
   "care-v42798378451049": [
     {
+      "rawSize": "Standard",
       "store": "Dr. Squatch",
-      "size": "Standard",
+      "size": "",
       "url": "https://drsquatch.com/products/fresh-falls-full-thick-shampoo?variant=42798378451049",
       "price": 16.0,
       "date": "2026-12-13"
@@ -2559,8 +2749,9 @@
   ],
   "care-v42798377762921": [
     {
+      "rawSize": "Standard",
       "store": "Dr. Squatch",
-      "size": "Standard",
+      "size": "",
       "url": "https://drsquatch.com/products/cool-fresh-aloe-full-thick-shampoo?variant=42798377762921",
       "price": 16.0,
       "date": "2026-12-13"
@@ -2568,8 +2759,9 @@
   ],
   "care-v29574122602571": [
     {
+      "rawSize": "Standard",
       "store": "Rocky Mountain Barber",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.rockymountainbarber.com/products/shampoo-forest-mint?variant=29574122602571",
       "price": 14.49,
       "date": "2026-12-13"
@@ -2577,8 +2769,9 @@
   ],
   "care-v32888811552829": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/jasmine-peach-body-lotion?variant=32888811552829",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2586,8 +2779,9 @@
   ],
   "care-v41375502663741": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/pink-champagne-body-lotion?variant=41375502663741",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2595,8 +2789,9 @@
   ],
   "care-v41375656640573": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/strawberry-dream-body-lotion?variant=41375656640573",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2604,8 +2799,9 @@
   ],
   "care-v52284791357808": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/pistachio-body-lotion?variant=52284791357808",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2613,8 +2809,9 @@
   ],
   "care-v40138015113277": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/fresh-and-cozy-body-lotion?variant=40138015113277",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2622,8 +2819,9 @@
   ],
   "care-v53702353617264": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/beach-waves-body-lotion?variant=53702353617264",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2631,8 +2829,9 @@
   ],
   "care-v32888811520061": [
     {
+      "rawSize": "Standard",
       "store": "eos",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.eosproducts.com/products/coconut-waters-body-lotion?variant=32888811520061",
       "price": 10.99,
       "date": "2026-12-13"
@@ -2640,8 +2839,9 @@
   ],
   "care-v66916437721133": [
     {
+      "rawSize": "Standard",
       "store": "Fenty Beauty",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-vanilla-flowers?variant=66916437721133",
       "price": 36.0,
       "date": "2026-12-13"
@@ -2649,8 +2849,9 @@
   ],
   "care-v66916457381933": [
     {
+      "rawSize": "Standard",
       "store": "Fenty Beauty",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.fentybeauty.com/products/butta-drop-hydrating-body-milk-hey-bouquet?variant=66916457381933",
       "price": 36.0,
       "date": "2026-12-13"
@@ -2658,8 +2859,9 @@
   ],
   "care-v67460973035565": [
     {
+      "rawSize": "Standard",
       "store": "Fenty Beauty",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.fentybeauty.com/products/butta-drop-whipped-oil-body-cream-with-tropical-oils-shea-butter-guava-getaway?variant=67460973035565",
       "price": 46.0,
       "date": "2026-12-13"
@@ -2667,6 +2869,7 @@
   ],
   "care-v46655496454394": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496454394",
@@ -2677,6 +2880,7 @@
   ],
   "care-v47142675218682": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-lotion?variant=47142675218682",
@@ -2687,6 +2891,7 @@
   ],
   "care-v46655496519930": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-lotion?variant=46655496519930",
@@ -2697,6 +2902,7 @@
   ],
   "care-v47637116453114": [
     {
+      "rawSize": "6.7 fl oz",
       "store": "Salt & Stone",
       "size": "6.7 fl oz",
       "url": "https://www.saltandstone.com/products/body-cream?variant=47637116453114",
@@ -2707,6 +2913,7 @@
   ],
   "care-v47637116518650": [
     {
+      "rawSize": "6.7 fl oz",
       "store": "Salt & Stone",
       "size": "6.7 fl oz",
       "url": "https://www.saltandstone.com/products/body-cream?variant=47637116518650",
@@ -2717,8 +2924,9 @@
   ],
   "care-v44333302612055": [
     {
+      "rawSize": "Standard",
       "store": "Kopari",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.koparibeauty.com/products/jumbo-ultra-restore-body-butter-with-hyaluronic-acid?variant=44333302612055",
       "price": 49.0,
       "date": "2026-12-13"
@@ -2726,8 +2934,9 @@
   ],
   "care-v44123901165655": [
     {
+      "rawSize": "Standard",
       "store": "Kopari",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=44123901165655",
       "price": 24.0,
       "date": "2026-12-13"
@@ -2735,8 +2944,9 @@
   ],
   "care-v42717437657175": [
     {
+      "rawSize": "Standard",
       "store": "Kopari",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437657175",
       "price": 24.0,
       "date": "2026-12-13"
@@ -2744,8 +2954,9 @@
   ],
   "care-v42717437558871": [
     {
+      "rawSize": "Standard",
       "store": "Kopari",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437558871",
       "price": 24.0,
       "date": "2026-12-13"
@@ -2753,8 +2964,9 @@
   ],
   "care-v42717437624407": [
     {
+      "rawSize": "Standard",
       "store": "Kopari",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.koparibeauty.com/products/paradiso-cloud-swirl-body-lotion?variant=42717437624407",
       "price": 24.0,
       "date": "2026-12-13"
@@ -2762,6 +2974,7 @@
   ],
   "care-v36165726208157": [
     {
+      "rawSize": "32 oz",
       "store": "DedCool",
       "size": "32 oz",
       "url": "https://dedcool.com/products/dedtergent-milk?variant=36165726208157",
@@ -2772,8 +2985,9 @@
   ],
   "care-v34448464516": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/gardenia-1?variant=34448464516",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2782,8 +2996,9 @@
   ],
   "care-v34448460100": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/lotus?variant=34448460100",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2792,8 +3007,9 @@
   ],
   "care-v34448438852": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/ruh-gulab-rose?variant=34448438852",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2802,8 +3018,9 @@
   ],
   "care-v34448447748": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/nag-champa?variant=34448447748",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2812,8 +3029,9 @@
   ],
   "care-v34448448196": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/musk-amber?variant=34448448196",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2822,8 +3040,9 @@
   ],
   "care-v34448443268": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/patchouli-1?variant=34448443268",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2832,8 +3051,9 @@
   ],
   "care-v34448464068": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/himalayan-musk?variant=34448464068",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2842,8 +3062,9 @@
   ],
   "care-v34448446212": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/narcissus?variant=34448446212",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2852,6 +3073,7 @@
   ],
   "care-v43824016162934": [
     {
+      "rawSize": "4 oz",
       "store": "Nemat",
       "size": "4 oz",
       "url": "https://www.nematperfumes.com/products/amber-body-oil?variant=43824016162934",
@@ -2862,6 +3084,7 @@
   ],
   "care-v43824721952886": [
     {
+      "rawSize": "4 oz",
       "store": "Nemat",
       "size": "4 oz",
       "url": "https://www.nematperfumes.com/products/vanilla-musk-body-oil?variant=43824721952886",
@@ -2872,8 +3095,9 @@
   ],
   "care-v46504742158433": [
     {
+      "rawSize": "0.2 floz",
       "store": "Malin+Goetz",
-      "size": "0.2 floz",
+      "size": "0.2 fl oz",
       "url": "https://www.malinandgoetz.com/products/cannabis-fragrance-oil?variant=46504742158433",
       "price": 40.0,
       "date": "2026-12-13",
@@ -2882,8 +3106,9 @@
   ],
   "care-v34448464900": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/egyptian-musk?variant=34448464900",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2892,8 +3117,9 @@
   ],
   "care-v34448463428": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/jannatul-firdaus?variant=34448463428",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2902,8 +3128,9 @@
   ],
   "care-v34448433732": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/tropical-bouquet?variant=34448433732",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2912,8 +3139,9 @@
   ],
   "care-v34448448708": [
     {
+      "rawSize": "Standard",
       "store": "Nemat",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.nematperfumes.com/products/mogra-indian-jasmine?variant=34448448708",
       "price": 20.99,
       "date": "2026-12-13",
@@ -2922,6 +3150,7 @@
   ],
   "care-v46393480151353": [
     {
+      "rawSize": "4 oz",
       "store": "ATTITUDE",
       "size": "4 oz",
       "url": "https://www.attitudeliving.com/products/nourishing-shampoo-leaves-bar-sandalwood?variant=46393480151353",
@@ -2931,6 +3160,7 @@
   ],
   "care-v46393476972857": [
     {
+      "rawSize": "4 oz",
       "store": "ATTITUDE",
       "size": "4 oz",
       "url": "https://www.attitudeliving.com/products/detox-shampoo-leaves-bar-sea-salt?variant=46393476972857",
@@ -2940,6 +3170,7 @@
   ],
   "care-v46393468420409": [
     {
+      "rawSize": "4 oz",
       "store": "ATTITUDE",
       "size": "4 oz",
       "url": "https://www.attitudeliving.com/products/hydrating-shampoo-leaves-bar-herbal-musk?variant=46393468420409",
@@ -2949,8 +3180,9 @@
   ],
   "care-v50856952496441": [
     {
+      "rawSize": "32 floz",
       "store": "ATTITUDE",
-      "size": "32 floz",
+      "size": "32 fl oz",
       "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952496441",
       "price": 17.95,
       "date": "2026-12-13"
@@ -2958,8 +3190,9 @@
   ],
   "care-v50856952529209": [
     {
+      "rawSize": "32 floz",
       "store": "ATTITUDE",
-      "size": "32 floz",
+      "size": "32 fl oz",
       "url": "https://www.attitudeliving.com/products/laundry-detergent-essential-oils?variant=50856952529209",
       "price": 17.95,
       "date": "2026-12-13"
@@ -2967,6 +3200,7 @@
   ],
   "care-v46393419825465": [
     {
+      "rawSize": "135.2 fl oz",
       "store": "ATTITUDE",
       "size": "135.2 fl oz",
       "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393419825465",
@@ -2976,6 +3210,7 @@
   ],
   "care-v46393420054841": [
     {
+      "rawSize": "135.2 fl oz",
       "store": "ATTITUDE",
       "size": "135.2 fl oz",
       "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420054841",
@@ -2985,6 +3220,7 @@
   ],
   "care-v46393420316985": [
     {
+      "rawSize": "135.2 fl oz",
       "store": "ATTITUDE",
       "size": "135.2 fl oz",
       "url": "https://www.attitudeliving.com/products/laundry-detergent?variant=46393420316985",
@@ -2994,6 +3230,7 @@
   ],
   "care-v51952834511161": [
     {
+      "rawSize": "3 fl oz",
       "store": "ATTITUDE",
       "size": "3 fl oz",
       "url": "https://www.attitudeliving.com/products/nourishing-hair-oil?variant=51952834511161",
@@ -3003,8 +3240,9 @@
   ],
   "care-v43137015185507": [
     {
+      "rawSize": "Standard",
       "store": "Viori",
-      "size": "Standard",
+      "size": "",
       "url": "https://viori.com/products/mens-shampoo-bars-charred-patchouli?variant=43137015185507",
       "price": 11.75,
       "date": "2026-12-13"
@@ -3012,8 +3250,9 @@
   ],
   "care-v43137013547107": [
     {
+      "rawSize": "Standard",
       "store": "Viori",
-      "size": "Standard",
+      "size": "",
       "url": "https://viori.com/products/mens-shampoo-bars-aged-sandalwood?variant=43137013547107",
       "price": 11.75,
       "date": "2026-12-13"
@@ -3021,8 +3260,9 @@
   ],
   "care-v43137003585635": [
     {
+      "rawSize": "Standard",
       "store": "Viori",
-      "size": "Standard",
+      "size": "",
       "url": "https://viori.com/products/mens-hamish-citron-ginger-shampoo?variant=43137003585635",
       "price": 11.75,
       "date": "2026-12-13"
@@ -3030,6 +3270,7 @@
   ],
   "care-v46629643223201": [
     {
+      "rawSize": "150 ml",
       "store": "TOCCA",
       "size": "150 ml",
       "url": "https://www.tocca.com/products/hair-and-body-mist-vanilla-paradiso?variant=46629643223201",
@@ -3039,6 +3280,7 @@
   ],
   "care-v46629635719329": [
     {
+      "rawSize": "150 ml",
       "store": "TOCCA",
       "size": "150 ml",
       "url": "https://www.tocca.com/products/hair-and-body-mist-pear-provencale?variant=46629635719329",
@@ -3048,6 +3290,7 @@
   ],
   "care-v46629605998753": [
     {
+      "rawSize": "150 ml",
       "store": "TOCCA",
       "size": "150 ml",
       "url": "https://www.tocca.com/products/hair-and-body-mist-jasmine-palazzo?variant=46629605998753",
@@ -3057,6 +3300,7 @@
   ],
   "care-v46629507137697": [
     {
+      "rawSize": "150 ml",
       "store": "TOCCA",
       "size": "150 ml",
       "url": "https://www.tocca.com/products/hair-and-body-mist-sea-salt-riviera?variant=46629507137697",
@@ -3066,6 +3310,7 @@
   ],
   "care-v41654980051105": [
     {
+      "rawSize": "100 ml",
       "store": "TOCCA",
       "size": "100 ml",
       "url": "https://www.tocca.com/products/olio-sublime-profumato-florence-100ml?variant=41654980051105",
@@ -3075,6 +3320,7 @@
   ],
   "care-v41766662701217": [
     {
+      "rawSize": "100 ml",
       "store": "TOCCA",
       "size": "100 ml",
       "url": "https://www.tocca.com/products/olio-sublime-profumato-giulietta-100ml?variant=41766662701217",
@@ -3084,6 +3330,7 @@
   ],
   "care-v41766653001889": [
     {
+      "rawSize": "100 ml",
       "store": "TOCCA",
       "size": "100 ml",
       "url": "https://www.tocca.com/products/olio-sublime-profumato-cleopatra-100ml?variant=41766653001889",
@@ -3093,6 +3340,7 @@
   ],
   "care-v41766645530785": [
     {
+      "rawSize": "100 ml",
       "store": "TOCCA",
       "size": "100 ml",
       "url": "https://www.tocca.com/products/olio-sublime-profumato-stella-100ml?variant=41766645530785",
@@ -3102,6 +3350,7 @@
   ],
   "care-v34055829131": [
     {
+      "rawSize": "4 fl oz",
       "store": "Chagrin Valley",
       "size": "4 fl oz",
       "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-romantic-spirit?variant=34055829131",
@@ -3111,6 +3360,7 @@
   ],
   "care-v34055826443": [
     {
+      "rawSize": "4 fl oz",
       "store": "Chagrin Valley",
       "size": "4 fl oz",
       "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-energize-sore-muscle-congestion-blend?variant=34055826443",
@@ -3120,6 +3370,7 @@
   ],
   "care-v34055821387": [
     {
+      "rawSize": "4 fl oz",
       "store": "Chagrin Valley",
       "size": "4 fl oz",
       "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-tranquil-spirit-blend?variant=34055821387",
@@ -3129,6 +3380,7 @@
   ],
   "care-v34055830923": [
     {
+      "rawSize": "4 fl oz",
       "store": "Chagrin Valley",
       "size": "4 fl oz",
       "url": "https://www.chagrinvalleysoapandsalve.com/products/bath-and-body-oil-rose-garden?variant=34055830923",
@@ -3138,6 +3390,7 @@
   ],
   "care-v49654048030962": [
     {
+      "rawSize": "5.4 oz",
       "store": "Kuumba Made",
       "size": "5.4 oz",
       "url": "https://www.kuumbamade.com/products/creamy-coconut-body-oil?variant=49654048030962",
@@ -3147,6 +3400,7 @@
   ],
   "care-v49654033383666": [
     {
+      "rawSize": "5.4 oz",
       "store": "Kuumba Made",
       "size": "5.4 oz",
       "url": "https://www.kuumbamade.com/products/arabian-rose-body-oil?variant=49654033383666",
@@ -3156,6 +3410,7 @@
   ],
   "care-v40256824541334": [
     {
+      "rawSize": "5.4 oz",
       "store": "Kuumba Made",
       "size": "5.4 oz",
       "url": "https://www.kuumbamade.com/products/amber-sandalwood-body-oil?variant=40256824541334",
@@ -3165,6 +3420,7 @@
   ],
   "care-v40256825163926": [
     {
+      "rawSize": "5.4 oz",
       "store": "Kuumba Made",
       "size": "5.4 oz",
       "url": "https://www.kuumbamade.com/products/vanilla-bean-bath-body-oil?variant=40256825163926",
@@ -3174,8 +3430,9 @@
   ],
   "care-v43786486054971": [
     {
+      "rawSize": "Standard",
       "store": "KORRES",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.korres.com/products/body-milk-citrus?variant=43786486054971",
       "price": 30.0,
       "date": "2026-12-13"
@@ -3183,8 +3440,9 @@
   ],
   "care-v43786466558011": [
     {
+      "rawSize": "Standard",
       "store": "KORRES",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.korres.com/products/body-milk-lilac?variant=43786466558011",
       "price": 30.0,
       "date": "2026-12-13"
@@ -3192,8 +3450,9 @@
   ],
   "care-v43786405085243": [
     {
+      "rawSize": "Standard",
       "store": "KORRES",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.korres.com/products/body-milk-mint-tea?variant=43786405085243",
       "price": 30.0,
       "date": "2026-12-13"
@@ -3201,6 +3460,7 @@
   ],
   "care-v43784045133883": [
     {
+      "rawSize": "1 liter",
       "store": "KORRES",
       "size": "1 liter",
       "url": "https://www.korres.com/products/shower-gel-mint-tea-1-liter?variant=43784045133883",
@@ -3210,8 +3470,9 @@
   ],
   "care-v43784046608443": [
     {
+      "rawSize": "Standard",
       "store": "KORRES",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.korres.com/products/shower-gel-citrus?variant=43784046608443",
       "price": 19.0,
       "date": "2026-12-13"
@@ -3219,6 +3480,7 @@
   ],
   "care-v41108018855995": [
     {
+      "rawSize": "1 liter",
       "store": "KORRES",
       "size": "1 liter",
       "url": "https://www.korres.com/products/1-liter-pure-greek-olive-oil-body-cleanser-velvet-rose?variant=41108018855995",
@@ -3228,8 +3490,9 @@
   ],
   "care-v39359262916685": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/copy-of-sicilian-citrus-body-cream?variant=39359262916685",
       "price": 35.99,
       "date": "2026-12-13"
@@ -3237,8 +3500,9 @@
   ],
   "care-v28281303466061": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/shea-butter-with-white-lily-extract-body-body-8-4-oz?variant=28281303466061",
       "price": 25.0,
       "date": "2026-12-13"
@@ -3246,8 +3510,9 @@
   ],
   "care-v39512180457549": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/rose-moisturizing-body-cream?variant=39512180457549",
       "price": 35.0,
       "date": "2026-12-13"
@@ -3255,8 +3520,9 @@
   ],
   "care-v49828954702037": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/lavender-white-musk-body-cream?variant=49828954702037",
       "price": 35.99,
       "date": "2026-12-13"
@@ -3264,8 +3530,9 @@
   ],
   "care-v39512318378061": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/verbena-moisturizing-body-cream?variant=39512318378061",
       "price": 35.0,
       "date": "2026-12-13"
@@ -3273,8 +3540,9 @@
   ],
   "care-v46791120519381": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/honey-juliets-rose-body-cream?variant=46791120519381",
       "price": 35.99,
       "date": "2026-12-13"
@@ -3282,8 +3550,9 @@
   ],
   "care-v52255774179541": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/wildflowers-green-tea-bath-shower-gel?variant=52255774179541",
       "price": 85.0,
       "date": "2026-12-13"
@@ -3291,8 +3560,9 @@
   ],
   "care-v51963680358613": [
     {
+      "rawSize": "Standard",
       "store": "Perlier",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.perlier.com/products/rose-aloe-bath-shower-cream?variant=51963680358613",
       "price": 85.0,
       "date": "2026-12-13"
@@ -3300,6 +3570,7 @@
   ],
   "care-v44179095093498": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-wash?variant=44179095093498",
@@ -3310,6 +3581,7 @@
   ],
   "care-v46713358352634": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-wash?variant=46713358352634",
@@ -3320,6 +3592,7 @@
   ],
   "care-v47268533076218": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-wash?variant=47268533076218",
@@ -3330,6 +3603,7 @@
   ],
   "care-v44605931520250": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-wash?variant=44605931520250",
@@ -3340,6 +3614,7 @@
   ],
   "care-v48966465749242": [
     {
+      "rawSize": "15.2 fl oz",
       "store": "Salt & Stone",
       "size": "15.2 fl oz",
       "url": "https://www.saltandstone.com/products/body-wash?variant=48966465749242",
@@ -3350,6 +3625,7 @@
   ],
   "care-v47268047061166": [
     {
+      "rawSize": "18 oz",
       "store": "Native",
       "size": "18 oz",
       "url": "https://www.nativecos.com/products/body-wash?variant=47268047061166",
@@ -3360,6 +3636,7 @@
   ],
   "care-v47268046176430": [
     {
+      "rawSize": "18 oz",
       "store": "Native",
       "size": "18 oz",
       "url": "https://www.nativecos.com/products/body-wash?variant=47268046176430",
@@ -3370,6 +3647,7 @@
   ],
   "care-v47268073767086": [
     {
+      "rawSize": "22 oz",
       "store": "Native",
       "size": "22 oz",
       "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268073767086",
@@ -3380,6 +3658,7 @@
   ],
   "care-v47268074291374": [
     {
+      "rawSize": "22 oz",
       "store": "Native",
       "size": "22 oz",
       "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47268074291374",
@@ -3390,6 +3669,7 @@
   ],
   "care-v47290856112302": [
     {
+      "rawSize": "22 oz",
       "store": "Native",
       "size": "22 oz",
       "url": "https://www.nativecos.com/products/body-wash-moisturizing?variant=47290856112302",
@@ -3400,6 +3680,7 @@
   ],
   "care-v47268046962862": [
     {
+      "rawSize": "18 oz",
       "store": "Native",
       "size": "18 oz",
       "url": "https://www.nativecos.com/products/body-wash?variant=47268046962862",
@@ -3410,6 +3691,7 @@
   ],
   "care-v42738010095866": [
     {
+      "rawSize": "2.6 oz",
       "store": "Salt & Stone",
       "size": "2.6 oz",
       "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010095866",
@@ -3420,6 +3702,7 @@
   ],
   "care-v46713340854522": [
     {
+      "rawSize": "2.6 oz",
       "store": "Salt & Stone",
       "size": "2.6 oz",
       "url": "https://www.saltandstone.com/products/natural-deodorant?variant=46713340854522",
@@ -3430,6 +3713,7 @@
   ],
   "care-v42738010063098": [
     {
+      "rawSize": "2.6 oz",
       "store": "Salt & Stone",
       "size": "2.6 oz",
       "url": "https://www.saltandstone.com/products/natural-deodorant?variant=42738010063098",
@@ -3440,6 +3724,7 @@
   ],
   "care-v44363764924666": [
     {
+      "rawSize": "2.6 oz",
       "store": "Salt & Stone",
       "size": "2.6 oz",
       "url": "https://www.saltandstone.com/products/natural-deodorant?variant=44363764924666",
@@ -3450,6 +3735,7 @@
   ],
   "care-v48964459561210": [
     {
+      "rawSize": "2.6 oz",
       "store": "Salt & Stone",
       "size": "2.6 oz",
       "url": "https://www.saltandstone.com/products/natural-deodorant?variant=48964459561210",
@@ -3460,6 +3746,7 @@
   ],
   "care-v47265696448686": [
     {
+      "rawSize": "2.65 oz",
       "store": "Native",
       "size": "2.65 oz",
       "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265696448686",
@@ -3470,6 +3757,7 @@
   ],
   "care-v47265695957166": [
     {
+      "rawSize": "2.65 oz",
       "store": "Native",
       "size": "2.65 oz",
       "url": "https://www.nativecos.com/products/deodorant-stick?variant=47265695957166",
@@ -3480,6 +3768,7 @@
   ],
   "care-v47265934868654": [
     {
+      "rawSize": "2.65 oz",
       "store": "Native",
       "size": "2.65 oz",
       "url": "https://www.nativecos.com/products/deodorant-stick-sensitive?variant=47265934868654",
@@ -3490,6 +3779,7 @@
   ],
   "care-v47265812807854": [
     {
+      "rawSize": "3.5 oz",
       "store": "Native",
       "size": "3.5 oz",
       "url": "https://www.nativecos.com/products/deodorant-spray?variant=47265812807854",
@@ -3500,6 +3790,7 @@
   ],
   "care-v47266597830830": [
     {
+      "rawSize": "2.4 oz",
       "store": "Native",
       "size": "2.4 oz",
       "url": "https://www.nativecos.com/products/whole-body-deodorant-stick?variant=47266597830830",
@@ -3510,6 +3801,7 @@
   ],
   "care-v40937932456049": [
     {
+      "rawSize": "250 ml",
       "store": "Nécessaire",
       "size": "250 ml",
       "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse?variant=40937932456049",
@@ -3519,6 +3811,7 @@
   ],
   "care-v40937861873777": [
     {
+      "rawSize": "250 ml",
       "store": "Nécessaire",
       "size": "250 ml",
       "url": "https://necessaire.com/products/the-body-wash-250-ml-treatment-cleanse-hinoki?variant=40937861873777",
@@ -3528,8 +3821,9 @@
   ],
   "care-v41679644360866": [
     {
+      "rawSize": "Standard",
       "store": "Every Man Jack",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.everymanjack.com/products/body-wash?variant=41679644360866",
       "price": 9.49,
       "date": "2026-12-13"
@@ -3537,8 +3831,9 @@
   ],
   "care-v41679643967650": [
     {
+      "rawSize": "Standard",
       "store": "Every Man Jack",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.everymanjack.com/products/body-wash?variant=41679643967650",
       "price": 9.49,
       "date": "2026-12-13"
@@ -3546,8 +3841,9 @@
   ],
   "care-v43732346929314": [
     {
+      "rawSize": "Standard",
       "store": "Every Man Jack",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.everymanjack.com/products/body-wash?variant=43732346929314",
       "price": 9.49,
       "date": "2026-12-13"
@@ -3555,8 +3851,9 @@
   ],
   "care-v41679644229794": [
     {
+      "rawSize": "Standard",
       "store": "Every Man Jack",
-      "size": "Standard",
+      "size": "",
       "url": "https://www.everymanjack.com/products/body-wash?variant=41679644229794",
       "price": 9.49,
       "date": "2026-12-13"
@@ -3564,6 +3861,7 @@
   ],
   "B017UZJRSS": [
     {
+      "rawSize": "1 fl oz",
       "store": "Demeter",
       "icon": "demeter.png",
       "size": "1 fl oz",
@@ -3572,6 +3870,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "3.4 fl oz",
       "store": "Demeter",
       "icon": "demeter.png",
       "size": "3.4 fl oz",
@@ -3582,6 +3881,7 @@
   ],
   "B07L3LKXBK": [
     {
+      "rawSize": "125 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "125 ml",
@@ -3590,6 +3890,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "125 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "125 ml",
@@ -3601,6 +3902,7 @@
   ],
   "B088HYFHZ8": [
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -3609,6 +3911,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3617,6 +3920,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "50 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "50 ml",
@@ -3625,6 +3929,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "200 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "200 ml",
@@ -3635,6 +3940,7 @@
   ],
   "B0B76HT81X": [
     {
+      "rawSize": "200 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "200 ml",
@@ -3643,6 +3949,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -3651,6 +3958,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3660,6 +3968,7 @@
       "listPrice": 82.0
     },
     {
+      "rawSize": "200 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "200 ml",
@@ -3670,6 +3979,7 @@
   ],
   "B0C32B8MDP": [
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -3680,6 +3990,7 @@
   ],
   "B09K4CLXPS": [
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Nevaeh",
       "icon": "nevaeh.png",
       "size": "100 ml",
@@ -3690,6 +4001,7 @@
   ],
   "B07BMVLXJX": [
     {
+      "rawSize": "100 ml",
       "store": "Fragrance Lord",
       "icon": "fragrancelord.jpg",
       "size": "100 ml",
@@ -3701,6 +4013,7 @@
   ],
   "B01KYQFSSS": [
     {
+      "rawSize": "100 ml",
       "store": "Maison d’Orient",
       "icon": "maison-orient.png",
       "size": "100 ml",
@@ -3711,6 +4024,7 @@
   ],
   "B0BNMBCSTR": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3722,6 +4036,7 @@
   ],
   "B0020MMFZY": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3733,6 +4048,7 @@
   ],
   "B0BSGHQKD5": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3743,6 +4059,7 @@
   ],
   "B08PC9M5HF": [
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3752,6 +4069,7 @@
       "listPrice": 64.0
     },
     {
+      "rawSize": "100 ml",
       "store": "LaBelle Perfumes",
       "icon": "labelle.png",
       "size": "100 ml",
@@ -3761,6 +4079,7 @@
       "listPrice": 70.0
     },
     {
+      "rawSize": "100 ml",
       "store": "Perfumania",
       "icon": "perfumania.png",
       "size": "100 ml",
@@ -3772,6 +4091,7 @@
   ],
   "B0B79X8GZL": [
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3780,6 +4100,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "100 ml",
       "store": "LaBelle Perfumes",
       "icon": "labelle.png",
       "size": "100 ml",
@@ -3789,6 +4110,7 @@
       "listPrice": 64.0
     },
     {
+      "rawSize": "50 ml",
       "store": "Perfumania",
       "icon": "perfumania.png",
       "size": "50 ml",
@@ -3798,6 +4120,7 @@
       "listPrice": 62.0
     },
     {
+      "rawSize": "100 ml",
       "store": "Perfumania",
       "icon": "perfumania.png",
       "size": "100 ml",
@@ -3809,6 +4132,7 @@
   ],
   "B08HB84SHX": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3820,6 +4144,7 @@
   ],
   "B0046X6CNG": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3831,6 +4156,7 @@
   ],
   "B09L648L4L": [
     {
+      "rawSize": "3.3 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.3 fl oz",
@@ -3842,6 +4168,7 @@
   ],
   "B0BZT8YKMB": [
     {
+      "rawSize": "6.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "6.7 fl oz",
@@ -3852,6 +4179,7 @@
   ],
   "B0BV1T44X4": [
     {
+      "rawSize": "3.6 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.6 fl oz",
@@ -3862,6 +4190,7 @@
   ],
   "B07BYXSWZL": [
     {
+      "rawSize": "4.2 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4.2 fl oz",
@@ -3873,6 +4202,7 @@
   ],
   "B0CB1TRP6N": [
     {
+      "rawSize": "4.2 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4.2 fl oz",
@@ -3883,6 +4213,7 @@
   ],
   "B0B6Z1ZFYX": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3894,6 +4225,7 @@
   ],
   "B0BZ95HSF6": [
     {
+      "rawSize": "3.3 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.3 fl oz",
@@ -3905,6 +4237,7 @@
   ],
   "B0C4G4D6NJ": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -3916,6 +4249,7 @@
   ],
   "B001FORJXQ": [
     {
+      "rawSize": "3.3 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.3 fl oz",
@@ -3926,6 +4260,7 @@
   ],
   "B0BSRCQL82": [
     {
+      "rawSize": "2.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "2.7 fl oz",
@@ -3937,6 +4272,7 @@
   ],
   "B0BVYBXM62": [
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3946,6 +4282,7 @@
       "listPrice": 135.0
     },
     {
+      "rawSize": "100 ml",
       "store": "Olfactory Factory",
       "icon": "olfactory.svg",
       "size": "100 ml",
@@ -3956,6 +4293,7 @@
   ],
   "B0BZL8BN99": [
     {
+      "rawSize": "2.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "2.7 fl oz",
@@ -3967,6 +4305,7 @@
   ],
   "B08N7RWG4P": [
     {
+      "rawSize": "100 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "100 ml",
@@ -3976,6 +4315,7 @@
       "listPrice": 85.0
     },
     {
+      "rawSize": "200 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "200 ml",
@@ -3985,6 +4325,7 @@
       "listPrice": 85.0
     },
     {
+      "rawSize": "50 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "50 ml",
@@ -3993,6 +4334,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "100 ml",
       "store": "LaBelle Perfumes",
       "icon": "labelle.png",
       "size": "100 ml",
@@ -4002,6 +4344,7 @@
       "listPrice": 115.0
     },
     {
+      "rawSize": "100 ml",
       "store": "Perfumania",
       "icon": "perfumania.png",
       "size": "100 ml",
@@ -4011,6 +4354,7 @@
       "listPrice": 112.0
     },
     {
+      "rawSize": "200 ml",
       "store": "Perfumania",
       "icon": "perfumania.png",
       "size": "200 ml",
@@ -4022,14 +4366,16 @@
   ],
   "B0BSL94Q5M": [
     {
+      "rawSize": "3.0 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
-      "size": "3.0 fl oz",
+      "size": "3 fl oz",
       "url": "https://www.aurafragrance.com/products/libreyvessaintlaurentforwomenedp?variant=32105836740671",
       "price": 114.89,
       "date": "2026-12-15"
     },
     {
+      "rawSize": "1.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "1.7 fl oz",
@@ -4038,9 +4384,10 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "1.0 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
-      "size": "1.0 fl oz",
+      "size": "1 fl oz",
       "url": "https://www.aurafragrance.com/products/libreyvessaintlaurentforwomenedp?variant=39940347396159",
       "price": 67.98,
       "date": "2026-12-15"
@@ -4048,6 +4395,7 @@
   ],
   "B0BPKYN9JJ": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4059,6 +4407,7 @@
   ],
   "B00LPHKRFK": [
     {
+      "rawSize": "1.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "1.7 fl oz",
@@ -4069,6 +4418,7 @@
   ],
   "B0BXRPH8LK": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4079,6 +4429,7 @@
   ],
   "B0C6FN1LTK": [
     {
+      "rawSize": "4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4 fl oz",
@@ -4088,6 +4439,7 @@
       "listPrice": 76.0
     },
     {
+      "rawSize": "6.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "6.7 fl oz",
@@ -4099,6 +4451,7 @@
   ],
   "B00CTUFRUW": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4110,6 +4463,7 @@
   ],
   "B0037QG7BU": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4121,6 +4475,7 @@
   ],
   "B0C955QS1Z": [
     {
+      "rawSize": "4.2 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4.2 fl oz",
@@ -4132,6 +4487,7 @@
   ],
   "B0CC9X4SYB": [
     {
+      "rawSize": "4.2 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4.2 fl oz",
@@ -4143,6 +4499,7 @@
   ],
   "B0BXQP6JXY": [
     {
+      "rawSize": "4.2 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "4.2 fl oz",
@@ -4154,6 +4511,7 @@
   ],
   "B08FV15SWR": [
     {
+      "rawSize": "6.8 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "6.8 fl oz",
@@ -4164,6 +4522,7 @@
   ],
   "B00VVNDMMI": [
     {
+      "rawSize": "90 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "90 ml",
@@ -4173,6 +4532,7 @@
       "listPrice": 105.0
     },
     {
+      "rawSize": "50 ml",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "50 ml",
@@ -4181,6 +4541,7 @@
       "date": "2026-12-15"
     },
     {
+      "rawSize": "90 ml",
       "store": "Perfume Empire",
       "icon": "empire.png",
       "size": "90 ml",
@@ -4192,6 +4553,7 @@
   ],
   "B0823VZWKG": [
     {
+      "rawSize": "3.3 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.3 fl oz",
@@ -4203,6 +4565,7 @@
   ],
   "B09DRWHSM3": [
     {
+      "rawSize": "3.3 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.3 fl oz",
@@ -4212,9 +4575,10 @@
       "listPrice": 84.0
     },
     {
+      "rawSize": "5.0 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
-      "size": "5.0 fl oz",
+      "size": "5 fl oz",
       "url": "https://www.aurafragrance.com/products/the-one-for-men-by-dolce-gabbana-edp?variant=32610317041727",
       "price": 59.98,
       "date": "2026-12-15"
@@ -4222,6 +4586,7 @@
   ],
   "B000273HTW": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4233,6 +4598,7 @@
   ],
   "B000C1ZEY4": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4242,6 +4608,7 @@
       "listPrice": 42.0
     },
     {
+      "rawSize": "1.7 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "1.7 fl oz",
@@ -4252,6 +4619,7 @@
   ],
   "B0C3WPXLM4": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4263,6 +4631,7 @@
   ],
   "B0BRYPCJJ3": [
     {
+      "rawSize": "3.4 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "3.4 fl oz",
@@ -4273,6 +4642,7 @@
   ],
   "B0C67BHLZR": [
     {
+      "rawSize": "2.25 fl oz",
       "store": "Aura Fragrance",
       "icon": "aura.png",
       "size": "2.25 fl oz",
@@ -4284,26 +4654,31 @@
   ],
   "B075FMDCYH": [
     {
+      "rawSize": "Spray",
       "store": "Pacifica",
       "icon": "pacifica.jpg",
       "size": "Spray",
       "url": "https://www.pacificabeauty.com/products/hawaiian-ruby-guava-spray-perfume?variant=1134262583300",
       "price": 22.0,
-      "date": "2026-12-15"
+      "date": "2026-12-15",
+      "format": "Spray"
     }
   ],
   "B0048842N6": [
     {
+      "rawSize": "Spray",
       "store": "Pacifica",
       "icon": "pacifica.jpg",
       "size": "Spray",
       "url": "https://www.pacificabeauty.com/products/indian-coconut-nectar-spray-perfume-1?variant=1134262976516",
       "price": 22.0,
-      "date": "2026-12-15"
+      "date": "2026-12-15",
+      "format": "Spray"
     }
   ],
   "B0BKB76G8D": [
     {
+      "rawSize": "100 ml",
       "store": "Venba Fragrance",
       "icon": "venba.png",
       "size": "100 ml",

@@ -5,7 +5,8 @@ import { money, sizeOptions } from "./pricing";
 import PriceHistory, { shortDate } from "./PriceHistory";
 
 export default function Prices({ p, variant, setSize }) {
-  const sizes = sizeOptions(p.variants);
+  const sizes = sizeOptions(p.variants).filter(Boolean);
+  const hasFormats = p.offers?.some((offer) => offer.format);
   const size = variant?.size;
   const rows = variant?.rows || [];
   const lowest = rows[0]?.price;
@@ -23,7 +24,7 @@ export default function Prices({ p, variant, setSize }) {
         {variant?.stores > 1 && <span>{variant.stores} stores</span>}
       </h3>
       {sizes.length > 0 && (
-        <div className="size-pills" role="group" aria-label="Choose size">
+        <div className="size-pills" role="group" aria-label={hasFormats ? "Choose format" : "Choose size"}>
           {sizes.map((value) => (
             <button className="chip" key={value} aria-pressed={value === size} onClick={() => setSize(value)}>
               {value}
