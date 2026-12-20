@@ -890,13 +890,6 @@ dialog.detail .sheet {
 .rating h3 {
   margin: 0;
 }
-.rating .rating-note {
-  margin: 9px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-  text-wrap: balance;
-}
 .rating .actions {
   margin-top: 12px;
 }

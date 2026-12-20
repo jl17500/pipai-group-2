@@ -20,9 +20,8 @@ export function ComparisonSetting({ compact = false }) {
         Compare my new ratings
       </label>
       <p className="hint">
-        Let the team compare predictions from your quiz and past ratings with your first score
-        for each new scent, even after edits. We also save where you rated it in the app.
-        Turn this off in Account to delete comparison data and keep your ratings.
+        We keep your first rating and which screen you used, even after edits.
+        Turn off to delete comparisons only.
       </p>
     </div>
   );

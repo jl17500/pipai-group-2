@@ -223,11 +223,7 @@ function Rating({ p, onRated }) {
         </div>
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
-      {ratingError ? (
-        <FormError message={ratingError} />
-      ) : (
-        <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
-      )}
+      {ratingError && <FormError message={ratingError} />}
       {!previous && <ComparisonSetting compact />}
       <div className="actions">
         <button
