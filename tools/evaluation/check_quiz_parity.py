@@ -16,7 +16,7 @@ def check():
     os.environ["DATABASE_URL"] = test_db
     # Replay the same catalog as the recorded preview. The full catalog
     # (including new estimates and eligible picks) runs in test_catalog_additions.
-    with patch("model.personalization.ADDITIONS", []):
+    with patch("model.personalization.ADDITIONS", []), patch("model.personalization.AMAZON_CARE", []):
         from app import app
         from backend.library_api import CATALOG
     if len(CATALOG) != 4133:

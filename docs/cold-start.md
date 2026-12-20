@@ -63,10 +63,10 @@ Only 141 profiles changed. The separate stress test changed 12 of 24. These coun
 
 ## Where the evidence comes from
 
-- The current catalog has [4,359 entries](catalog-sources.md). Care tags retain their source type from catalog/care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
+- The current catalog has [8,236 entries](catalog-sources.md). Care tags retain their source type from catalog/care_sources.csv. Intensity stays unknown. Texture, sweetness and freshness use existing descriptors when present. Missing descriptors do not mean low intensity or an absence of sweetness.
 - Candle titles supply lower-weight clues for 1,016 entries after screening materials, sets and other non-candle products. The title must be consistent with an existing tag. Both can originate from the same listing. These clues are not independent verification.
 - The optional [teammate perfume file](https://github.com/pgue25/scent-models/blob/3faa862fbeaa18576347d6f45a83452b52dfe2fe/data/kaggle_products.csv) adds recognized top, middle or base notes to 1,075 perfumes. Matching requires a unique normalized full brand and name including numbers, audience and ordered accord list. An existing incorrect Amazon-to-perfume link can still survive this check. Ten potentially mixed parent ASINs from the earlier review audit are excluded from the note signal. They stay in the baseline catalog.
-- With local enrichment, 3,181 products have individual note terms and 3,491 have at least one quiz association, including accord-only evidence. Remaining products can still receive the original score. Raw source rows and locally generated fingerprints stay under ignored storage. Confirm data rights before redistributing derived data.
+- With the bundled settings, 6,863 products have at least one quiz association, including accord-only evidence. The original 4,133-product preview had 3,181 products with individual note terms and 3,491 with a quiz association. Remaining products can still receive the original score. Raw source rows and locally generated fingerprints stay under ignored storage. Confirm data rights before redistributing derived data.
 
 ## What changes in the app
 

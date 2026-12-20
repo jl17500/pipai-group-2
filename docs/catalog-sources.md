@@ -1,6 +1,16 @@
 # Catalog sources
 
-The app lists 4,359 products. The December 19 additions bring body washes from 103 to 166, deodorants and antiperspirants from 103 to 177, and perfumes from 1,311 to 1,354.
+The app lists 8,236 products across 13 categories, including 491 body washes, 485 deodorants and antiperspirants, 483 shampoos and 388 laundry products.
+
+## Amazon care listings
+
+[Amazon care](../catalog/amazon_care.json) contains the 3,877 rows from `scentbook_new_products.csv` in their original order. Each ID uses the Amazon parent ASIN. The public rating and review count cover the whole listing and may include other sizes or scents. The file supplies no tracked prices or price history.
+
+The [care ledger](../catalog/care_sources.csv) records the listing URLs and photo flags under `amazon-care`. The source identifies 3,769 main photos and 108 alternate images. Run `python docs/studio/build.py` after building the frontend and check the rows marked `check by eye` in `frontend/dist/studio/photos.csv`. An alternate image may show an ad or another variant.
+
+## December 19 brand additions
+
+The December 19 additions brought body washes from 103 to 166, deodorants and antiperspirants from 103 to 177, and perfumes from 1,311 to 1,354.
 
 [Public product records](../catalog/additions.json) cover 170 Old Spice products, 14 method body washes and 42 fragrances from other brands. The [Old Spice directory](https://oldspice.com/old-spice/) listed 186 products. We included aftershave, bar soaps and hair styling products and left out five bundles and eleven repeats or alternate sizes. Seasonal products may no longer be for sale. People can still rate a scent they remember.
 
