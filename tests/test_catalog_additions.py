@@ -53,6 +53,16 @@ class Additions(unittest.TestCase):
                 self.assertNotIn("offers", p)
                 self.assertTrue(0.5 <= score_for(p, scores) <= 5)
 
+    def test_distinct_products_no_longer_share_ad_or_accessory_images(self):
+        photos = {p["amazonParent"]: p["image"] for p in AMAZON_CARE}
+        for left, right in (
+            ("B00BVX5W80", "B00DFQDY18"),  # P&J Snickerdoodle and Eucalyptus
+            ("B0BR8L3H7V", "B005PF6X1A"),  # Eclectic Lady Grape and Honeysuckle
+            ("B08R5KCZR8", "B00BIWZ5D6"),  # Live Clean conditioner and body wash
+        ):
+            with self.subTest(left=left, right=right):
+                self.assertNotEqual(photos[left], photos[right])
+
     def test_expanded_recommendations(self):
         seen = set()
         for quiz in scenarios():

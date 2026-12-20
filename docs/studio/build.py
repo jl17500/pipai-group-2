@@ -28,15 +28,18 @@ for r in CATALOG:
     flags = []
     if uid == "B005OTXMWU":
         flags.append("wrong image")
-    if sources.get(uid, {}).get("image_status") == "check by eye":
+    image_status = sources.get(uid, {}).get("image_status")
+    reviewed = image_status in {"reviewed main photo", "reviewed alternate photo"}
+    if image_status == "check by eye":
         flags.append("check by eye")
     if IMAGES[photo] > 1:
         flags.append("shared URL")
     if not brand:
         flags.append("missing store")
+    status = "Verified" if reviewed else "Pending"
     rows.append([uid, brand, r["name"], r["category"], r["family"], "; ".join(r["notes"]),
                  r.get("url") or "https://www.amazon.com/dp/" + uid, link, "; ".join(flags),
-                 "Wrong photo" if uid == "B005OTXMWU" else "Pending", "",
+                 "Wrong photo" if uid == "B005OTXMWU" else status, "",
                  "Tote bag shown instead of candle" if uid == "B005OTXMWU" else ""])
 rows.sort(key=lambda r: (r[0] != "B005OTXMWU", "shared URL" not in r[8], not r[8], r[3], r[1], r[2]))
 assert len(rows) == len({r[0] for r in rows})
