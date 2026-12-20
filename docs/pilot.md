@@ -16,7 +16,9 @@ Earlier quizzes may lack a record of the original result. Retaking does not rest
 
 On **For you**, the rating reminder counts up to five different products. People can dismiss it and keep rating with **+**. Edits do not increase the count.
 
-In the rating form, expand **Help test predictions (optional)** and check **Compare my new ratings**, or use **Account → Privacy**. This is off by default. It works with an existing quiz. No invitation or retake is needed. Turning it off erases the extra comparison records and keeps the library. Removing a rating deletes its comparison. Adding it back does not count again.
+**Test predictions with my ratings** starts on for regular accounts with a completed quiz. Uncheck it before saving a new rating or in **Account → Privacy**. This stops comparisons across devices and erases the extra records while keeping the library and personal predictions. Re-enabling starts with future first ratings. Removing a rating deletes its comparison. Adding it back does not count again.
+
+Only new first ratings enter the report. Its account count includes people with paired forecasts, regardless of whether they used the default or enabled comparisons themselves. The default does not grant permission for training or the separate invitation study.
 
 The server compares the current prediction, the experimental quiz model with feedback and the quiz alone. It uses the same quiz and earlier ratings before applying the new stars. Only the current prediction reaches the app. The comparison keeps the first stars even after edits, both extra forecasts, model versions, earlier rating count and the rating form used. Existing ratings provide context only. The comparison does not train a model or enable pilot tracking.
 

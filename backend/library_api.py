@@ -112,7 +112,7 @@ def recent_ratings(db, uid):
 def state(db, uid):
     username, rid, sharing, has_email, comparing, hidden = db.execute(
         """select username, current_response, sharing, email is not null,
-                  comparison_since is not null, rating_prompt_hidden from profiles where id=%s""",
+                  coalesce(comparison_since <= now(), true), rating_prompt_hidden from profiles where id=%s""",
         (uid,)).fetchone()
     saved = db.execute("select product_id from shelf where profile_id=%s and saved_at is not null "
                        "order by saved_at desc", (uid,)).fetchall()
@@ -207,12 +207,15 @@ def with_library(fn):
                     return jsonify(error="Test profiles are disabled."), 403
                 return handler(fn, request.headers["X-Test-Profile"], data)
             with connect() as db:
-                found = db.execute("""select p.id, p.username, p.current_response, p.email is not null from profiles p
+                found = db.execute("""select p.id, p.username, p.current_response, p.email is not null,
+                    coalesce(p.comparison_since <= now(), true) from profiles p
                     join profile_sessions s on p.id=s.profile_id where s.token_hash=%s
                     and s.expires>now() for update of p""", (old,)).fetchone()
                 if not found and fn.__name__ not in ("profile", "enroll", "login", "logout"):
                     return jsonify(error="Session expired. Reload the page to continue."), 401
-                uid, username, rid, has_email = found or (None, None, None, False)
+                uid, username, rid, has_email, comparing = found or (None, None, None, False, False)
+                # Check the locked account even when another tab still shows an old preference.
+                g.compare_ratings = bool(username and has_email and rid and comparing)
                 needs_account = fn.__name__ in ("recommendation", "follow", "sharing", "feedback_settings") or (
                     fn.__name__ == "matches" and "answers" not in data)
                 if needs_account and not (username and has_email and rid):
@@ -433,9 +436,10 @@ def feedback_settings(db, uid, username, rid, data):
         db.execute("update profiles set rating_prompt_hidden=%s where id=%s", (data["hidePrompt"], uid))
     elif set(data) == {"compare"} and type(data["compare"]) is bool:
         if data["compare"]:
-            db.execute("update profiles set comparison_since=coalesce(comparison_since,now()) where id=%s", (uid,))
+            db.execute("update profiles set comparison_since=now() where id=%s and comparison_since > now()", (uid,))
         else:
-            db.execute("update profiles set comparison_since=null where id=%s", (uid,))
+            # No start date means the default. Infinity excludes every future rating until re-enabled.
+            db.execute("update profiles set comparison_since='infinity' where id=%s", (uid,))
             db.execute("update shelf set comparison=null where profile_id=%s and comparison is not null", (uid,))
     else:
         raise ValueError("Choose a rating preference.")
@@ -481,8 +485,8 @@ def rate(db, uid, username, rid, data):
         item = MATCHER.items[pid]
         prediction = score_for(item, scores)
         # Cleared ratings retain rated_at. Re-adding one cannot create another first rating.
-        if (not previous and username and rid and not pilot.member() and prediction is not None
-                and db.execute("select comparison_since from profiles where id=%s", (uid,)).fetchone()[0]):
+        if (not previous and not pilot.member() and prediction is not None
+                and getattr(g, "compare_ratings", False)):
             try:
                 forecasts = compare_forecasts(item, answers, history, scores, data.get("source"))
                 comparison = Jsonb(dict(forecasts, stars=stars))

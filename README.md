@@ -33,7 +33,7 @@ Can the fourth recommendation reflect more of a person's favorite notes without 
 
 Across **288 synthetic quizzes**, the rule changed 116 lists and kept every first pick. The five slots together covered **212 distinct products**, up from 183. Mean predicted stars dipped from 4.38 to 4.37. [Reproduce the comparison](tools/evaluation/quiz_fourth_check.py) with the bundled catalog after setup.
 
-The rule increased variety in the simulation. We still need to test whether people prefer those picks. The [study guide](docs/pilot.md) explains how to collect first ratings with consent. Regular accounts can use the live app without joining the study.
+The rule increased variety in the simulation. We still need to test whether people prefer those picks. Regular accounts can turn prediction comparisons off in Account → Privacy. The [invitation study](docs/pilot.md) requires separate enrollment.
 
 ## Local development
 
@@ -73,6 +73,6 @@ node --test
 Pop-Location
 ```
 
-[Pull request checks](.github/workflows/checks.yml) · [Browser tests](tests/browser) · [Opt-in model comparison](docs/pilot.md#compare-predictions-on-regular-accounts) · [Catalog sources](research/INTAKE.md) · [Quiz report](db/reports/quiz_results.sql)
+[Pull request checks](.github/workflows/checks.yml) · [Browser tests](tests/browser) · [Model comparison settings](docs/pilot.md#compare-predictions-on-regular-accounts) · [Catalog sources](research/INTAKE.md) · [Quiz report](db/reports/quiz_results.sql)
 
 Built by **PiPAI Group 2** in Fall 2026.

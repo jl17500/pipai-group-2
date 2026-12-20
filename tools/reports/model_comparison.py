@@ -1,4 +1,4 @@
-"""Compare the three pre-rating forecasts on the same opted-in first ratings."""
+"""Compare the three pre-rating forecasts on the same eligible first ratings."""
 from collections import defaultdict
 from statistics import mean
 
@@ -26,17 +26,17 @@ def summarize(rows, *, paired=False):
 
 def report(db):
     db.execute("set transaction isolation level repeatable read, read only")
-    people, = db.execute("select count(*) from profiles where comparison_since is not null").fetchone()
     groups = defaultdict(list)
     for member, live, version, snapshot in db.execute("""
             select s.profile_id, s.prior_prediction, s.prediction_version, s.comparison
             from shelf s join profiles p on s.profile_id=p.id
             where s.comparison is not null and s.stars is not null and s.prior_prediction is not null
-              and s.first_rated_at >= p.comparison_since"""):
+              and s.first_rated_at >= coalesce(p.comparison_since, '-infinity')"""):
         if snapshot["candidate"] is not None and snapshot["quiz_only"] is not None:
             groups[version, snapshot["candidate_version"]].append(
                 dict(snapshot, member=member, live=round(live, 2)))
-    lines = ["# Prediction comparison", "", f"{people} accounts opted in.",
+    people = {r["member"] for rows in groups.values() for r in rows}
+    lines = ["# Prediction comparison", "", f"Accounts with paired ratings · {len(people)}",
              "Mean absolute error in stars. Lower is better. Each account has equal weight."]
     if not groups:
         lines.append("No paired first ratings yet.")

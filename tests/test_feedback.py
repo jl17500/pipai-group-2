@@ -1,4 +1,4 @@
-"""Regular users can allow first-rating comparisons without joining the invitation study."""
+"""Check default comparisons, withdrawal and the separate invitation study boundary."""
 import os
 import unittest
 from unittest.mock import patch
@@ -70,17 +70,55 @@ class FeedbackTest(unittest.TestCase):
         self.user = create_user(self.client)
         self.assertEqual(self.client.post(path, json={"compare": True}).status_code, 403)
         initial = self.post("matches", answers=payload())
-        self.assertFalse(initial["comparePredictions"])
+        self.assertTrue(initial["comparePredictions"])
+        self.assertFalse(initial["sharing"])
+        self.assertNotIn("pilotTag", initial)
         self.assertFalse(initial["ratingPromptHidden"])
         for body in ({"compare": 1}, {"compare": "yes"}, {"hidePrompt": 0}, {"compare": True, "user": "x"}):
             self.assertEqual(self.client.post(path, json=body).status_code, 400)
         self.post("feedback-settings", hidePrompt=True)
         saved = self.client.get("/api/profile").json
         self.assertTrue(saved["ratingPromptHidden"])
-        self.assertFalse(saved["comparePredictions"])
+        self.assertTrue(saved["comparePredictions"])
+
+    def test_default_and_opt_out_across_sessions(self):
+        initial = self.register()
+        self.assertTrue(initial["comparePredictions"])
+        self.post("rate", id=self.pid, stars=4.5, source="log")
+        self.assertEqual(self.snapshots()[self.pid]["stars"], 4.5)
+        self.post("feedback-settings", compare=True)
+        self.assertIn(self.pid, self.snapshots())
+
+        other = app.test_client()
+        self.assertTrue(other.post("/api/login", json=self.user).json["comparePredictions"])
+        off = self.post("feedback-settings", compare=False)
+        self.assertFalse(off["comparePredictions"])
+        self.assertFalse(self.snapshots())
+        self.assertEqual(off["ratings"][0]["stars"], 4.5)
+        self.assertIsNotNone(off["ratings"][0]["firstPrediction"])
+
+        # A page opened before the opt-out can still send the old rating context.
+        stale = other.post("/api/rate", json=dict(id="care-tide-original", stars=1, source="log"))
+        self.assertFalse(stale.json["comparePredictions"])
+        self.assertFalse(self.snapshots())
+        self.post("logout")
+        self.assertFalse(self.post("login", **self.user)["comparePredictions"])
+        self.assertFalse(self.post("matches", answers=payload())["comparePredictions"])
+        self.post("feedback-settings", compare=True)
+        self.post("rate", id="care-gain-original", stars=3)
+        self.assertEqual(set(self.snapshots()), {"care-gain-original"})
+
+    def test_guest_ratings_stay_out_after_signup(self):
+        self.post("matches", answers=payload())
+        self.post("rate", id=self.pid, stars=2)
+        self.user = create_user(self.client)
+        self.assertTrue(self.client.get("/api/profile").json["comparePredictions"])
+        self.post("rate", id=self.pid, stars=3)
+        self.assertFalse(self.snapshots())
 
     def test_no_backfill_edits_or_duplicate_ratings(self):
         self.register()
+        self.post("feedback-settings", compare=False)
         with patch("backend.library_api.compare_forecasts") as predict:
             self.post("rate", id="care-tide-original", stars=5, compare=True)
             predict.assert_not_called()
@@ -124,7 +162,6 @@ class FeedbackTest(unittest.TestCase):
 
     def test_predictor_outage_does_not_lose_rating(self):
         self.register()
-        self.post("feedback-settings", compare=True)
         with patch("backend.library_api.compare_forecasts", side_effect=RuntimeError("unavailable")), \
                 self.assertLogs(app.logger, level="ERROR"):
             saved = self.post("rate", id=self.pid, stars=4)

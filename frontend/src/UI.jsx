@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
@@ -6,31 +6,29 @@ import { useApp } from "./store";
 
 export function ComparisonSetting({ compact = false }) {
   const { profile, update, busy } = useApp();
+  const description = useId();
   if (profile.isTest || profile.pilotTag || profile.comparePredictions == null) return null;
-  const setting = (
+  return (
     <div className="comparison">
       <label className="toggle">
         <input
           type="checkbox"
+          aria-describedby={compact ? undefined : description}
           checked={profile.comparePredictions}
           disabled={busy}
           onChange={(e) => update("feedback-settings", { compare: e.target.checked },
             e.target.checked ? "Prediction comparison on" : "Comparison data deleted")}
         />
-        Compare my new ratings
+        Test predictions with my ratings
       </label>
-      <p className="hint">
-        We keep your first rating and which screen you used, even after edits.
-        Turn off to delete comparisons only.
-      </p>
+      {!compact && (
+        <p className="hint" id={description}>
+          We keep your first rating and which screen you used, even after edits.
+          Turn off to delete comparisons only.
+        </p>
+      )}
     </div>
   );
-  return compact ? (
-    <details className="comparison-option">
-      <summary>Help test predictions (optional)</summary>
-      {setting}
-    </details>
-  ) : setting;
 }
 
 export function Modal({ close, cancel, back, backLabel, title, children }) {

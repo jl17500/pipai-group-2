@@ -87,11 +87,14 @@ def run(browser, url, width, height, stars):
     predicted = profile()["estimates"][pid]
     expect(page.locator(".rating-prompt")).to_contain_text("0 of 5 rated")
     select_shampoo(first_rating=True)
-    dialog.locator(".comparison-option summary").click()
-    consent = dialog.get_by_role("checkbox", name="Compare my new ratings")
-    expect(consent).not_to_be_checked()
-    consent.click()
-    expect(consent).to_be_checked()
+    comparison = dialog.get_by_role("checkbox", name="Test predictions with my ratings")
+    expect(comparison).to_be_checked()
+    if width == 320:
+        comparison.click()
+        expect(comparison).not_to_be_checked()
+        assert not profile()["comparePredictions"]
+        comparison.click()
+        expect(comparison).to_be_checked()
     assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
     expect(dialog.locator(".prediction-result")).to_have_count(0)
     dialog.get_by_role("button", name=f"{stars} stars", exact=True).click()
@@ -121,9 +124,10 @@ def run(browser, url, width, height, stars):
     assert profile()["ratings"][0]["firstPrediction"] == predicted
     expect(page.locator(".rating-prompt")).to_contain_text("1 of 5 rated")
     page.locator("header .account").click()
-    expect(consent).to_be_checked()
-    consent.click()
-    expect(consent).not_to_be_checked()
+    expect(comparison).to_be_checked()
+    expect(dialog.get_by_role("checkbox", name="Share my ratings")).not_to_be_checked()
+    comparison.click()
+    expect(comparison).not_to_be_checked()
     page.keyboard.press("Escape")
     if width == 320:
         with page.expect_response("**/api/feedback-settings"):
@@ -136,6 +140,8 @@ def run(browser, url, width, height, stars):
     expect(page.locator(".profile-banner")).to_be_visible()
     expect(prompt).to_have_count(0)
     assert not profile()["comparePredictions"]
+    page.locator("header .account").click()
+    expect(comparison).not_to_be_checked()
     page.close()
     return predicted
 
