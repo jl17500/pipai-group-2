@@ -17,10 +17,10 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from backend import pilot
 from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
-from model.personalization import Matcher, POLICY, score_for
+from model.personalization import ADDITIONS, LABELS, Matcher, POLICY, care_mix, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
-from model.quiz_preferences import Preferences, from_storage, version as quiz_version
+from model.quiz_preferences import Preferences, check_style, from_storage, version as quiz_version
 from psycopg.types.json import Jsonb
 
 api = Blueprint("library", __name__, url_prefix="/api")
@@ -39,6 +39,16 @@ CATALOG = [
          family=FAMILIES[shares.index(max(shares))])
     for pid, name, cat, _, tags, *shares, _ in PRODUCTS
 ] + json.loads((CATALOG_DIR / "care.json").read_text(encoding="utf8"))
+# Project editorial notes into the same four families as the original perfumes.
+# Leave the generated model, source labels and image provenance out of the API.
+for addition in ADDITIONS:
+    product = {k: v for k, v in addition.items() if k not in ("audience", "imageSource")}
+    if product["category"] == "perfume":
+        weights = care_mix(product)
+        product["mix"] = mix_key("perfume", [weights[f] for f in FAMILIES])
+        MIXES.setdefault(product["mix"], ("perfume", weights))
+    CATALOG.append(product)
+
 LISTINGS = json.loads((CATALOG_DIR / "listings.json").read_text(encoding="utf8"))
 OFFERS = json.loads((CATALOG_DIR / "offers.json").read_text(encoding="utf8"))
 for item in CATALOG:
@@ -49,7 +59,7 @@ for item in CATALOG:
         item["store"], item["photo"], average, count = LISTINGS[item["id"]]
         if average and count:
             item.update(average=average, reviewCount=count)
-PREFERENCES = Preferences(CATALOG)
+PREFERENCES = Preferences(CATALOG, LABELS)
 CATEGORIES = {p["id"]: p["category"] for p in CATALOG}
 if os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1":
     from model.quiz_candidate import QuizCandidate
@@ -63,7 +73,7 @@ else:
     MATCHER = Matcher(CATALOG, MIXES)
 # Separate new recommendation batches in top_five_report without relabeling
 # historical suggestions or changing the underlying prediction model.
-RANKING_POLICY = POLICY + "+distinct-lines-1"
+RANKING_POLICY = POLICY + "+distinct-lines-1+catalog-2"
 NOTE_LINKS = None
 if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "bundled"):
     NOTE_LINKS = load_links(note_source, CATALOG)
@@ -171,8 +181,13 @@ def profile_families(answers):
 
 
 def answers_for(db, rid):
-    row = db.execute(f"select {', '.join(KEYS)}, preferences from survey_responses where id=%s", (rid,)).fetchone()
-    return from_storage(row)
+    row = db.execute(f"select {', '.join(KEYS)}, preferences, perfume_style_override "
+                     "from survey_responses where id=%s", (rid,)).fetchone()
+    *submitted, override = row
+    answers = from_storage(submitted)
+    if override is not None:
+        answers["preferences"]["perfumeStyle"] = override
+    return answers
 
 
 def with_library(fn):
@@ -470,21 +485,44 @@ def matches(db, uid, username, rid, data):
     return create_matches(db, uid, rid, data)
 
 
+def change_perfume_style(db, rid, answers, style):
+    """Keep matching cards in place and return the ranks that need new perfumes."""
+    if "preferences" not in answers:
+        raise ValueError("Take the scent-first quiz to choose a perfume style.")
+    answers["preferences"]["perfumeStyle"] = check_style(style)
+    db.execute("update survey_responses set perfume_style_override=%s where id=%s", (style, rid))
+    # Keep the exposure history. A filter change is not a swap or a new quiz.
+    blocked = PREFERENCES.style_exclusions.get(style, ())
+    rows = db.execute("""update suggestions set state='previous' where response_id=%s
+                         and state='current' and product_id=any(%s) returning shown_rank""",
+                      (rid, list(blocked)))
+    return sorted(rank for rank, in rows)
+
+
 def create_matches(db, uid, rid, data):
     swap = None
+    slots = None
+    if "perfumeStyle" in data and len(data) != 1:
+        raise ValueError("Change the perfume style separately.")
     if "answers" in data:
         raw = data["answers"]
         answers = PREFERENCES.parse(raw)
         cols = ["visitor_id", *KEYS, "preferences"]
         prefs = answers.get("preferences")
+        # Store only explicit choices. Never write scoring defaults to demographic columns.
+        submitted = {**raw, **raw.get("demographics", {})}
         rid = db.execute(f"insert into survey_responses ({', '.join(cols)}) values "
                          f"({', '.join(['%s']*len(cols))}) returning id",
-                         [uid, *(raw.get(k) for k in KEYS), Jsonb(prefs) if prefs else None]).fetchone()[0]
+                         [uid, *(submitted.get(k) for k in KEYS), Jsonb(prefs) if prefs else None]).fetchone()[0]
         db.execute("update profiles set current_response=%s where id=%s", (rid, uid))
         pilot.event(db, "quiz_complete", rid)
     elif rid:
         answers = answers_for(db, rid)
-        if "swap" in data:
+        if "perfumeStyle" in data:
+            slots = change_perfume_style(db, rid, answers, data["perfumeStyle"])
+            if not slots:
+                return uid
+        elif "swap" in data:
             pid = product({"id": data["swap"]})
             swap = db.execute("""update suggestions set state='swapped' where response_id=%s
                                  and product_id=%s and state='current' returning shown_rank,wildcard""",
@@ -505,30 +543,43 @@ def create_matches(db, uid, rid, data):
                        priority=PREFERENCES.priority(prefs))
     family = prefs.get("lean") or top_family(answers)
     ranking_policy = RANKING_POLICY + quiz_version(answers)
-    evidence = favorite_evidence(PROMOTION_LINKS, answers) if PROMOTION_LINKS and not swap else None
+    if prefs.get("perfumeStyle", "any") != "any":
+        ranking_policy += "+perfume-" + prefs["perfumeStyle"]
+    evidence = None
+    if PROMOTION_LINKS and not swap and not slots:
+        evidence = favorite_evidence(PROMOTION_LINKS, answers)
     lead = evidence if os.getenv("SCENTBOOK_LEAD", "1") == "1" else None
     if lead:
         ranking_policy += "+lead-1"
     if current_app.config.get("FAVORITE_FOURTH") and evidence:
         favorites = evidence
         ranking_policy += "+favorite-fourth-1"
-    picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
-                         count=1 if swap else 5, wildcard=swap[1] if swap else True,
-                         category=CATEGORIES[pid] if swap and not swap[1] else None,
-                         note_ties=note_ties, favorites=favorites, lead_evidence=lead)
+    if slots:
+        picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
+                             count=len(slots), wildcard=False, category="perfume", note_ties=note_ties)
+    else:
+        picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
+                             count=1 if swap else 5, wildcard=swap[1] if swap else True,
+                             category=CATEGORIES[pid] if swap and not swap[1] else None,
+                             note_ties=note_ties, favorites=favorites, lead_evidence=lead)
     if swap and not picks:
         # Small categories can run out. Refill the slot without repeating a product.
         picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                              count=1, wildcard=swap[1], note_ties=note_ties)
-    if not picks:
+    if not picks and not slots:
         raise ValueError("No more matches to show. Try exploring the catalog.")
-    last_rank = db.execute("""select coalesce(max(shown_rank),0) from suggestions
-                              where response_id=%s and state='current'""", (rid,)).fetchone()[0]
-    for i, pick in enumerate(picks, last_rank + 1):
+    if swap:
+        slots = [swap[0]]
+    elif not slots:
+        last_rank = db.execute("""select coalesce(max(shown_rank),0) from suggestions
+                                  where response_id=%s and state='current'""", (rid,)).fetchone()[0]
+        slots = range(last_rank + 1, last_rank + 1 + len(picks))
+    # A narrow filter can exhaust available perfume lines. Never relax the filter.
+    for rank, pick in zip(slots, picks):
         db.execute("""insert into suggestions
                    (response_id, product_id, shown_rank, wildcard, predicted_rating, model_version)
                    values (%s,%s,%s,%s,%s,%s)""",
-                   (rid, pick["product_id"], swap[0] if swap else i, pick["wildcard"], pick["predicted_rating"], ranking_policy))
+                   (rid, pick["product_id"], rank, pick["wildcard"], pick["predicted_rating"], ranking_policy))
     return uid
 
 

@@ -57,6 +57,17 @@ export const categories = {
   conditioner: "Conditioner",
   deodorant: "Deodorant",
   laundry: "Laundry",
+  soap: "Bar soap",
+  aftershave: "Aftershave",
+  styling: "Hair styling",
+};
+
+const searchTerms = {
+  laundry: "detergent",
+  wash: "shower gel bodywash body washes",
+  perfume: "cologne colognes colones",
+  deodorant: "deodorants deoderant",
+  aftershave: "after shave",
 };
 
 export function normalize(text) {
@@ -82,9 +93,9 @@ export function catalog(rows) {
           .trim()
           .replace(/^[-–—]+ */, "") ||
         p.name;
-      const aliases = p.category === "laundry" ? "detergent" : p.category === "wash" ? "shower gel" : "";
+      const aliases = searchTerms[p.category];
       const search = normalize(
-        [brand, name, p.name, categories[p.category], aliases, p.family, ...p.notes].join(" "),
+        [brand, name, p.name, categories[p.category], aliases, ...(p.aliases || []), p.family, ...p.notes].join(" "),
       );
       const variants = variantsFor(p.offers);
       return {
@@ -102,7 +113,7 @@ export function catalog(rows) {
 }
 
 export function search(products, query, category = "all", family = "") {
-  const text = normalize(query).trim();
+  const text = normalize(query).replace(/\blv\b/g, "louis vuitton");
   const terms = text.split(" ");
   const results = products.filter(
     (p) =>

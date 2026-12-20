@@ -4,6 +4,7 @@ import { compareFour, tiedFamilies } from "./quizChoices";
 import { categories } from "./catalog";
 import { useApp } from "./store";
 import { Tile } from "./Art";
+import { PerfumeStyle } from "./PerfumeStyle";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
 // The Find Your Scent survey (model/INTEGRATION.md, section 3).
@@ -13,6 +14,46 @@ const ABOUT_YOU = [
   ["employment", "Occupation", ["Student", "Professional", "Other"]],
   ["wear_frequency", "How often do you wear fragrance?", ["Everyday", "Special occasions", "Never"]],
 ];
+
+function OptionalProfile({ answers, setAnswers, guest }) {
+  function toggle(field, choice) {
+    const updated = { ...answers };
+    if (updated[field] === choice) delete updated[field];
+    else updated[field] = choice;
+    setAnswers(updated);
+  }
+  return (
+    <>
+      <h2>A little about you</h2>
+      <p className="hint">
+        Both answers are optional. We save them to compare results across groups.
+        They won’t change your matches.
+      </p>
+      {[
+        ["gender", "Gender", ["Woman", "Man", "Nonbinary", "Another gender"]],
+        ["age_range", "Age range", ["Under 18", "18-20", "21-24", "25-35", "Over 35"]],
+      ].map(([field, label, choices]) => (
+        <fieldset className="quiz-group" key={field}>
+          <legend>{label}</legend>
+          <div className={"profile-options " + field}>
+            {choices.map((choice) => (
+              <button
+                key={choice}
+                className="chip"
+                aria-pressed={answers[field] === choice}
+                onClick={() => toggle(field, choice)}
+              >
+                {choice}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <p className="hint">Tap a choice again to clear it.</p>
+      {guest && <p className="hint">Next, sign up or sign in to see your matches.</p>}
+    </>
+  );
+}
 
 const GRIDS = [
   [
@@ -39,15 +80,15 @@ const GRIDS = [
     "perfume",
     "Which notes do you like most?",
     [
-      ["bergamot_lemon", "Lemon & bergamot"],
-      ["rose_peony", "Rose & peony"],
-      ["cedar_sandalwood", "Cedar & sandalwood"],
-      ["vanilla_tonka", "Vanilla & tonka bean"],
+      ["bergamot_lemon", "Lemon & bergamot", "Bright, zesty citrus"],
+      ["rose_peony", "Rose & peony", "Soft, dewy petals"],
+      ["cedar_sandalwood", "Cedar & sandalwood", "Smooth, dry woods"],
+      ["vanilla_tonka", "Vanilla & tonka bean", "Sweet, warm and nutty"],
     ],
   ],
 ];
 
-const STEPS = 1 + GRIDS.length;
+const OPTIONAL_STEPS = ["style", "preferences", "profile"];
 const modeParam = new URLSearchParams(location.search).get("mode");
 const mode = ["pairs", "classic"].includes(modeParam) ? modeParam : "rank";
 
@@ -55,13 +96,11 @@ function emptyAnswers() {
   return Object.fromEntries(ABOUT_YOU.map(([key]) => [key, ""]));
 }
 
-function Progress({ step }) {
+function Progress({ step, total }) {
   return (
-    <div data-watch="quiz_open" className="progress" aria-label={`Step ${step} of ${STEPS}`}>
-      <div className="progress-bar" style={{ "--done": `${(step / STEPS) * 100}%` }} />
-      <span>
-        Step {step} of {STEPS}
-      </span>
+    <div data-watch="quiz_open" className="progress" aria-live="polite">
+      <div className="progress-bar" style={{ "--done": (step / total) * 100 + "%" }} />
+      <span>Step {step} of {total}</span>
     </div>
   );
 }
@@ -132,7 +171,7 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
           : "Pick your top three in order, favorite first."}
       </p>
       <div className="rank-list">
-        {options.map(([option, label], i) => {
+        {options.map(([option, label, description], i) => {
           const rank = answers[`${grid}_${option}`];
           return (
             <button
@@ -140,13 +179,17 @@ function RankGrid({ grid, title, options, answers, setAnswers }) {
               key={option}
               aria-pressed={!!rank}
               aria-label={rank ? `${label}, rank ${rank}` : done ? `${label}, fourth by default` : label}
+              aria-describedby={description ? option : undefined}
               disabled={done && !rank}
               className={rank ? "rank-option ranked" : "rank-option"}
               onClick={() => tap(option)}
             >
               <Tile index={GRIDS.findIndex((g) => g[0] === grid) * 4 + i} />
               <span className="rank-badge">{rank || (done ? options.length : "")}</span>
-              {label}
+              <span>
+                {label}
+                {description && <span className="note-description" id={option}>{description}</span>}
+              </span>
             </button>
           );
         })}
@@ -208,7 +251,7 @@ const skipNotes = [
   "coffee",
 ];
 
-function Preferences({ prefs, change, ties, scope, setScope }) {
+function SkipNotes({ prefs, change, scope, setScope }) {
   const selected = prefs.avoid[scope] || [];
   const toggle = (note) => {
     const avoid = { ...prefs.avoid };
@@ -218,79 +261,91 @@ function Preferences({ prefs, change, ties, scope, setScope }) {
     change({ avoid });
   };
   return (
-    <div className="quiz-prefs">
-      <h2>Fine-tune your picks</h2>
-      <p className="hint">Optional. We’ll skip products tagged with these notes.</p>
+    <>
+      <h2>Fine-tune your matches</h2>
+      <p className="hint">Optional. Skip products with these notes.</p>
+      <label className="scope-label">
+        Notes to skip
+        <select aria-label="Skip notes in" value={scope} onChange={(e) => setScope(e.target.value)}>
+          {Object.entries(categories).map(([key, label]) => (
+            <option value={key} key={key}>
+              {key === "all" ? "All products" : label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="skip-notes" role="group" aria-label="Notes to skip">
+        {skipNotes.map((note) => (
+          <button
+            key={note}
+            className="chip capitalize"
+            aria-pressed={selected.includes(note)}
+            onClick={() => toggle(note)}
+          >
+            {note}
+          </button>
+        ))}
+      </div>
+      {Object.entries(prefs.avoid)
+        .filter(([key]) => key !== scope)
+        .map(([key, notes]) => (
+          <button className="link rule-summary" key={key} onClick={() => setScope(key)}>
+            {key === "all" ? "All products" : categories[key]} · {notes.join(", ")}
+          </button>
+        ))}
+    </>
+  );
+}
+
+function StyleQuestion({ prefs, change, ties }) {
+  return (
+    <>
+      <h2>Which perfumes would you like to see?</h2>
+      <p className="hint">Optional. You can change this filter later.</p>
+      <PerfumeStyle value={prefs.perfumeStyle} onChange={(perfumeStyle) => change({ perfumeStyle })} />
       {ties.length > 1 && (
-        <div className="question">
-          <p>It’s a tie. Which would you reach for?</p>
-          <div className="choices">
-            {ties.map((f) => (
+        <fieldset className="quiz-group">
+          <legend>These scents tied. Have a favorite?</legend>
+          <div className="choices family-tie">
+            {ties.map((family) => (
               <button
-                key={f}
+                key={family}
                 className="chip capitalize"
-                aria-pressed={prefs.lean === f}
-                onClick={() => change({ lean: prefs.lean === f ? null : f })}
+                aria-pressed={prefs.lean === family}
+                onClick={() => change({ lean: prefs.lean === family ? null : family })}
               >
-                {f}
+                {family}
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
       )}
-      <div className="question">
-        <label className="scope-label">
-          Notes to skip
-          <select aria-label="Skip notes in" value={scope} onChange={(e) => setScope(e.target.value)}>
-            {Object.entries(categories).map(([key, label]) => (
-              <option value={key} key={key}>
-                {key === "all" ? "All products" : label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="choices skip-notes">
-          {skipNotes.map((note) => (
-            <button
-              key={note}
-              className="chip capitalize"
-              aria-pressed={selected.includes(note)}
-              onClick={() => toggle(note)}
-            >
-              {note}
-            </button>
-          ))}
-        </div>
-        {Object.entries(prefs.avoid)
-          .filter(([key]) => key !== scope)
-          .map(([key, notes]) => (
-            <button className="link rule-summary" key={key} onClick={() => setScope(key)}>
-              {key === "all" ? "All products" : categories[key]} · {notes.join(", ")}
-            </button>
-          ))}
+    </>
+  );
+}
+
+function CandleStrength({ strength, change }) {
+  return (
+    <fieldset className="quiz-group">
+      <legend>Candle strength</legend>
+      <div className="choices quiz-strength">
+        {[["any", "Any"], ["subtle", "Subtle"], ["bold", "Bold"]].map(([value, label]) => (
+          <button
+            key={value}
+            className="chip"
+            aria-pressed={strength === value}
+            onClick={() => change({ strength: value })}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      <details className="quiz-strength" open={prefs.strength !== "any" || undefined}>
-        <summary>
-          Candle strength · {prefs.strength === "any" ? "Any" : prefs.strength === "bold" ? "Bold" : "Subtle"}
-        </summary>
-        <p className="hint">
-          Subtle skips candles advertised as strong. Bold favors them on a tie. Unmarked candles stay
-          eligible.
-        </p>
-        <div className="choices">
-          {["subtle", "any", "bold"].map((value) => (
-            <button
-              key={value}
-              className="chip capitalize"
-              aria-pressed={prefs.strength === value}
-              onClick={() => change({ strength: value })}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
-      </details>
-    </div>
+      <p className="hint" aria-live="polite">
+        {strength === "subtle" ? "We’ll skip candles described as strong."
+          : strength === "bold" ? "We’ll favor stronger candles when scores tie."
+          : "We’ll include candles of any strength."}
+      </p>
+    </fieldset>
   );
 }
 
@@ -308,18 +363,24 @@ export default function Quiz({ draft, step, next, finish, busy }) {
         strength: profile.preferences?.strength ?? "any",
       },
   );
+  const [profileAnswers, setProfileAnswers] = useState(() => draft.profileAnswers ?? {});
   const [scope, setScope] = useState(() => draft.scope ?? "all");
+  const perfumeStyle = prefs.perfumeStyle ?? profile.preferences?.perfumeStyle ?? "any";
   const [error, setError] = useState("");
   useLayoutEffect(() => {
-    Object.assign(draft, { answers, pairs, prefs, scope });
+    Object.assign(draft, { answers, pairs, prefs, scope, profileAnswers });
     setError("");
-  }, [draft, answers, step, pairs, prefs, scope]);
+  }, [draft, answers, step, pairs, prefs, scope, profileAnswers]);
   useLayoutEffect(() => {
     document.querySelector("dialog.quiz")?.scrollTo(0, 0);
   }, [step]);
   const grid = GRIDS[step - (classic ? 2 : 1)];
   const completed = completeRanks(answers);
   const ties = tiedFamilies(GRIDS, completed);
+  const screen = classic ? null : OPTIONAL_STEPS[step - GRIDS.length - 1];
+  const total = GRIDS.length + (classic ? 1 : OPTIONAL_STEPS.length);
+  const last = step === total;
+  const change = (values) => setPrefs({ ...prefs, ...values });
   const ready = !grid
     ? !classic || ABOUT_YOU.every(([key]) => answers[key])
     : grid[2].filter(([key]) => answers[grid[0] + "_" + key]).length === grid[2].length - 1;
@@ -332,29 +393,40 @@ export default function Quiz({ draft, step, next, finish, busy }) {
     ranked?.slice(0, 3).forEach((i, pos) => (updated[key + "_" + options[i][0]] = pos + 1));
     setAnswers(updated);
   }
+  const finishLabel = classic
+    ? (!profile.username || profile.needsEmail ? "Finish quiz" : "See my matches")
+    : "Reveal my matches";
   function submit() {
     setError("");
+    // Back followed by Finish now must not send answers from the hidden last screen.
+    if (screen === "profile" && Object.keys(profileAnswers).length) completed.demographics = profileAnswers;
     if (!classic)
       completed.preferences = {
         ...prefs,
+        perfumeStyle,
         lean: ties.length > 1 && ties.includes(prefs.lean) ? prefs.lean : null,
       };
     finish(completed, setError);
   }
   return (
     <div className="quiz">
-      <Progress step={step} />
+      <Progress step={step} total={total} />
       {!grid ? (
         classic ? (
           <AboutYou answers={answers} setAnswer={(key, value) => setAnswers({ ...answers, [key]: value })} />
+        ) : screen === "profile" ? (
+          <OptionalProfile answers={profileAnswers} setAnswers={setProfileAnswers} guest={!profile.username} />
         ) : (
-          <Preferences
-            prefs={prefs}
-            ties={ties}
-            scope={scope}
-            setScope={setScope}
-            change={(values) => setPrefs({ ...prefs, ...values })}
-          />
+          <div className="quiz-prefs">
+            {screen === "style" ? (
+              <StyleQuestion prefs={{ ...prefs, perfumeStyle }} change={change} ties={ties} />
+            ) : (
+              <>
+                <SkipNotes prefs={prefs} change={change} scope={scope} setScope={setScope} />
+                <CandleStrength strength={prefs.strength} change={change} />
+              </>
+            )}
+          </div>
         )
       ) : mode === "pairs" ? (
         <PairGrid grid={grid} picks={pairs[grid[0]] || []} change={changePairs} />
@@ -383,8 +455,11 @@ export default function Quiz({ draft, step, next, finish, busy }) {
             <ArrowLeft /> Back
           </button>
         )}
-        <button className="primary" disabled={!ready || busy} onClick={step < STEPS ? next : submit}>
-          {step < STEPS ? "Next" : busy ? "Saving…" : !profile.username || profile.needsEmail ? "Continue" : "See my matches"} <ArrowRight />
+        {screen && !last && (
+          <button className="plain" disabled={busy} onClick={submit}>Finish now</button>
+        )}
+        <button className="primary" disabled={!ready || busy} onClick={last ? submit : next}>
+          {busy ? "Saving…" : last ? finishLabel : "Next"} <ArrowRight />
         </button>
       </div>
     </div>

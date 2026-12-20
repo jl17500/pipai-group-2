@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { catalog, search } from "./src/catalog.js";
+import { photoSources, productTint } from "./src/productArt.js";
+
+const additions = JSON.parse(readFileSync(new URL("../catalog/additions.json", import.meta.url)));
+const products = catalog(additions);
+
+test("common names, shorthand and spelling variants find the intended fragrances", () => {
+  for (const [query, expected] of [
+    ["le labo colónes", "Santal 33"],
+    ["perfume de mary altar", "Althaïr"],
+    ["PDM Althair", "Althaïr"],
+    ["diptyque", "Philosykos"],
+    ["jo malones", "Wood Sage"],
+    ["miss dior", "Blooming Bouquet"],
+    ["gucci flora", "Gorgeous Gardenia"],
+    ["liquid brun", "Liquid Brun"],
+    ["bleu de channel", "Bleu de Chanel"],
+    ["armani stronger with u", "Stronger With You Intensely"],
+    ["creed", "Aventus Cologne"],
+    ["versace", "Eros Flame"],
+    ["lv imagination", "Imagination"],
+    ["lv pacific", "Pacific Chill"],
+    ["valentino", "Donna Born in Roma"],
+  ]) {
+    assert.ok(search(products, query, "perfume").some((p) => p.name.includes(expected)), query);
+  }
+  assert.deepEqual([...new Set(search(products, "LV").map((p) => p.brand))], ["Louis Vuitton"]);
+});
+
+test("a scent can be logged separately in every format", () => {
+  assert.equal(search(products, "old spice", "soap").length, 4);
+  assert.equal(search(products, "old spice after shave").length, 1);
+  assert.equal(search(products, "old spice hair styling").length, 3);
+  assert.ok(search(products, "method men").some((p) => p.name === "Sea + Surf"));
+  const washes = search(products, "method body wash", "wash");
+  assert.equal(washes.length, 14);
+  assert.ok(washes.some((p) => p.name === "Pure Peace"));
+  for (const category of ["wash", "deodorant", "lotion", "shampoo"]) {
+    const matches = search(products, "old spice fiji", category);
+    assert.ok(matches.some((p) => p.name === "Fiji"), category);
+    assert.ok(matches.every((p) => p.scentGroup === "line-old-spice-fiji"));
+  }
+});
+
+test("brand records use their own image URL and have a fallback tint", () => {
+  for (const p of products) {
+    assert.deepEqual(photoSources(p), [p.image], p.id);
+    assert.match(productTint(p), /^#[0-9a-f]{6}$/i, p.id);
+  }
+});

@@ -190,3 +190,6 @@ create table if not exists request_limits (
     expires timestamptz not null
 );
 create index if not exists limit_expiry on request_limits(expires);
+
+-- Edits on the matches page keep the submitted quiz and first five picks intact.
+alter table survey_responses add column if not exists perfume_style_override text;

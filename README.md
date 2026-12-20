@@ -1,6 +1,6 @@
 # Scentbook
 
-**Find a perfume, candle or shampoo that smells like something you already love.** Scentbook uses a short quiz and your scent ratings to suggest products across 10 categories.
+**Find a perfume, candle or shampoo that smells like something you already love.** Scentbook uses a short quiz and your scent ratings to suggest products across 13 categories.
 
 [Try Scentbook](https://myscentbook.up.railway.app/) · [Take the quiz](https://myscentbook.up.railway.app/quiz) · [Run locally](#local-development) · [Team guide](docs/README.md)
 
@@ -13,7 +13,7 @@
 
 **Try it without an account.** Search for `vanilla`, open Cheirosa 62 and tap the price. Compare the two 90 ml offers, then switch to 240 ml. The prices are snapshots from December 2026.
 
-**Try a prediction.** Finish the four-step quiz and sign up to see five picks. Tap **+** to log a scent you know. Rate the smell, then compare your rating with the estimate Scentbook made before you saved it. The screens above use a fictional account.
+**Try a prediction.** Take the six-step quiz and sign up to see five picks. You can finish early after the three rankings. Tap **+** to log a scent you know. Rate the smell, then compare your rating with the estimate Scentbook made before you saved it. The screens above use a fictional account.
 
 ## How recommendations work
 
@@ -21,7 +21,7 @@ Suppose you love the scent of a shampoo but dislike what it does to your hair. A
 
 | Step | What happens | Code |
 | --- | --- | --- |
-| Start with a quiz | React collects nine ranked choices and optional preferences. The Flask API uses the quiz to score 4,133 products and select five distinct scent lines. | [Quiz](frontend/src/Quiz.jsx) · [Ranking](model/personalization.py) |
+| Start with a quiz | React collects nine ranked choices and optional preferences. The Flask API uses the quiz to score [4,359 products](docs/catalog-sources.md) and select five distinct scent lines. | [Quiz](frontend/src/Quiz.jsx) · [Ranking](model/personalization.py) |
 | Save a rating | The API records the forecast and model version in PostgreSQL before applying the rating. Editing the rating leaves the original forecast intact. | [API](backend/library_api.py) · [Schema](db/ratings_schema.sql) |
 | Come back later | Up to 40 recent ratings adjust estimates for related products on that account. A retake replaces the picks and keeps ratings and bookmarks. Training the shared model is a separate step. | [Feedback](model/feedback.py) · [Selection rules](docs/recommendation-selection.md) |
 

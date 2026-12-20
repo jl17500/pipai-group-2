@@ -50,7 +50,7 @@ def check(browser, url, width, height, output):
         return page.get_by_role("button", name=name, exact=True)
 
     def step(n):
-        expect(page.locator("dialog .progress")).to_have_text(f"Step {n} of 4")
+        expect(page.locator("dialog .progress")).to_have_text(f"Step {n} of 6")
 
     pending = []
     page.route("**/api/catalog*", lambda route: pending.append(route))
@@ -152,11 +152,11 @@ def check(browser, url, width, height, output):
     for answer in ["Rose & peony", "Vanilla & tonka bean", "Next"]:
         button(answer).click()
     page.context.set_offline(True)
-    dialog.locator(".actions .primary").click()
+    button("Finish now").click()
     expect(dialog.locator(".form-error")).to_be_in_viewport()
     step(4)
     page.context.set_offline(False)
-    dialog.locator(".actions .primary").click()
+    button("Finish now").click()
     sign_up(page)
     page.locator("header .account").click()
     dialog.locator(".switch-test").filter(has_text="Retake").click()

@@ -115,8 +115,14 @@ class ColdStart(unittest.TestCase):
     def test_bundled_links_match_reference_and_preserve_exclusions(self):
         import hashlib
         links = load_links("bundled", CATALOG)
+        from model.personalization import ADDITIONS
+        additions = {p["id"] for p in ADDITIONS}
+        for pid in additions:
+            self.assertEqual(links[pid], self.links[pid], pid)
         # Independently recorded from the private preview before packaging.
-        self.assertEqual(hashlib.sha256(json.dumps(links, sort_keys=True).encode()).hexdigest(),
+        original = {pid: row for pid, row in links.items() if pid not in additions}
+        self.assertEqual(len(original), 4133)
+        self.assertEqual(hashlib.sha256(json.dumps(original, sort_keys=True).encode()).hexdigest(),
                          "c5d299760c78587c4cf9ba0970f150c95e076b0da962ac6758cd746a67a611db")
         changed = [p for p in CATALOG if links[p["id"]] != self.links[p["id"]]]
         self.assertEqual(len(changed), 951)

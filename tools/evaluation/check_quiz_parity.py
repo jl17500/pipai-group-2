@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+from unittest.mock import patch
 
 # Captured from commit 2dfe8f4 with the expanded private perfume fingerprints
 # and SCENTBOOK_FOURTH_PICK=1. Only the digest of synthetic responses is stored.
@@ -13,7 +14,13 @@ def check():
     if not test_db or test_db == os.environ.get("DATABASE_URL"):
         raise SystemExit("Set TEST_DATABASE_URL to a separate disposable PostgreSQL database.")
     os.environ["DATABASE_URL"] = test_db
-    from app import app
+    # Replay the same catalog as the recorded preview. The full catalog
+    # (including new estimates and eligible picks) runs in test_catalog_additions.
+    with patch("model.personalization.ADDITIONS", []):
+        from app import app
+        from backend.library_api import CATALOG
+    if len(CATALOG) != 4133:
+        raise RuntimeError("Run the preview replay in a fresh process with its original catalog.")
     from tests.test_library import create_user
     from tools.evaluation.cold_start_audit import scenarios
     from model.quiz_preferences import RANKS
