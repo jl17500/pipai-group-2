@@ -83,7 +83,11 @@ if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "bundled"):
     RANKING_POLICY += "+cue-1-" + sha256(json.dumps(NOTE_LINKS, sort_keys=True).encode()).hexdigest()[:10]
 PROMOTION_LINKS = promotion_links(NOTE_LINKS, CATALOG) if NOTE_LINKS else {}
 CATALOG_BYTES = json.dumps(CATALOG, separators=(",", ":")).encode()
-COMPRESSED_CATALOG = gzip.compress(CATALOG_BYTES)
+COMPRESSED_CATALOG = gzip.compress(CATALOG_BYTES, mtime=0)
+CATALOG_ETAGS = {
+    False: sha256(CATALOG_BYTES).hexdigest(),
+    True: sha256(COMPRESSED_CATALOG).hexdigest(),
+}
 
 
 @api.get("/catalog")
@@ -94,7 +98,7 @@ def catalog():
         response.headers["Content-Encoding"] = "gzip"
     response.vary.add("Accept-Encoding")
     response.cache_control.max_age = 0
-    response.set_etag(sha256(response.data).hexdigest())
+    response.set_etag(CATALOG_ETAGS[compressed])
     response.make_conditional(request)
     return response
 

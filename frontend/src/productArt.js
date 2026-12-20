@@ -33,7 +33,11 @@ const correctedPhotos = {
 export function photoSources(p, cutout) {
   // The listing for this candle shows a tote bag.
   if (p.id === "B005OTXMWU") return [];
-  const local = cutout || (Object.hasOwn(thumbnails, p.id) && `/photos/${p.id}.webp`);
+  // This collection has one thumbnail per parent. Keep its existing scent
+  // colors without shipping a second list of thousands of IDs in the bundle.
+  const care = p.amazonParent && p.id === "care-amz-" + p.amazonParent;
+  const local = cutout || (Object.hasOwn(thumbnails, p.id) && `/photos/${p.id}.webp`)
+    || (care && `/care/${p.amazonParent}.webp`);
   const original = correctedPhotos[p.id] || p.image || (p.photo && `https://m.media-amazon.com/images/I/${p.photo}`);
   return [local, original].filter(Boolean);
 }

@@ -3900,6 +3900,7 @@
   "care-gain-356cad3798": "#a2dea2",
   "care-gain-5300bb433c": "#aedea2",
   "care-gain-original": "#aedea2",
+  "care-method-pure-peace": "#f0afaf",
   "care-nivea-354edcc008": "#a2aede",
   "care-nivea-b2319438d2": "#a2aede",
   "care-nivea-blossom": "#a2aede",
@@ -3994,5 +3995,7 @@
   "care-v52255774179541": "#a2aede",
   "care-v52284791357808": null,
   "care-v52524081152371": "#aedea2",
-  "care-v53702353617264": "#f0e3af"
+  "care-v53702353617264": "#f0e3af",
+  "old-spice-236": "#f0afaf",
+  "old-spice-54": "#f0afaf"
 }

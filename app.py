@@ -9,6 +9,7 @@ GET  /api/recommend?gender=...&scent_clean_linen=1..4&...   survey answers -> to
 POST /api/ratings  save a person's survey answers and star ratings (db/ratings_schema.sql)
 """
 import os
+import re
 
 from flask import Flask, jsonify, request, send_from_directory
 
@@ -28,6 +29,15 @@ app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 app.config["FAVORITE_FOURTH"] = os.getenv("SCENTBOOK_FOURTH_PICK", "1") == "1"
 app.register_blueprint(api)
 install(app)
+
+
+@app.after_request
+def cache_assets(response):
+    # Only Vite's content-hashed filenames change with their contents.
+    if (request.endpoint == "static" and response.status_code in (200, 304)
+            and re.fullmatch(r"/assets/[^/]+-[A-Za-z0-9_-]{8}\.(js|css|woff2|webp)", request.path)):
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    return response
 
 
 @app.get("/")

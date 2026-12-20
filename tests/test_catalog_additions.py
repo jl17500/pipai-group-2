@@ -45,7 +45,11 @@ class Additions(unittest.TestCase):
             with self.subTest(product=pid):
                 self.assertEqual(pid, "care-amz-" + parent)
                 self.assertEqual(p["url"], "https://www.amazon.com/dp/" + parent)
-                self.assertTrue(p["image"].startswith("https://m.media-amazon.com/images/I/"))
+                if parent == "B000Y16BEE":
+                    self.assertEqual(p["image"], "https://mcprod.ecom.clxdtc.com/media/catalog/product/j/p/"
+                                     "jpg_high_res_original-bee-us-mama-jar_belly-butter-front-top-v2-792850010307_214217-020.jpg")
+                else:
+                    self.assertTrue(p["image"].startswith("https://m.media-amazon.com/images/I/"))
                 self.assertTrue(p["notes"] and all(p["notes"]))
                 self.assertIn(p["family"], ("fresh", "woody", "floral", "sweet"))
                 self.assertIsInstance(p["reviewCount"], int)

@@ -8,6 +8,8 @@ The app lists 8,236 products across 13 categories, including 491 body washes, 48
 
 The [care ledger](../catalog/care_sources.csv) records the listing URLs and photo decisions under `amazon-care`. The source supplied 3,769 main photos and 108 alternates. For those 108, we compared the product label and format with the images for the same parent ASIN in [Amazon Reviews 2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023). We switched 104 to the main listing photo. Four alternates show the product more clearly than the main photo, which includes a box or multipack. These are Carolina Herrera Good Girl, both Bela soaps and Jean Paul Gaultier Le Male balm.
 
+The original Mama Bee Belly Butter photo returned 404. Its replacement comes from the [Burt’s Bees Mama collection](https://www.burtsbees.com/shop-all/mama-bee/) and shows the 6.5 oz jar. The other care thumbnails use the previously selected photos.
+
 Run `python docs/studio/build.py` after building the frontend. The photo review kit marks the 108 decisions as verified. Other images remain subject to review. Remote images can change.
 
 ## December 19 brand additions

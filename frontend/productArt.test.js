@@ -10,6 +10,12 @@ const listings = Object.entries(load("listings.json")).map(([id, [store, photo]]
   ({ id, store, photo, name: id, notes: [] }));
 const products = catalog([...listings, ...load("care.json")]);
 
+test("every Amazon care thumbnail matches its parent", () => {
+  const rows = load("amazon_care.json");
+  const names = readdirSync(new URL("./public/care/", import.meta.url));
+  assert.deepEqual(names.sort(), rows.map((p) => p.amazonParent + ".webp").sort());
+});
+
 test("every packaged thumbnail is indexed and every index entry points at a file", () => {
   const names = readdirSync(new URL("./public/photos/", import.meta.url)).filter(n => n.endsWith(".webp"));
   assert.deepEqual(names.sort(), Object.keys(thumbnails).map(id => id + ".webp").sort());

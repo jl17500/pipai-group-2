@@ -53,8 +53,12 @@ async function api(path, body, testName = activeTest) {
   return result;
 }
 
+// Start once as soon as the entry script arrives. This lets the catalog
+// download while React renders without delaying the script itself.
+const initialCatalog = api("catalog?offers=4").then(catalog).catch(() => null);
+
 // Share the initial request between StrictMode renders to avoid creating duplicate guest sessions.
-let initialProfile, initialCatalog;
+let initialProfile;
 export default function App() {
   const [profile, setProfile] = useState(empty);
   usePilot(profile.pilotTag, profile.comparePredictions && !profile.isTest ? profile.username : null);
@@ -147,8 +151,7 @@ export default function App() {
         setModal((current) => current ?? { type: next.needsQuiz ? "quiz" : "account" });
       }
     }).catch(() => setUnavailable(true));
-    initialCatalog ??= api("catalog?offers=4").then(catalog);
-    initialCatalog.then(setProducts).catch(() => setFailed(true));
+    initialCatalog.then((rows) => rows ? setProducts(rows) : setFailed(true));
     function restore(event) {
       if (finishingQuiz.current) {
         const locked = finishingQuiz.current === "account";
