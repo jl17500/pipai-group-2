@@ -4,12 +4,16 @@ with results as (
   select q.visitor_id, q.id, s.model_version,
          (pick->>'predicted')::numeric as forecast, r.stars::numeric as stars
   from survey_responses q
+  join profiles p on p.id=q.visitor_id
   cross join lateral jsonb_array_elements(q.initial_result->'matches') as pick
   join suggestions s on s.response_id=q.id and s.product_id=pick->>'id'
   left join product_ratings r on r.response_id=q.id and r.product_id=s.product_id
       and r.smelled and r.created_at >= s.created_at
   where q.initial_result is not null
-    and not exists (select 1 from pilot_members where profile_id=q.visitor_id and team)
+    -- Keep the standalone query aligned with tools/reports/eligibility.py.
+    and p.username is not null and p.email is not null and p.current_response is not null
+    and q.created_at >= coalesce(p.comparison_since, '-infinity')
+    and not exists (select 1 from pilot_members m where m.profile_id=p.id and (m.team or m.expires>now()))
 )
 select coalesce(model_version, 'Total') as model,
        count(distinct visitor_id) as accounts,

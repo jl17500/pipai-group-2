@@ -7,6 +7,8 @@ export function invite() {
 }
 
 let active = null;
+// Regular accounts keep visibility in memory for this tab. Only a rated item's flags leave it.
+let exposure = null;
 const key = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -16,7 +18,9 @@ export function track(kind, id, category) {
 
 export function ratingContext(id, source, comparing) {
   if (active) return { source, seen: active.seen.has(id) };
-  return comparing ? { source } : {};
+  if (!comparing) return {};
+  if (!exposure) return { source };
+  return { source, seen: exposure.seen.has(id), reviewsSeen: exposure.reviews.has(id) };
 }
 
 export function useEmptySearch(query, category, noResults) {
@@ -27,10 +31,11 @@ export function useEmptySearch(query, category, noResults) {
   }, [query, category, noResults]);
 }
 
-export function usePilot(tag) {
+export function usePilot(tag, account) {
   useEffect(() => {
-    if (!tag) return;
+    if (!tag && !account) return;
     const seen = new Set(),
+      reviews = new Set(),
       pending = [];
     let timer;
     function flush() {
@@ -60,7 +65,8 @@ export function usePilot(tag) {
       if (pending.length === 25) flush();
       else if (pending.length === 1) timer = setTimeout(flush, 150);
     }
-    active = { seen, send };
+    if (tag) active = { seen, send };
+    else exposure = { seen, reviews };
     const visible = new Set(),
       recorded = new WeakMap();
     function measure() {
@@ -69,7 +75,8 @@ export function usePilot(tag) {
       for (const el of visible) {
         if (!el.isConnected || (modal && !modal.contains(el))) continue;
         const { watch: kind, product: id, variant } = el.dataset;
-        if (!kind) continue;
+        if (!kind || (tag && kind === "reviews_seen")) continue;
+        if (!tag && !["impression", "score_seen", "reviews_seen"].includes(kind)) continue;
         const stamp = JSON.stringify([kind, id, variant]);
         if (recorded.get(el) === stamp) continue;
         const rect = el.getBoundingClientRect();
@@ -77,7 +84,8 @@ export function usePilot(tag) {
         if (!top || !(el.contains(top) || top.contains(el))) continue;
         recorded.set(el, stamp);
         if (kind === "impression" || kind === "score_seen") seen.add(id);
-        send({ kind, id });
+        if (kind === "reviews_seen") reviews.add(id);
+        if (tag) send({ kind, id });
       }
     }
     const observer = new IntersectionObserver(
@@ -131,7 +139,7 @@ export function usePilot(tag) {
       document.removeEventListener("transitionend", measure);
       document.removeEventListener("animationend", measure);
       flush();
-      active = null;
+      active = exposure = null;
     };
-  }, [tag]);
+  }, [tag, account]);
 }

@@ -24,6 +24,8 @@ Keep invitation links and exports private.
 
 ## Choose the right report
 
+Use the [six-model comparison](pilot.md#compare-predictions-on-regular-accounts) for prediction accuracy. It uses first ratings, groups by model version and breaks out category, earlier rating count and score visibility. The [evaluation CSV](operations.md#cross-category-research) follows the same account preference.
+
 The [quiz query](../db/reports/quiz_results.sql) compares original picks with current linked ratings.
 It counts matches returned by the server. A person may have seen fewer cards.
 

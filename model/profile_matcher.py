@@ -5,6 +5,28 @@ from .feedback import HISTORY_LIMIT
 from .personalization import Matcher, clipped
 from .scent_profile import adapt, app_vector, similarity
 
+PROFILE_POLICY = "v2+profile-pooling-experimental-1"
+
+
+def profile_prediction(item, items, base, ratings):
+    """Score one first rating from quiz priors and personal history, without Amazon review inputs."""
+    def prior(p):
+        return base.get(p["id"], base.get(p.get("mix")))
+
+    history = {}
+    for rating in ratings:
+        pid = rating["id"]
+        if pid in items and rating.get("stars") is not None:
+            history.setdefault(pid, rating["stars"])
+        if len(history) == HISTORY_LIMIT:
+            break
+    residuals = []
+    for pid, stars in history.items():
+        if pid != item["id"]:
+            other = items[pid]
+            residuals.append((other["category"], app_vector(other), stars - prior(other), 1.))
+    return clipped(adapt(prior(item), item["category"], app_vector(item), residuals))
+
 
 class ProfileMatcher(Matcher):
     def __init__(self, catalog, mixes):

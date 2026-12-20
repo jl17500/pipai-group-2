@@ -1695,11 +1695,6 @@ dialog.account {
   .rating-prompt { display: grid; grid-template-columns: 1fr auto; }
   .rating-prompt .hint { grid-row: 2; }
 }
-.rating .comparison .toggle {
-  min-height: 40px;
-  margin: 8px 0 0;
-  font-size: 14px;
-}
 .comparison .toggle { margin: 12px 0 6px; }
 .comparison input { flex-shrink: 0; }
 .match-page .routine { margin-bottom: 16px; }

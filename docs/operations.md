@@ -108,7 +108,9 @@ Store links do not record purchases. Rate a scent after trying it, whether it wa
 
 Run `python -m tools.reports.export_shelf` offline against a research-approved database with DATABASE_URL and a private random RESEARCH_EXPORT_KEY of at least 32 bytes. The script writes private_exports/shelf.csv once. Keep the key stable and separate from exports. Use only authorized participant records. Each profile has one pseudonym across quiz attempts. Multiple accounts on different devices cannot be linked reliably.
 
-The export covers the current non-deleted shelf ratings from all categories. A quiz suggestion means the item was offered in that questionnaire. Other rows may be self-selected or come from other surfaces. The legacy quiz-only data remains separate. Purchase markers and verdicts are outcomes, never pre-purchase features. The current quiz model has not been retrained on this file.
+**Help improve recommendations** controls both the [comparison report](pilot.md#compare-predictions-on-regular-accounts) and the CSV. Both require a retained first-rating snapshot and a currently eligible regular account. Guests, opt-outs and historical ratings without a snapshot are excluded. The replay uses the same rule. The quiz and top-five aggregates exclude opted-out accounts and only count quizzes from the current participation period.
+
+The evaluation CSV contains a keyed profile code, quiz ranks, product information, first and latest ratings, UTC dates, predictions, suggestion context and score visibility. It omits credentials, demographics, exact timestamps and purchases. Compare forecasts against `first_rating`. The `rating` field reflects later edits. The code links retakes and is pseudonymous. Limit access and securely retire previous files when consent changes. Turning the setting off cannot recall copies already generated. Recreate exports from current records before analysis. Shared training requires separate permission.
 
 ## Check a prediction before the first rating
 

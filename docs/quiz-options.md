@@ -11,7 +11,7 @@ The default quiz and the pairwise comparison both have six screens. Only the fir
 
 **Finish now** on screen four or five saves your scent preferences without submitting any demographic answers. Tap a selected demographic answer to clear it. The default quiz no longer asks about work or fragrance use. The classic comparison keeps its original four screens.
 
-On **For you**, the perfume button edits the current filter without a retake. The original answers and first five matches stay in the database. A retake carries forward the current style, note exclusions and candle strength, then creates a new set of matches. **Rate a scent you know** opens the existing log until the user has a rating.
+On **For you**, the perfume button edits the current filter without a retake. The original answers and first five matches stay in the database. A retake carries forward the current style, note exclusions and candle strength, then creates a new set of matches. **Rate a scent you know** opens the log. The reminder counts up to five different products and can be dismissed. The + button still opens the log.
 
 | Entry path | Required choices | Navigation taps | Use |
 | --- | ---: | ---: | --- |

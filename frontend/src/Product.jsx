@@ -17,7 +17,7 @@ import { Art } from "./Art";
 import { notePhoto } from "./scents";
 import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
-import { ComparisonSetting, FormError, SearchBox } from "./UI";
+import { FormError, SearchBox } from "./UI";
 import { money, shopLabel } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
@@ -78,6 +78,8 @@ function ReviewLink({ p }) {
       {" · "}
       <a
         className="review-link"
+        data-watch="reviews_seen"
+        data-product={p.id}
         href={p.url || "https://www.amazon.com/dp/" + p.id}
         target="_blank"
         rel="noopener noreferrer"
@@ -103,7 +105,12 @@ function CardFooter({ p, discover }) {
   if (!discover) return null;
   const label = reviewLabel(p);
   return label ? (
-    <button className="card-footer card-review" onClick={() => open("detail", p.id)}>
+    <button
+      className="card-footer card-review"
+      data-watch="reviews_seen"
+      data-product={p.id}
+      onClick={() => open("detail", p.id)}
+    >
       {label}
     </button>
   ) : (
@@ -224,7 +231,6 @@ function Rating({ p, onRated }) {
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
       {ratingError && <FormError message={ratingError} />}
-      {!previous && <ComparisonSetting compact />}
       <div className="actions">
         <button
           className="primary"

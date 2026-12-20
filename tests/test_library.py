@@ -302,7 +302,10 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.post("login", **user)["ratings"][0]["stars"], 2.5)
 
     def test_cross_category_export(self):
-        by_category = {p["category"]: p["id"] for p in CATALOG}
+        from tests.test_quiz_options import payload
+        create_user(self.client)
+        suggested = {p["id"] for p in self.post("matches", answers=payload())["matches"]}
+        by_category = {p["category"]: p["id"] for p in CATALOG if p["id"] not in suggested}
         for pid in by_category.values():
             self.post("rate", id=pid, stars=3)
         self.post("rate", id=by_category["shampoo"], stars=4.5)
@@ -406,6 +409,7 @@ class LibraryTest(unittest.TestCase):
         self.assertNotIn("gender", row)
         self.assertAlmostEqual(row["prior_prediction"], first["estimates"][pid], places=5)
         self.assertEqual(row["rating"], 2)
+        self.assertEqual(row["first_rating"], 4.5)
 
     @patch.dict(app.config, FAVORITE_FOURTH=False)
     def test_fourth_pick_keeps_snapshots_and_swap_behavior(self):

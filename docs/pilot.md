@@ -16,11 +16,22 @@ Earlier quizzes may lack a record of the original result. Retaking does not rest
 
 On **For you**, the rating reminder counts up to five different products. People can dismiss it and keep rating with **+**. Edits do not increase the count.
 
-**Test predictions with my ratings** starts on for regular accounts with a completed quiz. Uncheck it before saving a new rating or in **Account → Privacy**. This stops comparisons across devices and erases the extra records while keeping the library and personal predictions. Re-enabling starts with future first ratings. Removing a rating deletes its comparison. Adding it back does not count again.
+**Help improve recommendations** starts on for regular accounts after the quiz. The only switch is in **Account → Privacy**. Turning it off erases the extra comparison records, stops new comparisons across devices and excludes the account from future evaluation exports. Saved ratings, preferences, private recommendations and the separate public sharing choice stay intact. Dispose of older files separately. Re-enabling starts with future first ratings. Removing a rating deletes its comparison. Adding it back does not count again.
 
-Only new first ratings enter the report. Its account count includes people with paired forecasts, regardless of whether they used the default or enabled comparisons themselves. The default does not grant permission for training or the separate invitation study.
+Before applying the first stars for each new product, the server records these forecasts for evaluation.
 
-The server compares the current prediction, the experimental quiz model with feedback and the quiz alone. It uses the same quiz and earlier ratings before applying the new stars. Only the current prediction reaches the app. The comparison keeps the first stars even after edits, both extra forecasts, model versions, earlier rating count and the rating form used. Existing ratings provide context only. The comparison does not train a model or enable pilot tracking.
+| Forecast | Inputs |
+|---|---|
+| Live | The current personalized prediction, including feedback learned from Amazon reviews |
+| Quiz only | The quiz estimate before personal rating adjustments |
+| Experimental | The existing synthetic quiz candidate with earlier ratings |
+| No Amazon | The same quiz estimates plus personal rating differences pooled by category and similar notes. This uses the existing profile model without Amazon review averages, item effects, fitted centers or feedback coefficients. |
+| Popularity | Published public average stars at rating time, including brand reviews. Review count measures reach. Missing scores stay unknown. |
+| Ensemble | Arithmetic mean of the available forecasts above. The snapshot records the number used. A missing forecast gets no weight. With no inputs the ensemble is missing. |
+
+Only the live prediction controls the app. The profile model also changes how ratings are combined, so its difference from live cannot isolate the effect of removing one coefficient. None of the comparisons re-rank the catalog, train a model, or enroll someone in the invitation study.
+
+The snapshot keeps the first stars through edits. The tab checks whether at least half of the personal score or public review label was visible before save. Only visibility flags for the rated product and the rating entry point accompany the rating. No ordinary browsing events are sent to the invitation study. A refresh, another device or a missing signal can hide earlier exposure. A quiz suggestion records an offer, never proof of a view.
 
 ### Rollout and reporting
 
@@ -30,7 +41,13 @@ Run the following on a trusted machine with authorized read access via `DATABASE
 
     python -m tools.reports.model_comparison
 
-The report groups results by model version and includes only records with three predictions. For each account it averages absolute errors in stars, then averages across accounts. Lower is better. Start with **3+ (primary)** to see whether feedback improves later predictions. A positive quiz-only minus live error favors personalization. A negative experimental minus live error favors the experimental model. Intervals resample accounts and appear at five accounts. Treat small samples as preliminary. Users choose scents and may already have seen scores, including when rating via Log a scent. The report measures agreement with ratings, not which top-five list people prefer.
+The report groups snapshots by version. Start with **3+ (primary)**. It compares six forecasts against the same first ratings after at least three earlier ratings. Error is the mean absolute difference in stars per account, averaged equally across accounts. Lower is better. A positive popularity minus live difference favors live. The 95% intervals resample accounts and appear from five accounts. Treat small samples as preliminary.
+
+Check the paired counts, product categories, earlier rating counts, visibility groups, review volume and equal-product result. A large change when products get equal weight suggests the most frequently rated products drove the result. Rows labeled **no public score required** retain products without reviews, with ensemble weights redistributed among the remaining models. Earlier snapshots stay in separate version groups. Never fill those gaps from a later catalog. People choose which products to rate, so this measures prediction error on rated items. It cannot tell us which list people would prefer.
+
+Keep ensemble weights equal. A future learned version needs separate training permission, enough independent accounts, a separate validation set, an untouched test set and its own version identifier.
+
+For a separate offline experiment, `python -m tools.evaluation.train_quiz_candidate --balance-products` requires NumPy. It gives each product equal total weight using frequencies within each simulated training pass. Compare with the unweighted run on the same held-out lines. The simulation lists any categories without products on both sides of the split and omits them from both runs. This mode cannot overwrite the shipped weights. Real-user training needs separate permission. Keep users and future outcomes out of training folds, calculate weights on training rows only and check results by exposure and review volume. Weighting cannot recover preferences for unseen products.
 
 ## Separate invitation study
 

@@ -8,6 +8,7 @@ from statistics import mean
 import numpy as np
 
 from tools.evaluation.evaluate_ranking import pair_accuracy, read
+from tools.evaluation.product_balance import product_weights, shared_categories
 from backend.library_api import CATALOG, MIXES
 from model.feedback import shrink
 from model.personalization import Matcher, score_for, clipped
@@ -54,20 +55,26 @@ def simulate(model, pool, seed, people, scenario):
         yield answers, entries
 
 
-def fit(features, target):
+def fit(features, target, products=None):
     matrix = np.asarray(features)
+    if products is not None:
+        # Fit counts separately in each training pass. Never count test products.
+        scale = np.sqrt(product_weights(products))
+        matrix = matrix * scale[:, None]
+        target = np.asarray(target) * scale
     return np.linalg.solve(matrix.T @ matrix + 20*np.eye(matrix.shape[1]), matrix.T @ target).round(8).tolist()
 
 
-def train(model, pool):
-    xs, ys = [], []
+def train(model, pool, *, balance_products=False):
+    xs, ys, ids = [], [], []
     for quiz, rows in simulate(model, pool, 513, 2000, 'mixed'):
         signal = signals(quiz)
         for pid, y in rows:
             xs.append(model.inputs(pid, signal))
             ys.append(y)
-    prior = fit(xs, ys)
-    xs, ys = [], []
+            ids.append(pid)
+    prior = fit(xs, ys, ids if balance_products else None)
+    xs, ys, ids = [], [], []
     # Learn feedback on fresh people, using only earlier items as predictors.
     for quiz, rows in simulate(model, pool, 810, 1000, 'mixed'):
         signal = signals(quiz)
@@ -77,8 +84,9 @@ def train(model, pool):
             if history:
                 xs.append(model.feedback(pid, history))
                 ys.append(residual)
+                ids.append(pid)
             history[pid] = residual
-    return dict(prior=prior, feedback=fit(xs, ys))
+    return dict(prior=prior, feedback=fit(xs, ys, ids if balance_products else None))
 
 
 def summarize(groups):
@@ -137,7 +145,10 @@ def proxy(model, path, category):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--save', action='store_true')
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument('--save', action='store_true')
+    mode.add_argument('--balance-products', action='store_true',
+                      help='Compare equal product weights on simulated training data without saving the model')
     cli.add_argument('--amazon', nargs=2, metavar=('PERFUME', 'CANDLE'))
     cli.add_argument('--report')
     args = cli.parse_args()
@@ -148,9 +159,11 @@ if __name__ == '__main__':
     held = set(Random(172).sample(lines, len(lines)//4))
     for pid,p in model.items.items():
         (test_pool if model.lines[pid] in held else fit_pool)[p['category']].append(pid)
-    assert set(fit_pool) == set(test_pool)
-    model.weights = train(model, fit_pool)
-    result = {'weights':model.weights, 'held_lines':len(held), 'fit_profiles':3000,
+    omitted = sorted(fit_pool.keys() ^ test_pool.keys())
+    fit_pool, test_pool = shared_categories(fit_pool, test_pool)
+    model.weights = train(model, fit_pool, balance_products=args.balance_products)
+    result = {'balance_products': args.balance_products, 'omitted_categories': omitted,
+              'weights':model.weights, 'held_lines':len(held), 'fit_profiles':3000,
               'test_profiles_per_case':200, 'cases':{}}
     for scenario in ('mixed', 'noisy', 'reversals', 'family_only'):
         result['cases'][scenario] = trial(model, test_pool, scenario)

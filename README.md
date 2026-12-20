@@ -31,9 +31,9 @@ Scentbook multiplies predicted stars by 20 and rounds the result. A **90% match*
 
 Can the fourth recommendation reflect more of a person's favorite notes without changing the first pick? The [ranking rule](model/personalization.py) allows a replacement within 0.20 predicted stars when it fits the person's choices better.
 
-Across **288 synthetic quizzes**, the rule changed 116 lists and kept every first pick. The five slots together covered **212 distinct products**, up from 183. Mean predicted stars dipped from 4.38 to 4.37. [Reproduce the comparison](tools/evaluation/quiz_fourth_check.py) with the bundled catalog after setup.
+Across **288 synthetic quizzes**, the rule changed 116 lists and kept every first pick. The five slots together covered **224 distinct products**, up from 192 on the current catalog. Mean predicted stars dipped from 4.38 to 4.37. [Reproduce the comparison](tools/evaluation/quiz_fourth_check.py) with the bundled catalog after setup.
 
-The rule increased variety in the simulation. We still need to test whether people prefer those picks. Regular accounts can turn prediction comparisons off in Account → Privacy. The [invitation study](docs/pilot.md) requires separate enrollment.
+The rule increased variety in the simulation. We still need to test whether people prefer those picks. Regular accounts can turn off [prediction comparisons and evaluation exports](docs/pilot.md#compare-predictions-on-regular-accounts) together in Account → Privacy. The [invitation study](docs/pilot.md) requires separate enrollment.
 
 ## Local development
 

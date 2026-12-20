@@ -9,19 +9,18 @@ from statistics import mean
 
 from backend.library_api import CATALOG, KEYS, MIXES
 from model.feedback import HISTORY_LIMIT
+from tools.reports.eligibility import EVALUATION_ROWS
 from model.quiz_preferences import REFERENCE
 from model.personalization import Matcher, clipped, score_for
 from model.profile_matcher import ProfileMatcher
 from model.survey_model import FAMILIES, GRIDS, person_features, predict_rating
 
 QUERY = f"""
-select s.profile_id,s.product_id,s.stars,s.rated_at,s.first_rated_at,
+select r.profile_id,r.product_id,r.stars,r.rated_at,r.first_rated_at,
        q.id,{','.join('case when q.preferences is null then q.' + k + ' end' if k in REFERENCE else 'q.' + k for k in KEYS)}
-from shelf s left join survey_responses q
-  on q.id=s.prediction_response_id and q.visitor_id=s.profile_id
-     and q.created_at<=s.first_rated_at
-where s.stars is not null
-order by s.profile_id,s.first_rated_at,s.product_id
+{EVALUATION_ROWS}
+  and q.created_at<=r.first_rated_at
+order by r.profile_id,r.first_rated_at,r.product_id
 """
 
 

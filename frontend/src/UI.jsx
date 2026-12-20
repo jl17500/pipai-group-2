@@ -4,7 +4,7 @@ import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
 import { useApp } from "./store";
 
-export function ComparisonSetting({ compact = false }) {
+export function ComparisonSetting() {
   const { profile, update, busy } = useApp();
   const description = useId();
   if (profile.isTest || profile.pilotTag || profile.comparePredictions == null) return null;
@@ -13,20 +13,18 @@ export function ComparisonSetting({ compact = false }) {
       <label className="toggle">
         <input
           type="checkbox"
-          aria-describedby={compact ? undefined : description}
+          aria-describedby={description}
           checked={profile.comparePredictions}
           disabled={busy}
           onChange={(e) => update("feedback-settings", { compare: e.target.checked },
-            e.target.checked ? "Prediction comparison on" : "Comparison data deleted")}
+            e.target.checked ? "Evaluation on" : "Evaluation off")}
         />
-        Test predictions with my ratings
+        Help improve recommendations
       </label>
-      {!compact && (
-        <p className="hint" id={description}>
-          We keep your first rating and which screen you used, even after edits.
-          Turn off to delete comparisons only.
-        </p>
-      )}
+      <p className="hint" id={description}>
+        We compare predictions and export quiz preferences, ratings and score visibility
+        under a coded ID. Turn off anytime. Training needs separate permission.
+      </p>
     </div>
   );
 }

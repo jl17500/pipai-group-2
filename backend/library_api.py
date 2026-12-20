@@ -17,6 +17,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from backend import pilot
 from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
+from model.profile_matcher import PROFILE_POLICY, profile_prediction
+from model.ensemble import VERSION as ENSEMBLE_VERSION, ensemble
 from model.personalization import ADDITIONS, LABELS, Matcher, POLICY, care_mix, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
@@ -68,7 +70,7 @@ if os.getenv("SCENTBOOK_QUIZ_CANDIDATE") == "1":
 elif os.getenv("SCENTBOOK_PROFILE_MODEL") == "1":
     from model.profile_matcher import ProfileMatcher
     MATCHER = ProfileMatcher(CATALOG, MIXES)
-    POLICY = "v2+profile-pooling-experimental-1"
+    POLICY = PROFILE_POLICY
 else:
     MATCHER = Matcher(CATALOG, MIXES)
 # Separate new recommendation batches in top_five_report without relabeling
@@ -446,11 +448,27 @@ def feedback_settings(db, uid, username, rid, data):
     return uid
 
 
-def compare_forecasts(item, answers, history, scores, source):
+def compare_forecasts(item, answers, history, scores, data):
     """Only the old history is available here. Never accept a forecast from the browser."""
     predictor, version = pilot.experiment()
     candidate = predictor.scores(answers, history, target=item["id"])
-    return dict(quiz_only=score_for(item, (scores[0], {})), candidate=score_for(item, candidate),
+    source = data.get("source")
+
+    # A missing visibility signal is unknown. A missing public score has no substitute.
+    def observed(key):
+        value = data.get(key)
+        return value if type(value) is bool else None
+
+    predictions = dict(live=score_for(item, scores), quiz_only=score_for(item, (scores[0], {})),
+                       candidate=score_for(item, candidate), popularity=item.get("average"),
+                       no_amazon=profile_prediction(item, MATCHER.items, scores[0], history))
+    combined, count = ensemble(predictions)
+    # The live estimate already has its own column on the same shelf row.
+    del predictions["live"]
+    return dict(predictions, ensemble=combined, ensemble_count=count, ensemble_version=ENSEMBLE_VERSION,
+                no_amazon_version=PROFILE_POLICY, popularity_version="public-average-1",
+                category=item["category"], review_count=item.get("reviewCount"),
+                match_seen=observed("seen"), reviews_seen=observed("reviewsSeen"),
                 candidate_version=version, prior_count=len(history),
                 source=source if source in ("log", "detail") else "unknown")
 
@@ -488,7 +506,7 @@ def rate(db, uid, username, rid, data):
         if (not previous and not pilot.member() and prediction is not None
                 and getattr(g, "compare_ratings", False)):
             try:
-                forecasts = compare_forecasts(item, answers, history, scores, data.get("source"))
+                forecasts = compare_forecasts(item, answers, history, scores, data)
                 comparison = Jsonb(dict(forecasts, stars=stars))
             except Exception:
                 # An unavailable experimental predictor must never block saving a rating.
