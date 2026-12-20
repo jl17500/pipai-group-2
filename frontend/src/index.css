@@ -1460,6 +1460,10 @@ dialog .toast {
 dialog.account {
   height: fit-content;
 }
+.account-name {
+  padding-right: 36px;
+  overflow-wrap: anywhere;
+}
 .modal-tools {
   position: sticky;
   top: 32px;
@@ -2890,7 +2894,7 @@ dialog.log .sheet {
 .price-jump b {
   font-size: 1.08em;
 }
-.price-jump svg {
+.card-footer svg {
   width: 15px;
   height: 15px;
 }
@@ -2914,12 +2918,24 @@ dialog.log .sheet {
   letter-spacing: 0;
 }
 .review-link {
+  display: inline;
   font-size: 15px;
   color: var(--ink);
   font-weight: 650;
+}
+.review-link span {
   white-space: nowrap;
 }
-.price-jump {
+.review-link small {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.explore .card-footer {
+  margin-top: auto;
+}
+.card-footer {
   color: var(--forest);
   justify-content: flex-start;
   gap: 4px;
@@ -2929,7 +2945,11 @@ dialog.log .sheet {
   text-align: left;
   overflow-wrap: anywhere;
 }
-.price-jump:hover,
+.card-review {
+  color: var(--muted);
+  font-weight: 500;
+}
+.card-footer:hover,
 .review-link:hover {
   text-decoration: underline;
 }
@@ -2999,7 +3019,7 @@ dialog.log .sheet {
   font-size: 14px;
 }
 @media (max-width: 560px) {
-  .price-jump {
+  .card-footer {
     font-size: 13px;
     gap: 3px;
   }

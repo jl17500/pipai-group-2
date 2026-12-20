@@ -278,7 +278,7 @@ export function Discover({ brandPath }) {
           </div>
         )}
         {catalog.length ? (
-          <Grid items={visible.slice(0, limit)} showMatch={sort === "match"} />
+          <Grid discover items={visible.slice(0, limit)} showMatch={sort === "match"} />
         ) : (
           <LoadingGrid />
         )}

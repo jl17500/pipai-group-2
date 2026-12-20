@@ -33,7 +33,9 @@ def merge(offers, rows, day):
     lookup = {(pid, o["url"]): o for pid, group in offers.items() for o in group}
     for row in rows:
         offer = lookup.pop((row["product_id"], row["url"]))
-        if any(row[k] != offer[k] for k in ("size", "store")):
+        # Existing CSVs can still contain the retailer's original size label.
+        sizes = (offer["size"], offer.get("rawSize", offer["size"]))
+        if row["store"] != offer["store"] or row["size"] not in sizes:
             raise ValueError("Size or retailer changed. Review the variant first.")
         if latest <= date.fromisoformat(offer["date"]):
             raise ValueError("Supply a later observation date.")

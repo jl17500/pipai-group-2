@@ -81,8 +81,7 @@ function PriceChart({ timeline, size, days }) {
                 : lines.length > 1
                   ? "Lowest price"
                   : lines[0].store}
-            {" · "}
-            {size}
+            {size && " · " + size}
           </span>
           <div className="chart-amount">
             <strong>{priceText(quote?.price)}</strong>

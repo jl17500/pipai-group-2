@@ -16,7 +16,7 @@ export function variantsFor(offers = []) {
 
 // Order the buttons independently of the preferred size for store comparisons.
 function volume(label) {
-  const quantity = parseFloat(label);
+  const quantity = parseFloat(label.split(" · ").at(-1));
   if (/gallon/i.test(label)) return (quantity || 1) * 3785.41;
   if (!Number.isFinite(quantity)) return Infinity;
   if (/liter/i.test(label)) return quantity * 1000;
@@ -25,7 +25,8 @@ function volume(label) {
 }
 
 export function sizeOptions(variants) {
-  return variants.map((v) => v.size).sort((a, b) => volume(a) - volume(b));
+  // At equal volume, "240 ml" precedes "240 ml Refill" even when the refill costs less.
+  return variants.map((v) => v.size).sort((a, b) => volume(a) - volume(b) || a.localeCompare(b));
 }
 
 export const noBudget = { min: "", max: "" };
