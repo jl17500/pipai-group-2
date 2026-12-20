@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
@@ -11,6 +13,30 @@ from tools.evaluation.cold_start_audit import scenarios
 
 
 class HeaderTests(unittest.TestCase):
+    def test_immutable_cache_only_for_existing_versioned_assets(self):
+        client = app.test_client()
+        self.addCleanup(setattr, app, "static_folder", app.static_folder)
+        with TemporaryDirectory() as folder:
+            app.static_folder = folder
+            (Path(folder) / "assets").mkdir()
+            for name in ("assets/index-Abc123_-.js", "assets/index.js", "discover.webp", "index.html"):
+                (Path(folder) / name).write_bytes(b"test")
+            for path in ("/", "/quiz", "/discover.webp", "/assets/index.js", "/assets/missing-12345678.js",
+                         "/assets/index-Abc123_-.js"):
+                with client.get(path) as response:
+                    self.assertEqual(response.cache_control.immutable, path == "/assets/index-Abc123_-.js", path)
+
+    def test_catalog_revalidates_each_encoding_separately(self):
+        client = app.test_client()
+        plain = client.get("/api/catalog?offers=4")
+        zipped = client.get("/api/catalog?offers=4", headers={"Accept-Encoding": "gzip"})
+        self.assertNotEqual(plain.headers["ETag"], zipped.headers["ETag"])
+        for encoding, prior in (("identity", plain), ("gzip", zipped)):
+            headers = {"Accept-Encoding": encoding, "If-None-Match": prior.headers["ETag"]}
+            result = client.get("/api/catalog?offers=4", headers=headers)
+            self.assertEqual(result.status_code, 304)
+            self.assertFalse(result.data)
+
     def test_https(self):
         with patch.dict(app.config, PRODUCTION=True, RATE_LIMITS=False):
             client = app.test_client()

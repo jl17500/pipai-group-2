@@ -87,6 +87,43 @@ def check_cards(page, url, rows):
     page.unroute("**/api/catalog*")
 
 
+def check_gallery_and_log(page, url, width):
+    page.goto(url + "/?product=care-4969962537004", wait_until="domcontentloaded")
+    gallery = page.locator("dialog .note-gallery")
+    expect(gallery).to_be_visible()
+    expect(gallery).to_have_accessible_name("Scent notes")
+    expect(gallery).to_have_attribute("tabindex", "0")
+    for _ in range(20):
+        page.keyboard.press("Tab")
+        if gallery.evaluate("el => el === document.activeElement"):
+            break
+    expect(gallery).to_be_focused()
+    assert gallery.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
+    for _ in range(3):
+        page.keyboard.press("ArrowRight")
+    expect(gallery).not_to_have_js_property("scrollLeft", 0)
+    page.keyboard.press("Escape")
+    page.locator("button.log:visible").first.click()
+    rows = page.locator(".log-results .row")
+    expect(rows.first).to_contain_text("Fiji")
+    expect(rows.first.locator("img.ready")).to_have_attribute("src", "/photos/old-spice-236.webp")
+    expect(rows.nth(1)).to_contain_text("Tide")
+    expect(rows.nth(2).locator("img.ready")).to_have_attribute("src", "/care/B0C6H24TP3.webp")
+    # Count completed transfers for this navigation, excluding cancelled preloads.
+    requests = page.evaluate("""performance.getEntriesByType('resource')
+        .filter(entry => entry.transferSize > 0).map(entry => new URL(entry.name).pathname)""")
+    assert requests.count("/api/catalog") == 1
+    banners = [path for path in requests if path in ("/discover.webp", "/discover-mobile.webp")]
+    assert banners == ["/discover-mobile.webp" if width <= 560 else "/discover.webp"], banners
+    page.locator(".log-picker input").fill("Mama Bee Belly Butter")
+    expect(rows.first.locator("img.ready")).to_have_attribute("src", "/care/B000Y16BEE.webp")
+    rows.first.click()
+    page.locator(".log-summary").click()
+    short = page.locator("dialog .note-gallery")
+    expect(short).to_be_visible()
+    assert short.evaluate("el => el.scrollWidth <= el.clientWidth && !el.hasAttribute('tabindex')")
+
+
 def check_edges(page, url):
     page.goto(url, wait_until="domcontentloaded")
 
@@ -167,6 +204,7 @@ if __name__ == "__main__":
             check_cards(page, base, rows)
             check_sizes(rows)
             check_edges(page, base)
+            check_gallery_and_log(page, base, width)
             assert not errors, errors
             print(width, len(rows), "cards passed", flush=True)
             page.close()

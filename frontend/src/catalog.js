@@ -97,7 +97,7 @@ export function catalog(rows) {
       const search = normalize(
         [brand, name, p.name, categories[p.category], aliases, ...(p.aliases || []), p.family, ...p.notes].join(" "),
       );
-      const variants = variantsFor(p.offers);
+      const variants = p.offers?.length ? variantsFor(p.offers) : [];
       return {
         ...p,
         brand,
@@ -112,9 +112,26 @@ export function catalog(rows) {
     .sort((a, b) => a.priority - b.priority);
 }
 
+// Only the unfiltered log uses these examples. Each round starts with a
+// different category, and the full catalog stays searchable for edits.
+const familiar = [
+  "old-spice-236", "care-tide-original", "care-amz-B0C6H24TP3",
+  "care-pantene-rose", "B083GNLFD9", "care-method-pure-peace",
+  "care-538465337388", "care-gain-original", "old-spice-54",
+  "care-herbal-rose", "care-6562357117030", "care-amz-B0846GC23M",
+];
+
+export function suggestedScents(products, byId, rated) {
+  const start = Object.keys(rated).length % familiar.length;
+  const rotation = [...familiar.slice(start), ...familiar.slice(0, start)];
+  const first = rotation.map((id) => byId[id]).filter((p) => p && !rated[p.id]);
+  const shown = new Set(first.map((p) => p.id));
+  return first.concat(products.filter((p) => !rated[p.id] && !shown.has(p.id)));
+}
+
 export function search(products, query, category = "all", family = "") {
   const text = normalize(query).replace(/\blv\b/g, "louis vuitton");
-  const terms = text.split(" ");
+  const terms = text ? text.split(" ") : [];
   const results = products.filter(
     (p) =>
       (category === "all" || p.category === category) &&

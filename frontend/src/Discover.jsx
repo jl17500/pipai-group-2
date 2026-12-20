@@ -137,14 +137,19 @@ export function Discover({ brandPath }) {
     // A phone keyboard may already have scrolled the search box into view.
     if (searching && !brandPath) window.scrollTo({ top: 0, behavior: "instant" });
   }, [searching, brandPath]);
+  const matches = useMemo(
+    () => search(products, query, category, family),
+    [products, query, category, family],
+  );
   useEmptySearch(
     query,
     category,
-    query.trim().length >= 2 && products.length > 0 && !search(products, query, category).length,
+    query.trim().length >= 2 && products.length > 0 && !matches.length &&
+      (!family || !search(products, query, category).length),
   );
   const visible = useMemo(() => {
     const results = priced(
-      search(products, query, category, family).filter((p) => !hideTried || !rated[p.id]),
+      matches.filter((p) => !hideTried || !rated[p.id]),
       budget,
       compare,
       sort,
@@ -153,7 +158,7 @@ export function Discover({ brandPath }) {
     if (sort === "Name A–Z") results.sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "Top review scores") results.sort((a, b) => (b.average || 0) - (a.average || 0));
     return results;
-  }, [products, query, category, family, hideTried, sort, rated, compare, budget, profile]);
+  }, [matches, hideTried, sort, rated, compare, budget, profile]);
   useEffect(() => {
     if (!nextBatch.current) return;
     // Recheck after each batch so tall viewports can fill without another scroll.

@@ -14,7 +14,7 @@ test("Amazon care products keep their listing images, searchable accents and rat
   assert.ok(search(imported, "kerastase densifique", "shampoo").some(p => p.brand === "Kérastase"));
   assert.ok(search(imported, "olaplex", "shampoo").some(p => p.reviewCount === 67799));
   for (const p of imported) {
-    assert.deepEqual(photoSources(p), [p.image], p.id);
+    assert.deepEqual(photoSources(p), ["/care/" + p.amazonParent + ".webp", p.image], p.id);
     assert.match(productTint(p), /^#[0-9a-f]{6}$/i, p.id);
   }
 });
@@ -57,9 +57,11 @@ test("a scent can be logged separately in every format", () => {
   }
 });
 
-test("brand records use their own image URL and have a fallback tint", () => {
+test("brand records keep their original source behind any starter thumbnails", () => {
+  const starters = new Set(["old-spice-236", "old-spice-54", "care-method-pure-peace"]);
   for (const p of products) {
-    assert.deepEqual(photoSources(p), [p.image], p.id);
+    const sources = starters.has(p.id) ? ["/photos/" + p.id + ".webp", p.image] : [p.image];
+    assert.deepEqual(photoSources(p), sources, p.id);
     assert.match(productTint(p), /^#[0-9a-f]{6}$/i, p.id);
   }
 });

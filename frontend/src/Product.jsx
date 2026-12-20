@@ -1,5 +1,5 @@
 import { track, ratingContext, useEmptySearch } from "./pilot";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Check,
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Art } from "./Art";
 import { notePhoto } from "./scents";
-import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
+import { recommendations, categories, scoreFor, search, suggestedScents, matchReason } from "./catalog";
 import { useApp } from "./store";
 import { FormError, SearchBox } from "./UI";
 import { money, shopLabel } from "./pricing";
@@ -433,6 +433,35 @@ function Recommendation({ item, source, deal = item.deal, savings }) {
   );
 }
 
+function NoteGallery({ product }) {
+  const title = useId();
+  const gallery = useRef(null);
+  const [scrollable, setScrollable] = useState(false);
+  useLayoutEffect(() => {
+    const el = gallery.current;
+    const measure = () => setScrollable(el.scrollWidth > el.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [product]);
+
+  return (
+    <>
+      <h3 id={title}>{product.scentLabel ? "Scent" : "Scent notes"}</h3>
+      <div className="note-gallery" ref={gallery} role="group" aria-labelledby={title}
+        tabIndex={scrollable ? 0 : undefined}>
+        {product.notes.map((n) => (
+          <div key={n}>
+            <span>{notePhoto(n) ? <img loading="lazy" src={notePhoto(n)} alt="" /> : <Leaf />}</span>
+            {n}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function Detail({ p, section, initialSize, comparison, active }) {
   const { products, rated, open, profile } = useApp();
   const [size, setSize] = useState(initialSize);
@@ -579,15 +608,7 @@ export function Detail({ p, section, initialSize, comparison, active }) {
         <div className={panel === "shop" ? "detail-sections prices-first" : "detail-sections"}>
           {p.notes.length > 0 && (
             <section className="scent-notes">
-              <h3>{p.scentLabel ? "Scent" : "Scent notes"}</h3>
-              <div className="note-gallery">
-                {p.notes.map((n) => (
-                  <div key={n}>
-                    <span>{notePhoto(n) ? <img loading="lazy" src={notePhoto(n)} alt="" /> : <Leaf />}</span>
-                    {n}
-                  </div>
-                ))}
-              </div>
+              <NoteGallery product={p} />
               {shared.length > 0 && (
                 <p className="hint">
                   Shares {new Intl.ListFormat("en").format(shared.slice(0, 3))} with {comparison.source.name}.
@@ -695,7 +716,7 @@ function PredictionResult({ result, done, again }) {
 }
 
 export function Log({ active, onRated, failed }) {
-  const { products, rated, profile, busy, open } = useApp();
+  const { products, byId, rated, profile, busy, open } = useApp();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [limit, setLimit] = useState(20);
@@ -712,13 +733,21 @@ export function Log({ active, onRated, failed }) {
     summary.current.focus({ preventScroll: true });
     logScroll.current = null;
   }, [active]);
-  const results = search(products, query, category);
+  const results = useMemo(
+    () => query.trim() || category !== "all"
+      ? search(products, query, category)
+      : suggestedScents(products, byId, rated),
+    [products, byId, query, category, rated],
+  );
   useEmptySearch(query, category, active && !selected && products.length > 0 && !results.length);
 
   function backToResults() {
     setSelected(null);
     setResult(null);
-    requestAnimationFrame(() => lastRow.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      const row = lastRow.current?.isConnected ? lastRow.current : resultsPane.current?.querySelector(".row");
+      row?.focus({ preventScroll: true });
+    });
   }
 
   function filter(text, group) {
