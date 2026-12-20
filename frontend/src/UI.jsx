@@ -4,6 +4,36 @@ import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
 import { useApp } from "./store";
 
+export function ComparisonSetting({ compact = false }) {
+  const { profile, update, busy } = useApp();
+  if (profile.isTest || profile.pilotTag || profile.comparePredictions == null) return null;
+  const setting = (
+    <div className="comparison">
+      <label className="toggle">
+        <input
+          type="checkbox"
+          checked={profile.comparePredictions}
+          disabled={busy}
+          onChange={(e) => update("feedback-settings", { compare: e.target.checked },
+            e.target.checked ? "Prediction comparison on" : "Comparison data deleted")}
+        />
+        Compare my new ratings
+      </label>
+      <p className="hint">
+        Let the team compare predictions from your quiz and past ratings with your first score
+        for each new scent, even after edits. We also save where you rated it in the app.
+        Turn this off in Account to delete comparison data and keep your ratings.
+      </p>
+    </div>
+  );
+  return compact ? (
+    <details className="comparison-option">
+      <summary>Help test predictions (optional)</summary>
+      {setting}
+    </details>
+  ) : setting;
+}
+
 export function Modal({ close, cancel, back, backLabel, title, children }) {
   const ref = useRef();
   useEffect(() => {

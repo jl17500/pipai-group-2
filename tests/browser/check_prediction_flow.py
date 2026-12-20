@@ -85,7 +85,14 @@ def run(browser, url, width, height, stars):
 
     pid = "care-4439539646534"
     predicted = profile()["estimates"][pid]
+    expect(page.locator(".rating-prompt")).to_contain_text("0 of 5 rated")
     select_shampoo(first_rating=True)
+    dialog.locator(".comparison-option summary").click()
+    consent = dialog.get_by_role("checkbox", name="Compare my new ratings")
+    expect(consent).not_to_be_checked()
+    consent.click()
+    expect(consent).to_be_checked()
+    assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
     expect(dialog.locator(".prediction-result")).to_have_count(0)
     dialog.get_by_role("button", name=f"{stars} stars", exact=True).click()
     summary = dialog.locator(".log-summary")
@@ -105,12 +112,30 @@ def run(browser, url, width, height, stars):
     row = profile()["ratings"][0]
     assert row["id"] == pid and row["firstPrediction"] == predicted and row["stars"] == stars
     dialog.get_by_text("Done", exact=True).click()
-    expect(prompt).to_have_count(0)
+    expect(prompt).to_be_visible()
+    expect(page.locator(".rating-prompt")).to_contain_text("1 of 5 rated")
     select_shampoo()
     dialog.get_by_role("button", name="2 stars", exact=True).click()
     dialog.get_by_text("Update rating", exact=True).click()
     expect(dialog).to_have_count(0)
     assert profile()["ratings"][0]["firstPrediction"] == predicted
+    expect(page.locator(".rating-prompt")).to_contain_text("1 of 5 rated")
+    page.locator("header .account").click()
+    expect(consent).to_be_checked()
+    consent.click()
+    expect(consent).not_to_be_checked()
+    page.keyboard.press("Escape")
+    if width == 320:
+        with page.expect_response("**/api/feedback-settings"):
+            page.get_by_role("button", name="Dismiss rating reminder").click()
+    else:
+        for product in profile()["matches"][:4]:
+            assert page.request.post(url + "api/rate", data={"id": product["id"], "stars": 4}).ok
+        assert len(profile()["ratings"]) == 5
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator(".profile-banner")).to_be_visible()
+    expect(prompt).to_have_count(0)
+    assert not profile()["comparePredictions"]
     page.close()
     return predicted
 

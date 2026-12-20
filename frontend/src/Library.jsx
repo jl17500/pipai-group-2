@@ -21,7 +21,7 @@ import {
 import { bestMatch, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, noBudget, priced, money } from "./pricing";
-import { Empty, FormError, SearchBox, PriceRange } from "./UI";
+import { ComparisonSetting, Empty, FormError, SearchBox, PriceRange } from "./UI";
 import { Row, Grid } from "./Product";
 
 const dateText = (value) =>
@@ -388,6 +388,7 @@ export function Account({ selectProfile }) {
         {switcher}
         {manageAccount}
         <h3>Privacy</h3>
+        <ComparisonSetting />
         <label className="toggle">
           <input
             type="checkbox"

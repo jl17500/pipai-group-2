@@ -14,8 +14,9 @@ export function track(kind, id, category) {
   active?.send({ kind, id, category });
 }
 
-export function ratingContext(id, source) {
-  return active ? { source, seen: active.seen.has(id) } : {};
+export function ratingContext(id, source, comparing) {
+  if (active) return { source, seen: active.seen.has(id) };
+  return comparing ? { source } : {};
 }
 
 export function useEmptySearch(query, category, noResults) {

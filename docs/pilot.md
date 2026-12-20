@@ -12,16 +12,33 @@ If that goes well, aim for 30 to 50 people in total. These are suggested targets
 Keep the same account after a release. A retake starts a new set of picks while preserving ratings and bookmarks.
 Earlier quizzes may lack a record of the original result. Retaking does not restore that record.
 
+## Compare predictions on regular accounts
+
+On **For you**, the rating reminder counts up to five different products. People can dismiss it and keep rating with **+**. Edits do not increase the count.
+
+In the rating form, expand **Help test predictions (optional)** and check **Compare my new ratings**, or use **Account → Privacy**. This is off by default. It works with an existing quiz. No invitation or retake is needed. Turning it off erases the extra comparison records and keeps the library. Removing a rating deletes its comparison. Adding it back does not count again.
+
+The server compares the current prediction, the experimental quiz model with feedback and the quiz alone. It uses the same quiz and earlier ratings before applying the new stars. Only the current prediction reaches the app. The comparison keeps the first stars even after edits, both extra forecasts, model versions, earlier rating count and the rating form used. Existing ratings provide context only. The comparison does not train a model or enable pilot tracking.
+
+### Rollout and reporting
+
+Apply [the schema migration and grants](operations.md#production-deployment) **before deploying the web update**. Use the default live model. Leave `SCENTBOOK_QUIZ_CANDIDATE` and `SCENTBOOK_PROFILE_MODEL` unset. The comparison runs during a first save without another worker. If experimental scoring fails, the rating still saves. Check logs for `Skipped model comparison`.
+
+Run the following on a trusted machine with authorized read access via `DATABASE_URL`. Keep the output private, especially for small groups.
+
+    python -m tools.reports.model_comparison
+
+The report groups results by model version and includes only records with three predictions. For each account it averages absolute errors in stars, then averages across accounts. Lower is better. Start with **3+ (primary)** to see whether feedback improves later predictions. A positive quiz-only minus live error favors personalization. A negative experimental minus live error favors the experimental model. Intervals resample accounts and appear at five accounts. Treat small samples as preliminary. Users choose scents and may already have seen scores, including when rating via Log a scent. The report measures agreement with ratings, not which top-five list people prefer.
+
+## Separate invitation study
+
 Ordinary signups stay outside the invitation study. The library saves current ratings
 and available forecasts made before each first rating. The [quiz report](../db/reports/quiz_results.sql)
 covers original suggestions with a saved result and uses the current linked rating.
 Obtain permission before using account data for research or training.
 Ratings personalize an account automatically. Retraining the shared model requires a separate review and release.
 
-## Optional study
-
-Use a private invitation when you need first ratings that survive edits, recorded impressions
-or a comparison with the experimental predictor. The link opens the normal quiz.
+Use a private invitation when you need recorded impressions or study outcomes that survive removal of a library rating. The link opens the normal quiz.
 Accounts on an isolated study database stay there. They do not transfer to production.
 Each link attaches to one profile. Register with the invited profile or sign into the intended
 account on the study site before opening the link.

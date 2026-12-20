@@ -73,6 +73,6 @@ node --test
 Pop-Location
 ```
 
-[Pull request checks](.github/workflows/checks.yml) · [Browser tests](tests/browser) · [Catalog sources](research/INTAKE.md) · [Quiz report](db/reports/quiz_results.sql)
+[Pull request checks](.github/workflows/checks.yml) · [Browser tests](tests/browser) · [Opt-in model comparison](docs/pilot.md#compare-predictions-on-regular-accounts) · [Catalog sources](research/INTAKE.md) · [Quiz report](db/reports/quiz_results.sql)
 
 Built by **PiPAI Group 2** in Fall 2026.

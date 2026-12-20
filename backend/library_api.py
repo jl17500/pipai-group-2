@@ -110,8 +110,9 @@ def recent_ratings(db, uid):
 
 
 def state(db, uid):
-    username, rid, sharing, has_email = db.execute(
-        "select username, current_response, sharing, email is not null from profiles where id=%s",
+    username, rid, sharing, has_email, comparing, hidden = db.execute(
+        """select username, current_response, sharing, email is not null,
+                  comparison_since is not null, rating_prompt_hidden from profiles where id=%s""",
         (uid,)).fetchone()
     saved = db.execute("select product_id from shelf where profile_id=%s and saved_at is not null "
                        "order by saved_at desc", (uid,)).fetchall()
@@ -132,6 +133,7 @@ def state(db, uid):
         result["needsQuiz"] = bool(username and has_email and not rid)
         return result
 
+    result.update(comparePredictions=comparing, ratingPromptHidden=hidden)
     answers = answers_for(db, rid)
     scores = MATCHER.scores(answers, ratings)
     if scores[1]:
@@ -211,7 +213,7 @@ def with_library(fn):
                 if not found and fn.__name__ not in ("profile", "enroll", "login", "logout"):
                     return jsonify(error="Session expired. Reload the page to continue."), 401
                 uid, username, rid, has_email = found or (None, None, None, False)
-                needs_account = fn.__name__ in ("recommendation", "follow", "sharing") or (
+                needs_account = fn.__name__ in ("recommendation", "follow", "sharing", "feedback_settings") or (
                     fn.__name__ == "matches" and "answers" not in data)
                 if needs_account and not (username and has_email and rid):
                     return jsonify(error="Sign in with email and finish the quiz first."), 403
@@ -424,6 +426,31 @@ def bookmark(db, uid, username, rid, data):
     return uid
 
 
+@api.post("/feedback-settings")
+@with_library
+def feedback_settings(db, uid, username, rid, data):
+    if set(data) == {"hidePrompt"} and type(data["hidePrompt"]) is bool:
+        db.execute("update profiles set rating_prompt_hidden=%s where id=%s", (data["hidePrompt"], uid))
+    elif set(data) == {"compare"} and type(data["compare"]) is bool:
+        if data["compare"]:
+            db.execute("update profiles set comparison_since=coalesce(comparison_since,now()) where id=%s", (uid,))
+        else:
+            db.execute("update profiles set comparison_since=null where id=%s", (uid,))
+            db.execute("update shelf set comparison=null where profile_id=%s and comparison is not null", (uid,))
+    else:
+        raise ValueError("Choose a rating preference.")
+    return uid
+
+
+def compare_forecasts(item, answers, history, scores, source):
+    """Only the old history is available here. Never accept a forecast from the browser."""
+    predictor, version = pilot.experiment()
+    candidate = predictor.scores(answers, history, target=item["id"])
+    return dict(quiz_only=score_for(item, (scores[0], {})), candidate=score_for(item, candidate),
+                candidate_version=version, prior_count=len(history),
+                source=source if source in ("log", "detail") else "unknown")
+
+
 @api.post("/rate")
 @with_library
 def rate(db, uid, username, rid, data):
@@ -433,10 +460,10 @@ def rate(db, uid, username, rid, data):
         raise ValueError("Choose a rating from 0.5 to 5 stars in half-star steps.")
     # An edit stays tied to the original exposure, even after taking another quiz.
     previous = db.execute("""select response_id, first_rated_at, prior_prediction, prediction_version, prediction_response_id, stars
-                             from shelf where profile_id=%s and product_id=%s and stars is not null""",
-                          (uid, pid)).fetchone()
-    first = prediction = version = context = None
-    if previous:
+                             from shelf where profile_id=%s and product_id=%s
+                               and (stars is not null or rated_at is not null)""", (uid, pid)).fetchone()
+    first = prediction = version = context = comparison = None
+    if previous and previous[-1] is not None:
         if previous[-1] != stars:
             pilot.event(db, "remove" if stars is None else "edit", rid, pid, CATEGORIES[pid])
         rid, first, prediction, version, context, _ = previous
@@ -451,7 +478,17 @@ def rate(db, uid, username, rid, data):
         if pilot.member():
             is_first = pilot.first_rating(db, MATCHER.items[pid], answers, history, rid, scores, version, stars, data)
             pilot.event(db, "rate" if is_first else "rerate", rid, pid, CATEGORIES[pid])
-        prediction = score_for(MATCHER.items[pid], scores)
+        item = MATCHER.items[pid]
+        prediction = score_for(item, scores)
+        # Cleared ratings retain rated_at. Re-adding one cannot create another first rating.
+        if (not previous and username and rid and not pilot.member() and prediction is not None
+                and db.execute("select comparison_since from profiles where id=%s", (uid,)).fetchone()[0]):
+            try:
+                forecasts = compare_forecasts(item, answers, history, scores, data.get("source"))
+                comparison = Jsonb(dict(forecasts, stars=stars))
+            except Exception:
+                # An unavailable experimental predictor must never block saving a rating.
+                current_app.logger.exception("Skipped model comparison")
         context = rid
         if rid and not db.execute("select 1 from suggestions where response_id=%s and product_id=%s",
                                   (rid, pid)).fetchone():
@@ -459,14 +496,16 @@ def rate(db, uid, username, rid, data):
     if stars is None:
         first = prediction = version = context = None
     db.execute("""insert into shelf (profile_id,product_id,stars,rated_at,response_id,
-                                    first_rated_at,prior_prediction,prediction_version,prediction_response_id)
-                  values (%s,%s,%s,clock_timestamp(),%s,%s,%s,%s,%s)
+                                    first_rated_at,prior_prediction,prediction_version,prediction_response_id,comparison)
+                  values (%s,%s,%s,clock_timestamp(),%s,%s,%s,%s,%s,%s)
                   on conflict (profile_id,product_id) do update set stars=excluded.stars,
                   rated_at=excluded.rated_at, response_id=excluded.response_id,
                   first_rated_at=excluded.first_rated_at, prior_prediction=excluded.prior_prediction,
                   prediction_version=excluded.prediction_version,
-                  prediction_response_id=excluded.prediction_response_id""",
-               (uid, pid, stars, rid if stars is not None else None, first, prediction, version, context))
+                  prediction_response_id=excluded.prediction_response_id,
+                  comparison=case when excluded.stars is null then null
+                                  else coalesce(shelf.comparison,excluded.comparison) end""",
+               (uid, pid, stars, rid if stars is not None else None, first, prediction, version, context, comparison))
     if rid and stars is not None:
         db.execute("""insert into product_ratings
             (response_id,product_id,category,stars,smelled,shown_rank,wildcard,predicted_rating,model_version)

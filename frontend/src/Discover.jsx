@@ -16,6 +16,7 @@ import {
   Star,
   SprayCan,
   Wind,
+  X,
 } from "lucide-react";
 import { Tile } from "./Art";
 import { notePhoto } from "./scents";
@@ -452,10 +453,17 @@ export function Matches() {
           <ScentProfile profile={profile} />
           <div className="title match-heading">
             <h2>Your matches</h2>
-            {!profile.ratings.length && (
-              <button className="link" onClick={() => open("log")}>
-                <Star aria-hidden="true" /> Rate a scent you know
-              </button>
+            {profile.ratings.length < 5 && !profile.ratingPromptHidden && !profile.isTest && (
+              <div className="rating-prompt">
+                <button className="link" onClick={() => open("log")}>
+                  <Star aria-hidden="true" /> Rate a scent you know
+                </button>
+                <span className="hint" role="status">{profile.ratings.length} of 5 rated</span>
+                <button className="dismiss-prompt" aria-label="Dismiss rating reminder" disabled={busy}
+                  onClick={() => update("feedback-settings", { hidePrompt: true })}>
+                  <X aria-hidden="true" />
+                </button>
+              </div>
             )}
           </div>
           <Grid items={matches.map((m) => byId[m.id])} matches={matches} />

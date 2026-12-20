@@ -1684,6 +1684,32 @@ dialog.account {
 .style-edit svg { width: 16px; }
 .match-heading { margin: clamp(24px, 4vw, 44px) 0 16px; gap: 6px 16px; }
 .match-heading .link { min-height: 40px; font-size: 15px; }
+.rating-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.dismiss-prompt {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--muted);
+}
+.dismiss-prompt svg { width: 17px; }
+@media (max-width: 380px) {
+  .rating-prompt { display: grid; grid-template-columns: 1fr auto; }
+  .rating-prompt .hint { grid-row: 2; }
+}
+.rating .comparison-option {
+  margin: 12px 0 0;
+  padding: 12px;
+  font-size: 14px;
+}
+.comparison .toggle { margin: 12px 0 6px; }
+.comparison input { flex-shrink: 0; }
+.rating .comparison p { margin: 0; }
 .match-page .routine { margin-bottom: 16px; }
 .routine {
   margin-top: 42px;

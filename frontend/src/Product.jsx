@@ -17,7 +17,7 @@ import { Art } from "./Art";
 import { notePhoto } from "./scents";
 import { recommendations, categories, scoreFor, search, matchReason } from "./catalog";
 import { useApp } from "./store";
-import { FormError, SearchBox } from "./UI";
+import { ComparisonSetting, FormError, SearchBox } from "./UI";
 import { money, shopLabel } from "./pricing";
 import Prices from "./Prices";
 import { Report } from "./Report";
@@ -184,7 +184,7 @@ function Rating({ p, onRated }) {
     setRatingError("");
     const saved = await update(
       "rate",
-      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail") },
+      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail", profile.comparePredictions) },
       !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
       (message) =>
         setRatingError((value ? "Couldn’t save your rating. " : "Couldn’t remove your rating. ") + message),
@@ -228,6 +228,7 @@ function Rating({ p, onRated }) {
       ) : (
         <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
       )}
+      {!previous && <ComparisonSetting compact />}
       <div className="actions">
         <button
           className="primary"
