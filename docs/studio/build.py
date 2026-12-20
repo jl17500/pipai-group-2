@@ -15,6 +15,8 @@ from backend.library_api import CATALOG
 
 OUT = ROOT / "frontend/dist/studio"
 OUT.mkdir(exist_ok=True)
+with (ROOT / "catalog" / "care_sources.csv").open(encoding="utf8") as source:
+    sources = {r["product_id"]: r for r in csv.DictReader(source)}
 IMAGES = Counter(r.get("photo") or r.get("image") for r in CATALOG)
 fields = "product_id,brand_or_store,product_name,category,scent_family,notes,source_url,image_url,review_flags,review_status,replacement_url,review_note".split(",")
 rows = []
@@ -26,13 +28,18 @@ for r in CATALOG:
     flags = []
     if uid == "B005OTXMWU":
         flags.append("wrong image")
+    image_status = sources.get(uid, {}).get("image_status")
+    reviewed = image_status in {"reviewed main photo", "reviewed alternate photo"}
+    if image_status == "check by eye":
+        flags.append("check by eye")
     if IMAGES[photo] > 1:
         flags.append("shared URL")
     if not brand:
         flags.append("missing store")
+    status = "Verified" if reviewed else "Pending"
     rows.append([uid, brand, r["name"], r["category"], r["family"], "; ".join(r["notes"]),
                  r.get("url") or "https://www.amazon.com/dp/" + uid, link, "; ".join(flags),
-                 "Wrong photo" if uid == "B005OTXMWU" else "Pending", "",
+                 "Wrong photo" if uid == "B005OTXMWU" else status, "",
                  "Tote bag shown instead of candle" if uid == "B005OTXMWU" else ""])
 rows.sort(key=lambda r: (r[0] != "B005OTXMWU", "shared URL" not in r[8], not r[8], r[3], r[1], r[2]))
 assert len(rows) == len({r[0] for r in rows})
@@ -66,8 +73,6 @@ assert sum(row[1] for row in targets) == len(CATALOG)
 write_csv("coverage.csv", [["category","total", *families, *("need_"+f for f in families), "need_total"]] + targets)
 # Preserve the original intake cohort so a rebuild never replaces completed
 # research with a new blank template when a coverage goal is reached.
-with (ROOT / "catalog" / "care_sources.csv").open(encoding="utf8") as source:
-    sources = {r["product_id"]: r for r in csv.DictReader(source)}
 care = sorted((p for p in CATALOG if "mix" not in p), key=lambda p: (p["category"], p["brand"], p["name"]))
 assert {p["id"] for p in care} == set(sources)
 fields = ["product_id", "category", "brand", "name", "family", "notes", "image", "average", "reviewCount"]

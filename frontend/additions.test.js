@@ -6,6 +6,18 @@ import { photoSources, productTint } from "./src/productArt.js";
 
 const additions = JSON.parse(readFileSync(new URL("../catalog/additions.json", import.meta.url)));
 const products = catalog(additions);
+const amazonCare = JSON.parse(readFileSync(new URL("../catalog/amazon_care.json", import.meta.url)));
+
+test("Amazon care products keep their listing images, searchable accents and rating counts", () => {
+  const imported = catalog(amazonCare);
+  assert.equal(imported.length, 3877);
+  assert.ok(search(imported, "kerastase densifique", "shampoo").some(p => p.brand === "Kérastase"));
+  assert.ok(search(imported, "olaplex", "shampoo").some(p => p.reviewCount === 67799));
+  for (const p of imported) {
+    assert.deepEqual(photoSources(p), [p.image], p.id);
+    assert.match(productTint(p), /^#[0-9a-f]{6}$/i, p.id);
+  }
+});
 
 test("common names, shorthand and spelling variants find the intended fragrances", () => {
   for (const [query, expected] of [

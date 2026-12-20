@@ -115,8 +115,8 @@ class ColdStart(unittest.TestCase):
     def test_bundled_links_match_reference_and_preserve_exclusions(self):
         import hashlib
         links = load_links("bundled", CATALOG)
-        from model.personalization import ADDITIONS
-        additions = {p["id"] for p in ADDITIONS}
+        from model.personalization import ADDITIONS, AMAZON_CARE
+        additions = {p["id"] for p in ADDITIONS + AMAZON_CARE}
         for pid in additions:
             self.assertEqual(links[pid], self.links[pid], pid)
         # Independently recorded from the private preview before packaging.

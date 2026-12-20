@@ -72,7 +72,7 @@ function ReviewLink({ p }) {
   const amazon = p.amazonParent || !p.url || host === "amazon.com";
   const domain = host === p.brand?.toLowerCase() + ".com" ? p.brand + ".com" : host;
   const source = amazon ? "Amazon" : domain || p.brand;
-  const title = amazon ? "Amazon Reviews 2023" : p.brand + " product reviews";
+  const title = amazon ? "Amazon product reviews" : p.brand + " product reviews";
   return (
     <>
       {" · "}

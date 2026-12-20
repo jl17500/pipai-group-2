@@ -21,7 +21,7 @@ Suppose you love the scent of a shampoo but dislike what it does to your hair. A
 
 | Step | What happens | Code |
 | --- | --- | --- |
-| Start with a quiz | React collects nine ranked choices and optional preferences. The Flask API uses the quiz to score [4,359 products](docs/catalog-sources.md) and select five distinct scent lines. | [Quiz](frontend/src/Quiz.jsx) · [Ranking](model/personalization.py) |
+| Start with a quiz | React collects nine ranked choices and optional preferences. The Flask API uses the quiz to score [8,236 products](docs/catalog-sources.md) and select five distinct scent lines. | [Quiz](frontend/src/Quiz.jsx) · [Ranking](model/personalization.py) |
 | Save a rating | The API records the forecast and model version in PostgreSQL before applying the rating. Editing the rating leaves the original forecast intact. | [API](backend/library_api.py) · [Schema](db/ratings_schema.sql) |
 | Come back later | Up to 40 recent ratings adjust estimates for related products on that account. A retake replaces the picks and keeps ratings and bookmarks. Training the shared model is a separate step. | [Feedback](model/feedback.py) · [Selection rules](docs/recommendation-selection.md) |
 
@@ -31,7 +31,7 @@ Scentbook multiplies predicted stars by 20 and rounds the result. A **90% match*
 
 Can the fourth recommendation reflect more of a person's favorite notes without changing the first pick? The [ranking rule](model/personalization.py) allows a replacement within 0.20 predicted stars when it fits the person's choices better.
 
-Across **288 synthetic quizzes**, the rule changed 116 lists and kept every first pick. The five slots together covered **224 distinct products**, up from 192 on the current catalog. Mean predicted stars dipped from 4.38 to 4.37. [Reproduce the comparison](tools/evaluation/quiz_fourth_check.py) with the bundled catalog after setup.
+Across **288 synthetic quizzes**, the rule changed 118 lists and kept every first pick. The five slots together covered **269 distinct products**, up from 240 on the current catalog. Mean predicted stars dipped from 4.38 to 4.37. [Reproduce the comparison](tools/evaluation/quiz_fourth_check.py) with the bundled catalog after setup.
 
 The rule increased variety in the simulation. We still need to test whether people prefer those picks. Regular accounts can turn off [prediction comparisons and evaluation exports](docs/pilot.md#compare-predictions-on-regular-accounts) together in Account → Privacy. The [invitation study](docs/pilot.md) requires separate enrollment.
 

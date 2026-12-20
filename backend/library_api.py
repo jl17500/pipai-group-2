@@ -19,7 +19,7 @@ from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
 from model.profile_matcher import PROFILE_POLICY, profile_prediction
 from model.ensemble import VERSION as ENSEMBLE_VERSION, ensemble
-from model.personalization import ADDITIONS, LABELS, Matcher, POLICY, care_mix, score_for
+from model.personalization import ADDITIONS, AMAZON_CARE, LABELS, Matcher, POLICY, care_mix, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
 from model.quiz_preferences import Preferences, check_style, from_storage, version as quiz_version
@@ -50,6 +50,7 @@ for addition in ADDITIONS:
         product["mix"] = mix_key("perfume", [weights[f] for f in FAMILIES])
         MIXES.setdefault(product["mix"], ("perfume", weights))
     CATALOG.append(product)
+CATALOG.extend(AMAZON_CARE)
 
 LISTINGS = json.loads((CATALOG_DIR / "listings.json").read_text(encoding="utf8"))
 OFFERS = json.loads((CATALOG_DIR / "offers.json").read_text(encoding="utf8"))
@@ -75,7 +76,7 @@ else:
     MATCHER = Matcher(CATALOG, MIXES)
 # Separate new recommendation batches in top_five_report without relabeling
 # historical suggestions or changing the underlying prediction model.
-RANKING_POLICY = POLICY + "+distinct-lines-1+catalog-2"
+RANKING_POLICY = POLICY + "+distinct-lines-1+catalog-3"
 NOTE_LINKS = None
 if note_source := os.getenv("SCENTBOOK_QUIZ_NOTES", "bundled"):
     NOTE_LINKS = load_links(note_source, CATALOG)
