@@ -1,8 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { Art } from "./Art";
 import { invalidBudget } from "./pricing";
 import { useApp } from "./store";
+
+export function ComparisonSetting() {
+  const { profile, update, busy } = useApp();
+  const description = useId();
+  if (profile.isTest || profile.pilotTag || profile.comparePredictions == null) return null;
+  return (
+    <div className="comparison">
+      <label className="toggle">
+        <input
+          type="checkbox"
+          aria-describedby={description}
+          checked={profile.comparePredictions}
+          disabled={busy}
+          onChange={(e) => update("feedback-settings", { compare: e.target.checked },
+            e.target.checked ? "Evaluation on" : "Evaluation off")}
+        />
+        Help improve recommendations
+      </label>
+      <p className="hint" id={description}>
+        We compare predictions and export quiz preferences, ratings and score visibility
+        under a coded ID. Turn off anytime. Training needs separate permission.
+      </p>
+    </div>
+  );
+}
 
 export function Modal({ close, cancel, back, backLabel, title, children }) {
   const ref = useRef();
@@ -29,7 +54,7 @@ export function Modal({ close, cancel, back, backLabel, title, children }) {
     };
   }, []);
   useEffect(() => {
-    if (title !== "detail") return;
+    if (title !== "detail" && title !== "account") return;
     const dialog = ref.current;
     const tools = dialog.querySelector(".modal-tools");
     function syncIndicator() {

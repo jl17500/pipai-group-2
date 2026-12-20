@@ -12,16 +12,52 @@ If that goes well, aim for 30 to 50 people in total. These are suggested targets
 Keep the same account after a release. A retake starts a new set of picks while preserving ratings and bookmarks.
 Earlier quizzes may lack a record of the original result. Retaking does not restore that record.
 
+## Compare predictions on regular accounts
+
+On **For you**, the rating reminder counts up to five different products. People can dismiss it and keep rating with **+**. Edits do not increase the count.
+
+**Help improve recommendations** starts on for regular accounts after the quiz. The only switch is in **Account → Privacy**. Turning it off erases the extra comparison records, stops new comparisons across devices and excludes the account from future evaluation exports. Saved ratings, preferences, private recommendations and the separate public sharing choice stay intact. Dispose of older files separately. Re-enabling starts with future first ratings. Removing a rating deletes its comparison. Adding it back does not count again.
+
+Before applying the first stars for each new product, the server records these forecasts for evaluation.
+
+| Forecast | Inputs |
+|---|---|
+| Live | The current personalized prediction, including feedback learned from Amazon reviews |
+| Quiz only | The quiz estimate before personal rating adjustments |
+| Experimental | The existing synthetic quiz candidate with earlier ratings |
+| No Amazon | The same quiz estimates plus personal rating differences pooled by category and similar notes. This uses the existing profile model without Amazon review averages, item effects, fitted centers or feedback coefficients. |
+| Popularity | Published public average stars at rating time, including brand reviews. Review count measures reach. Missing scores stay unknown. |
+| Ensemble | Arithmetic mean of the available forecasts above. The snapshot records the number used. A missing forecast gets no weight. With no inputs the ensemble is missing. |
+
+Only the live prediction controls the app. The profile model also changes how ratings are combined, so its difference from live cannot isolate the effect of removing one coefficient. None of the comparisons re-rank the catalog, train a model, or enroll someone in the invitation study.
+
+The snapshot keeps the first stars through edits. The tab checks whether at least half of the personal score or public review label was visible before save. Only visibility flags for the rated product and the rating entry point accompany the rating. No ordinary browsing events are sent to the invitation study. A refresh, another device or a missing signal can hide earlier exposure. A quiz suggestion records an offer, never proof of a view.
+
+### Rollout and reporting
+
+Apply [the schema migration and grants](operations.md#production-deployment) **before deploying the web update**. Use the default live model. Leave `SCENTBOOK_QUIZ_CANDIDATE` and `SCENTBOOK_PROFILE_MODEL` unset. The comparison runs during a first save without another worker. If experimental scoring fails, the rating still saves. Check logs for `Skipped model comparison`.
+
+Run the following on a trusted machine with authorized read access via `DATABASE_URL`. Keep the output private, especially for small groups.
+
+    python -m tools.reports.model_comparison
+
+The report groups snapshots by version. Start with **3+ (primary)**. It compares six forecasts against the same first ratings after at least three earlier ratings. Error is the mean absolute difference in stars per account, averaged equally across accounts. Lower is better. A positive popularity minus live difference favors live. The 95% intervals resample accounts and appear from five accounts. Treat small samples as preliminary.
+
+Check the paired counts, product categories, earlier rating counts, visibility groups, review volume and equal-product result. A large change when products get equal weight suggests the most frequently rated products drove the result. Rows labeled **no public score required** retain products without reviews, with ensemble weights redistributed among the remaining models. Earlier snapshots stay in separate version groups. Never fill those gaps from a later catalog. People choose which products to rate, so this measures prediction error on rated items. It cannot tell us which list people would prefer.
+
+Keep ensemble weights equal. A future learned version needs separate training permission, enough independent accounts, a separate validation set, an untouched test set and its own version identifier.
+
+For a separate offline experiment, `python -m tools.evaluation.train_quiz_candidate --balance-products` requires NumPy. It gives each product equal total weight using frequencies within each simulated training pass. Compare with the unweighted run on the same held-out lines. The simulation lists any categories without products on both sides of the split and omits them from both runs. This mode cannot overwrite the shipped weights. Real-user training needs separate permission. Keep users and future outcomes out of training folds, calculate weights on training rows only and check results by exposure and review volume. Weighting cannot recover preferences for unseen products.
+
+## Separate invitation study
+
 Ordinary signups stay outside the invitation study. The library saves current ratings
 and available forecasts made before each first rating. The [quiz report](../db/reports/quiz_results.sql)
 covers original suggestions with a saved result and uses the current linked rating.
 Obtain permission before using account data for research or training.
 Ratings personalize an account automatically. Retraining the shared model requires a separate review and release.
 
-## Optional study
-
-Use a private invitation when you need first ratings that survive edits, recorded impressions
-or a comparison with the experimental predictor. The link opens the normal quiz.
+Use a private invitation when you need recorded impressions or study outcomes that survive removal of a library rating. The link opens the normal quiz.
 Accounts on an isolated study database stay there. They do not transfer to production.
 Each link attaches to one profile. Register with the invited profile or sign into the intended
 account on the study site before opening the link.

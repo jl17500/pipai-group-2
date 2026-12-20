@@ -193,3 +193,10 @@ create index if not exists limit_expiry on request_limits(expires);
 
 -- Edits on the matches page keep the submitted quiz and first five picks intact.
 alter table survey_responses add column if not exists perfume_style_override text;
+
+-- Earliest eligible rating. NULL uses the default (on), infinity means off.
+-- A finite time starts a new comparison period after the user turns it back on.
+alter table profiles add column if not exists comparison_since timestamptz;
+alter table profiles add column if not exists rating_prompt_hidden boolean not null default false;
+-- Extra predictions share the shelf row's original forecast, version and deletion lifecycle.
+alter table shelf add column if not exists comparison jsonb;

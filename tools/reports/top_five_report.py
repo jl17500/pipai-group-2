@@ -1,12 +1,18 @@
 """Read-only aggregate of the first five recommendations from each quiz response."""
 import json
 
+from tools.reports.eligibility import REGULAR_ACCOUNT
+
 # All five suggestions are inserted in one transaction (now() is constant).
 # Restrict to that first batch. Replacements can reuse the same rank.
-QUERY = """
+QUERY = f"""
 with batches as (
-  select s.*, min(created_at) over (partition by response_id) as first_at
+  select s.*, min(s.created_at) over (partition by s.response_id) as first_at
   from suggestions s
+  join survey_responses q on q.id=s.response_id
+  join profiles p on p.id=q.visitor_id
+  where {REGULAR_ACCOUNT}
+    and q.created_at >= coalesce(p.comparison_since, '-infinity')
 ), original as (
   select * from batches where created_at=first_at and shown_rank between 1 and 5
 ), complete as (

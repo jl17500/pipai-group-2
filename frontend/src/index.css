@@ -819,13 +819,13 @@ dialog.detail {
   overscroll-behavior-y: none;
 }
 @media not (forced-colors: active) {
-  dialog.detail {
+  dialog:is(.detail, .account) {
     scrollbar-width: none;
   }
-  dialog.detail::-webkit-scrollbar {
+  dialog:is(.detail, .account)::-webkit-scrollbar {
     display: none;
   }
-  .detail .modal-tools::after {
+  dialog:is(.detail, .account) .modal-tools::after {
     content: "";
     position: absolute;
     top: 22px;
@@ -889,13 +889,6 @@ dialog.detail .sheet {
 }
 .rating h3 {
   margin: 0;
-}
-.rating .rating-note {
-  margin: 9px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-  text-wrap: balance;
 }
 .rating .actions {
   margin-top: 12px;
@@ -1460,6 +1453,39 @@ dialog .toast {
 dialog.account {
   height: fit-content;
 }
+/* Align the indicator with the dialog edge, outside the padded account content. */
+dialog.account .modal-tools {
+  top: 0;
+  margin: -34px -34px 34px;
+}
+dialog.account .modal-tools .close {
+  top: 12px;
+  right: 12px;
+}
+@media (max-width: 560px) {
+  dialog.account .modal-tools {
+    margin: -26px -20px 26px;
+  }
+}
+.account-security[open] summary {
+  margin-bottom: 10px;
+}
+.account-security .link {
+  justify-content: flex-start;
+  min-height: 40px;
+}
+.account-security form {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.account-security form > p:first-child {
+  margin: 0;
+  font-size: 14px;
+}
+.account-security form label {
+  margin: 14px 0 8px;
+}
 .account-name {
   padding-right: 36px;
   overflow-wrap: anywhere;
@@ -1684,6 +1710,26 @@ dialog.account {
 .style-edit svg { width: 16px; }
 .match-heading { margin: clamp(24px, 4vw, 44px) 0 16px; gap: 6px 16px; }
 .match-heading .link { min-height: 40px; font-size: 15px; }
+.rating-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.dismiss-prompt {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--muted);
+}
+.dismiss-prompt svg { width: 17px; }
+@media (max-width: 380px) {
+  .rating-prompt { display: grid; grid-template-columns: 1fr auto; }
+  .rating-prompt .hint { grid-row: 2; }
+}
+.comparison .toggle { margin: 12px 0 6px; }
+.comparison input { flex-shrink: 0; }
 .match-page .routine { margin-bottom: 16px; }
 .routine {
   margin-top: 42px;

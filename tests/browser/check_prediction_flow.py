@@ -37,6 +37,8 @@ def run(browser, url, width, height, stars):
         is_mobile=width < 600, has_touch=width < 600,
     )
     page.set_default_timeout(8000)
+    pilot_events = []
+    page.on("request", lambda req: pilot_events.append(req.url) if "/api/pilot/events" in req.url else None)
     entry = {390: "quiz", 320: "quiz/", 1180: "?quiz=1"}[width]
     page.goto(url + entry, wait_until="domcontentloaded")
     dialog = page.locator("dialog")
@@ -85,7 +87,13 @@ def run(browser, url, width, height, stars):
 
     pid = "care-4439539646534"
     predicted = profile()["estimates"][pid]
+    expect(page.locator(".rating-prompt")).to_contain_text("0 of 5 rated")
     select_shampoo(first_rating=True)
+    comparison = dialog.get_by_role("checkbox", name="Help improve recommendations")
+    expect(dialog.locator(".rating input[type=checkbox]")).to_have_count(0)
+    expect(comparison).to_have_count(0)
+    assert profile()["comparePredictions"]
+    assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
     expect(dialog.locator(".prediction-result")).to_have_count(0)
     dialog.get_by_role("button", name=f"{stars} stars", exact=True).click()
     summary = dialog.locator(".log-summary")
@@ -97,7 +105,11 @@ def run(browser, url, width, height, stars):
     dialog.get_by_role("button", name="Back to log").click()
     expect(summary).to_be_focused()
     expect(dialog.get_by_role("button", name=f"{stars} stars", exact=True)).to_have_attribute("aria-pressed", "true")
-    dialog.get_by_text("Save & see prediction").click()
+    with page.expect_request("**/api/rate") as submission:
+        dialog.get_by_text("Save & see prediction").click()
+    context = submission.value.post_data_json
+    assert context["source"] == "log" and context["reviewsSeen"] is False
+    assert isinstance(context["seen"], bool)
     result = dialog.locator(".prediction-result")
     expect(result.locator("dd").first).to_have_text(f"{predicted:.1f}")
     expect(result.locator("dd").last).to_have_text(f"{stars:.1f}")
@@ -105,12 +117,70 @@ def run(browser, url, width, height, stars):
     row = profile()["ratings"][0]
     assert row["id"] == pid and row["firstPrediction"] == predicted and row["stars"] == stars
     dialog.get_by_text("Done", exact=True).click()
-    expect(prompt).to_have_count(0)
+    expect(prompt).to_be_visible()
+    expect(page.locator(".rating-prompt")).to_contain_text("1 of 5 rated")
     select_shampoo()
     dialog.get_by_role("button", name="2 stars", exact=True).click()
     dialog.get_by_text("Update rating", exact=True).click()
     expect(dialog).to_have_count(0)
     assert profile()["ratings"][0]["firstPrediction"] == predicted
+    expect(page.locator(".rating-prompt")).to_contain_text("1 of 5 rated")
+    page.locator("header .account").click()
+    expect(comparison).to_be_checked()
+    expect(dialog.get_by_role("checkbox", name="Share my ratings")).not_to_be_checked()
+    security = dialog.locator(".account-security")
+    security.locator("summary").click()
+    expect(security.get_by_label("Current password")).to_be_visible()
+    assert security.evaluate("""el => {
+        const [logout, remove] = el.querySelectorAll("button");
+        const title = el.querySelector("summary").getBoundingClientRect();
+        return logout.getBoundingClientRect().top - title.bottom >= 8 &&
+               Math.abs(logout.getBoundingClientRect().left - remove.getBoundingClientRect().left) < 1;
+    }""")
+    assert dialog.evaluate("el => el.scrollHeight > el.clientHeight && el.scrollWidth <= el.clientWidth")
+    if not page.evaluate("matchMedia('(forced-colors: active)').matches"):
+        expect(dialog).to_have_css("scrollbar-width", "none")
+        page.wait_for_function("""() => {
+            const tools = document.querySelector("dialog.account .modal-tools");
+            return parseFloat(getComputedStyle(tools, "::after").height) > 0;
+        }""", timeout=3000)
+    security.locator("summary").click()
+    comparison.click()
+    expect(comparison).not_to_be_checked()
+    page.keyboard.press("Escape")
+    if width == 320:
+        with page.expect_response("**/api/feedback-settings"):
+            page.get_by_role("button", name="Dismiss rating reminder").click()
+    else:
+        for product in profile()["matches"][:4]:
+            assert page.request.post(url + "api/rate", data={"id": product["id"], "stars": 4}).ok
+        assert len(profile()["ratings"]) == 5
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator(".profile-banner")).to_be_visible()
+    expect(prompt).to_have_count(0)
+    assert not profile()["comparePredictions"]
+    page.locator("header .account").click()
+    expect(comparison).not_to_be_checked()
+    if width == 1180:
+        comparison.click()
+        expect(comparison).to_be_checked()
+        page.keyboard.press("Escape")
+        page.locator("button.log:visible").first.click()
+        dialog.locator(".search input").fill("tide original")
+        dialog.locator(".log-results .row").filter(has_text="Tide").first.click()
+        dialog.locator(".log-summary .identity").click()
+        for selector in (".review-link", ".score-line"):
+            score = dialog.locator(selector).first
+            score.scroll_into_view_if_needed()
+            expect(score).to_be_in_viewport(ratio=0.5)
+        dialog.get_by_role("button", name="Back to log").click()
+        dialog.get_by_role("button", name="4 stars", exact=True).click()
+        with page.expect_request("**/api/rate") as submission:
+            dialog.get_by_text("Save & see prediction").click()
+        context = submission.value.post_data_json
+        assert context["seen"] and context["reviewsSeen"], context
+        expect(dialog.locator(".prediction-result")).to_be_visible()
+    assert not pilot_events
     page.close()
     return predicted
 

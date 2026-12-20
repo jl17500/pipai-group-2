@@ -60,19 +60,26 @@ class QuizCandidate(Matcher):
             sums[1] = 0.
         return [s/(m+k) for s, m, k in zip(sums, mass, (3., 2., 1., 2.))]
 
-    def scores(self, answers, ratings):
+    def scores(self, answers, ratings, *, target=None):
         if not answers:
             return super().scores(None, ratings)
         signal = signals(answers)
-        base = {pid: clipped(dot(self.weights['prior'], self.inputs(pid, signal)))
-                for pid in self.items}
-        errors = {}
+        # A background comparison needs only the rated product and its history.
+        history = {}
         for r in ratings:
             pid = r['id']
-            if pid in base and r.get('stars') is not None:
-                errors.setdefault(pid, r['stars'] - base[pid])
-            if len(errors) == HISTORY_LIMIT:
+            if pid in self.items and r.get('stars') is not None:
+                history.setdefault(pid, r['stars'])
+            if len(history) == HISTORY_LIMIT:
                 break
+        products = self.items if target is None else (target,)
+
+        def compute_prior(pid):
+            return clipped(dot(self.weights['prior'], self.inputs(pid, signal)))
+
+        base = {pid: compute_prior(pid) for pid in products}
+        errors = {pid: stars - (base[pid] if pid in base else compute_prior(pid))
+                  for pid, stars in history.items()}
         if not errors:
             return base, {}
         updated = {}

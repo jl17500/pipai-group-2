@@ -78,6 +78,8 @@ function ReviewLink({ p }) {
       {" · "}
       <a
         className="review-link"
+        data-watch="reviews_seen"
+        data-product={p.id}
         href={p.url || "https://www.amazon.com/dp/" + p.id}
         target="_blank"
         rel="noopener noreferrer"
@@ -103,7 +105,12 @@ function CardFooter({ p, discover }) {
   if (!discover) return null;
   const label = reviewLabel(p);
   return label ? (
-    <button className="card-footer card-review" onClick={() => open("detail", p.id)}>
+    <button
+      className="card-footer card-review"
+      data-watch="reviews_seen"
+      data-product={p.id}
+      onClick={() => open("detail", p.id)}
+    >
       {label}
     </button>
   ) : (
@@ -184,7 +191,7 @@ function Rating({ p, onRated }) {
     setRatingError("");
     const saved = await update(
       "rate",
-      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail") },
+      { id: p.id, stars: value, ...ratingContext(p.id, onRated ? "log" : "detail", profile.comparePredictions) },
       !value ? "Rating removed" : previous ? "Rating updated" : reveal ? "" : "Added to Tried",
       (message) =>
         setRatingError((value ? "Couldn’t save your rating. " : "Couldn’t remove your rating. ") + message),
@@ -223,11 +230,7 @@ function Rating({ p, onRated }) {
         </div>
         <b>{(hover || stars || 0).toFixed(1)}</b>
       </div>
-      {ratingError ? (
-        <FormError message={ratingError} />
-      ) : (
-        <p className="rating-note">Your ratings help us predict which scents you’ll like.</p>
-      )}
+      {ratingError && <FormError message={ratingError} />}
       <div className="actions">
         <button
           className="primary"

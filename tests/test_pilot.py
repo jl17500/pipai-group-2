@@ -73,6 +73,8 @@ class PilotTest(unittest.TestCase):
             self.assertTrue(all(v is not None for v in rows[0][3:]))
             self.assertEqual(rows[1][1],1)
             self.assertIsNone(rows[1][-1])
+            self.assertIsNone(db.execute("""select 1 from shelf s join pilot_members m on m.profile_id=s.profile_id
+                                            where m.id=%s and s.comparison is not null""", (self.mid,)).fetchone())
         with psycopg.connect(self.url) as db:
             data=report(db,True)
             self.assertGreaterEqual(data['performance']['with_quiz'],2)

@@ -21,7 +21,7 @@ import {
 import { bestMatch, categories, scoreFor, search } from "./catalog";
 import { useApp } from "./store";
 import { hasBudget, noBudget, priced, money } from "./pricing";
-import { Empty, FormError, SearchBox, PriceRange } from "./UI";
+import { ComparisonSetting, Empty, FormError, SearchBox, PriceRange } from "./UI";
 import { Row, Grid } from "./Product";
 
 const dateText = (value) =>
@@ -329,7 +329,7 @@ export function Account({ selectProfile }) {
     </label>
   );
   const manageAccount = !profile.isTest && (
-    <details>
+    <details className="account-security">
       <summary>Account security and deletion</summary>
       <button className="link" disabled={busy} onClick={async () => {
         if (await update("logout-all", {})) go("discover");
@@ -388,6 +388,7 @@ export function Account({ selectProfile }) {
         {switcher}
         {manageAccount}
         <h3>Privacy</h3>
+        <ComparisonSetting />
         <label className="toggle">
           <input
             type="checkbox"

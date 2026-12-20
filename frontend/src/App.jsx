@@ -57,7 +57,7 @@ async function api(path, body, testName = activeTest) {
 let initialProfile, initialCatalog;
 export default function App() {
   const [profile, setProfile] = useState(empty);
-  usePilot(profile.pilotTag);
+  usePilot(profile.pilotTag, profile.comparePredictions && !profile.isTest ? profile.username : null);
   const header = useRef(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
