@@ -15,7 +15,7 @@ const ABOUT_YOU = [
   ["wear_frequency", "How often do you wear fragrance?", ["Everyday", "Special occasions", "Never"]],
 ];
 
-function OptionalProfile({ answers, setAnswers, guest }) {
+function OptionalProfile({ answers, setAnswers }) {
   function toggle(field, choice) {
     const updated = { ...answers };
     if (updated[field] === choice) delete updated[field];
@@ -25,10 +25,7 @@ function OptionalProfile({ answers, setAnswers, guest }) {
   return (
     <>
       <h2>A little about you</h2>
-      <p className="hint">
-        Both answers are optional. We save them to compare results across groups.
-        They won’t change your matches.
-      </p>
+      <p className="hint">Optional. These help us compare groups and won’t affect your matches.</p>
       {[
         ["gender", "Gender", ["Woman", "Man", "Nonbinary", "Another gender"]],
         ["age_range", "Age range", ["Under 18", "18-20", "21-24", "25-35", "Over 35"]],
@@ -49,8 +46,6 @@ function OptionalProfile({ answers, setAnswers, guest }) {
           </div>
         </fieldset>
       ))}
-      <p className="hint">Tap a choice again to clear it.</p>
-      {guest && <p className="hint">Next, sign up or sign in to see your matches.</p>}
     </>
   );
 }
@@ -415,7 +410,7 @@ export default function Quiz({ draft, step, next, finish, busy }) {
         classic ? (
           <AboutYou answers={answers} setAnswer={(key, value) => setAnswers({ ...answers, [key]: value })} />
         ) : screen === "profile" ? (
-          <OptionalProfile answers={profileAnswers} setAnswers={setProfileAnswers} guest={!profile.username} />
+          <OptionalProfile answers={profileAnswers} setAnswers={setProfileAnswers} />
         ) : (
           <div className="quiz-prefs">
             {screen === "style" ? (
@@ -444,7 +439,7 @@ export default function Quiz({ draft, step, next, finish, busy }) {
           {profile.needsQuiz
             ? "Finish the quiz to complete your account."
             : !profile.username
-              ? "Take the quiz, then create a free account with your email to see your matches."
+              ? "You’ll create a free account to see your matches."
               : "Your answers stay private."}
         </p>
       )}

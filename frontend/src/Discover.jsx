@@ -421,6 +421,30 @@ const signature = {
   vanilla_tonka: ["Vanilla & tonka", "vanilla"],
 };
 
+// Before sign-up: the person's own quiz picks, with no products or scores.
+export function ProfilePreview({ preview }) {
+  const picks = preview.firstChoices.map((key) => signature[key]).filter(Boolean);
+  return (
+    <div className="locked-preview">
+      <div>
+        <strong className="capitalize">{preview.families.join(" & ")}</strong>
+        {picks.length > 0 && (
+          <p>
+            {picks.map(([name], i) => (
+              <span key={name}>{i > 0 && " · "}<span className="nowrap">{name}</span></span>
+            ))}
+          </p>
+        )}
+      </div>
+      <div className="signature-notes" aria-hidden="true">
+        {picks.map(([, note]) => (
+          <img key={note} alt="" src={notePhoto(note)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ScentProfile({ profile }) {
   const picks = (profile.firstChoices || []).map((key) => signature[key]).filter(Boolean);
   return (

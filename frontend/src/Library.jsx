@@ -23,6 +23,7 @@ import { useApp } from "./store";
 import { hasBudget, noBudget, priced, money } from "./pricing";
 import { ComparisonSetting, Empty, FormError, SearchBox, PriceRange } from "./UI";
 import { Row, Grid } from "./Product";
+import { ProfilePreview } from "./Discover";
 
 const dateText = (value) =>
   new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
@@ -300,10 +301,32 @@ export function TestProfiles({ selectProfile }) {
   );
 }
 
+function suggestedNames(emailName, family, suffix) {
+  const scents = {
+    fresh: ["mint", "rain", "lime"],
+    woody: ["pine", "cedar", "moss"],
+    floral: ["rose", "iris", "lily"],
+    sweet: ["honey", "fig", "plum"],
+  };
+  const [first, second, third] = scents[family] || scents.fresh;
+  const handle = emailName.replace(/[^a-z0-9_-]/g, "").slice(0, 10);
+  const short = emailName.split(/[._-]/)[0].replace(/[^a-z0-9]/g, "").slice(0, 9 - first.length);
+  return [...new Set([
+    handle.length >= 3 && handle,
+    short && short + "_" + first,
+    second + "dew" + suffix,
+    third + "mist" + suffix,
+    first + "air" + suffix,
+  ].filter(Boolean))].slice(0, 3);
+}
+
 export function Account({ selectProfile }) {
   const { profile, update, open, busy, go } = useApp();
   const [register, setRegister] = useState(true);
   const [authError, setAuthError] = useState("");
+  const [emailName, setEmailName] = useState("");
+  const [username, setUsername] = useState("");
+  const [suffix] = useState(() => 10 + Math.floor(Math.random() * 90));
   const retake = profile.family && (
     <button className="switch-test" onClick={() => open("quiz")}>
       <RotateCw /> Retake scent quiz <ChevronRight />
@@ -425,8 +448,9 @@ export function Account({ selectProfile }) {
     <>
       {retake}
       {switcher}
-      <img className="account-mark" alt="" src="/scentbook.svg" />
+      {!(register && profile.preview) && <img className="account-mark" alt="" src="/scentbook.svg" />}
       <h2>{!register ? "Sign in" : profile.resultsLocked ? "Your matches are ready" : "Create a free account"}</h2>
+      {register && profile.preview && <ProfilePreview preview={profile.preview} />}
       <p>
         {register
           ? profile.resultsLocked
@@ -438,7 +462,13 @@ export function Account({ selectProfile }) {
               : "Welcome back to your scent library."}
       </p>
       <form
-        onInput={() => setAuthError("")}
+        onInput={(event) => {
+          setAuthError("");
+          const field = event.target;
+          if (register && field.name === "email") {
+            setEmailName(field.validity.valid ? field.value.split(/[@+]/)[0].toLowerCase() : "");
+          }
+        }}
         onSubmit={async (e) => {
           e.preventDefault();
           setAuthError("");
@@ -448,11 +478,13 @@ export function Account({ selectProfile }) {
         }}
       >
         {register && emailInput}
-        <label>
+        <label className={register ? "username-field" : undefined}>
           {register ? "Username" : "Email or username"}
           <input
             key={register ? "signup" : "signin"}
             name="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
             minLength={3}
             maxLength={register ? 32 : 254}
             autoComplete="username"
@@ -461,6 +493,16 @@ export function Account({ selectProfile }) {
             placeholder={register ? "Your username" : "Email or username"}
           />
         </label>
+        {register && (
+          <div className="username-options" role="group" aria-label="Suggested usernames">
+            {suggestedNames(emailName, profile.preview?.families?.[0], suffix).map((name) => (
+              <button type="button" key={name} aria-pressed={username === name}
+                onClick={() => { setUsername(name); setAuthError(""); }}>
+                @{name}
+              </button>
+            ))}
+          </div>
+        )}
         <label>
           Password
           <input
@@ -485,6 +527,8 @@ export function Account({ selectProfile }) {
           disabled={busy}
           onClick={() => {
             setAuthError("");
+            setEmailName("");
+            setUsername("");
             setRegister(!register);
           }}
         >

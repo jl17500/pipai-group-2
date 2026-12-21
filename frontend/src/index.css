@@ -3722,3 +3722,59 @@ dialog.log .sheet {
 .pair-results li::before { counter-increment: place; content: counter(place); color: var(--forest); font-weight: 650; }
 .pair-results .tile { width: 52px; min-height: 0; border-radius: 12px; }
 .undo-pair { margin-top: 12px; min-height: 42px; }
+
+/* Sign-up teaser: the person's own quiz picks, before products unlock. */
+.locked-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 12px;
+  padding: 14px 16px;
+  background: linear-gradient(115deg, var(--sage-soft), var(--pale));
+  border-radius: 16px;
+}
+.locked-preview strong {
+  display: block;
+  margin: 0 0 2px;
+  font: 600 22px/1.15 var(--serif);
+  color: var(--ink);
+}
+.locked-preview p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sage-text);
+}
+.locked-preview .signature-notes { font-size: 11px; flex: none; }
+.locked-preview .signature-notes img { border-width: 2px; }
+.locked-preview .nowrap { white-space: nowrap; }
+.username-field { margin-bottom: 8px; }
+.username-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  container-type: inline-size;
+}
+.username-options button {
+  min-height: 40px;
+  padding: 6px 3px;
+  background: var(--sage-mist);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--forest);
+  font-size: clamp(12px, 3.7cqw, 14px);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.username-options button:hover { background: var(--sage-soft); }
+.username-options button[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: var(--sage);
+  color: var(--ink);
+}
+@media (max-width: 380px) {
+  .locked-preview { gap: 8px; padding: 12px; }
+  .locked-preview .nowrap { white-space: normal; }
+  .locked-preview .signature-notes { font-size: 9px; }
+}
