@@ -165,12 +165,17 @@ class LibraryTest(unittest.TestCase):
     def test_guest_results_require_email_even_after_refresh(self):
         from tools.evaluation.cold_start_audit import scenarios
         answers = next(scenarios())
+        self.assertNotIn("preview", self.client.get("/api/profile").json)
         locked = self.post("matches", answers=answers)
         for state in [locked, self.client.get("/api/profile").json,
                       self.post("rate", id=CATALOG[0]["id"], stars=4)]:
             self.assertTrue(state["resultsLocked"])
             self.assertFalse({"estimates", "personal", "family", "matches", "firstChoices"} & state.keys())
             self.assertTrue(all(r["firstPrediction"] is None for r in state["ratings"]))
+            # The sign-up teaser echoes the person's own answers, never products or scores.
+            self.assertEqual(set(state["preview"]), {"families", "firstChoices"})
+            self.assertEqual(state["preview"]["firstChoices"], ["coconut", "cabin_wood_fire", "vanilla_tonka"])
+            self.assertEqual(state["preview"]["families"][0], "sweet")
         self.assertEqual(self.client.post("/api/matches", json={}).status_code, 403)
         self.assertEqual(self.client.get("/api/recommend", query_string=answers).status_code, 403)
         name = uuid4().hex
@@ -179,6 +184,9 @@ class LibraryTest(unittest.TestCase):
             self.assertEqual(self.client.post("/api/register", json=dict(fields,email=email)).status_code, 400)
         email = name + "@example.invalid"
         unlocked = self.post("register", email=email.upper(), **fields)
+        self.assertNotIn("preview", unlocked)
+        self.assertEqual(unlocked["firstChoices"], locked["preview"]["firstChoices"])
+        self.assertEqual(unlocked["families"], locked["preview"]["families"])
         self.assertNotIn(email, str(unlocked))
         self.assertEqual(len(unlocked["matches"]), 5)
         self.assertEqual(self.client.get("/api/recommend", query_string=answers).status_code, 200)

@@ -131,13 +131,18 @@ def state(db, uid):
     if current_app.config.get("PREVIEW_PROFILES"):
         result["testProfiles"] = current_app.config["PREVIEW_PROFILES"]
     # Every library response passes through here, including ratings and reloads.
-    # Return only the next onboarding step, never the email or hidden forecasts.
+    # Guests can see their quiz summary. Keep product matches and forecasts locked.
     if not (username and has_email and rid):
         for rating in ratings:
             rating["firstPrediction"] = None
         result["resultsLocked"] = bool(rid)
         result["needsEmail"] = bool(username and not has_email)
         result["needsQuiz"] = bool(username and has_email and not rid)
+        if rid:
+            # A teaser built only from the person's own answers, so the sign-up
+            # step can show what they earned. Products and forecasts stay locked.
+            answers = answers_for(db, rid)
+            result["preview"] = dict(families=profile_families(answers), firstChoices=first_choices(answers))
         return result
 
     result.update(comparePredictions=comparing, ratingPromptHidden=hidden)
@@ -151,8 +156,7 @@ def state(db, uid):
         result["excludedIds"] = sorted(PREFERENCES.excluded(prefs))
     result["family"] = prefs.get("lean") or top_family(answers)
     result["families"] = profile_families(answers)
-    result["firstChoices"] = [o for grid, options in GRIDS.items() for o in options
-                              if answers[f"{grid}_{o}"] == 1]
+    result["firstChoices"] = first_choices(answers)
     result["estimates"] = scores[0]
     rows = db.execute("""select product_id, wildcard, state from suggestions
                          where response_id=%s order by shown_rank""", (rid,)).fetchall()
@@ -178,6 +182,10 @@ def save_quiz_result(db, uid, payload):
     db.execute("""update survey_responses q set initial_result=%s
                   from profiles p where p.id=%s and q.id=p.current_response
                   and q.visitor_id=p.id and q.initial_result is null""", (Jsonb(result), uid))
+
+
+def first_choices(answers):
+    return [o for grid, options in GRIDS.items() for o in options if answers[f"{grid}_{o}"] == 1]
 
 
 def profile_families(answers):

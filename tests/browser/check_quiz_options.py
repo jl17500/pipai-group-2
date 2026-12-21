@@ -118,6 +118,24 @@ def quiz(browser, url, mode, width, height, folder):
             with page.expect_request("**/api/matches") as request:
                 forward()
             assert 'demographics' not in request.value.post_data_json['answers']
+    expect(d.locator('.locked-preview img')).to_have_count(3)
+    options = d.get_by_role('group', name='Suggested usernames').get_by_role('button')
+    expect(options).to_have_count(3)
+    email = d.locator('[name=email]')
+    handle = d.locator('[name=username]')
+    email.fill('avery.chen+test@example.invalid')
+    expect(handle).to_have_value('')
+    expect(options.first).to_have_text('@averychen')
+    assert len(set(options.all_inner_texts())) == 3
+    assert d.evaluate('el=>el.scrollWidth <= el.clientWidth + 1')
+    for choice in options.all():
+        name = choice.inner_text()[1:]
+        choice.click()
+        expect(handle).to_have_value(name)
+        expect(choice).to_have_attribute('aria-pressed', 'true')
+    handle.fill('picked_my_own')
+    email.fill('new@example.invalid')
+    expect(handle).to_have_value('picked_my_own')
     sign_up(page)
     state=page.request.get(url.rstrip('/')+'/api/profile').json()
     assert len(state['matches'])==5
