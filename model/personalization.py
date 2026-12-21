@@ -1,7 +1,8 @@
 """Online scoring for Scentbook. Keep the generated research exports unchanged."""
 from collections import defaultdict
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import json
+import random
 from pathlib import Path
 from statistics import mean
 
@@ -118,20 +119,53 @@ class Matcher:
                 personal[pid] = clipped(center + delta)
         return base, personal
 
+    @cached_property
+    def _v3_order(self):
+        # Python's stable sort falls back to this order on an exact tie.
+        ids = sorted(self.items)
+        random.Random(971).shuffle(ids)
+        return [self.items[pid] for pid in ids]
+
+    @staticmethod
+    def _v3_keys(candidates, scores, priority, evidence):
+        """Compare each prediction with its category's eligible quiz average."""
+        quiz = scores[0], {}
+        totals, counts = defaultdict(int), defaultdict(int)
+        for item in candidates:
+            category = item["category"]
+            totals[category] += round(100 * score_for(item, quiz))
+            counts[category] += 1
+        means = {category: total / counts[category] for category, total in totals.items()}
+
+        # Keep the full personal correction. Subtracting an average that
+        # includes feedback can cancel a dislike shared across a category.
+        bands, preferences = {}, {}
+        for item in candidates:
+            pid = item["id"]
+            difference = round(100 * score_for(item, scores)) - means[item["category"]]
+            # Round to 0.03-star bands so close matches can compete on notes.
+            bands[pid] = 3 * round(difference / 3) / 100
+            preferences[pid] = (priority.get(pid, 0), *evidence.get(pid, (0, 0)))
+        return ({}, bands), preferences
+
     def rank(self, scores, family, gender, exclude, *, count=5, category=None, wildcard=True,
-             note_ties=None, favorites=None, lead_evidence=None, blocked=(), priority=None):
+             note_ties=None, favorites=None, lead_evidence=None, blocked=(), priority=None,
+             v3_evidence=None):
         """Select a diverse batch. Keep an exploration slot when possible."""
         taken = {self.lines[pid] for pid in exclude if pid in self.lines}
         skip = SKIP_GENDER.get(gender)
+        catalog = self._v3_order if v3_evidence is not None else self.items.values()
         candidates = [
-            p for pid, p in self.items.items()
-            if pid not in blocked and self.lines[pid] not in taken and (not category or category == p["category"])
-            and (not skip or LABELS.get(pid) != skip)
+            p for p in catalog
+            if p["id"] not in blocked and self.lines[p["id"]] not in taken
+            and (not category or category == p["category"])
+            and (not skip or LABELS.get(p["id"]) != skip)
         ]
-        # Experimental quiz evidence only resolves equal two-decimal star estimates.
-        # Preserve the existing rating-based fallback when note evidence also ties.
         ties = note_ties or {}
         priority = priority or {}
+        forecasts = scores
+        if v3_evidence is not None:
+            scores, priority = self._v3_keys(candidates, forecasts, priority, v3_evidence)
         candidates.sort(key=lambda p: (score_for(p, scores), priority.get(p["id"], 0),
                                        ties.get(p["id"], 0),
                                        TIE_BREAK.get(p["id"], 0)), reverse=True)
@@ -162,6 +196,10 @@ class Matcher:
         if lead_evidence and count == 5 and wildcard and not category and len(picks) == 5:
             from .selection import refine_matches
             refine_matches(self, picks, scores, candidates, ties, lead_evidence)
+        if v3_evidence is not None:
+            # The selector and its refinements used relative scores. Store only forecasts.
+            for pick in picks:
+                pick["predicted_rating"] = score_for(self.items[pick["product_id"]], forecasts)
         return picks
 
     def _refine_fourth(self, picks, candidates, scores, ties, favorites, taken):
