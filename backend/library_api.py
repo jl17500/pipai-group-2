@@ -628,6 +628,10 @@ def create_matches(db, uid, rid, data):
     if current_app.config.get("FAVORITE_FOURTH") and evidence:
         favorites = evidence
         ranking_policy += "+favorite-fourth-1"
+    # Only full batches use V3. Swaps and perfume refills keep their original scope.
+    if current_app.config.get("RANKING_V3") and not swap and not slots and type(MATCHER) is Matcher:
+        constraints["v3_evidence"] = evidence or {}
+        ranking_policy += "+ranking-v3"
     if slots:
         picks = MATCHER.rank(scores, family, answers["gender"], seen, **constraints,
                              count=len(slots), wildcard=False, category="perfume", note_ties=note_ties)

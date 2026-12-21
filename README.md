@@ -57,6 +57,24 @@ Remove-Item Env:MIGRATION_DATABASE_URL
 
 Open [localhost:5050](http://localhost:5050). Flask serves the React build. Apply migrations before starting the server. For macOS, Linux, Vite development or Railway deployment, see [operations](docs/operations.md).
 
+### Try the V3 ranking locally
+
+Set `$env:SCENTBOOK_RANKING_V3 = "1"` before starting Flask. With the default
+matcher, the next quiz or full batch compares each forecast with the average
+quiz score of eligible products in its category. The reference excludes
+personal feedback so a low rating keeps its effect. Within each 0.03-star
+band, explicit preferences and evidence for favorite notes break ties.
+A fixed shuffle resolves any remaining ties independent of catalog file order.
+
+This changes the order only. A candle can appear above a higher-scoring perfume.
+Saved and displayed predictions keep their original values. New V3 batches
+carry `+ranking-v3` in `suggestions.model_version`. Existing lists, individual
+swaps, style refills and the other experimental matchers keep their current behavior.
+The six prediction models are unchanged.
+
+Clear the setting with `Remove-Item Env:SCENTBOOK_RANKING_V3` and restart
+to return to the default order. Run the original replay below with V3 off.
+
 ## Verify a change
 
 Stop the server with Ctrl+C. Use the same PowerShell session and a **disposable test database**. The replay writes synthetic profiles and checks recommendation order and scores against saved results for 288 quizzes and 72 follow-up actions.
