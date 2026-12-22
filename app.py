@@ -30,6 +30,9 @@ app.config["FAVORITE_FOURTH"] = os.getenv("SCENTBOOK_FOURTH_PICK", "1") == "1"
 app.config["RANKING_V3"] = os.getenv("SCENTBOOK_RANKING_V3") == "1"
 app.register_blueprint(api)
 install(app)
+if os.getenv("SCENTBOOK_TEST_ACCOUNTS") == "1":
+    from backend.preview_profiles import enable
+    enable(app, create=False)  # run `python -m backend.maintenance test-accounts` first
 
 
 @app.after_request

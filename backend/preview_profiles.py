@@ -143,9 +143,20 @@ def dispatch(fn, name, data):
         return result
 
 
-def enable(app):
-    with app.app_context(), psycopg.connect(database_url(), connect_timeout=5) as db:
+def prepare(app, url, role="scentbook_runtime"):
+    """Create the sample accounts as the database owner. The web role can only use them."""
+    with app.app_context(), psycopg.connect(url, connect_timeout=5) as db:
         seed(db)
+        if db.execute("select 1 from pg_roles where rolname=%s", (role,)).fetchone():
+            for grant in ("usage on schema {}", "select, insert, update, delete on all tables in schema {}",
+                          "usage on all sequences in schema {}"):
+                db.execute(sql.SQL("grant " + grant + " to {}").format(PREVIEW_SCHEMA, sql.Identifier(role)))
+
+
+def enable(app, *, create=True):
+    if create:
+        with app.app_context(), psycopg.connect(database_url(), connect_timeout=5) as db:
+            seed(db)
     app.config["PREVIEW_HANDLER"] = dispatch
     app.config["PREVIEW_PROFILES"] = [
         dict(name=name, family=family, notes=notes) for name, (family, notes, _) in PROFILES.items()
