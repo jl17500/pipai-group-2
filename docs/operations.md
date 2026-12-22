@@ -56,7 +56,18 @@ The existing schema initializer adds an optional email column and a case-insensi
 
 After building the frontend and setting a development DATABASE_URL, run `.venv/bin/gunicorn --bind 0.0.0.0:3000 preview:app`. Open `/?profiles=1` or choose **Try a test profile** in Account. Maya and Zoe prefer fresh scents, Iris and Nina floral, Theo and Kai woody, Luna and Remy sweet. Each starts with saves across thirteen categories and ratings across twelve. The only aftershave is saved for later. Compare Bal d’Afrique or Tide Original across all eight. Select a profile to open its lists. Use the account button to switch or exit. The app keeps your original session.
 
-The eight profiles share synthetic activity. Anyone with preview access can edit them. Changes persist across restarts. They use the separate PostgreSQL schema `scentbook_demo` and stay out of the normal shelf export. Use only fictional data in the preview profiles. The production entry point `app:app` disables profile switching.
+The eight profiles share synthetic activity. Anyone with preview access can edit them. Changes persist across restarts. They use the separate PostgreSQL schema `scentbook_demo` and stay out of the normal shelf export. Use only fictional data in the preview profiles. The production entry point `app:app` disables profile switching unless `SCENTBOOK_TEST_ACCOUNTS=1` is set.
+
+To show the test accounts on the live site:
+
+1. Run `python -m backend.maintenance test-accounts` once with `MIGRATION_DATABASE_URL` set to the owner connection. This creates `scentbook_demo` and lets the web role use it. It leaves real accounts alone and is safe to repeat.
+2. Set `SCENTBOOK_TEST_ACCOUNTS=1` on the web service and redeploy.
+
+Every visitor can then open and edit the samples from Account. Remove the variable to hide them again.
+
+## Reviewer login
+
+Run `python -m backend.maintenance reviewer` with `MIGRATION_DATABASE_URL` set to the owner's public connection. It prints a read-only URL once. That login sees four views in the `review` schema (people, quiz_answers, ratings, recommendations) with coded people, and none of the original tables. It leaves out emails, usernames, password hashes, demographics and anyone who turned off **Help improve recommendations**. Never share the owner URL. To end access, run `drop owned by scentbook_reviewer; drop role scentbook_reviewer;` as owner.
 
 ## Interface and data
 
