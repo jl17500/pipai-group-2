@@ -1011,12 +1011,16 @@ dialog.detail .sheet {
 .error {
   background: #96234a;
 }
-dialog .error,
-dialog .toast {
+dialog .error {
   position: sticky;
   bottom: 12px;
   transform: none;
   margin: 12px auto;
+}
+/* Float brief confirmations over the sheet so it keeps its size. */
+dialog .toast {
+  top: calc(16px + env(safe-area-inset-top));
+  bottom: auto;
 }
 @media (hover: hover) {
   .primary:hover,
