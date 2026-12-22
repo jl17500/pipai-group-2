@@ -70,7 +70,7 @@ This changes the order only. A candle can appear above a higher-scoring perfume.
 Saved and displayed predictions keep their original values. New V3 batches
 carry `+ranking-v3` in `suggestions.model_version`. Existing lists, individual
 swaps, style refills and the other experimental matchers keep their current behavior.
-The six prediction models are unchanged.
+The ranking flag leaves all [seven forecasts](docs/pilot.md#compare-predictions-on-regular-accounts) unchanged.
 
 Clear the setting with `Remove-Item Env:SCENTBOOK_RANKING_V3` and restart
 to return to the default order. Run the original replay below with V3 off.

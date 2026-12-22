@@ -18,6 +18,7 @@ from backend import pilot
 from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
 from model.profile_matcher import PROFILE_POLICY, profile_prediction
+from model.calibration import VERSION as CALIBRATION_VERSION, calibrated_prediction
 from model.ensemble import VERSION as ENSEMBLE_VERSION, ensemble
 from model.personalization import ADDITIONS, AMAZON_CARE, LABELS, Matcher, POLICY, care_mix, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
@@ -107,13 +108,27 @@ def valid_stars(value):
     return type(value) in (float, int) and 0.5 <= value <= 5 and value * 2 == int(value * 2)
 
 
+def rating_history(db, uid, *, compare=False):
+    # Fetch earlier pairs in the same query, keeping comparison data out of the client history.
+    rows = db.execute("""
+        select product_id, stars, rated_at, prior_prediction,
+               case when %s and comparison is not null
+                    and first_rated_at >= coalesce(p.comparison_since, '-infinity')
+                    then comparison->'stars' end
+        from shelf r join profiles p on p.id=r.profile_id
+        where r.profile_id=%s and stars is not null
+        order by rated_at desc, product_id""", (compare, uid))
+    history, pairs = [], []
+    for pid, stars, date, prior, first_stars in rows:
+        prediction = round(prior, 2) if prior is not None else None
+        history.append(dict(id=pid, stars=stars, date=date.isoformat(), firstPrediction=prediction))
+        if first_stars is not None:
+            pairs.append((first_stars, prediction))
+    return history, pairs
+
+
 def recent_ratings(db, uid):
-    rows = db.execute("""select product_id, stars, rated_at, prior_prediction from shelf where profile_id=%s
-                         and stars is not null order by rated_at desc, product_id""", (uid,))
-    # Only the owner gets this snapshot. The friend feed has a separate projection.
-    return [dict(id=p, stars=s, date=d.isoformat(),
-                 firstPrediction=round(prior, 2) if prior is not None else None)
-            for p, s, d, prior in rows]
+    return rating_history(db, uid)[0]
 
 
 def state(db, uid):
@@ -461,7 +476,7 @@ def feedback_settings(db, uid, username, rid, data):
     return uid
 
 
-def compare_forecasts(item, answers, history, scores, data):
+def compare_forecasts(item, answers, history, scores, data, calibration_pairs):
     """Only the old history is available here. Never accept a forecast from the browser."""
     predictor, version = pilot.experiment()
     candidate = predictor.scores(answers, history, target=item["id"])
@@ -477,8 +492,15 @@ def compare_forecasts(item, answers, history, scores, data):
                        no_amazon=profile_prediction(item, MATCHER.items, scores[0], history))
     combined, count = ensemble(predictions)
     # The live estimate already has its own column on the same shelf row.
-    del predictions["live"]
+    live = predictions.pop("live")
+    try:
+        calibrated, pairs = calibrated_prediction(live, calibration_pairs)
+    except Exception:
+        # Record a missing forecast without discarding the other six.
+        current_app.logger.exception("Skipped personal calibration")
+        calibrated = pairs = None
     return dict(predictions, ensemble=combined, ensemble_count=count, ensemble_version=ENSEMBLE_VERSION,
+                calibrated=calibrated, calibrated_count=pairs, calibrated_version=CALIBRATION_VERSION,
                 no_amazon_version=PROFILE_POLICY, popularity_version="public-average-1",
                 category=item["category"], review_count=item.get("reviewCount"),
                 match_seen=observed("seen"), reviews_seen=observed("reviewsSeen"),
@@ -507,7 +529,8 @@ def rate(db, uid, username, rid, data):
         # distinct from the original quiz suggestion and does not imply a view.
         first = datetime.now(timezone.utc)
         answers = answers_for(db, rid) if rid else None
-        history = recent_ratings(db, uid)
+        compare = not previous and not pilot.member() and getattr(g, "compare_ratings", False)
+        history, pairs = rating_history(db, uid, compare=compare)
         scores = MATCHER.scores(answers, history)
         version = POLICY + quiz_version(answers)
         if pilot.member():
@@ -516,10 +539,9 @@ def rate(db, uid, username, rid, data):
         item = MATCHER.items[pid]
         prediction = score_for(item, scores)
         # Cleared ratings retain rated_at. Re-adding one cannot create another first rating.
-        if (not previous and not pilot.member() and prediction is not None
-                and getattr(g, "compare_ratings", False)):
+        if compare and prediction is not None:
             try:
-                forecasts = compare_forecasts(item, answers, history, scores, data)
+                forecasts = compare_forecasts(item, answers, history, scores, data, pairs)
                 comparison = Jsonb(dict(forecasts, stars=stars))
             except Exception:
                 # An unavailable experimental predictor must never block saving a rating.

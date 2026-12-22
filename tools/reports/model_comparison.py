@@ -10,8 +10,9 @@ from tools.evaluation.product_balance import product_weights
 from tools.reports.eligibility import EVALUATION_ROWS
 from tools.reports.pilot_report import interval
 
-MODELS = (*INPUTS, "ensemble")
-LABELS = ("Live", "Quiz only", "Experimental", "No Amazon", "Popularity", "Ensemble")
+LEGACY_MODELS = (*INPUTS, "ensemble")
+MODELS = (*LEGACY_MODELS, "calibrated")
+LABELS = ("Live", "Quiz only", "Experimental", "No Amazon", "Popularity", "Ensemble", "Capped personal")
 
 
 def delta_key(model):
@@ -43,21 +44,30 @@ def product_delta(rows):
                 for r, w in zip(rows, product_weights(products)))
 
 
+def difference(label, delta):
+    ci = delta["ci95"]
+    bounds = f"95% interval [{ci[0]:+.3f}, {ci[1]:+.3f}]" if ci else "fewer than five accounts"
+    return f"{label} minus live error {delta['mean']:+.3f} stars ({bounds})"
+
+
 def comparison_table(rows):
+    current = any("calibrated_version" in r or "calibrated" in r for r in rows)
+    forecasts = MODELS if current else LEGACY_MODELS
+    labels = LABELS[:len(forecasts)]
     primary = [r for r in rows if r["prior_count"] >= 3]
     categories = sorted({r.get("category", "unknown") for r in rows})
     history = (("0", 0, 1), ("1–2", 1, 3), ("3–4", 3, 5), ("5–9", 5, 10), ("10+", 10, float("inf")))
-    lines = ["| Group | Eligible | Paired | Accounts | Live | Quiz only | Experimental | No Amazon | Popularity | Ensemble |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = ["| Group | Eligible | Paired | Accounts | " + " | ".join(labels) + " |",
+             "|---|" + "---:|" * (3 + len(forecasts))]
 
-    def add(label, selected, models=MODELS, paired=False):
+    def add(label, selected, models=forecasts, paired=False):
         stats = summarize(selected, models=models, paired=paired)
         if stats:
             errors = dict(zip(models, stats["errors"]))
-            cells = " | ".join(f"{errors[k]:.3f}" if k in errors else "—" for k in MODELS)
+            cells = " | ".join(f"{errors[k]:.3f}" if k in errors else "—" for k in forecasts)
             lines.append(f"| {label} | {len(selected)} | {stats['ratings']} | {stats['people']} | {cells} |")
         elif selected or paired:
-            lines.append(f"| {label} | {len(selected)} | 0 | 0 | — | — | — | — | — | — |")
+            lines.append(f"| {label} | {len(selected)} | 0 | 0 |" + " — |" * len(forecasts))
         return stats
 
     add("All", rows)
@@ -78,7 +88,9 @@ def comparison_table(rows):
 
     # Keep coverage for products without public reviews and for older three-model snapshots.
     available = MODELS[:4] if any(r.get("no_amazon") is not None for r in rows) else MODELS[:3]
-    if any(r.get("ensemble") is not None for r in rows):
+    if current:
+        available = tuple(k for k in forecasts if k != "popularity")
+    elif any(r.get("ensemble") is not None for r in rows):
         available = (*available, "ensemble")
     add("All · no public score required", rows, available)
     add("3+ · no public score required", primary, available)
@@ -90,16 +102,23 @@ def comparison_table(rows):
         for name, low, high in history:
             add(f"No public score · {name} earlier", [r for r in missing if low <= r["prior_count"] < high],
                 available)
+    if current:
+        # Isolate the correction even when a product has no public review score.
+        ready = [r for r in rows if (r.get("calibrated_count") or 0) >= 3]
+        direct = add("Live vs capped · 3+ usable pairs", ready, ("live", "calibrated"), paired=True)
+        after = [r for r in rows if r.get("after_dislike")]
+        add("After a dislike", after, ("live", "calibrated"))
+        add("Likes after a dislike", [r for r in after if r["stars"] >= 4], ("live", "calibrated"))
+        if direct:
+            lines.extend(["", difference("Capped personal (3+ usable pairs)", direct["calibrated_delta"])])
     if not main:
-        return lines + ["", "No six-way comparisons after three earlier ratings yet."]
+        size = "seven" if current else "six"
+        return lines + ["", f"No {size}-way comparisons after three earlier ratings yet."]
 
     lines.extend(["", "### After three earlier ratings", "",
                   "Each difference is the named model’s error minus live error. Positive values favor live.", ""])
-    for label, key in zip(LABELS[1:], MODELS[1:]):
-        delta = main[delta_key(key)]
-        ci = delta["ci95"]
-        bounds = f"95% interval [{ci[0]:+.3f}, {ci[1]:+.3f}]" if ci else "fewer than five accounts"
-        lines.append(f"- {label} minus live error {delta['mean']:+.3f} stars ({bounds})")
+    for label, key in zip(labels[1:], forecasts[1:]):
+        lines.append("- " + difference(label, main[delta_key(key)]))
 
     ci = main["popularity_delta"]["ci95"]
     if not ci:
@@ -110,7 +129,7 @@ def comparison_table(rows):
         conclusion = "Popularity had lower error than live on these ratings."
     else:
         conclusion = "The interval includes zero. There is no clear winner between live and popularity."
-    matched = [r for r in primary if all(r.get(k) is not None for k in MODELS)]
+    matched = [r for r in primary if all(r.get(k) is not None for k in forecasts)]
     n = len({r["product"] for r in matched})
     lines.extend(["", conclusion,
                   f"Giving each of {n} products equal weight gives a popularity minus live difference "
@@ -121,25 +140,34 @@ def comparison_table(rows):
 def report(db):
     db.execute("set transaction isolation level repeatable read, read only")
     groups = defaultdict(list)
-    for member, product, live, version, suggested, snapshot in db.execute(f"""
-            select r.profile_id, r.product_id, r.prior_prediction, r.prediction_version,
+    first_dislike = {}
+    for member, product, live, version, first, suggested, snapshot in db.execute(f"""
+            select r.profile_id, r.product_id, r.prior_prediction, r.prediction_version, r.first_rated_at,
                    s.product_id is not null, r.comparison
             {EVALUATION_ROWS}
-            order by r.profile_id, r.product_id"""):
+            order by r.profile_id, r.first_rated_at, r.product_id"""):
+        # A prior dislike can predate the seventh forecast. Derive this from retained labels only.
+        if snapshot["stars"] <= 2:
+            first_dislike.setdefault(member, first)
+        after_dislike = member in first_dislike and first_dislike[member] < first
         versions = (version, snapshot["candidate_version"], snapshot.get("no_amazon_version", "unavailable"),
-                    snapshot.get("popularity_version", "unavailable"), snapshot.get("ensemble_version", "unavailable"))
-        groups[versions].append(dict(snapshot, member=member, product=product, suggested=suggested, live=round(live, 2)))
+                    snapshot.get("popularity_version", "unavailable"), snapshot.get("ensemble_version", "unavailable"),
+                    snapshot.get("calibrated_version", "unavailable"))
+        groups[versions].append(dict(snapshot, member=member, product=product, suggested=suggested,
+                                     live=round(live, 2), after_dislike=after_dislike))
     people = {r["member"] for rows in groups.values() for r in rows}
     lines = ["# Prediction comparison", "", f"Accounts with eligible first ratings · {len(people)}", "",
              "Mean absolute error in stars. Lower is better. Each account has equal weight.",
              "Paired counts include only ratings with every forecast in that row. Dashes indicate missing comparisons.",
              "Popularity uses the published star average. Review volume measures how widely reviewed a product is."]
-    lines.append("The ensemble averages available scores equally. The primary comparison requires all five inputs.")
+    lines.extend(["The ensemble averages the available scores from its original five inputs.",
+                  "The primary row requires every forecast in its version group."])
     if not groups:
         lines.append("No paired first ratings yet.")
-    for (version, candidate, profile, popularity, ensemble), rows in sorted(groups.items()):
+    for (version, candidate, profile, popularity, ensemble, calibrated), rows in sorted(groups.items()):
         lines.extend(["", f"## Live `{version}` vs experimental `{candidate}`", "",
-                      f"No Amazon `{profile}` · Popularity `{popularity}` · Ensemble `{ensemble}`", ""])
+                      f"No Amazon `{profile}` · Popularity `{popularity}` · Ensemble `{ensemble}`",
+                      f"Capped personal `{calibrated}`", ""])
         lines.extend(comparison_table(rows))
     lines.extend(["", "### Interpretation", "",
                   "Visibility refers to the current tab before saving. A suggestion may never have been seen.",
