@@ -19,7 +19,6 @@ from backend.security import connect, digest, erase
 from model.recommender import PRODUCTS, top_family
 from model.profile_matcher import PROFILE_POLICY, profile_prediction
 from model.calibration import VERSION as CALIBRATION_VERSION, calibrated_prediction
-from model.ensemble import VERSION as ENSEMBLE_VERSION, ensemble
 from model.personalization import ADDITIONS, AMAZON_CARE, LABELS, Matcher, POLICY, care_mix, score_for
 from model.cold_start import favorite_evidence, load_links, promotion_links, tie_scores
 from model.survey_model import ABOUT_YOU, FAMILIES, GRIDS
@@ -478,8 +477,6 @@ def feedback_settings(db, uid, username, rid, data):
 
 def compare_forecasts(item, answers, history, scores, data, calibration_pairs):
     """Only the old history is available here. Never accept a forecast from the browser."""
-    predictor, version = pilot.experiment()
-    candidate = predictor.scores(answers, history, target=item["id"])
     source = data.get("source")
 
     # A missing visibility signal is unknown. A missing public score has no substitute.
@@ -487,24 +484,21 @@ def compare_forecasts(item, answers, history, scores, data, calibration_pairs):
         value = data.get(key)
         return value if type(value) is bool else None
 
-    predictions = dict(live=score_for(item, scores), quiz_only=score_for(item, (scores[0], {})),
-                       candidate=score_for(item, candidate), popularity=item.get("average"),
-                       no_amazon=profile_prediction(item, MATCHER.items, scores[0], history))
-    combined, count = ensemble(predictions)
     # The live estimate already has its own column on the same shelf row.
-    live = predictions.pop("live")
+    live = score_for(item, scores)
     try:
         calibrated, pairs = calibrated_prediction(live, calibration_pairs)
     except Exception:
-        # Record a missing forecast without discarding the other six.
+        # Record a missing forecast without discarding the other forecasts.
         current_app.logger.exception("Skipped personal calibration")
         calibrated = pairs = None
-    return dict(predictions, ensemble=combined, ensemble_count=count, ensemble_version=ENSEMBLE_VERSION,
+    return dict(quiz_only=score_for(item, (scores[0], {})), popularity=item.get("average"),
+                no_amazon=profile_prediction(item, MATCHER.items, scores[0], history),
                 calibrated=calibrated, calibrated_count=pairs, calibrated_version=CALIBRATION_VERSION,
                 no_amazon_version=PROFILE_POLICY, popularity_version="public-average-1",
                 category=item["category"], review_count=item.get("reviewCount"),
                 match_seen=observed("seen"), reviews_seen=observed("reviewsSeen"),
-                candidate_version=version, prior_count=len(history),
+                prior_count=len(history),
                 source=source if source in ("log", "detail") else "unknown")
 
 

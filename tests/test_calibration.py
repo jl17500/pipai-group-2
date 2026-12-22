@@ -1,9 +1,9 @@
-"""Guard the seventh forecast and the separate, retrospective Step 2 replay."""
+"""Guard personal calibration and the separate, retrospective Step 2 replay."""
 import unittest
 
 from model.calibration import calibrated_prediction
 from tools.evaluation.scent_calibration import replay
-from tools.reports.model_comparison import MODELS, comparison_table, summarize
+from tools.reports.model_comparison import LEGACY_MODELS, MODELS, comparison_table, summarize
 
 
 class CalibrationTest(unittest.TestCase):
@@ -23,13 +23,27 @@ class CalibrationTest(unittest.TestCase):
             self.assertEqual(calibrated_prediction(3.7, [(bad, 4), (4, bad)]), (3.7, 0))
             self.assertEqual(calibrated_prediction(bad, [(4, 5)]), (None, 0))
 
+    def test_current_comparison_uses_five_frozen_scores(self):
+        row = dict(member=1, product="a", stars=3, live=4, quiz_only=4, no_amazon=3.5,
+                   popularity=4, calibrated=3.6, calibrated_count=3, prior_count=4,
+                   category="wash", source="log", suggested=False)
+        rows = [row, dict(row, member=2, popularity=None), dict(row, member=3, calibrated=None)]
+        stats = summarize(rows, paired=True)
+        self.assertEqual(MODELS, ("live", "quiz_only", "no_amazon", "popularity", "calibrated"))
+        self.assertEqual((len(stats["errors"]), stats["people"], stats["ratings"]), (5, 1, 1))
+        table = "\n".join(comparison_table(rows))
+        self.assertIn("3+ (primary) | 3 | 1 | 1", table)
+        self.assertIn("3+ · no public score required | 3 | 2 | 2", table)
+        self.assertIn("Live vs capped · 3+ usable pairs | 3 | 2 | 2", table)
+        self.assertIn("No five-way", " ".join(comparison_table([rows[1]])))
+
     def test_seven_way_requires_all_seven_and_preserves_pairwise_coverage(self):
         row = dict(member=1, product="a", stars=3, live=4, candidate=3, quiz_only=4,
                    no_amazon=3.5, popularity=4, ensemble=3.7, calibrated=3.6, calibrated_count=3,
                    category="wash", source="log", suggested=False, prior_count=4)
         rows = [row, dict(row, member=2, popularity=None), dict(row, member=3, calibrated=None),
                 dict(row, member=4, calibrated_count=1)]
-        stats = summarize(rows, models=MODELS, paired=True)
+        stats = summarize(rows, models=(*LEGACY_MODELS, "calibrated"), paired=True)
         self.assertEqual((len(stats["errors"]), stats["people"], stats["ratings"]), (7, 2, 2))
         self.assertEqual(stats["calibrated_delta"]["mean"], -.4)
         table = "\n".join(comparison_table(rows))
