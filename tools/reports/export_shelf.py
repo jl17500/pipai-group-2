@@ -16,7 +16,9 @@ BY_ID = {p["id"]: p for p in CATALOG}
 RANKS = tuple(f"{g}_{o}" for g, opts in GRIDS.items() for o in opts)
 SNAPSHOT_FIELDS = ("prior_count", "candidate", "candidate_version", "quiz_only",
                    "no_amazon", "no_amazon_version", "popularity", "popularity_version",
-                   "ensemble", "ensemble_count", "ensemble_version", "review_count", "match_seen", "reviews_seen")
+                   "ensemble", "ensemble_count", "ensemble_version",
+                   "calibrated", "calibrated_count", "calibrated_version",
+                   "review_count", "match_seen", "reviews_seen")
 FIELDS = ("user_id", "product_id", "category", "family", "notes", "rating", "rated_at",
           "first_rated_at", "first_rating", "prior_prediction", "prediction_version",
           "source", "entry_point", "quiz_version", "quiz_rank", "quiz_prediction", "quiz_wildcard",

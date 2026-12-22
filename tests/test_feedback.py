@@ -1,6 +1,7 @@
 """Check default comparisons, withdrawal and the separate invitation study boundary."""
 import hashlib
 import hmac
+import json
 import os
 from pathlib import Path
 import unittest
@@ -12,14 +13,16 @@ from app import app
 from backend.library_api import CATALOG, MATCHER, MIXES, PREFERENCES
 from backend.pilot import experiment
 from model.personalization import score_for
+from model.calibration import VERSION as CALIBRATION_VERSION
 from model.ensemble import INPUTS, VERSION as ENSEMBLE_VERSION, ensemble
 from model.profile_matcher import PROFILE_POLICY, ProfileMatcher, profile_prediction
 from tools.evaluation.product_balance import product_weights, shared_categories
+from tools.evaluation.scent_calibration import report as scent_report
 from tools.evaluation.quiz_replay import QUERY as REPLAY
 from tools.reports.export_shelf import FIELDS, shelf_rows
 from tests.test_library import create_user
 from tests.test_quiz_options import payload
-from tools.reports.model_comparison import MODELS, comparison_table, product_delta, report, summarize
+from tools.reports.model_comparison import LEGACY_MODELS, comparison_table, product_delta, report, summarize
 
 
 class ComparisonTest(unittest.TestCase):
@@ -76,7 +79,7 @@ class ComparisonTest(unittest.TestCase):
         b = dict(a, product="b", member=2, live=4, popularity=5)
         rows = [a, dict(a, member=3), b]
         missing = [dict(b, member=4, popularity=None), dict(a, member=5, no_amazon=None)]
-        stats = summarize(rows + missing, models=MODELS, paired=True)
+        stats = summarize(rows + missing, models=LEGACY_MODELS, paired=True)
         self.assertEqual((stats["people"], stats["ratings"]), (3, 3))
         self.assertEqual(stats["errors"], (1/3, 3, 1, 2, 2/3, 1))
         table = " ".join(comparison_table(rows + missing))
@@ -86,7 +89,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertAlmostEqual(stats["popularity_delta"]["mean"], 1/3, places=4)
         self.assertEqual(product_weights(["a", "a", "b"]), [.75, .75, 1.5])
         self.assertEqual(product_delta(rows), 0)
-        self.assertIsNone(summarize(missing, models=MODELS))
+        self.assertIsNone(summarize(missing, models=LEGACY_MODELS))
         self.assertIn("Too few accounts", " ".join(comparison_table(rows)))
         for row, winner in ((a, "Live had lower"), (b, "Popularity had lower")):
             table = comparison_table([dict(row, member=i) for i in range(6)])
@@ -95,7 +98,7 @@ class ComparisonTest(unittest.TestCase):
     def test_same_people_same_items(self):
         rows = [dict(member=1, stars=5, live=3, candidate=5, quiz_only=2),
                 dict(member=2, stars=2, live=2, candidate=3, quiz_only=2)]
-        stats = summarize(rows + [rows[1]], paired=True)
+        stats = summarize(rows + [rows[1]], paired=True, models=("live", "candidate", "quiz_only"))
         self.assertEqual(stats["errors"], (1, .5, 1.5))
         self.assertEqual(stats["candidate_delta"]["mean"], -.5)
         self.assertEqual(stats["quiz_delta"]["mean"], .5)
@@ -138,6 +141,52 @@ class FeedbackTest(unittest.TestCase):
             self.assertEqual({r["product_id"] for r in rows}, replayed)
             return rows
 
+    def test_regular_ratings_skip_retired_forecasts(self):
+        self.register()
+        with patch("backend.library_api.pilot.experiment") as candidate:
+            self.post("rate", id="B0C4CG4NCZ", stars=4, candidate=5, ensemble=5, scent_only=5)
+            candidate.assert_not_called()
+        snapshot = self.snapshots()["B0C4CG4NCZ"]
+        self.assertFalse({"candidate", "candidate_version", "ensemble", "ensemble_count",
+                          "ensemble_version", "scent_only"} & snapshot.keys())
+        row, = self.evaluation()
+        for key in ("candidate", "candidate_version", "ensemble", "ensemble_count", "ensemble_version"):
+            self.assertIsNone(row[key])
+        record = dict(snapshot, member=1, product=row["product_id"], live=row["prior_prediction"], suggested=False)
+        text = "\n".join(comparison_table([record]))
+        self.assertIn("| Live | Quiz only | No Amazon | Popularity | Capped personal |", text)
+        self.assertIn("| All | 1 | 1 | 1 |", text)
+        self.assertNotIn("Experimental |", text)
+        self.assertNotIn("Ensemble |", text)
+
+    def test_calibration_follows_prior_first_ratings_only(self):
+        self.register()
+        first = self.post("rate", id=self.pid, stars=.5, calibrated=5, calibrated_count=900)
+        live = first["ratings"][0]["firstPrediction"]
+        self.assertGreater(live, 1.5)
+        frozen = self.snapshots()[self.pid]
+        self.assertEqual((frozen["calibrated"], frozen["calibrated_count"]), (live, 0))
+        self.assertNotIn("calibrated", str(first))
+        self.post("rate", id=self.pid, stars=5)
+        self.assertEqual(self.snapshots()[self.pid], frozen)
+        second = self.post("rate", id="B0C4CG4NCZ", stars=5, calibrated=.5)
+        score = second["ratings"][0]["firstPrediction"]
+        row = self.snapshots()["B0C4CG4NCZ"]
+        self.assertEqual(row["calibrated_count"], 1)
+        self.assertEqual(row["calibrated"], round(score - .25, 2))
+        self.assertNotIn("ensemble", row)
+        exported = next(r for r in self.evaluation() if r["product_id"] == "B0C4CG4NCZ")
+        for key in ("calibrated", "calibrated_count", "calibrated_version"):
+            self.assertEqual(row[key], exported[key])
+        with psycopg.connect(self.url) as db:
+            text = scent_report(db)
+            self.assertIn("Capped quiz", text)
+            self.assertNotIn(self.user["username"], text)
+            self.assertEqual(db.execute("show transaction_read_only").fetchone(), ("on",))
+        self.post("rate", id=self.pid, stars=None)
+        self.post("rate", id="care-tide-original", stars=2)
+        self.assertEqual(self.snapshots()["care-tide-original"]["calibrated_count"], 1)
+
     def test_export_obeys_opt_out_and_freezes_context(self):
         self.register()
         pid = "B0C4CG4NCZ"
@@ -145,9 +194,9 @@ class FeedbackTest(unittest.TestCase):
                             no_amazon=0, popularity=1, review_count=3)
         snapshot = self.snapshots()[pid]
         self.assertEqual(snapshot["no_amazon"], snapshot["quiz_only"])
-        expected = (3 * snapshot["quiz_only"] + snapshot["candidate"] + 4.2) / 5
-        self.assertEqual(snapshot["ensemble_count"], 5)
-        self.assertAlmostEqual(snapshot["ensemble"], expected)
+        self.assertEqual(snapshot["calibrated"], snapshot["quiz_only"])
+        self.assertNotIn("candidate", snapshot)
+        self.assertNotIn("ensemble", snapshot)
         self.assertNotIn("ensemble", str(initial))
         self.assertEqual((snapshot["popularity"], snapshot["review_count"]), (4.2, 78))
         self.assertEqual((snapshot["match_seen"], snapshot["reviews_seen"]), (True, False))
@@ -169,7 +218,8 @@ class FeedbackTest(unittest.TestCase):
         self.post("rate", id=self.pid, stars=2, seen="false", reviewsSeen=1)
         row, = self.evaluation()
         self.assertEqual(row["product_id"], self.pid)
-        self.assertEqual(row["ensemble_count"], 4)
+        self.assertEqual(row["calibrated_count"], 0)
+        self.assertIsNone(row["ensemble_count"])
         for field in ("popularity", "review_count", "match_seen", "reviews_seen"):
             self.assertIsNone(row[field])
         self.post("rate", id=self.pid, stars=None)
@@ -184,9 +234,11 @@ class FeedbackTest(unittest.TestCase):
             db.execute("""update shelf set comparison=comparison-'no_amazon'-'no_amazon_version'
                           -'popularity'-'popularity_version'-'match_seen'-'reviews_seen'
                           -'ensemble'-'ensemble_version'-'ensemble_count'-'category'
+                          -'calibrated'-'calibrated_count'-'calibrated_version'
                           where profile_id=%s""", (uid,))
         row, = self.evaluation()
         self.assertIsNone(row["no_amazon"])
+        self.assertIsNone(row["calibrated"])
         with psycopg.connect(self.url) as db:
             self.assertIn("unavailable", report(db))
         with psycopg.connect(self.url) as db:
@@ -253,6 +305,8 @@ class FeedbackTest(unittest.TestCase):
         self.post("rate", id=self.pid, stars=3)
         self.assertFalse(self.snapshots())
         self.assertFalse(self.evaluation())
+        self.post("rate", id="B0C4CG4NCZ", stars=4)
+        self.assertEqual(self.snapshots()["B0C4CG4NCZ"]["calibrated_count"], 0)
 
     def test_no_backfill_edits_or_duplicate_ratings(self):
         self.register()
@@ -267,21 +321,16 @@ class FeedbackTest(unittest.TestCase):
         self.post("bookmark", id=self.pid, saved=True)
         quiz = PREFERENCES.parse(payload())
         item = MATCHER.items[self.pid]
-        candidate, version = experiment()
-        expected = score_for(item, candidate.scores(quiz, before["ratings"]))
         saved = self.post("rate", id=self.pid, stars=1.5, candidate=5, prior_count=999, source="log")
         self.assertNotIn("candidate", str(saved))
         self.assertEqual(saved["ratings"][0]["firstPrediction"],
                          score_for(item, MATCHER.scores(quiz, before["ratings"])))
         snapshot = self.snapshots()
         neutral = profile_prediction(item, MATCHER.items, MATCHER.scores(quiz, [])[0], before["ratings"])
-        mean_score = (expected + neutral + saved["ratings"][0]["firstPrediction"] +
-                      score_for(item, MATCHER.scores(quiz, []))) / 4
-        self.assertAlmostEqual(snapshot[self.pid]["ensemble"], mean_score)
-        self.assertEqual(snapshot[self.pid], dict(stars=1.5, prior_count=1, candidate=expected,
-            ensemble=snapshot[self.pid]["ensemble"], ensemble_count=4, ensemble_version=ENSEMBLE_VERSION,
-            category=item["category"],
-            quiz_only=score_for(item, MATCHER.scores(quiz, [])), candidate_version=version, source="log",
+        self.assertEqual(snapshot[self.pid], dict(stars=1.5, prior_count=1,
+            calibrated=saved["ratings"][0]["firstPrediction"], calibrated_count=0,
+            calibrated_version=CALIBRATION_VERSION, category=item["category"],
+            quiz_only=score_for(item, MATCHER.scores(quiz, [])), source="log",
             no_amazon=neutral,
             no_amazon_version=PROFILE_POLICY, popularity_version="public-average-1",
             popularity=None, review_count=None, match_seen=None, reviews_seen=None))
@@ -306,6 +355,49 @@ class FeedbackTest(unittest.TestCase):
         self.post("feedback-settings", compare=True)
         self.post("rate", id="B0C4CG4NCZ", stars=1)
         self.assertFalse(self.snapshots())
+
+    def test_existing_six_way_history_and_new_records_stay_separate(self):
+        self.register()
+        self.post("rate", id=self.pid, stars=1)
+        legacy = dict(candidate=3.5, candidate_version="synthetic-v1", ensemble=3.75,
+                      ensemble_count=4, ensemble_version=ENSEMBLE_VERSION)
+        with psycopg.connect(self.url) as db:
+            db.execute("""update shelf set comparison=(comparison-'calibrated'-'calibrated_count'
+                          -'calibrated_version') || %s::jsonb
+                          where profile_id=(select id from profiles where username=%s)""",
+                       (json.dumps(legacy), self.user["username"]))
+        history = self.client.get("/api/profile").json["ratings"]
+        item = MATCHER.items["B0C4CG4NCZ"]
+        expected = score_for(item, MATCHER.scores(PREFERENCES.parse(payload()), history))
+        current = self.post("rate", id=item["id"], stars=4)
+        self.assertEqual(current["ratings"][0]["firstPrediction"], expected)
+        snapshots = self.snapshots()
+        self.assertNotIn("calibrated", snapshots[self.pid])
+        self.assertEqual(snapshots[item["id"]]["calibrated_count"], 1)
+        self.assertEqual(snapshots[item["id"]]["calibrated"], round(expected - .25, 2))
+        with psycopg.connect(self.url) as db:
+            text = report(db)
+        earlier = next(r for r in self.evaluation() if r["product_id"] == self.pid)
+        self.assertEqual({k: earlier[k] for k in legacy}, legacy)
+        self.assertIn("## Historical", text)
+        self.assertIn("## Current", text)
+        self.assertIn("Capped personal `unavailable`", text)
+        self.assertIn(f"Capped personal `{CALIBRATION_VERSION}`", text)
+        self.assertIn("Likes after a dislike |", text)
+
+    def test_calibration_outage_keeps_other_predictions(self):
+        self.register()
+        with patch("backend.library_api.calibrated_prediction", side_effect=RuntimeError("unavailable")), \
+                self.assertLogs(app.logger, level="ERROR"):
+            saved = self.post("rate", id="B0C4CG4NCZ", stars=2)
+        row = self.snapshots()["B0C4CG4NCZ"]
+        self.assertEqual(row["popularity"], 4.2)
+        self.assertIsNotNone(row["no_amazon"])
+        self.assertIsNotNone(row["quiz_only"])
+        self.assertIsNotNone(saved["ratings"][0]["firstPrediction"])
+        self.assertIsNone(row["calibrated"])
+        self.assertIsNone(row["calibrated_count"])
+        self.assertEqual(saved["ratings"][0]["stars"], 2)
 
     def test_predictor_outage_does_not_lose_rating(self):
         self.register()
